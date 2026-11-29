@@ -17,7 +17,9 @@ func run() -> void:
 		return
 	print("PASS HTTPS signed manifest downloaded")
 	updater.download_update()
-	while updater.state=="downloading" and Time.get_ticks_msec()<deadline: await process_frame
+	# The updater reports stalled transfers. A large, actively downloading pack
+	# can take longer than the manifest request even on a healthy connection.
+	while updater.state=="downloading":await process_frame
 	var pass_: bool=updater.state=="ready" and FileAccess.file_exists(updater.storage+"/pending.json")
 	if pass_:
 		print("PASS HTTPS pack staged and SHA256 verified")

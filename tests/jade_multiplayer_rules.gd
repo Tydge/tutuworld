@@ -35,6 +35,10 @@ func run() -> void:
 	pawn.simulate_movement(1./60.,Vector3.ZERO,false,false)
 	check(pawn.position.distance_to(host.respawn_position())<.1,"Authoritative pawn recovers from the reported riverbed")
 	check(server.safe_position("jade",Vector3(0,-2.4,0),ids[0],pawn,Callable(),1).is_empty(),"The riverbed underneath a bridge is never a join position")
+	# This fixture drives the server manually. Apply the first occupied-map
+	# tick before advancing the residents' schedule, as the live host does.
+	preload("res://server/host_setup.gd").update(host)
+	check(host.get_meta("has_visitors") and host.targets.JadeEmperor.node.can_process(),"Visitors activate the Jade residents")
 	var daily:=host.get_node("StreetLife")
 	daily._physics_process(20.)
 	for trade in preload("res://scripts/jade/street_life.gd").TRADES:
