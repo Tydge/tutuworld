@@ -301,7 +301,8 @@
       "edible": {
         "seconds": 3,
         "stamina": 3
-      }
+      },
+      "tree_fruit": true
     },
     "copper_axe": {
       "name": "铜斧",
@@ -654,6 +655,44 @@
         "stamina": 24,
         "seconds": 3.0
       }
+    },
+    "apple": {
+      "name": "苹果",
+      "kind": "crop",
+      "sell": 4,
+      "color": "d94e49",
+      "description": "玉京草地上长出的红苹果。随时吃一颗，恢复4点耐力。",
+      "edible": {
+        "seconds": 3,
+        "stamina": 4
+      },
+      "tree_fruit": true
+    },
+    "food_apple_cream": {
+      "name": "蜜煮苹果酪",
+      "kind": "food",
+      "recipe": "apple_cream",
+      "style": "apple_cream",
+      "color": "e7c890",
+      "sell": 19,
+      "effect": {},
+      "stamina_restore": 18,
+      "effect_text": "恢复18点耐力",
+      "description": "带皮苹果丁用蜂蜜慢煮，拌进温热奶酪。在餐桌享用，恢复18点耐力。",
+      "food_category": "meal"
+    },
+    "food_apple_crisp": {
+      "name": "烤苹果酥",
+      "kind": "food",
+      "recipe": "apple_crisp",
+      "style": "apple_crisp",
+      "color": "cb8548",
+      "sell": 24,
+      "effect": {},
+      "stamina_restore": 24,
+      "effect_text": "恢复24点耐力",
+      "description": "金黄酥皮包着酸甜的苹果片。在餐桌享用，恢复24点耐力。",
+      "food_category": "baked"
     }
   },
   "recipes": {
@@ -936,6 +975,36 @@
         "ramie_cloth": 3,
         "cedar": 1
       }
+    },
+    "apple_cream": {
+      "name": "蜜煮苹果酪",
+      "station": "kitchen",
+      "required_level": 1,
+      "seconds": 6,
+      "skill_experience": 5,
+      "output": "food_apple_cream",
+      "ingredients": {
+        "apple": 2,
+        "cream": 1,
+        "honey": 1
+      },
+      "effect": {},
+      "effect_text": "恢复18点耐力"
+    },
+    "apple_crisp": {
+      "name": "烤苹果酥",
+      "station": "kitchen",
+      "required_level": 2,
+      "seconds": 8,
+      "skill_experience": 6,
+      "output": "food_apple_crisp",
+      "ingredients": {
+        "apple": 1,
+        "wheat": 1,
+        "egg": 1
+      },
+      "effect": {},
+      "effect_text": "恢复24点耐力"
     }
   },
   "crop_care_stages": [

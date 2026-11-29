@@ -246,7 +246,7 @@ func _process(delta: float) -> void:
 		ring.progress=float(job.elapsed)/float(job.duration)
 		var focus: Vector3=city.target_position(job.target)+Vector3(0,1.8,0)
 		if job.verb=="snack": focus=city.bunny.position+Vector3(0,city.bunny.rig_profile.name_height+.25,0)
-		elif job.verb=="gather" and job.item=="orange": focus=city.target_position(job.target)+Vector3(0,3.6,0)
+		elif job.verb=="gather" and DB.is_tree_fruit(job.item): focus=city.target_position(job.target)+Vector3(0,3.6,0)
 		ring.position=city.camera.unproject_position(focus)-Vector2(36,36)
 		ring.queue_redraw()
 		var verb_name: String={"craft":"制造" if job.get("station","")=="workshop" else "烹饪","refill":"打水","eat":"用餐","snack":"吃点心","bake":"烘烤路粮","brew_tea":"煮松针茶","warm":"围炉暖爪","water":"浇水","weed":"除草","plant":"播种","harvest":"收获","gather":"采集"}.get(job.verb,"动作")
@@ -318,7 +318,7 @@ func rebuild() -> void:
 		character_sheet.process_mode=Node.PROCESS_MODE_DISABLED
 	UI.clear(content)
 	var height:=620 if mode=="profile" else 680
-	var width_: float=1100 if mode in ["wardrobe","tailor"] or (mode=="shop" and is_clothing_shop()) else 960
+	var width_: float=1100 if mode in ["wardrobe","tailor","workshop"] or (mode=="shop" and is_clothing_shop()) else 960
 	if mode=="jade_game":
 		var paper:=UI.box(Color("f0e1be"),6,26)
 		paper.border_color=Color("855b43")
@@ -418,9 +418,11 @@ func shop_preview_equipment() -> Dictionary:
 	worn.merge(shop_preview_overrides,true)
 	return worn
 func try_on_clothing(id: String) -> void:
-	if mode!="shop" or not is_clothing_shop(): return
 	var item:=DB.item(id)
-	if item.get("kind","")!="clothing" or not DB.sold_here(item,shop,city.map_id): return
+	if item.get("kind","")!="clothing":return
+	if mode=="workshop":
+		if not DB.catalog().recipes.values().any(func(recipe):return recipe.station=="workshop" and recipe.output==id):return
+	elif mode!="shop" or not is_clothing_shop() or not DB.sold_here(item,shop,city.map_id):return
 	var slot: String=item.slot
 	if shop_preview_overrides.get(slot,"")==id: shop_preview_overrides.erase(slot)
 	else: shop_preview_overrides[slot]=id
@@ -429,7 +431,7 @@ func reset_shop_preview() -> void:
 	shop_preview_overrides.clear()
 	refresh_shop_preview()
 func refresh_shop_preview() -> void:
-	if mode!="shop" or not is_clothing_shop() or not is_instance_valid(character_sheet): return
+	if not is_instance_valid(character_sheet) or (mode!="workshop" and (mode!="shop" or not is_clothing_shop())):return
 	var worn:=shop_preview_equipment()
 	var species: String=session.state().species
 	if fitting_resident!="":
@@ -553,11 +555,7 @@ func build_shop() -> void:
 	shop_balance.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	top.add_child(shop_balance)
 	if clothes_shop:
-		shop_preview_reset=UI.button("恢复当前穿搭",reset_shop_preview)
-		shop_preview_reset.custom_minimum_size.y=36
-		shop_preview_reset.add_theme_font_size_override("font_size",14)
-		shop_preview_reset.set_meta("reset_shop_preview",true)
-		top.add_child(shop_preview_reset)
+		add_fitting_reset(top)
 	if clothes_shop and city.map_id=="icefield":build_resident_fitting(shop_parent)
 	if shop=="farm":
 		var buy_tab:=UI.button("购买",func(): shop_tab="buy"; rebuild(),shop_tab=="buy")
@@ -649,6 +647,24 @@ func refresh_shop_items() -> void:
 	if wanted.is_empty() and not is_instance_valid(shop_empty):
 		shop_empty=UI.label("暂时没有这一类物品。",20,UI.MUTED);shop_grid.add_child(shop_empty)
 	if is_clothing_shop(): refresh_shop_preview()
+func add_fitting_reset(parent: Control) -> void:
+	shop_preview_reset=UI.button("恢复当前穿搭",reset_shop_preview)
+	shop_preview_reset.custom_minimum_size.y=36
+	shop_preview_reset.add_theme_font_size_override("font_size",14)
+	shop_preview_reset.set_meta("reset_shop_preview",true)
+	parent.add_child(shop_preview_reset)
+
+func add_fitting_button(parent: Control,id: String) -> void:
+	var fitting:=UI.button("试穿",func(): try_on_clothing(id))
+	fitting.custom_minimum_size.y=36
+	fitting.add_theme_font_size_override("font_size",15)
+	fitting.toggle_mode=true
+	fitting.add_theme_stylebox_override("pressed",UI.box(UI.GREEN,18,12))
+	fitting.add_theme_color_override("font_pressed_color",UI.CREAM)
+	fitting.add_theme_color_override("font_hover_pressed_color",UI.CREAM)
+	fitting.set_meta("try_on_item",id)
+	parent.add_child(fitting)
+
 func build_shop_card(id: String) -> Dictionary:
 	var item:=DB.item(id)
 	var c:=item_card(id,shop_grid,DB.Clothes.stock(item.style).name if is_clothing_shop() else "")
@@ -659,15 +675,7 @@ func build_shop_card(id: String) -> Dictionary:
 	c.add_child(description)
 	if shop_tab=="buy":
 		if is_clothing_shop():
-			var fitting:=UI.button("试穿",func(): try_on_clothing(id))
-			fitting.custom_minimum_size.y=36
-			fitting.add_theme_font_size_override("font_size",15)
-			fitting.toggle_mode=true
-			fitting.add_theme_stylebox_override("pressed",UI.box(UI.GREEN,18,12))
-			fitting.add_theme_color_override("font_pressed_color",UI.CREAM)
-			fitting.add_theme_color_override("font_hover_pressed_color",UI.CREAM)
-			fitting.set_meta("try_on_item",id)
-			c.add_child(fitting)
+			add_fitting_button(c,id)
 		var buy:=UI.button("",func(): session.dispatch("buy",{"shop":shop,"item":id}),true)
 		buy.set_meta("buy_item",id);c.add_child(buy);row.buy=buy
 		if item.kind in ["seed","consumable","ingredient"]:
@@ -765,13 +773,23 @@ func build_kitchen() -> void:
 		b.set_meta("recipe",id)
 		c.add_child(b)
 func build_workshop() -> void:
-	content.add_child(UI.label("锻造工具、纺纱织布或裁制衣饰。完成时扣材料，取消不消耗。",15,UI.MUTED))
-	content.add_child(UI.label("制造 Lv.%d · 速度加成 +%d%%"%[session.authority.skill_level("manufacturing"),roundi(session.authority.bonus("manufacture")*100)],17,UI.GREEN))
-	var grid:=scroll_grid(2)
+	var parent:=build_appearance_layout(shop_preview_equipment())
+	var top:=UI.row()
+	parent.add_child(top)
+	var skill:=UI.label("制造 Lv.%d · 速度加成 +%d%%"%[session.authority.skill_level("manufacturing"),roundi(session.authority.bonus("manufacture")*100)],17,UI.GREEN)
+	skill.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	top.add_child(skill)
+	add_fitting_reset(top)
+	parent.add_child(UI.label("衣饰可先试穿。制作完成时扣材料，取消不消耗。",15,UI.MUTED))
+	var category:=build_filters("workshop",[["all","全部"],["clothing","衣饰"],["tool","工具"],["material","材料"]],parent)
+	var grid:=scroll_grid(2,parent,650)
 	for id in DB.catalog().recipes:
 		var recipe:=DB.recipe(id)
-		if recipe.station!="workshop": continue
+		if recipe.station!="workshop":continue
+		var kind: String=DB.item(recipe.output).kind
+		if category!="all" and category!=kind:continue
 		var c:=item_card(recipe.output,grid)
+		if kind=="clothing":add_fitting_button(c,recipe.output)
 		if DB.water_capacity(recipe.output)>0: c.add_child(UI.label("装满可浇水 %d 次"%DB.water_capacity(recipe.output),15,UI.GREEN))
 		c.add_child(UI.label("%.1f 秒 · 制造 Lv.%d · 经验 +%d"%[float(recipe.seconds)/session.authority.multiplier("manufacture"),int(recipe.get("required_level",1)),int(recipe.get("skill_experience",1))],14,Color("a57c43")))
 		var enough:=true
@@ -784,6 +802,7 @@ func build_workshop() -> void:
 		var b:=UI.button("已拥有" if owned else (locked if locked!="" else ("开始制造" if enough else "材料还不够")),func(): close_panel();city.begin_manufacturing(id),true)
 		b.disabled=owned or not enough or locked!="" or online_target_busy(city.current_target)
 		b.set_meta("recipe",id);c.add_child(b)
+	refresh_shop_preview()
 func build_dining() -> void:
 	content.add_child(UI.label("自动入座最近的可用餐椅，慢慢享用。" if city.dining_target!="dining" else "坐下，慢慢享用。",15,UI.MUTED))
 	var category:=build_filters("dining",[["all","全部"],["soup","暖汤"],["salad","沙拉"],["stew","炖菜"],["baked","烘焙"],["meal","简餐"]])

@@ -274,9 +274,9 @@ func setup_resources() -> void:
 	for r in DB.resources(map_id):
 		targets[r.id]={"kind":"resource","position":Vector3(r.x,r.get("y",0.0),r.z),"radius":1.95,"item":r.item}
 		var visual: Node3D
-		if r.item=="orange":
-			var tree_: Node3D=preload("res://scripts/city/scenery_polish.gd").tree_at(scenery,Vector3(r.x,r.get("y",0.0),r.z))
-			visual=preload("res://scripts/city/resource_visual.gd").fruit_cluster(tree_)
+		if DB.is_tree_fruit(r.item):
+			var tree_: Node3D=scenery.get_node("FruitTrees/"+str(r.id)) if map_id=="jade" else preload("res://scripts/city/scenery_polish.gd").tree_at(scenery,Vector3(r.x,r.get("y",0.0),r.z))
+			visual=preload("res://scripts/city/resource_visual.gd").fruit_cluster(tree_,r.item)
 			targets[r.id].radius=3.3
 		else:
 			visual=preload("res://scripts/city/resource_visual.gd").make(r.item)
@@ -494,7 +494,7 @@ func select_interaction_target() -> void:
 			"boat": text="E   坐船回海岛城 · 免费" if map_id!="city" else "E   选择航线 · 山谷 / 冰原岛 / 玉京城 · 10 贝壳币"
 			"resource":
 				var locked: String=session.authority.resource_lock_reason(t.item)
-				text="E   %s · %s"%[DB.item(t.item).name,locked] if locked!="" else "E   %s %s · %s 秒 · %d 耐力"%["采摘" if t.item=="orange" else "采集",DB.item(t.item).name,str(snappedf(session.authority.action_duration("gather",t.item),.1)),preload("res://scripts/services/character_stats.gd").work_tier(t.item)]
+				text="E   %s · %s"%[DB.item(t.item).name,locked] if locked!="" else "E   %s %s · %s 秒 · %d 耐力"%["采摘" if DB.is_tree_fruit(t.item) else "采集",DB.item(t.item).name,str(snappedf(session.authority.action_duration("gather",t.item),.1)),preload("res://scripts/services/character_stats.gd").work_tier(t.item)]
 			"shop": text="E   和%s聊聊"%t.name
 			"npc": text=("E   轻声看看%s · 熟睡中" if t.node.sleeping else "E   和%s聊聊天")%t.name
 			"bench": text="E   "+t.get("label","坐下来发会儿呆")
@@ -735,7 +735,7 @@ func begin_action(verb: String,target: String,item: String="") -> Dictionary:
 	preload("res://scripts/city/production_facilities.gd").refresh(self,session.authority)
 	if sleep_active: return {"ok":false,"message":"先起床，伸个懒腰吧。"}
 	if verb!="snack" and bunny.position.distance_to(target_position(target))>3.3: return {"ok":false,"message":"再靠近一点吧。"}
-	if verb=="gather" and targets[target].item!="orange" and bunny.position.distance_to(target_position(target))>2.0: return {"ok":false,"message":"再靠近一点，让工具够得着吧。"}
+	if verb=="gather" and not DB.is_tree_fruit(targets[target].item) and bunny.position.distance_to(target_position(target))>2.0: return {"ok":false,"message":"再靠近一点，让工具够得着吧。"}
 	if targets.get(target,{}).get("kind","")=="kitchen" and targets[target].has("node") and not facility_access(target):return {"ok":false,"message":"料理台前需要留出安全的操作空间。"}
 	if targets.get(target,{}).get("kind","")=="workshop" and targets[target].has("building") and not targets[target].building.contains_position(bunny.global_position): return {"ok":false,"message":"先走进工坊，再使用工作台吧。"}
 	var dining_seat: Dictionary={}
@@ -769,7 +769,7 @@ func begin_action(verb: String,target: String,item: String="") -> Dictionary:
 		bunny.can_move=false
 		var animation: String=("gather_stone" if DB.recipe(item).get("station","")=="workshop" else "cook") if verb=="craft" else verb
 		if preload("res://scripts/icefield/winter_activities.gd").JOBS.has(verb):animation=preload("res://scripts/icefield/winter_activities.gd").JOBS[verb].animation
-		if verb=="gather": animation={"limestone":"gather_stone","copper":"gather_copper","branch":"gather_branch","orange":"harvest_tree","cedar":"gather_wood","nephrite":"gather_stone","silver_ore":"gather_copper","birch":"gather_wood","iron":"gather_copper","sandstone":"gather_stone"}.get(targets[target].item,"gather_branch")
+		if verb=="gather": animation={"limestone":"gather_stone","copper":"gather_copper","branch":"gather_branch","orange":"harvest_tree","apple":"harvest_tree","cedar":"gather_wood","nephrite":"gather_stone","silver_ore":"gather_copper","birch":"gather_wood","iron":"gather_copper","sandstone":"gather_stone"}.get(targets[target].item,"gather_branch")
 		if verb=="craft" and targets[target].has("work_anchor"): bunny.set_visual_heading(targets[target].work_anchor.global_rotation.y+PI)
 		elif verb=="eat":bunny.set_visual_heading(preload("res://scripts/city/seating.gd").seat(dining_chair).basis.get_euler().y if is_instance_valid(dining_chair) else PI)
 		elif verb=="craft":bunny.set_visual_heading(PI)

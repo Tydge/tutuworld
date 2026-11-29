@@ -1,6 +1,8 @@
 {
 	"icons": {
 		"almond_biscuit": "477fd0a7640664fb828fb9b062930df13f084f88b493c2c29810ec56d860efc6",
+		"food_apple_cream": "8f6d1204080659cf0b2da9fde947cb4fcfc3942ed233388216deed5056c08675",
+		"food_apple_crisp": "2c4820e47ee0694d98576f95e202817b57f1b7d859dc291fff01ad2e898dbccf",
 		"food_carrot_soup": "f505e5ac3f13bfe714a8ffdb808180c4ee75ce23c4ea81fbe0f193e5a7fc633e",
 		"food_garden_salad": "c700b49213b6e1fa59a7b2a59a08bf5767042b3be704af3d722a4f082b7a0d6f",
 		"food_honey_wheat_cake": "2118cccfb8a6c170b69eabba74753597ec249634bee32d495a221cbc33414855",
@@ -14,5 +16,5 @@
 	},
 	"shader_sha256": "4a6b94b60d76d5f8e99c29ad1a835f28e340e2a5051465ffbc300ad59c2593a2",
 	"size": 192,
-	"source_sha256": "87bdec4318e02951682a94ad51404dbdd0fd000641608bcf1742911473b67cbf"
+	"source_sha256": "67ee0af89f89644c033c840b2057afaa2f74f7917c16fb10f24a6728c03e3938"
 }

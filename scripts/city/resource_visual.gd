@@ -1,13 +1,13 @@
 extends RefCounted
 const G=preload("res://scripts/geometry.gd")
-static func fruit_cluster(tree_: Node3D) -> Node3D:
-	var cluster:=Node3D.new();cluster.name="HarvestableOranges"
+static func fruit_cluster(tree_: Node3D,item: String="orange") -> Node3D:
+	var cluster:=Node3D.new();cluster.name="HarvestableApples" if item=="apple" else "HarvestableOranges"
 	tree_.get_node("Crown").add_child(cluster)
 	var crown: Node3D=tree_.get_node("Crown")
 	var size_: Vector2=tree_.get_meta("fruit_crown_size",Vector2(1.65,1.5))
 	var fruit:=MultiMesh.new()
 	fruit.transform_format=MultiMesh.TRANSFORM_3D
-	fruit.mesh=preload("res://scenes/coastal/orange.res")
+	fruit.mesh=preload("res://scripts/city/apple_fruit.gd").mesh() if item=="apple" else preload("res://scenes/coastal/orange.res")
 	fruit.instance_count=preload("res://scripts/city/coastal/fruit_spurs.gd").COUNT
 	for i in range(fruit.instance_count):
 		var angle:=.45+i*TAU/5

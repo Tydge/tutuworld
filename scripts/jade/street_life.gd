@@ -140,6 +140,9 @@ func receive_court() -> void:
 		actor.play_action(COURT_DUTIES[index],3.4)
 		paid_respects[index]=true
 func _physics_process(delta: float) -> void:
+	# Construction pauses the local residents and removes their physics bodies.
+	# Resume the same court visit when the player returns to walking.
+	if not city.targets[imperial_court.EMPEROR].node.can_process():return
 	elapsed+=delta
 	imperial_court.walk(city,delta)
 	tick+=delta

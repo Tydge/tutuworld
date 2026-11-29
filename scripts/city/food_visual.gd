@@ -3,7 +3,7 @@ extends RefCounted
 const G=preload("res://scripts/geometry.gd")
 const Timeline=preload("res://scripts/city/meal_timeline.gd")
 const IDS:=["food_carrot_soup","food_garden_salad","food_tomato_stew","food_pumpkin_soup","food_honey_wheat_cake","food_rustic_wheat_bread","food_vegetable_omelette",
-	"food_snow_loaf","food_pine_tea","sweet_osmanthus","almond_biscuit"]
+	"food_snow_loaf","food_pine_tea","sweet_osmanthus","almond_biscuit","food_apple_cream","food_apple_crisp"]
 static var models: Dictionary={}
 static var materials: Dictionary={}
 static func material(color: String,kind: int=3) -> ShaderMaterial:
@@ -121,7 +121,7 @@ static func pancakes(parent: Node3D,bites: int) -> void:
 			G.box(parent,p+Vector3(-.02,.132,-.016),Vector3(.055,.018,.044),material("f3d68c",3),"ButterPat")
 static func soup_food(parent: Node3D,id: String,bites: int) -> void:
 	var level: float=[.192,.151,.103][bites];var radius: float=[.300,.275,.210][bites]
-	var color: String={"food_carrot_soup":"e69d4e","food_tomato_stew":"c86543","food_pumpkin_soup":"e9b45a"}[id]
+	var color: String={"food_carrot_soup":"e69d4e","food_tomato_stew":"c86543","food_pumpkin_soup":"e9b45a","food_apple_cream":"f1dba7"}[id]
 	G.cylinder(parent,Vector3(0,level,0),radius,.009,material(color,4),-1,"SoupLiquid")
 	if id=="food_pumpkin_soup":
 		for i in range(32):
@@ -131,6 +131,9 @@ static func soup_food(parent: Node3D,id: String,bites: int) -> void:
 		for i in range(7-bites*2):
 			var a:=i*2.399;var p:=Vector3(sin(a)*radius*.57,level+.012,cos(a)*radius*.57)
 			if id=="food_carrot_soup":G.cylinder(parent,p,.033,.014,material("f2b36c",1),-1,"CarrotSlice")
+			elif id=="food_apple_cream":
+				G.box(parent,p,Vector3(.052,.027,.045),material("f2c982",1),"PoachedApple").rotation.y=a
+				G.box(parent,p+Vector3(.018*cos(a),.006,-.018*sin(a)),Vector3(.009,.024,.045),material("c65346",1),"AppleSkin").rotation.y=a
 			else:G.ball(parent,p,Vector3(.037,.024,.031),material("dfac6c" if i%2 else "b64f39",1),"StewedVegetable")
 	garnish(parent,level+.012)
 # The same pastry geometry is plated, held from the bag, and lifted for a bite.
@@ -158,6 +161,17 @@ static func snack_piece(id: String) -> Node3D:
 			G.ball(piece,Vector3.ZERO,Vector3(.115,.081,.149),material("c98143",0),"WheatLoaf")
 			for z in [-.064,0.,.062]:G.ball(piece,Vector3(0,.077-absf(z)*.13,z),Vector3(.063,.011,.014),material("f5cf96",5),"CrustScore")
 			G.box(piece,Vector3(0,-.043,.020),Vector3(.199,.075,.184),material("ede0be"),"BreadWrap")
+		"apple":
+			var fruit:=G.mesh(piece,preload("res://scripts/city/apple_fruit.gd").mesh(),Vector3.ZERO,preload("res://scenes/coastal/orchard_material.tres"),"Apple")
+			fruit.scale=Vector3.ONE*.66
+		"food_apple_crisp":
+			G.ball(piece,Vector3.ZERO,Vector3(.122,.043,.107),material("c28749",0),"FlakyCrust")
+			for i in range(3):
+				var p:=Vector3((i-1)*.044,.035,0)
+				G.ball(piece,p,Vector3(.035,.019,.075),material("bd5340",1),"BakedPeel")
+				G.ball(piece,p+Vector3(.006,.007,0),Vector3(.028,.017,.069),material("edb970",1),"AppleSlice")
+			for i in [-1,0,1]:
+				G.box(piece,Vector3(0,.062,i*.035),Vector3(.157-absf(i)*.022,.012,.013),material("e5b361",0),"PastryRibbon").rotation.y=.40
 		"orange":
 			G.ball(piece,Vector3.ZERO,Vector3(.115,.11,.115),G.mat("ed9f39"),"Orange")
 			G.ball(piece,Vector3(-.024,.024,.078),Vector3(.064,.064,.036),G.mat("f7c06a"),"OrangeFlesh")
@@ -247,7 +261,7 @@ static func animate(meal: Node3D,elapsed: float,duration: float=6.) -> void:
 		var t:=fposmod(elapsed*.32+i*.21,1.);var size_:=sin(t*PI)*.022
 		steam.multimesh.set_instance_transform(i,Transform3D(Basis.IDENTITY.scaled(Vector3(size_,size_*1.8,size_)),Vector3(sin(t*4+i)*.055,.24+t*.32,cos(t*3+i)*.05)))
 static func bite_model(id: String) -> Node3D:
-	if id in ["food_snow_loaf","sweet_osmanthus","almond_biscuit"]:
+	if id in ["food_snow_loaf","sweet_osmanthus","almond_biscuit","food_apple_crisp"]:
 		var crumb:=snack_piece(id)
 		crumb.name="Mouthful"
 		crumb.scale=Vector3.ONE*.74
@@ -256,11 +270,14 @@ static func bite_model(id: String) -> Node3D:
 	var root:=Node3D.new();root.name="Mouthful"
 	if id=="food_pine_tea":
 		G.ball(root,Vector3.ZERO,Vector3(.018,.005,.011),material("a7a353",4),"Sip")
+	elif id=="food_apple_cream":
+		G.ball(root,Vector3.ZERO,Vector3(.047,.012,.050),material("f1dba7",4))
+		G.box(root,Vector3(0,.018,0),Vector3(.038,.025,.034),material("efc782",1))
 	elif id=="food_garden_salad":leaf(root,Vector3.ZERO,Vector2(.095,.05),.4,"7da653");G.ball(root,Vector3(.025,.01,0),Vector3(.024,.016,.020),material("d16a4d",1))
 	elif id=="food_vegetable_omelette":G.ball(root,Vector3.ZERO,Vector3(.055,.024,.038),material("e8bd64",1))
 	elif id in ["food_honey_wheat_cake","food_rustic_wheat_bread"]:
 		G.ball(root,Vector3.ZERO,Vector3(.075,.040,.052),material("c59150",0));G.ball(root,Vector3(0,.013,-.025),Vector3(.063,.023,.027),material("ecd1a0",5))
 	else:
-		var color: String={"food_carrot_soup":"e69d4e","food_tomato_stew":"c86543","food_pumpkin_soup":"e9b45a"}.get(id,"e9b45a")
+		var color: String={"food_carrot_soup":"e69d4e","food_tomato_stew":"c86543","food_pumpkin_soup":"e9b45a","food_apple_cream":"f1dba7"}.get(id,"e9b45a")
 		G.ball(root,Vector3.ZERO,Vector3(.048,.012,.059),material(color,4))
 	batch(root);return root

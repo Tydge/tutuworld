@@ -350,4 +350,11 @@ static func sources() -> Array:
 			var item: String=materials[(cluster+i)%6]
 			var p: Vector2=deposits[item][cluster]
 			material_sources.append({"id":"jade_source_%d_%d"%[cluster,i],"item":item,"x":p.x,"z":p.y,"y":height_at(p.x,p.y),"map":"jade"})
+	var fruit_meadows:={
+		"orange":[Vector2(-90,113),Vector2(-75,142),Vector2(-105,134),Vector2(-81,180),Vector2(-119,166),Vector2(73,170),Vector2(99,158),Vector2(55,186),Vector2(144,165),Vector2(92,178)],
+		"apple":[Vector2(-125,79),Vector2(-150,91),Vector2(-141,52),Vector2(-87,49),Vector2(-162,67),Vector2(129,61),Vector2(158,67),Vector2(94,51),Vector2(134,36),Vector2(113,67)]}
+	for item in fruit_meadows:
+		for i in range(fruit_meadows[item].size()):
+			var p: Vector2=fruit_meadows[item][i]
+			material_sources.append({"id":"jade_%s_%d"%[item,i],"item":item,"x":p.x,"z":p.y,"y":terrain_floor(point(p.x,p.y)),"map":"jade"})
 	return material_sources

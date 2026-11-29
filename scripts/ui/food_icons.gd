@@ -1,6 +1,9 @@
 extends RefCounted
 ## Baked once by tools/render_food_icons.gd from the exact in-world dish models.
 const TEXTURES:={
+	"food_apple_cream":preload("res://assets/ui/food/food_apple_cream.png"),
+	"food_apple_crisp":preload("res://assets/ui/food/food_apple_crisp.png"),
+
 	"food_carrot_soup":preload("res://assets/ui/food/food_carrot_soup.png"),
 	"food_garden_salad":preload("res://assets/ui/food/food_garden_salad.png"),
 	"food_tomato_stew":preload("res://assets/ui/food/food_tomato_stew.png"),

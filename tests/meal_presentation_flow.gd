@@ -54,7 +54,7 @@ func run() -> void:
 			phase(1.10)
 			var mouth_error: float=city.tools.prop.get_node("FoodContact").global_position.distance_to(actor.mouth.global_position)
 			check(mouth_error<.15 and city.tools.prop.get_node("Mouthful").visible,"Food reaches species mouth while still visible: "+species+" "+id+" error="+str(mouth_error))
-			if id in ["food_pumpkin_soup","food_garden_salad","food_rustic_wheat_bread"] or (species=="bunny" and id in ["almond_biscuit","sweet_osmanthus","food_snow_loaf","food_pine_tea"]):
+			if id in ["food_pumpkin_soup","food_garden_salad","food_rustic_wheat_bread"] or (species=="bunny" and id in ["almond_biscuit","sweet_osmanthus","food_snow_loaf","food_pine_tea","food_apple_cream","food_apple_crisp"]):
 				var p: Vector3=city.culinary.meal.global_position;city.camera.position=p+actor.visual.global_basis*Vector3(2.35,1.7,3.1);city.camera.look_at((p+actor.mouth.global_position)*.5);await photo(species+"-"+id+"-bite")
 			for bites in range(1,4):
 				phase(1.21+(bites-1)*1.65)
@@ -70,7 +70,7 @@ func run() -> void:
 		actor.stand_up(chair.get_node("ExitAnchor").global_position+Vector3(3.5,0,2.5))
 		actor.set_visual_heading(0.)
 		session.set_player_position(actor.position)
-		for id in ["orange","food_snow_loaf","sweet_osmanthus","almond_biscuit"]:
+		for id in ["orange","apple","food_snow_loaf","sweet_osmanthus","almond_biscuit"]:
 			session.state().stamina=25.;session.authority.add(id,1)
 			check(city.begin_snack(id).ok and actor.action=="snack","Start bag snack "+species+" "+id)
 			actor.action_time=1.48;actor.animate_pose(1./60.);city.tools._physics_process(0.)

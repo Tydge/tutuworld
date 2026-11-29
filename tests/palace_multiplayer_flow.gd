@@ -1,7 +1,4 @@
-extends SceneTree
-## Run two production transports against an isolated, loopback-only town.
-const Server = preload("res://server/world_server.gd")
-const Transport = preload("res://scripts/services/remote_transport.gd")
+extends "res://tests/two_player_world.gd"
 const Court = preload("res://scripts/jade/imperial_court.gd")
 const Profiles = preload("res://scripts/city/npc_profiles.gd")
 const Gestures = preload("res://scripts/city/dialogue_gestures.gd")
@@ -9,53 +6,10 @@ const RELEASE = preload("res://scripts/services/release.gd")
 const DAY := 3600.
 const MORNING := 8. * 150.
 
-var server: Node
 var host: Node3D
 var emperor: CharacterBody3D
 var throne: Node3D
 var court: RefCounted
-var clients: Array = [null, null]
-var ids: Array = ["", ""]
-var received: Array = [{}, {}]
-var endpoint := ""
-var failures := 0
-
-func _initialize() -> void:
-	call_deferred("run")
-
-func check(ok: bool, description: String) -> bool:
-	print("PASS " if ok else "FAIL ", description)
-	if not ok: failures += 1
-	return ok
-
-func new_connection(index: int) -> bool:
-	var client := Transport.new()
-	root.add_child(client)
-	clients[index] = client
-	received[index].clear()
-	client.message_received.connect(func(message: Dictionary):
-		if message.get("type", "") == "motion":
-			for row: Dictionary in message.actors:
-				received[index][row.id] = row)
-	if not check(await client.ensure_connected(endpoint), "Connect local client %d" % index):
-		return false
-	# Only account identity is a fixture. Both clients select characters,
-	# travel, talk, sit, stand and receive snapshots over the normal socket.
-	server.peers[server.serial].account = "palace-flow-%d" % index
-	if ids[index] == "":
-		var create: Dictionary = await client.request("create_character", {
-			"name":"朝会验收%d" % index, "species":["bunny", "panda"][index], "starter":"bow_rose"})
-		if not check(create.get("ok", false), "Create independent character %d" % index):
-			return false
-		ids[index] = create.character
-	var join: Dictionary = await client.request("join", {"character":ids[index]})
-	return check(join.get("ok", false), "Join character %d" % index)
-
-func place(index: int, position: Vector3) -> void:
-	var pawn: CharacterBody3D = server.pawns[ids[index]]
-	pawn.position = position
-	pawn.velocity = Vector3.ZERO
-	pawn.reset_physics_interpolation()
 
 func both_saw(resident: String, fields: Dictionary) -> bool:
 	for rows: Dictionary in received:
@@ -67,9 +21,9 @@ func both_saw(resident: String, fields: Dictionary) -> bool:
 			if value != fields[key]: return false
 	return true
 
-func expect_rows(resident: String, fields: Dictionary, description: String) -> void:
+func expect_rows(resident: String, fields: Dictionary, description: String, timeout_ms: int = 2500) -> void:
 	server.broadcast_motion()
-	var deadline := Time.get_ticks_msec() + 2500
+	var deadline := Time.get_ticks_msec() + timeout_ms
 	while not both_saw(resident, fields) and Time.get_ticks_msec() < deadline:
 		await process_frame
 	check(both_saw(resident, fields), description)
@@ -88,20 +42,9 @@ func stand(index: int) -> void:
 	place(index, throne.to_global(Vector3(4. + index, .025, 3.)))
 
 func run() -> void:
-	Engine.max_fps = 45
-	var reserve := TCPServer.new()
-	if not check(reserve.listen(0, "127.0.0.1") == OK, "Reserve an isolated game port"):
+	if not await start_server("palace-network"):
 		quit(1)
 		return
-	var port := reserve.get_local_port()
-	reserve.stop()
-	OS.set_environment("TUTU_GAME_PORT", str(port))
-	OS.set_environment("TUTU_STATE_DIR", ProjectSettings.globalize_path(
-		"res://.qa-artifacts/palace-network-%d" % Time.get_ticks_usec()))
-	endpoint = "ws://127.0.0.1:%d" % port
-	server = Server.new()
-	root.add_child(server)
-	while not server.ready_for_players: await process_frame
 	var old_client := Transport.new()
 	old_client.set_meta("build", RELEASE.BUILD - 1)
 	root.add_child(old_client)
@@ -138,7 +81,13 @@ func run() -> void:
 	if not await sit(0):
 		quit(1)
 		return
-	advance(.01)
+	var ordinary_mode := emperor.process_mode
+	var before_pause: float = daily.elapsed
+	emperor.process_mode = Node.PROCESS_MODE_DISABLED
+	daily._physics_process(12.)
+	check(daily.elapsed == before_pause and court.stage == 0, "A paused resident cannot walk or start issuing orders")
+	emperor.process_mode = ordinary_mode
+	daily._physics_process(.41)
 	await expect_rows(Court.EMPEROR, {"court_request":ids[0], "court_stage":1}, "Both clients agree who received the first reminder")
 	var first_seq := int(received[0].get(Court.EMPEROR, {}).get("court_seq", -1))
 	await clients[0].request("end_talk")
@@ -160,7 +109,7 @@ func run() -> void:
 	check(second_seq > first_seq, "Switching reminders advances their sequence")
 	await create_timer(.3).timeout
 	check(float(received[0].get(Court.EMPEROR, {}).get("emote_age", 0.)) > 0., "A bystander receives the running expression clock")
-	await expect_rows(Court.EMPEROR, {"emote":"", "court_stage":2}, "Both clients return to a neutral expression after two seconds")
+	await expect_rows(Court.EMPEROR, {"emote":"", "court_stage":2}, "Both clients return to a neutral expression after two simulation seconds", 6000)
 	clients[1].close()
 	var deadline := Time.get_ticks_msec() + 4000
 	while server.actors.has(ids[1]) and Time.get_ticks_msec() < deadline: await process_frame
@@ -220,15 +169,7 @@ func run() -> void:
 	advance(.4)
 	check(emperor.seated and throne.has_meta("resident_occupant"), "The next morning's audience proceeds")
 	await check_dialogue()
-	for client in clients:
-		client.close()
-		client.queue_free()
-	server.listener.stop()
-	server.queue_free()
-	await process_frame
-	await process_frame
-	print("PALACE_MULTIPLAYER_FLOW failures=", failures)
-	quit(1 if failures else 0)
+	await finish_test("PALACE_MULTIPLAYER_FLOW")
 
 func check_dialogue() -> void:
 	var target_id := ""

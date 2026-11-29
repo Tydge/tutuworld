@@ -9,7 +9,7 @@ func check(ok: bool,label_: String) -> void:
 	if not ok: failures.append(label_)
 func _initialize() -> void:
 	var a=A.new()
-	check(DB.recipes_for_station("kitchen").size()==7,"Seven crop recipes")
+	check(DB.recipes_for_station("kitchen").size()==9,"Seven crop recipes and two apple recipes")
 	check(not a.execute({"verb":"craft","target":"kitchen","recipe":"carrot_soup"}).ok,"Cannot cook remotely")
 	a.state.player_position=[21,.1,-20]
 	check(not a.execute({"verb":"craft","target":"kitchen","recipe":"carrot_soup"}).ok,"Missing ingredients rejected")
@@ -21,8 +21,8 @@ func _initialize() -> void:
 		var before: Dictionary=a.state.inventory.duplicate(true)
 		var command: Dictionary={"verb":"craft","target":"kitchen","recipe":id,"id":"cook-"+id}
 		check(a.execute(command).ok,"Start "+id)
-		var duration: float=float(r.seconds)/1.05
-		check(is_equal_approx(a.job.duration,duration),"Cooking duration includes level-five speed: "+id)
+		var duration: float=float(r.seconds)/(1.+.01*a.skill_level("cooking"))
+		check(is_equal_approx(a.job.duration,duration),"Cooking duration reflects the current cooking level: "+id)
 		a.tick(duration-.1)
 		check(a.state.inventory==before,"No material charged before full duration: "+id)
 		check(not a.execute({"verb":"eat","target":"dining","item":r.output}).ok,"Busy job excludes second action: "+id)
@@ -47,7 +47,7 @@ func _initialize() -> void:
 		a.tick(6.01)
 		check(a.count(r.output)==food_before-1,"Finished meal consumes exactly one dish: "+id)
 		if r.effect.is_empty():
-			check(a.state.stamina==70,"Recovery meal restores thirty stamina")
+			check(a.state.stamina==40+int(DB.item(r.output).stamina_restore),"Recovery meal restores the displayed stamina: "+id)
 			a.state.player_position=[21,.1,-20]
 			continue
 		check(a.state.food_effect.item==r.output,"Meal grants matching effect: "+id)

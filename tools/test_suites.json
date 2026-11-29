@@ -319,6 +319,8 @@
       "jade_area_rules",
       "jade_multiplayer_rules",
       "palace_multiplayer_flow",
+      "jade_orchard_multiplayer",
+      "jade_orchard_walk",
       "dialogue_gesture_coverage",
       "jade_walking_routes",
       "jade_workshop_flow",
@@ -627,6 +629,10 @@
     },
     "winter_models_preview": {},
     "dialogue_gesture_coverage": {
+      "headless": true
+    },
+    "jade_orchard_walk": {},
+    "jade_orchard_multiplayer": {
       "headless": true
     },
     "palace_multiplayer_flow": {

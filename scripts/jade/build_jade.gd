@@ -41,6 +41,15 @@ func build() -> void:
 		quit(1)
 		return
 	planting.planting(self,districts,mask)
+	var orchard:=group(world,"FruitTrees")
+	for source in J.sources():
+		if source.item in ["apple","orange"]:
+			var tree:=group(orchard,source.id,Vector3(source.x,source.y,source.z))
+			var apple: bool=source.item=="apple"
+			tree.set_meta("fruit_crown_size",Vector2(1.82,1.4) if apple else Vector2(1.65,1.5))
+			group(tree,"Crown",Vector3.UP*(3.18 if apple else 3.65))
+			G.solid_cylinder(tree,Vector3.UP*1.2,.32,2.4)
+			preload("res://scripts/city/coastal/orchard_tree.gd").install(tree,true)
 	for h in J.HOUSES:
 		var room:=world.get_node(("Shop_" if J.shops().has(h[0]) else "Hall_")+h[0]) as Node3D
 		preload("res://scripts/jade/sight_geometry.gd").bake_room(room)
@@ -64,6 +73,13 @@ func build() -> void:
 		await process_frame;await RenderingServer.frame_post_draw
 		error=ResourceSaver.save(packed,"res://scenes/jade_map.scn",ResourceSaver.FLAG_COMPRESS)
 	print("JADE_CITY_BUILD ",error," houses ",J.HOUSES.size());world.free();quit(error)
+# A nested PackedScene already owns its meshes. Serializing them a second time
+# leaves detached duplicate render instances on every map load.
+func own(n: Node,owner_: Node) -> void:
+	for child in n.get_children():
+		child.owner=owner_
+		if child.scene_file_path.is_empty():own(child,owner_)
+
 func landmesh(st: SurfaceTool,pos: Vector3,material: Material,id: String,solid: bool) -> MeshInstance3D:
 	st.index();st.generate_normals()
 	var mesh_:=st.commit();var m:=G.mesh(world,mesh_,pos,material,id)

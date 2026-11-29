@@ -58,11 +58,11 @@ func run() -> void:
 		check(command(a,"gather",resource.id).ok,"Unlock resource "+resource.id)
 		check(a.state.stamina==100-Stats.work_tier(item),"Tiered stamina reservation "+resource.id)
 		var result=finish(a)
-		var amount:=3 if item=="orange" else 1
+		var amount:=3 if item in ["orange","apple"] else 1
 		check(a.count(item)==amount and result.amount==amount,"Exact base yield "+resource.id)
 		check(str(result.message).contains(str(amount)),"Toast includes exact amount "+resource.id)
 		check(a.state.skill_experience[skill]==before_xp+Stats.work_tier(item) and a.state.experience==Stats.work_tier(item),"Tiered skill and total XP "+resource.id)
-		if item!="orange":
+		if item not in ["orange","apple"]:
 			a.state.resources[resource.id].available=true;a.forced_critical=true
 			command(a,"gather",resource.id);result=finish(a)
 			check(result.critical and result.amount==2 and a.count(item)==3,"Critical doubles one reward "+resource.id)
@@ -116,15 +116,18 @@ func run() -> void:
 	DB.catalog().crops["quality_fixture"]=fixture
 	check(DB.crop_quality_max("quality_fixture")==10 and a.crop_yield({"crop":"quality_fixture","quality":4})==4,"Future ten quality example rounds three times one point two to four")
 	DB.catalog().crops.erase("quality_fixture")
-	for map_id in ["city","valley"]:
-		a=ControlledAuthority.new();a.state.map_id=map_id;a.state.stamina=90;a.add("orange",2)
-		check(command(a,"snack","","orange").ok,"Eat orange on map "+map_id)
-		a.tick(2.999);check(a.count("orange")==2 and a.state.stamina==90,"Orange waits three seconds "+map_id)
-		command(a,"cancel");check(a.count("orange")==2,"Cancelled snack keeps orange "+map_id)
-		command(a,"snack","","orange");finish(a)
-		check(a.count("orange")==1 and a.state.stamina==93 and a.state.experience==0,"Orange restores three with no XP "+map_id)
-		a.state.stamina=99;command(a,"snack","","orange");finish(a)
-		check(a.state.stamina==100 and not command(a,"snack","","orange").ok,"Snack clamps to capacity "+map_id)
+	for map_id in ["city","valley","icefield","jade"]:
+		for fruit: String in ["orange","apple"]:
+			var restore:=3 if fruit=="orange" else 4
+			var sample: String=fruit+" on "+map_id
+			a=ControlledAuthority.new();a.state.map_id=map_id;a.state.stamina=90;a.add(fruit,2)
+			check(command(a,"snack","",fruit).ok,"Eat "+sample)
+			a.tick(2.999);check(a.count(fruit)==2 and a.state.stamina==90,"Fruit waits three seconds "+sample)
+			command(a,"cancel");check(a.count(fruit)==2,"Cancelled snack keeps "+sample)
+			command(a,"snack","",fruit);finish(a)
+			check(a.count(fruit)==1 and a.state.stamina==90+restore and a.state.experience==0,"Fruit restores the expected stamina without XP "+sample)
+			a.state.stamina=99;command(a,"snack","",fruit);finish(a)
+			check(a.state.stamina==100 and not command(a,"snack","",fruit).ok,"Snack clamps to capacity "+sample)
 	for recipe_id in DB.recipes_for_station("kitchen"):
 		a=ControlledAuthority.new();a.state.player_position=[21,.1,-20]
 		var recipe:=DB.recipe(recipe_id)
@@ -163,6 +166,6 @@ func run() -> void:
 	check(reloaded.skill_level("planting")==5 and reloaded.state.skill_rules_version==Stats.PROGRESSION_VERSION,"New save marker prevents repeated reset")
 	session.free()
 	check(DB.starter_clothes().size()==9 and not DB.starter_clothes().has("bow_plaid_rose"),"New shop bows do not silently enlarge starter gifts")
-	check(DB.recipes_for_station("kitchen").size()==7 and DB.catalog().crops.size()==7,"Seven crops and seven dishes available")
+	check(DB.recipes_for_station("kitchen").size()==9 and DB.catalog().crops.size()==7,"Seven crops and nine kitchen recipes available")
 	print("SKILLS_QUALITY_RULES_RESULT ","PASS" if failures.is_empty() else "FAIL"," checks=",checks," failures=",failures)
 	quit(0 if failures.is_empty() else 1)

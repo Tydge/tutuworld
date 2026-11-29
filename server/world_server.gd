@@ -705,7 +705,7 @@ func begin_job_pose(id: String) -> void:
 			pawn.sit_on_surface(host.scenery.get_node("DiningTable/SeatAnchor").global_transform)
 			a.state.net_pose={"kind":"eat","target":"dining","exit":exit_}
 
-	elif j.verb=="gather":animation={"limestone":"gather_stone","copper":"gather_copper","branch":"gather_branch","orange":"harvest_tree","cedar":"gather_wood","nephrite":"gather_stone","silver_ore":"gather_copper","birch":"gather_wood","iron":"gather_copper","sandstone":"gather_stone"}.get(j.item,"gather_branch")
+	elif j.verb=="gather":animation={"limestone":"gather_stone","copper":"gather_copper","branch":"gather_branch","orange":"harvest_tree","apple":"harvest_tree","cedar":"gather_wood","nephrite":"gather_stone","silver_ore":"gather_copper","birch":"gather_wood","iron":"gather_copper","sandstone":"gather_stone"}.get(j.item,"gather_branch")
 	if host.targets.has(j.target):
 		var point: Vector3=host.targets[j.target].position
 		if j.verb not in ["craft","eat"]:pawn.visual.rotation.y=atan2(point.x-pawn.position.x,point.z-pawn.position.z)

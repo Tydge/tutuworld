@@ -36,6 +36,12 @@ static func build(hud: CanvasLayer) -> void:
 	places["pier"]=["南津渡","坐船回海岛城",J.DOCK]
 	places["fields"]=["西郊公田","耕作、到田边井打水",J.FIELD_BOUNDS.get_center()]
 	places["lots"]=["六里宅地","在各里的地牌前认购",Vector2(131,111)]
+	for item in ["orange","apple"]:
+		var group_name: String="橘林" if item=="orange" else "苹果林"
+		for i in [0,5]:
+			var source: Dictionary=J.sources().filter(func(s):return s.id=="jade_%s_%d"%[item,i])[0]
+			var side: String="西" if i==0 else "东"
+			places[item+side]=[side+"郊"+group_name,"草地上可采摘"+("橘子" if item=="orange" else "苹果"),Vector2(source.x,source.z)]
 	places["market"]=["南市","沿主街可达云锦庄和百炼铺",Vector2(J.lane(101),101)]
 	for i in J.BRIDGES.size():
 		var id:="bridge_"+str(i)

@@ -163,6 +163,11 @@ func _draw() -> void:
 		draw_style_box(_box(color),Rect2(-11,-14,22,33))
 		draw_rect(Rect2(-7,-21,14,8),Color("7c8f76"))
 		draw_rect(Rect2(-8,-2,16,13),Color("f9efd0"))
+	elif shape=="apple":
+		draw_colored_polygon(PackedVector2Array([Vector2(0,-12),Vector2(8,-16),Vector2(15,-13),Vector2(19,-5),Vector2(17,5),Vector2(11,15),Vector2(5,18),Vector2(0,16),Vector2(-6,18),Vector2(-12,14),Vector2(-18,3),Vector2(-18,-6),Vector2(-14,-13),Vector2(-7,-16)]),color)
+		draw_line(Vector2(0,-11),Vector2(3,-21),Color("785034"),3,true)
+		draw_colored_polygon(PackedVector2Array([Vector2(2,-17),Vector2(8,-23),Vector2(17,-22),Vector2(12,-17),Vector2(6,-15)]),Color("699956"))
+		draw_line(Vector2(-13,-4),Vector2(-10,-9),Color("fac09b"),3,true)
 	elif shape=="orange":
 		draw_circle(Vector2(0,3),18,Color("d8862a"))
 		draw_circle(Vector2(-2,1),16,color)

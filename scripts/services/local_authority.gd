@@ -174,7 +174,7 @@ func rejected_work(work: Dictionary,message: String) -> Dictionary:
 	refund_work_stamina(work)
 	return {"type":"rejected","message":message}
 func action_duration(verb: String,item: String="") -> float:
-	var kind: String=verb if verb in ["water","plant","weed","harvest"] else ({"cedar":"wood","nephrite":"stone","silver_ore":"mining","limestone":"stone","copper":"mining","branch":"wood","orange":"harvest","birch":"wood","iron":"mining","sandstone":"stone"}.get(item,"") if verb=="gather" else "")
+	var kind: String=verb if verb in ["water","plant","weed","harvest"] else ({"cedar":"wood","nephrite":"stone","silver_ore":"mining","limestone":"stone","copper":"mining","branch":"wood","orange":"harvest","apple":"harvest","birch":"wood","iron":"mining","sandstone":"stone"}.get(item,"") if verb=="gather" else "")
 	return (7. if Stats.work_tier(item)==3 else 5.0 if item in ["birch","iron","sandstone"] else ACTION_SECONDS)/multiplier(kind)
 func fail(message: String) -> Dictionary: return {"ok":false,"message":message,"revision":revision}
 func execute(command: Dictionary) -> Dictionary:
@@ -460,12 +460,12 @@ func complete(j: Dictionary) -> Dictionary:
 		if not state.resources[target].available: return rejected_work(j,"资源已经被采集。")
 		state.resources[target].available=false
 		state.resources[target].respawn_at=state.time+DB.refresh_delay(target,int(state.resources[target].generation))
-		amount=3+int(state.resources[target].generation)%3 if j.item=="orange" else int(DB.item(j.item).get("gather_yield",1))
-		if j.item!="orange":
+		amount=3+int(state.resources[target].generation)%3 if DB.is_tree_fruit(j.item) else int(DB.item(j.item).get("gather_yield",1))
+		if not DB.is_tree_fruit(j.item):
 			critical=roll_critical(critical_chance(Stats.work_skill("gather",j.item),resource_required(j.item),.05,.25))
 			if critical: amount*=2
 		add(j.item,amount)
-		message="摘到了%d个橘子"%amount if j.item=="orange" else ("双倍收获！%s × %d" if critical else "获得 %s × %d")%[DB.item(j.item).name,amount]
+		message="摘到了%d个%s"%[amount,DB.item(j.item).name] if DB.is_tree_fruit(j.item) else ("双倍收获！%s × %d" if critical else "获得 %s × %d")%[DB.item(j.item).name,amount]
 	else:
 		var p: Dictionary = state.plots[target]
 		match j.verb:

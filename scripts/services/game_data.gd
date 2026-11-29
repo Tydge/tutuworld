@@ -46,6 +46,9 @@ static func plots(map_id: String="city") -> Array:
 		for col in range(8): out.append({"id":"plot_%02d"%(row*8+col),"x":22+col*2.25,"z":-6+row*2.5})
 	_plots=out
 	return _plots
+static func is_tree_fruit(id: String) -> bool:
+	return bool(item(id).get("tree_fruit",false))
+
 static func resources(map_id: String="city") -> Array:
 	if map_id=="jade":return preload("res://scripts/jade/layout.gd").sources()
 	if map_id=="valley": return valley_resources()
