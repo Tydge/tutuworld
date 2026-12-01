@@ -5,7 +5,7 @@ const UI=preload("res://scripts/ui/ui_kit.gd")
 const ORIGIN:=Vector2(445,233)
 const SCALE:=Vector2(1.45,1.06)
 const Games=preload("res://scripts/jade/house_games.gd")
-const LABELS={"tide_stone":"水则碑","beacon":"听潮亭","audience":"含章殿","academy":"临川书院","garden":"藕香水榭","bridge_0":"西桥","bridge_1":"中桥","bridge_2":"东桥","fields":"公田","lots":"六里宅地","clothes":"云锦庄","silk":"尚衣局","market":"南市","pier":"南津渡"}
+const LABELS={"tide_stone":"水则碑","beacon":"听潮亭","audience":"含章殿","academy":"临川书院","garden":"藕香水榭","bridge_0":"西桥","bridge_1":"中桥","bridge_2":"东桥","fields":"公田","lots":"六里宅地","clothes":"云锦庄","silk":"尚衣局","market":"南市","pier":"南津渡","kart_marshal":"海风杯"}
 const SERVICES={"seed_shop":"买种子、卖收成","pastry_shop":"买杏仁酥","steamer":"买桂花糕、蒸点心","silk_shop":"挑玉京新衣","iron_shop":"选购工具","carpentry_shop":"挑家具","craft":"织布、打造工具","lodging":"上榻歇息","read":"翻阅手记","kitchen":"备料做饭","tea":"煮茶","chime":"击磬听五音","footwork":"踏梅花步","dye":"试染衣裳"}
 static func build(hud: CanvasLayer) -> void:
 	var journal: Dictionary=hud.session.state().jade_visits
@@ -34,6 +34,8 @@ static func build(hud: CanvasLayer) -> void:
 		places[id]=[landmark.name,landmark.label,landmark.at]
 	for i in J.LOTS.size():places[J.LOTS[i]]=[J.LOT_NAMES[i],"查看地牌",Land.bounds(J.LOTS[i]).get_center()]
 	places["pier"]=["南津渡","坐船回海岛城",J.DOCK]
+	var marshal: Vector3=hud.city.targets.kart_marshal.position
+	places["kart_marshal"]=["海风杯发车员","在南津渡北侧找云辔报名玉京灯街",Vector2(marshal.x,marshal.z)]
 	places["fields"]=["西郊公田","耕作、到田边井打水",J.FIELD_BOUNDS.get_center()]
 	places["lots"]=["六里宅地","在各里的地牌前认购",Vector2(131,111)]
 	for item in ["orange","apple"]:
@@ -107,6 +109,7 @@ static func build(hud: CanvasLayer) -> void:
 			map.draw_colored_polygon(rim,Color("599a99"))
 		for mark in J.LANDMARKS.values():map.draw_circle(mark.at,3.,Color("72512f"))
 		map.draw_rect(Rect2(-3.5,198,7,15),Color("997351"))
+		map.draw_circle(Vector2(marshal.x,marshal.z),2.8,Color("277b87"))
 		for id in J.LOTS:map.draw_rect(Land.bounds(id),Color("87a98b") if Land.owns(hud.session.state(),id) else Color("dbca96"));map.draw_rect(Land.bounds(id),Color("8a7659"),false,1.)
 		map.draw_rect(J.FIELD_BOUNDS,Color("8d704e"))
 		if places.has(hud.jade_map_target):map.draw_arc(places[hud.jade_map_target][2],10.,0,TAU,32,Color("a2372a"),2.,true)

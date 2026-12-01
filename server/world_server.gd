@@ -8,6 +8,7 @@ const Codec=preload("res://scripts/services/packet_codec.gd")
 const FurnitureAccess=preload("res://scripts/city/furniture_access.gd")
 const Storeys=preload("res://scripts/building/storeys.gd")
 const EmoteMotion=preload("res://scripts/characters/emote_motion.gd")
+var kart=preload("res://server/kart_service.gd").new()
 var building=preload("res://server/building_service.gd").new()
 var built_room: Node3D
 var jade_built_room: Node3D
@@ -44,6 +45,9 @@ var metrics_frames:=0
 var metrics_max_frame:=0.0
 var metrics_elapsed:=0.0
 var metrics_last_usec:=0
+func _exit_tree() -> void:
+	if ready_for_players:kart.save_heats()
+
 func state() -> Dictionary:return world.state
 func _ready() -> void:
 	var directory:=OS.get_environment("TUTU_STATE_DIR")
@@ -53,6 +57,7 @@ func _ready() -> void:
 	auth_url="http://127.0.0.1:"+env("TUTU_AUTH_PORT","18892")+"/"
 	building.manager=self
 	load_world()
+	kart.restore(directory.path_join("kart-heats.json"),records)
 	world.state.building_sites={}
 	for id in preload("res://scripts/services/map_routes.gd").IDS:
 		var viewport:=SubViewport.new();viewport.own_world_3d=true;viewport.size=Vector2i(16,16)
@@ -176,15 +181,16 @@ func _process(delta: float) -> void:
 			consumed+=1;peer.last=Time.get_ticks_msec()
 			if peer.last-int(peer.burst_at)>2000:peer.burst_at=peer.last;peer.burst=0
 			peer.burst+=1
-			if peer.burst>100:socket.close(1008,"Too many requests");break
+			if peer.burst>(150 if kart.membership.has(peer.character) else 100):socket.close(1008,"Too many requests");break
 			var data:=Codec.decode(socket.get_packet())
 			if not data.is_empty():receive(peer_id,data)
 		if Time.get_ticks_msec()-int(peer.last)>45000:socket.close(1001,"Connection timed out")
+	kart.update(self,delta)
 	var now:=Time.get_unix_time_from_system()
 	var elapsed:=maxf(0,now-last_wall);last_wall=maxf(last_wall,now)
 	world.tick(elapsed)
 	for id in actors.keys():tick_actor(id,elapsed)
-	refresh_occupancy()
+	refresh_occupancy(delta)
 	building.expire()
 	movement_timer+=delta;snapshot_timer+=delta;save_timer+=delta
 	if movement_timer>=.10:movement_timer=0;broadcast_motion()
@@ -192,7 +198,7 @@ func _process(delta: float) -> void:
 		snapshot_timer=0
 		for peer_id in peers:
 			var id: String = peers[peer_id].character
-			if id!="" and building.owned_site(id)=="":send_snapshot(peer_id)
+			if id!="" and not kart.membership.has(id) and building.owned_site(id)=="":send_snapshot(peer_id)
 	if save_timer>=10:save_timer=0;save_world()
 	admin_timer+=delta
 	if admin_timer>=1:
@@ -251,7 +257,12 @@ func receive(peer_id: int,data: Dictionary) -> void:
 		peer.hello=true;send(peer_id,{"type":"welcome","build":Release.BUILD,"version":Release.VERSION});return
 	if not peer.hello:return
 	if kind=="ping":send(peer_id,{"type":"pong"});return
+	if kind=="kart_loading":
+		kart.loading_progress(peer.character,data);return
+	if kind=="kart_input":
+		kart.input(peer.character,data);return
 	if kind=="motion":
+		if kart.membership.has(peer.character):return
 		if peer.character=="" or not pawns.has(peer.character):return
 		var pawn=pawns[peer.character]
 		var inputs=data.get("inputs",[])
@@ -289,6 +300,9 @@ func receive(peer_id: int,data: Dictionary) -> void:
 	if verb=="leave":leave_world(peer_id);answer(peer_id,data,{"ok":true});return
 	if peer.character=="":answer(peer_id,data,fail("请选择角色。"));return
 	if verb=="chat":chat(peer_id,data,str(args.get("text","")));return
+	if verb.begins_with("kart_"):
+		answer(peer_id,data,kart.command(self,peer.character,verb,args));return
+	if kart.membership.has(peer.character):answer(peer_id,data,fail("请先离开比赛，再进行这项操作。"));return
 	if verb=="emote":answer(peer_id,data,perform_emote(peer.character,args));return
 	if verb=="build_finish":finish_building_request(peer_id,data,args);return
 	answer(peer_id,data,execute_player(peer_id,data,verb,args))
@@ -378,7 +392,10 @@ func join_world(peer_id: int,id: String) -> Dictionary:
 	a.activity_access=func(target: String,kind: String) -> bool:
 		var current_map: String=pawn.world.map_id
 		return not maps[current_map].construction_at(pawn.position) and maps[current_map].activity_reachable(pawn,target,kind)
-	return {"ok":true,"character":id}
+	var joined:={"ok":true,"character":id}
+	var reservation:Dictionary=kart.resume(self,id,pawn)
+	if not reservation.is_empty():joined.kart_ticket=reservation
+	return joined
 func key_for(map_id: String,target: String) -> String:return map_id+":"+target
 func lock_reason(map_id: String,target: String,id: String) -> String:
 	var key:=key_for(map_id,target)
@@ -799,7 +816,7 @@ func record_care(id: String,job: Dictionary,event: Dictionary,crop: String) -> v
 	if job.verb=="plant":history.previous=history.current;history.current=[]
 	history.current.append({"player":id,"name":actors[id].actor_name(),"time":world.state.time,"verb":job.verb,"crop":crop,"quality":event.get("quality_increased",false),"amount":event.get("amount",0)})
 	care_history[job.target]=history
-func refresh_occupancy() -> void:
+func refresh_occupancy(delta:float) -> void:
 	for key in locks.keys():
 		if not locks.has(key):continue
 		var row: Dictionary=locks[key];var id: String=row.owner
@@ -808,9 +825,11 @@ func refresh_occupancy() -> void:
 			var target: Dictionary=maps[row.map].targets.get(row.target,{})
 			if target.is_empty() or pawns[id].position.distance_to(target.position)>4 or not target.node.get_meta("interaction_available",true) or not preload("res://scripts/city/conversation_access.gd").can_talk(maps[row.map],pawns[id],target):
 				release_all(id);actors[id].state.net_pose={}
+			else:
+				preload("res://scripts/city/conversation_access.gd").face_listener(target.node,pawns[id],delta)
 func seat_clear(map_id: String,point: Vector3,ignore: String,target: String) -> bool:
 	for id in pawns:
-		if id==ignore or actors[id].state.map_id!=map_id:continue
+		if id==ignore or kart.membership.has(id) or actors[id].state.map_id!=map_id:continue
 		var other: Vector3=pawns[id].position;var pose: Dictionary=actors[id].state.get("net_pose",{})
 		var radius: float=pawns[ignore].rig_profile.head_radii.x+pawns[id].rig_profile.head_radii.x+.06 if pose.get("kind","")=="sit" and pose.get("target","")==target else 1.85
 		if absf(other.y-point.y)<2.6 and Vector2(other.x-point.x,other.z-point.z).length()<radius:return false
@@ -819,7 +838,7 @@ func seat_clear(map_id: String,point: Vector3,ignore: String,target: String) -> 
 	return true
 func body_clear(map_id: String,point: Vector3,ignore: String) -> bool:
 	for id in pawns:
-		if id==ignore or actors[id].state.map_id!=map_id:continue
+		if id==ignore or kart.membership.has(id) or actors[id].state.map_id!=map_id:continue
 		var other: Vector3=pawns[id].position
 		if absf(other.y-point.y)<2.6 and Vector2(other.x-point.x,other.z-point.z).length()<1.85:return false
 	for npc in maps[map_id].npcs:
@@ -866,6 +885,7 @@ func actor_packet(id: String) -> Dictionary:
 func broadcast_motion() -> void:
 	var batches: Dictionary={}
 	for id in actors:
+		if kart.membership.has(id):continue
 		var map_id: String = actors[id].state.map_id
 		if not batches.has(map_id):
 			batches[map_id] = []
@@ -877,7 +897,7 @@ func broadcast_motion() -> void:
 	for peer in peers.values():
 		var id: String = peer.character
 		var socket: WebSocketPeer = peer.socket
-		if not actors.has(id) or socket.get_ready_state()!=WebSocketPeer.STATE_OPEN:continue
+		if not actors.has(id) or kart.membership.has(id) or socket.get_ready_state()!=WebSocketPeer.STATE_OPEN:continue
 		var map_id: String = actors[id].state.map_id
 		var editing: bool = building.owned_site(id)!=""
 		var packets := player_packets if editing else street_packets
@@ -913,7 +933,7 @@ func send_snapshot(peer_id: int) -> void:
 		var key:=Land.layout_key(map_id);snapshot[key]=pending.get("layout",world.state[key])
 		peers[peer_id].building_revision_sent=revision;peers[peer_id].building_map_sent=map_id
 	snapshot.building_revision=revision
-	send(peer_id,{"type":"snapshot","building_protocol":1,"winter_building":true,"state":snapshot,"job":a.job,"locks":locks,"care_history":care_history,"doors":doors,"epoch":epoch,"movement":actor_packet(id)})
+	send(peer_id,{"type":"snapshot","kart_racing":true,"kart_courses":preload("res://scripts/kart/courses.gd").IDS,"building_protocol":1,"winter_building":true,"state":snapshot,"job":a.job,"locks":locks,"care_history":care_history,"doors":doors,"epoch":epoch,"movement":actor_packet(id)})
 func chat(peer_id: int,request: Dictionary,text: String) -> void:
 	var peer: Dictionary=peers[peer_id]
 	text=text.strip_edges()
@@ -929,16 +949,18 @@ func chat(peer_id: int,request: Dictionary,text: String) -> void:
 		var other: String=peers[receiver].character
 		if actors.has(other):send(receiver,{"type":"chat","id":id,"name":actors[id].actor_name(),"map":map_id,"text":text})
 	answer(peer_id,request,{"ok":true})
-func leave_world(peer_id: int) -> void:
+func leave_world(peer_id: int,disconnected:bool=false) -> void:
 	if not peers.has(peer_id):return
 	var id: String=peers[peer_id].character
 	if actors.has(id):
+		if disconnected:kart.disconnect_driver(self,id)
+		else:kart.leave(self,id)
 		building.release(id)
 		actors[id].execute({"verb":"cancel"});release_all(id)
 		records[id]=character_record(id)
 		if pawns[id].sleeping:clear_home_bed(actors[id].state.map_id,pawns[id])
 		pawns[id].collision_layer=0;pawns[id].queue_free();pawns.erase(id);actors.erase(id);peers[peer_id].character="";save_world();building.refresh()
-func disconnect_peer(peer_id: int) -> void:leave_world(peer_id);peers.erase(peer_id)
+func disconnect_peer(peer_id: int) -> void:leave_world(peer_id,true);peers.erase(peer_id)
 func fail(message: String) -> Dictionary:return {"ok":false,"message":message}
 func required_release() -> Dictionary:
 	var path:=OS.get_environment("TUTU_RELEASE_MANIFEST")

@@ -31,6 +31,7 @@ var pitch := .35
 var distance_ := 13.5
 var camera_focus := Vector3.ZERO
 var current_target := ""
+var retry_kart_registration:=false
 var quick_action: Dictionary={}
 var default_atelier: Dictionary={}
 var talking_npc := ""
@@ -83,6 +84,9 @@ var build_mode: Node
 func _ready() -> void:
 	preload("res://scripts/city/render_budget.gd").ensure(self)
 	session=get_node("/root/Session")
+	if session.has_meta("kart_retry_driver"):
+		retry_kart_registration=session.is_online() and session.get_meta("kart_retry_driver")==session.active_character_id
+		session.remove_meta("kart_retry_driver")
 	session.player_started=true
 	scenery=load(preload("res://scripts/services/map_routes.gd").scenery(map_id)).instantiate()
 	add_child(scenery)
@@ -210,6 +214,7 @@ func _ready() -> void:
 	setup_occluders()
 	setup_targets()
 	preload("res://scripts/valley/boat_travel.gd").attach(self)
+	preload("res://scripts/kart/registration.gd").attach(self)
 	culinary=Culinary.new()
 	culinary.city=self
 	add_child(culinary)
@@ -345,10 +350,8 @@ func _process(delta: float) -> void:
 	session.authority.sleeping=sleep_active
 	if talking_npc!="" and (not targets.has(talking_npc) or not ConversationAccess.can_talk(self,bunny,targets[talking_npc])):
 		end_dialogue()
-	elif talking_npc!="" and targets[talking_npc].kind=="shop":
-		var actor: Node3D=targets[talking_npc].node
-		var face: Vector3=bunny.position-actor.position
-		actor.visual.rotation.y=lerp_angle(actor.visual.rotation.y,atan2(face.x,face.z),1-exp(-delta*9))
+	elif talking_npc!="" and (not session.is_online() or targets[talking_npc].kind=="shop"):
+		ConversationAccess.face_listener(targets[talking_npc].node,bunny,delta)
 	if nap_active and bunny.action=="":
 		if not leave_seat():bunny.play_action("nap",1)
 	update_camera(delta)
@@ -475,6 +478,13 @@ func select_interaction_target() -> void:
 		if distance<float(t.radius) and distance<nearest:
 			nearest=distance
 			current_target=id
+	if retry_kart_registration:
+		var station:Dictionary=targets.get("kart_marshal",{})
+		var movement:=Input.get_vector("move_left","move_right","move_up","move_down")
+		if not movement.is_zero_approx() or station.is_empty() or bunny.position.distance_to(station.position)>float(station.radius):
+			retry_kart_registration=false
+		elif current_target=="" or targets[current_target].kind in ["npc","kart"]:
+			current_target="kart_marshal"
 	var text: String=""
 	if current_target!="":
 		var t: Dictionary=targets[current_target]
@@ -484,6 +494,9 @@ func select_interaction_target() -> void:
 				text="E   选择种子，播种" if p.crop=="" else "E   照料 %s · %d%%"%[DB.crop(p.crop).name,int(float(p.growth)/(float(DB.crop(p.crop).days)*3600)*100)]
 			"land": text="E   查看"+preload("res://scripts/building/parcels.gd").title(t.parcel_id)+" · 100贝壳币"
 			"home_door": text="E   "+("轻轻关上门" if t.get("node",home).door_open else "推开门，走进"+t.get("name","海风小屋"))
+			"kart":
+				text="E   找发车员%s报名%s"%[t.name,preload("res://scripts/kart/courses.gd").TITLES[t.course]]
+				if retry_kart_registration:text="上次的席位已释放　·　E   找%s重新报名"%t.name
 			"landmark": text="E   "+t.label
 			"well":
 				var can: String=session.authority.watering_can_id()
@@ -663,6 +676,9 @@ func interact() -> void:
 		"dining":
 			dining_target=current_target;hud.open_panel("dining")
 		"bed": enter_sleep()
+		"kart":
+			retry_kart_registration=false
+			hud.open_panel("kart")
 		"boat": preload("res://scripts/valley/boat_travel.gd").go(self)
 		"resource": begin_action("gather",current_target)
 		"shop","npc":

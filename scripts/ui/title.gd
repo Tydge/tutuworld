@@ -198,7 +198,7 @@ func launch_character(_id: String) -> void:
 	start_button.disabled=true
 	await get_tree().process_frame
 	await get_tree().create_timer(.12).timeout
-	get_tree().change_scene_to_file(session.scene_path())
+	get_tree().change_scene_to_file(session.character_entry_scene())
 func build_settings(parent: Control) -> Control:
 	var overlay:=Control.new()
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

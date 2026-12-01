@@ -26,6 +26,7 @@ static func setup(host: Node3D) -> void:
 	for npc in host.npcs:
 		npc.server_resident = true
 	set_resident_simulation(host, false)
+	preload("res://scripts/kart/registration.gd").attach(host,false)
 	if host.map_id=="city":
 		host.targets.home_bed={"kind":"bed","position":host.home.get_node("Furnishing/bed/ActionAnchor").global_position,"node":host.home.get_node("Furnishing/bed")}
 		host.targets.home_door={"kind":"door","position":host.home.door_action_position(),"node":host.home}

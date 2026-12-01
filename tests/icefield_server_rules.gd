@@ -143,6 +143,15 @@ func run() -> void:
 	server.save_path=path.path_join("invalid")
 	check(not request(0,"dress_resident",{"target":"SnowBaker","outfit":{}}).ok and server.state().winter_outfits.SnowBaker==outfit and server.maps.icefield.targets.SnowBaker.node.get_meta("equipment").head==outfit.head,"Failed save preserves previous visible and durable outfit")
 	server.save_path=path
+	var baker:CharacterBody3D=server.maps.icefield.targets.SnowBaker.node
+	place(0,baker.position+Vector3(1.6,.03,0.))
+	var greeting:=request(0,"talk",{"target":"SnowBaker"})
+	for frame in 35:
+		await physics_frame
+		server.refresh_occupancy(1./60.)
+	var face:=pawn.position-baker.position
+	check(greeting.ok and absf(angle_difference(baker.visual_heading(),atan2(face.x,face.z)))<.15,"The authoritative baker turns to the player who speaks from the side")
+	check(request(0,"end_talk",{"target":"SnowBaker"}).ok,"The baker releases the conversation")
 	await winter_playground(actor)
 	server.broadcast_motion();check(server.actor_packet(ids[0]).map=="icefield","New map participates in motion packets")
 	place(0,Vector3(-100,L.walk_height(-100,109)+.035,109))

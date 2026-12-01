@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,7 +52,18 @@ def main():
                     archive.write(file, 'TutuWorld-' + version + '/' + file.relative_to(windows).as_posix())
         print('windows archive: OK', flush=True)
     if args.part in ['all', 'content']:
-        export('content', 'Windows', output / 'city.pck', True)
+        with tempfile.TemporaryDirectory(prefix='content-', dir=output) as temp:
+            work = Path(temp)
+            exported = work / 'resources.zip'
+            packed = work / 'city.pck'
+            export('content', 'Windows', exported, True)
+            subprocess.run([str(args.godot), '--headless', '--path', str(ROOT), '--script',
+                            'res://tools/pack_update.gd', '--', str(exported), str(packed)], check=True)
+            # Deployed launcher 2 binaries enforce this limit before mounting.
+            if packed.stat().st_size > 256 * 1024 * 1024:
+                raise SystemExit('Content exceeds the installed launcher 2 update limit')
+            packed.replace(output / 'city.pck')
+            print(f'Content pack: {packed.name} ({(output / "city.pck").stat().st_size:,} bytes)', flush=True)
     if args.part in ['all', 'server']:
         export('server', 'Server', output / 'server.pck', True)
 

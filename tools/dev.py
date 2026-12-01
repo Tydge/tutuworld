@@ -43,13 +43,16 @@ def doctor(binary):
     return 0
 
 
-def graphics_flags(show_window=False, windowed=False):
+def graphics_flags(show_window=False, windowed=False, resolution=None):
     if sys.platform == 'darwin' and not show_window:
         # Godot 4.6.3's macOS embedded driver uses a GPU layer without an NSWindow.
         # It requires an initialized debugger even when there is no editor host.
-        return ['--embedded', '--debug', '--windowed', '--resolution', '3024x1890',
+        return ['--embedded', '--debug', '--windowed', '--resolution', resolution or '3024x1890',
                 '--audio-driver', 'Dummy']
-    return ['--windowed'] if windowed or show_window else []
+    flags = ['--windowed'] if windowed or show_window or resolution else []
+    if resolution:
+        flags.extend(['--resolution', resolution])
+    return flags
 
 
 def guarded(binary, name, arguments, output, timeout):
@@ -62,7 +65,8 @@ def guarded(binary, name, arguments, output, timeout):
     reason = ''
     with log.open('w', encoding='utf-8') as handle:
         if '--embedded' in arguments:
-            print('QA display: macOS embedded GPU, initial surface 3024x1890', file=handle, flush=True)
+            size = arguments[arguments.index('--resolution') + 1] if '--resolution' in arguments else 'default'
+            print(f'QA display: macOS embedded GPU, initial surface {size}', file=handle, flush=True)
         process = subprocess.Popen([binary, '--path', str(ROOT)] + arguments,
                                    cwd=ROOT, env=env, stdin=subprocess.DEVNULL, stdout=handle, stderr=subprocess.STDOUT)
         try:
@@ -125,9 +129,13 @@ def main():
     output = ROOT / '.qa-artifacts' / dt.datetime.now().strftime('%Y%m%d-%H%M%S-%f')
     if args.command == 'build':
         script = f'res://scripts/{args.map}/build_{args.map}.gd'
-        return guarded(binary, 'build_' + args.map,
-                       graphics_flags(args.show_window) + ['--rendering-method', 'gl_compatibility', '--max-fps', '30', '--script', script],
-                       output, args.timeout)
+        result = guarded(binary, 'build_' + args.map,
+                         graphics_flags(args.show_window) + ['--rendering-method', 'gl_compatibility', '--max-fps', '30', '--script', script],
+                         output, args.timeout)
+        if result == 0 and args.map == 'icefield':
+            return guarded(binary, 'icefield_navigation', ['--headless', '--fixed-fps', '60', '--script',
+                           'res://tools/bake_icefield_navigation.gd', '--', '--test'], output, args.timeout)
+        return result
     if args.names and args.suite:
         parser.error('Choose explicit test names or --suite, not both.')
     names = args.names or SUITES['suites'][args.suite or 'smoke']
@@ -143,7 +151,7 @@ def main():
             parser.error('update_download contacts the live update server; add --allow-network explicitly.')
         if script == 'update_integrity' and '--fixture' not in args.game_arg:
             parser.error('update_integrity requires --game-arg=--fixture --game-arg=/path/to/signed/manifest.json')
-        flags = ['--headless'] if entry.get('headless', False) else graphics_flags(args.show_window, args.windowed)
+        flags = ['--headless'] if entry.get('headless', False) else graphics_flags(args.show_window, args.windowed, entry.get('resolution'))
         flags += entry.get('engine_args', [])
         flags += ['--script', f'res://tests/{script}.gd', '--', '--test']
         if args.windowed and script == 'valley_performance':

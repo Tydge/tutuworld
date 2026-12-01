@@ -99,7 +99,7 @@ func walkable_recovery(preferred: Vector3) -> Vector3:
 		if clear:return turns[i]
 	return Vector3.ZERO
 func _physics_process(delta: float) -> void:
-	if bunny==null or city==null or not city.navigation.ready_for_paths: return
+	if bunny==null or city==null or not city.navigation.ready_for_paths:return
 	var step_scale := 1.0
 	if bunny.server_resident:
 		# Spread expensive clearance and collision work across physics ticks.
@@ -112,9 +112,8 @@ func _physics_process(delta: float) -> void:
 		delta = server_step_elapsed
 		server_step_elapsed = 0.0
 	var chatting: bool=city.talking_npc==bunny.name
-	var partner: CharacterBody3D=city.bunny
 	if city.has_method("chatting_with"):
-		partner=city.chatting_with(str(bunny.name));chatting=is_instance_valid(partner)
+		chatting=is_instance_valid(city.chatting_with(str(bunny.name)))
 	wait=maxf(0,wait-delta)
 	cooldown=maxf(0,cooldown-delta)
 	if not chatting and path.is_empty() and wait<=0 and recovery_time<=0: choose_destination()
@@ -176,10 +175,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		bunny.move_on_ground(delta)
 	bunny.walking=not stopped and Vector2(bunny.velocity.x,bunny.velocity.z).length()>.15
-	if chatting:
-		var face: Vector3=partner.position-bunny.position
-		bunny.visual.rotation.y=lerp_angle(bunny.visual.rotation.y,atan2(face.x,face.z),1-exp(-delta*9))
-	elif bunny.walking:
+	if bunny.walking:
 		bunny.visual.rotation.y=lerp_angle(bunny.visual.rotation.y,atan2(bunny.velocity.x,bunny.velocity.z),1-exp(-delta*7))
 		bunny.step_phase+=delta*7
 	var hit_wall:=false

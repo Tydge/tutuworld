@@ -328,6 +328,9 @@ func rebuild() -> void:
 		height=472
 	else:modal.add_theme_stylebox_override("panel",modal.get_meta("menu_paper"))
 	overlay.get_node("Shade").color=Color("243f37",.12 if mode=="jade_game" else .42)
+	if mode=="kart":
+		width_=minf(780.,get_viewport().get_visible_rect().size.x-24.)
+		height=386
 	modal.custom_minimum_size=Vector2(width_,height)
 	modal.size=Vector2(width_,height)
 	modal.position=Vector2(-width_*.5,-height*.5)
@@ -351,6 +354,7 @@ func rebuild() -> void:
 		if mode=="kitchen":title.text=str(city.targets.get(city.kitchen_target,{}).get("name","玉京灶房"))+" · 食谱"
 		if mode=="shop":title.text={"farm":"南货行","tools":"百炼铺","clothes":"云锦庄","silk":"尚衣局","furniture":"榫卯行","spice":"桂香茶肆","almond":"杏花食店"}.get(shop,"坊市")
 	if mode=="land" and city.map_id=="icefield":title.text="冰原岛 · 地皮认购"
+	if mode=="kart":title.text="海风杯 · 赛事报名"
 	if mode=="travel":title.text="乘船出发 · 选择目的地"
 	if mode=="map" and city.map_id=="icefield":title.text="冰原岛 · 霜光雪镇"
 	if mode=="shop" and city.map_id=="icefield":title.text={"farm":"雪芽杂货铺","tools":"霜石工具铺","clothes":"绒雪裁缝店"}.get(shop,"商店")
@@ -375,6 +379,7 @@ func rebuild() -> void:
 		"atlas":preload("res://scripts/ui/snow_atlas.gd").build(self)
 		"tailor":
 			tailoring=preload("res://scripts/ui/tailoring.gd").new();tailoring.build(self)
+		"kart": preload("res://scripts/kart/registration.gd").menu(self)
 		"travel": preload("res://scripts/icefield/ferry_menu.gd").build(self)
 		"land": build_land()
 		"dialogue":
@@ -893,7 +898,7 @@ func build_map() -> void:
 	if city.map_id=="valley": build_valley_map();return
 	var east_building: bool=city.has_building_world()
 	content.add_child(UI.label("北 · 商业街     东 · 菜园"+("与海风花庭 · 四块可购买地皮" if east_building else "")+"     南 · 沙滩     西 · 住宅
-散步寻找石灰石、铜矿与树枝 · 公园有四棵橘子树",17,UI.MUTED))
+散步寻找石灰石、铜矿与树枝 · 公园有四棵橘子树 · 广场东南口找阿浪报名海风杯",17,UI.MUTED))
 	map_draw=Control.new()
 	map_draw.custom_minimum_size=Vector2(890,480)
 	content.add_child(map_draw)
@@ -913,6 +918,8 @@ func build_map() -> void:
 		map_draw.draw_line(Vector2(0,-39),Vector2(0,32),Color("eee4c8"),4)
 		map_draw.draw_line(Vector2(-42,13),Vector2(43,13),Color("eee4c8"),3)
 		map_draw.draw_line(Vector2(-42,-13),Vector2(43,-13),Color("eee4c8"),3)
+		var marshal: Vector3=city.targets.kart_marshal.position
+		map_draw.draw_circle(Vector2(marshal.x,marshal.z),1.35,Color("277b87"))
 		var p: Vector3=city.bunny.position
 		map_draw.draw_circle(Vector2(p.x,p.z),1.7,Color("fff8e0"))
 		map_draw.draw_circle(Vector2(p.x,p.z),1.1,Color("ca7f66")))
@@ -921,7 +928,7 @@ func toggle_photo() -> void:
 	root_ui.visible=not photo_mode
 
 func build_valley_map() -> void:
-	content.add_child(UI.label("中央溪流与木桥 · 两岸林间小径可登上山腰观景处\n北边是潘达的小屋，南岸码头可以免费坐船回城",17,UI.MUTED))
+	content.add_child(UI.label("中央溪流与木桥 · 两岸林间小径可登上山腰观景处\n北边是潘达的小屋，南岸码头免费回城，码头西北找山岚报名眠风溪谷",17,UI.MUTED))
 	var layout=preload("res://scripts/valley/valley_layout.gd")
 	var contours: Array=[]
 	for z in range(-92,106,4):
@@ -960,5 +967,7 @@ func build_valley_map() -> void:
 		map_draw.draw_line(Vector2(-12,layout.BRIDGE_Z),Vector2(12,layout.BRIDGE_Z),Color("ad804a"),2.8,true)
 		map_draw.draw_rect(Rect2(layout.HOUSE.x-6,layout.HOUSE.z-5,12,10),Color("f0d9a8"))
 		map_draw.draw_rect(Rect2(-22.4,layout.DOCK.y-1.9,11.2,3.8),Color("d8b987"))
+		var marshal: Vector3=city.targets.kart_marshal.position
+		map_draw.draw_circle(Vector2(marshal.x,marshal.z),2.2,Color("277b87"))
 		var point: Vector3=city.bunny.position
 		map_draw.draw_circle(Vector2(point.x,point.z),3.2,Color("fff8e0"));map_draw.draw_circle(Vector2(point.x,point.z),1.9,Color("ca7f66")))

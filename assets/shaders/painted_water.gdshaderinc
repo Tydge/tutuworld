@@ -1,6 +1,8 @@
 // Two periodic normal samples + one existing depth-buffer read. No scene capture/SSR.
 uniform sampler2D ripple_normal:hint_normal,repeat_enable,filter_linear_mipmap_anisotropic;
+#ifndef OPEN_SEA
 uniform sampler2D water_depth:hint_depth_texture,filter_nearest,repeat_disable;
+#endif
 uniform vec4 sea_color:source_color=vec4(.16,.44,.52,1.);
 uniform vec4 horizon_color:source_color=vec4(.65,.82,.91,1.);
 uniform float daylight=1.;
@@ -14,6 +16,7 @@ vec3 ripple_flow(vec2 p,vec2 current){
  vec2 b=texture(ripple_normal,mat2(vec2(.8,.6),vec2(-.6,.8))*p*.26-warp*.7-TIME*current*.72).rg*2.-1.;
  return normalize(water_base_normal+vec3((a+b*.48)*ripple_strength,0.).xzy);
 }
+#ifndef OPEN_SEA
 float water_thickness(vec2 screen,mat4 inv_projection,float surface_z){
  float depth=textureLod(water_depth,screen,0.).r;
  #if CURRENT_RENDERER == RENDERER_COMPATIBILITY
@@ -25,6 +28,7 @@ float water_thickness(vec2 screen,mat4 inv_projection,float surface_z){
  if(abs(position.w)<.000001)return 120.;
  return clamp(surface_z-position.z/position.w,0.,120.);
 }
+#endif
 vec3 water_tint(float depth,float fresnel){
  vec3 deep=mix(sea_color.rgb,vec3(.018,.060,.064),.65);
  vec3 shallow=mix(sea_color.rgb,vec3(.040,.13,.09),.72);

@@ -11,6 +11,11 @@ static func can_talk(host: Node3D,actor: CharacterBody3D,target: Dictionary) -> 
 	if other is CollisionObject3D:excluded.append(other.get_rid())
 	var ray:=PhysicsRayQueryParameters3D.create(actor.global_position+Vector3.UP*1.15,other.global_position+Vector3.UP*1.15,13,excluded)
 	return host.get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
+static func face_listener(resident:CharacterBody3D,listener:CharacterBody3D,delta:float) -> void:
+	var offset:=listener.global_position-resident.global_position
+	if Vector2(offset.x,offset.z).length_squared()>.0001:
+		resident.set_visual_heading(lerp_angle(resident.visual_heading(),atan2(offset.x,offset.z),1.-exp(-delta*9.)))
+
 static func can_trade(host: Node3D,actor: CharacterBody3D,shop: String) -> bool:
 	for target in host.targets.values():
 		if target.get("kind","")=="shop" and target.get("shop","")==shop:return can_talk(host,actor,target)

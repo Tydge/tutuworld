@@ -3,7 +3,7 @@ const L=preload("res://scripts/icefield/icefield_layout.gd")
 const Land=preload("res://scripts/building/parcels.gd")
 const UI=preload("res://scripts/ui/ui_kit.gd")
 static func build(hud: CanvasLayer) -> void:
-	hud.content.add_child(UI.label("西 · 霜光雪镇与雪松林     东 · 蓝冰原     北 · 极光钟楼与雪山\n南岸码头免费回城 · 棕色边框为可购地皮 · 北坡书屋有踏雪路线",17,UI.MUTED))
+	hud.content.add_child(UI.label("西 · 霜光雪镇与雪松林     东 · 蓝冰原     北 · 极光钟楼与雪山\n南岸码头免费回城 · 码头北侧找雪芽报名极光冰湾 · 棕色边框为可购地皮 · 北坡书屋有踏雪路线",17,UI.MUTED))
 	var map:=Control.new();map.custom_minimum_size=Vector2(890,480);hud.content.add_child(map);hud.map_draw=map
 	map.draw.connect(func():
 		map.draw_set_transform(Vector2(445,233),0,Vector2(1.44,1.36))
@@ -24,4 +24,6 @@ static func build(hud: CanvasLayer) -> void:
 		map.draw_circle(Vector2(-63,24),3.,Color("d9b56e"))
 		for r in preload("res://scripts/services/game_data.gd").resources("icefield"):map.draw_circle(Vector2(r.x,r.z),1.1,Color("7f9aab"))
 		map.draw_rect(Rect2(-108,119,14,4),Color("a88b6b"))
+		var marshal: Vector3=hud.city.targets.kart_marshal.position
+		map.draw_circle(Vector2(marshal.x,marshal.z),2.6,Color("277b87"))
 		var p: Vector3=hud.city.bunny.position;map.draw_circle(Vector2(p.x,p.z),3.2,Color("ffffff"));map.draw_circle(Vector2(p.x,p.z),2.,Color("c47563")))

@@ -1,5 +1,6 @@
 extends Node
 ## Shared clearance grid and connected walking destinations across the whole island.
+signal survey_frame
 var grid:=AStarGrid2D.new()
 var ready_for_paths:=false
 var query:=PhysicsShapeQueryParameters3D.new()
@@ -13,9 +14,15 @@ var floor_heights: Dictionary={}
 var flat_survey_cells: Dictionary={}
 var stair_reservations: Array=[]
 var server_host := false
+var departing:=false
 const SERVER_SLICE_USEC := 2000
+const PLAYER_SLICE_USEC := 4000
 const GROUND_MARGIN:=.45
 const SUPPORT_OFFSETS=[Vector2.ZERO,Vector2.RIGHT,Vector2.LEFT,Vector2.UP,Vector2.DOWN,Vector2(.7071,.7071),Vector2(.7071,-.7071),Vector2(-.7071,.7071),Vector2(-.7071,-.7071)]
+func _enter_tree() -> void:
+	departing=false
+	get_tree().physics_frame.connect(survey_frame.emit)
+
 func _ready() -> void:
 	server_host = get_parent().has_method("chatting_with")
 	if get_parent().has_method("navigation_bounds"): map_bounds=get_parent().navigation_bounds()
@@ -102,55 +109,101 @@ func can_step(from: Vector3,to: Vector3,use_flat_survey:=false) -> bool:
 	if cell.x==999:return false
 	var safe:=Vector2(cell.x,cell.y)
 	return Vector2(to.x,to.z).distance_squared_to(safe)<Vector2(from.x,from.z).distance_squared_to(safe)
+func stop_for_departure() -> void:
+	if departing:return
+	departing=true
+	# Wake suspended searches while they still own a live map and can unwind.
+	survey_frame.emit()
+
+func _exit_tree() -> void:
+	stop_for_departure()
+	get_tree().physics_frame.disconnect(survey_frame.emit)
+
+func next_navigation_frame() -> bool:
+	if departing or not is_inside_tree():return false
+	await survey_frame
+	return not departing and is_inside_tree() and not is_queued_for_deletion()
+
 func build() -> void:
-	await get_tree().physics_frame
+	if not await next_navigation_frame():return
 	reserve_stairs()
 	var space: PhysicsDirectSpaceState3D=get_parent().get_world_3d().direct_space_state
-	if get_parent().map_id=="jade" and await restore_jade(space):return
+	var host:=get_parent()
+	var survey:Resource
+	if host.map_id=="icefield" and not host.has_meta("survey_icefield") and ResourceLoader.exists("res://scenes/winter/walk_grid.res"):
+		survey=load("res://scenes/winter/walk_grid.res")
+	if host.map_id=="jade" or (survey and survey.get_meta("navigation_bounds",Rect2i())==map_bounds):
+		var source:Object=host.scenery if host.map_id=="jade" else survey
+		if await restore_baked(space,source) or departing or not is_inside_tree():return
 	var count_:=0
+	var slice_limit:=SERVER_SLICE_USEC if server_host else PLAYER_SLICE_USEC
 	var slice := Time.get_ticks_usec()
 	for z in range(map_bounds.position.y,map_bounds.end.y):
 		for x in range(map_bounds.position.x,map_bounds.end.x):
 			grid.set_point_solid(Vector2i(x,z),blocked(space,x,z));count_+=1
-			# All four maps share the server's physics loop during startup.
-			# Complex parcels can make a fixed number of probes take far longer.
-			var yield_now := count_%16==0 and Time.get_ticks_usec()-slice>=SERVER_SLICE_USEC if server_host else count_%600==0
-			if yield_now:
-				await get_tree().physics_frame
+			# A single icefield cell can require ten terrain/collision probes.
+			# Bound elapsed time on the client as well as on the shared server.
+			if count_%8==0 and Time.get_ticks_usec()-slice>=slice_limit:
+				if not await next_navigation_frame():return
 				slice = Time.get_ticks_usec()
 	await rebuild_destinations()
+	if departing or not is_inside_tree():return
 	ready_for_paths=true
 	print("WANDER_GRID_READY cells=",count_," components=",destinations.size())
-func restore_jade(space: PhysicsDirectSpaceState3D) -> bool:
-	var host: Node=get_parent()
-	var heights: PackedFloat32Array=host.scenery.get_meta("navigation_heights",PackedFloat32Array())
-	var regions: PackedInt32Array=host.scenery.get_meta("navigation_components",PackedInt32Array())
+func restore_baked(space: PhysicsDirectSpaceState3D, source:Object) -> bool:
+	var heights:PackedFloat32Array=source.get_meta("navigation_heights",PackedFloat32Array())
+	var regions:PackedInt32Array=source.get_meta("navigation_components",PackedInt32Array())
 	if heights.size()!=map_bounds.get_area() or regions.size()!=heights.size():return false
+	var host:=get_parent()
 	var land=preload("res://scripts/building/parcels.gd")
-	var state: Dictionary=host.session.state()
-	var changed: Array[Rect2]=[];var occupied:=false
-	for id in preload("res://scripts/jade/layout.gd").LOTS:
-		var bounds: Rect2=land.bounds(id).grow(2.)
-		if not state.get("building_sites",{}).is_empty() or not state.get("jade_build_layout",{}).get("elements",[]).is_empty():changed.append(bounds)
-	var i:=0;var slice:=Time.get_ticks_usec()
-	var slice_limit := SERVER_SLICE_USEC if server_host else 4000
+	var state:Dictionary=host.session.state()
+	var layout:Dictionary=land.layout_for(state,host.map_id)
+	var sites:Dictionary=state.get("building_sites",{}).merged(host.get_meta("pending_construction_sites",{}))
+	var changed:Array[Rect2i]=[]
+	for id in land.ids_for(host.map_id):
+		if sites.has(id) or layout.get("elements",[]).any(func(row):return land.contains_row(id,row,layout)):
+			changed.append(Rect2i(land.bounds(id).grow(2.)).intersection(map_bounds))
+	var i:=0
+	var slice:=Time.get_ticks_usec()
+	var slice_limit:=SERVER_SLICE_USEC if server_host else PLAYER_SLICE_USEC
 	for z in range(map_bounds.position.y,map_bounds.end.y):
 		for x in range(map_bounds.position.x,map_bounds.end.x):
-			var cell:=Vector2i(x,z);var height_:=heights[i];var component:=regions[i];i+=1
-			if changed.any(func(b):return b.has_point(Vector2(x,z))):
-				var blocked_now:=blocked(space,x,z)
-				grid.set_point_solid(cell,blocked_now);occupied=true
-			else:
-				grid.set_point_solid(cell,component<0)
-				if component>=0:floor_heights[cell]=height_
-			if changed.is_empty() and component>=0:
+			var cell:=Vector2i(x,z)
+			var component:=regions[i]
+			grid.set_point_solid(cell,component<0)
+			if component>=0:
+				floor_heights[cell]=heights[i]
 				component_of[cell]=component
 				if not destinations.has(component):destinations[component]=[[],[],[],[],[],[],[],[],[]]
 				destinations[component][zone(Vector3(x,0,z))].append(cell)
-		if Time.get_ticks_usec()-slice>slice_limit:await get_tree().physics_frame;slice=Time.get_ticks_usec()
-	if occupied:await rebuild_destinations()
-	sampling_ready=true;ready_for_paths=true
-	print("WANDER_GRID_READY baked cells=",i," components=",destinations.size());return true
+			i+=1
+		if Time.get_ticks_usec()-slice>slice_limit:
+			if not await next_navigation_frame():return false
+			slice=Time.get_ticks_usec()
+	# Only occupied plots differ from the shipped island. Probe their actual
+	# floors, walls and construction fences before connecting destinations.
+	var connectivity_changed:=false
+	for rect in changed:
+		for z in range(rect.position.y,rect.end.y+1):
+			for x in range(rect.position.x,rect.end.x+1):
+				var cell:=Vector2i(x,z)
+				if grid.is_in_boundsv(cell):
+					var solid:=blocked(space,x,z)
+					if solid!=grid.is_point_solid(cell):connectivity_changed=true
+					grid.set_point_solid(cell,solid)
+					if solid:floor_heights.erase(cell)
+				if Time.get_ticks_usec()-slice>=slice_limit:
+					if not await next_navigation_frame():return false
+					slice=Time.get_ticks_usec()
+	if connectivity_changed:
+		component_of.clear()
+		destinations.clear()
+		await rebuild_destinations()
+	if departing or not is_inside_tree():return false
+	sampling_ready=true
+	ready_for_paths=true
+	print("WANDER_GRID_READY baked cells=",i," components=",destinations.size())
+	return true
 static func zone(point: Vector3) -> int:
 	var column:=0 if point.x< -18 else (2 if point.x>18 else 1)
 	var row:=0 if point.z< -14 else (2 if point.z>14 else 1)
@@ -175,7 +228,7 @@ func rebuild_destinations() -> void:
 					components[next]=component;queue.append(next)
 				visited+=1
 				if visited%1200==0:
-					await get_tree().physics_frame
+					if not await next_navigation_frame():return
 					if generation!=sampling_revision: return
 			buckets[component]=areas;component+=1
 	if generation!=sampling_revision: return
@@ -218,7 +271,8 @@ func path_between(from: Vector3,to: Vector3) -> PackedVector3Array:
 func refresh_region(bounds: AABB) -> void:
 	flat_survey_cells.clear()
 	if not ready_for_paths: return
-	await get_tree().physics_frame;await get_tree().physics_frame
+	if not await next_navigation_frame():return
+	if not await next_navigation_frame():return
 	reserve_stairs()
 	var space: PhysicsDirectSpaceState3D=get_parent().get_world_3d().direct_space_state
 	var slice:=Time.get_ticks_usec()
@@ -226,7 +280,9 @@ func refresh_region(bounds: AABB) -> void:
 		for x in range(floori(bounds.position.x)-1,ceili(bounds.end.x)+2):
 			var cell:=Vector2i(x,z)
 			if grid.is_in_boundsv(cell):grid.set_point_solid(cell,blocked(space,x,z))
-			if Time.get_ticks_usec()-slice>=3000:await get_tree().physics_frame;slice=Time.get_ticks_usec()
+			if Time.get_ticks_usec()-slice>=3000:
+				if not await next_navigation_frame():return
+				slice=Time.get_ticks_usec()
 	await rebuild_destinations()
 
 func reserve_stairs() -> void:

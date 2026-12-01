@@ -1,4 +1,5 @@
 extends Node
+signal saving
 signal changed
 signal event_received(event: Dictionary)
 signal equipment_changed
@@ -42,6 +43,8 @@ var installed_build:=preload("res://scripts/services/release.gd").BUILD
 var remote: Node
 var online_joined:=false
 var online_winter_building_available:=false
+var online_kart_available:=false
+var online_kart_courses: Array=[]
 var online_building_available:=false
 var online_token:=""
 var online_username:=""
@@ -182,7 +185,8 @@ func _process(delta: float) -> void:
 		changed.emit()
 	if save_timer>=15:
 		save_timer=0
-		save_game()
+		# The race journals its own small snapshot. Save the whole world on return/quit.
+		if not saving.has_connections():save_game()
 func extract(source: Dictionary,keys: Array) -> Dictionary:
 	var out: Dictionary={}
 	for key in keys:
@@ -279,6 +283,7 @@ func activate_record(id: String,recover_rest: bool=true) -> void:
 		authority.tick_stamina(rest)
 func save_game() -> bool:
 	if is_online():return save_online_login()
+	saving.emit()
 	sync_current()
 	if test_mode: return true
 	var next_generation:=Crypto.new().generate_random_bytes(8).hex_encode()
@@ -524,6 +529,13 @@ func set_setting(key: String,value: Variant) -> void:
 		if preferences!=null:preferences.store_string(JSON.stringify(settings));preferences.close();DirAccess.rename_absolute("user://preferences.json.tmp","user://preferences.json")
 	save_game()
 
+func character_entry_scene() -> String:
+	var ticket:Dictionary=get_meta("kart_ticket",{}) if is_online() else preload("res://scripts/kart/race_checkpoint.gd").read_ticket(self)
+	if not ticket.is_empty():
+		set_meta("kart_ticket",ticket)
+		return "res://scenes/kart_race.tscn"
+	return scene_path()
+
 func scene_path() -> String: return preload("res://scripts/services/map_routes.gd").scene(str(state().get("map_id","city")))
 
 func is_online() -> bool:return transport_mode=="remote_authority"
@@ -584,10 +596,17 @@ func select_online_character(id: String) -> Dictionary:
 	var result: Dictionary=await remote.request("join",{"character":id})
 	if result.get("ok",false):
 		online_joined=true;player_started=true;settings.player_species=state().species
+		remember_race_ticket(result)
 		result.id=id;online_connection_changed.emit(true)
 	return result
+func remember_race_ticket(result:Dictionary) -> void:
+	if has_meta("kart_ticket"):remove_meta("kart_ticket")
+	if result.get("kart_ticket") is Dictionary:set_meta("kart_ticket",result.kart_ticket)
+
 func receive_online_snapshot(data: Dictionary) -> void:
 	if not is_online():return
+	online_kart_available=bool(data.get("kart_racing",false))
+	online_kart_courses=data.get("kart_courses",["coast"]) if online_kart_available else []
 	online_building_available=int(data.get("building_protocol",0))==1
 	var previous: Dictionary=authority.state.get("equipment",{}).duplicate()
 	var previous_designs: Dictionary=authority.state.get("clothing_designs",{})
@@ -632,6 +651,8 @@ func leave_online() -> void:
 	if is_instance_valid(remote):remote.close()
 	recent_chat.clear()
 	online_joined=false;transport_mode="local_authority";server_endpoint=""
+	if has_meta("kart_ticket"):remove_meta("kart_ticket")
+	online_kart_available=false;online_kart_courses=[]
 	var preferences:=settings.duplicate()
 	if not offline_backup.is_empty():restore_checkpoint(offline_backup)
 	settings=preferences;settings.player_species=state().species;offline_backup={};leaving_online=false;active=false
@@ -658,5 +679,11 @@ func reconnect_online() -> void:
 		var result: Dictionary=await remote.request("resume",{"token":online_token})
 		if not result.get("ok",false):online_update_required.emit("");break
 		result=await remote.request("join",{"character":id})
-		if result.get("ok",false):online_joined=true;reconnecting=false;online_connection_changed.emit(true);return
+		if not reconnecting or leaving_online or not is_online():break
+		if result.get("ok",false):
+			remember_race_ticket(result)
+			online_joined=true
+			reconnecting=false
+			online_connection_changed.emit(true)
+			return
 	reconnecting=false

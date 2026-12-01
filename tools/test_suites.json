@@ -1,5 +1,6 @@
 {
   "suites": {
+    "kart": ["kart_courses_review_handling", "kart_ai_difficulty", "kart_surface_stability", "kart_courses_review_rules", "kart_courses_review_network"],
     "building": [
       "project_integrity",
       "building_rules",
@@ -332,6 +333,13 @@
     ]
   },
   "tests": {
+    "kart_ai_difficulty": {"headless": true},
+    "kart_courses_review_render": {"resolution": "1280x800"},
+    "kart_entry_pacing": {"resolution": "1280x800", "args": ["--benchmark"]},
+    "kart_courses_review_handling": {"headless": true},
+    "kart_surface_stability": {"headless": true},
+    "kart_courses_review_rules": {"headless": true, "engine_args": ["--fixed-fps", "60"]},
+    "kart_courses_review_network": {"headless": true, "engine_args": ["--max-fps", "90"]},
     "jade_building_rules": { "headless": true },
     "emote_flow": {
       "headless": true

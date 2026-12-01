@@ -101,6 +101,8 @@ static func solid_cylinder(parent: Node3D, pos: Vector3, radius: float, height: 
 	body.add_child(shape)
 	parent.add_child(body)
 
+static var label_font:Font
+
 static func text3d(parent: Node3D, words: String, pos: Vector3, font_size: int = 48, color: Color = Color("554d40")) -> Label3D:
 	var n := Label3D.new()
 	n.text = words
@@ -109,9 +111,14 @@ static func text3d(parent: Node3D, words: String, pos: Vector3, font_size: int =
 	n.modulate = color
 	n.outline_size = 0
 	n.position = pos
-	var f := SystemFont.new()
-	f.font_names = PackedStringArray(["PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC"])
-	n.font = load("res://assets/fonts/NotoSansSC.ttf") if FileAccess.file_exists("res://assets/fonts/NotoSansSC.ttf") else f
+	if label_font==null:
+		const FONT_PATH:="res://assets/fonts/NotoSansSC.ttf"
+		if ResourceLoader.exists(FONT_PATH):label_font=load(FONT_PATH) as Font
+		if label_font==null:
+			var fallback:=SystemFont.new()
+			fallback.font_names=PackedStringArray(["PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC"])
+			label_font=fallback
+	n.font=label_font
 	parent.add_child(n)
 	return n
 

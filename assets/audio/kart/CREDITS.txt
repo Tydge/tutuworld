@@ -1,0 +1,20 @@
+海风杯赛车音效
+
+skid.ogg — Car tire squeal skid loop
+Tom “audible-edge” Haigh (2009) and Iwan “qubodup” Gabovitch (2012).
+Creative Commons Attribution 3.0 — https://creativecommons.org/licenses/by/3.0/
+https://opengameart.org/content/car-tire-squeal-skid-loop
+The SuperTuxKart Ogg loop is used unmodified. Playback gain and pitch follow the kart.
+
+nitro.ogg — boost sound
+Nic3_one (2012), adapted by Marianne “Auria” Gagnon (2015) for SuperTuxKart.
+CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+https://freesound.org/people/Nic3_one/sounds/166542/
+The SuperTuxKart Ogg is used unmodified.
+Source distribution for both files: https://github.com/marcelovtn/stk-web-assets/tree/main/v2/sfx
+
+crowd.mp3 — Crowd Cheering Sounds, 04 – Strong cheering – II – Short
+Gregor Quendel. Creative Commons Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+https://opengameart.org/content/free-crowd-cheering-sounds
+Edited to a 4.3-second excerpt, with a short fade in and a one-second fade out, and re-encoded.
+

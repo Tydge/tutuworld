@@ -237,7 +237,7 @@ func apply_actor(actor: CharacterBody3D,row: Dictionary,delta: float) -> void:
 			for part in actor.find_children("*","GeometryInstance3D",true,false):
 				if not part is Label3D:part.transparency=1-presence
 		var labels_visible: bool=presence>.999 and not sleeping
-		if actor.get_meta("online_labels_visible",null)!=labels_visible:
+		if not actor.has_meta("online_labels_visible") or actor.get_meta("online_labels_visible")!=labels_visible:
 			actor.set_meta("online_labels_visible",labels_visible)
 			for label in actor.find_children("*","Label3D",true,false):label.visible=labels_visible
 		city.targets[str(row.id)].position=actor.position
