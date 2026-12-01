@@ -23,7 +23,9 @@ var flash_text:=""
 var modal_key:=""
 var instruments:Array[Control]=[]
 var results:PanelContainer
-var result_rows:VBoxContainer
+var result_summary:HBoxContainer
+var result_standings:HBoxContainer
+var result_back:Button
 var curtain:ColorRect
 var meter:PanelContainer
 var instruction:Label
@@ -121,8 +123,20 @@ func setup(owner_race:Node) -> void:
 	results.anchor_right=1.
 	results.offset_right=-25
 	results.grow_vertical=Control.GROW_DIRECTION_BEGIN
-	result_rows=UI.column(8)
-	results.add_child(result_rows)
+	var rows:=UI.column(8)
+	results.add_child(rows)
+	var header:=UI.row(14)
+	rows.add_child(header)
+	result_summary=UI.row(14)
+	header.add_child(result_summary)
+	var gap:=Control.new()
+	gap.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	header.add_child(gap)
+	if not race.online:header.add_child(UI.button("再跑一场",race.restart,true))
+	result_back=UI.button("返回"+race.home_title(),race.request_leave)
+	header.add_child(result_back)
+	result_standings=UI.row(18)
+	rows.add_child(result_standings)
 	results.hide()
 	curtain=ColorRect.new()
 	root.add_child(curtain)
@@ -251,7 +265,7 @@ func refresh(dt:float) -> void:
 	back.disabled=race.busy
 	focus_buttons(contents)
 
-func focus_buttons(container:Control,preferred:String="") -> void:
+func focus_buttons(container:Control) -> void:
 	var first:Button=null
 	for button in container.get_children():
 		if button is Button:
@@ -262,12 +276,13 @@ func focus_buttons(container:Control,preferred:String="") -> void:
 			ring.set_border_width_all(2)
 			ring.border_color=Color("326d72")
 			button.add_theme_stylebox_override("focus",ring)
-			if not button.disabled and (first==null or button.text==preferred):first=button
+			if not button.disabled and first==null:first=button
 	if first and first.is_visible_in_tree() and not leave_confirm.visible:first.grab_focus()
 
 
 func show_finish(order_:Array,c:Dictionary) -> void:
-	if not results.visible:
+	var opening:=not results.visible
+	if opening:
 		for widget in instruments:widget.hide()
 		overlay.hide()
 		results.show()
@@ -278,31 +293,22 @@ func show_finish(order_:Array,c:Dictionary) -> void:
 		signature+=str([id,result.finished,result.out])
 	if modal_key==signature:return
 	modal_key=signature
-	var active:=root.get_viewport().gui_get_focus_owner()
-	var preferred:String=active.text if active is Button and results.is_ancestor_of(active) else ""
-	UI.clear(result_rows)
-	var header:=UI.row(14)
-	result_rows.add_child(header)
-	label(header,"海 风 杯",18,MINT)
-	label(header,"颁奖典礼" if ceremony else "等待其余车手冲线",26)
+	# A standings update can arrive between mouse-down and mouse-up.
+	# Keep the action buttons in the tree for the entire results screen.
+	result_back.disabled=race.busy
+	if opening:focus_buttons(result_back.get_parent())
+	UI.clear(result_summary)
+	label(result_summary,"海 风 杯",18,MINT)
+	label(result_summary,"颁奖典礼" if ceremony else "等待其余车手冲线",26)
 	var personal:="第 %d 名"%[order_.find(race.self_id)+1] if c.finished>=0. else ("超时未完赛" if race.model.clock>=race.model.cutoff else "未完赛")
-	label(header,"你的成绩   "+personal,19,GOLD)
-	if c.best>0:label(header,"最快圈   "+stamp(c.best),17)
-	var gap:=Control.new()
-	gap.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	header.add_child(gap)
-	if not race.online:header.add_child(UI.button("再跑一场",race.restart,true))
-	var back:=UI.button("返回"+race.home_title(),race.request_leave)
-	header.add_child(back)
-	back.disabled=race.busy
-	focus_buttons(header,preferred)
-	var row:=UI.row(18)
-	result_rows.add_child(row)
+	label(result_summary,"你的成绩   "+personal,19,GOLD)
+	if c.best>0:label(result_summary,"最快圈   "+stamp(c.best),17)
+	UI.clear(result_standings)
 	for i in order_.size():
 		var id:String=order_[i]
 		var driver:Dictionary=race.model.cars[id]
 		var line:=UI.row(8)
-		row.add_child(line)
+		result_standings.add_child(line)
 		line.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		label(line,"%02d"%(i+1),18,GOLD if i==0 else MINT)
 		var driver_name:=label(line,driver.name,18,FOAM)

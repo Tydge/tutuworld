@@ -296,7 +296,28 @@ func choose_return(race:Node,course:String) -> bool:
 	race._process(.05)
 	var back:=await wait_button(race,"返回")
 	if not check(is_instance_valid(back),"Finisher can choose return while other cars keep racing"):return false
-	back.pressed.emit()
+	if course=="coast":
+		await process_frame
+		await process_frame
+		var point:=back.get_global_rect().get_center()
+		var order_:Array=race.model.order()
+		# Two trailing cars change places while the player is holding Return.
+		var tail=order_.pop_back()
+		order_.insert(order_.size()-1,tail)
+		for down in [true,false]:
+			var click:=InputEventMouseButton.new()
+			click.position=point
+			click.global_position=point
+			click.button_index=MOUSE_BUTTON_LEFT
+			click.button_mask=MOUSE_BUTTON_MASK_LEFT if down else 0
+			click.pressed=down
+			root.push_input(click,true)
+			if down:
+				if not check(back.button_pressed,"Mouse-down reaches the return button"):return false
+				race.hud.show_finish(order_,race.model.cars[race.self_id])
+				await process_frame
+	else:
+		back.pressed.emit()
 	await process_frame
 	if not check(current_scene==race and is_instance_valid(race.hud.leave_confirm) and race.hud.leave_confirm.is_visible_in_tree(),"Returning before the podium opens confirmation and preserves race"):return false
 	check(Routes.title("city" if course=="coast" else course) in race.hud.leave_copy.text and "跳过" in race.hud.leave_copy.text,"Confirmation identifies the destination and skipped ceremony")
