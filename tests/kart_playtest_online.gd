@@ -148,6 +148,12 @@ func run() -> void:
 	if not check(is_instance_valid(race), "Online registration opens a real race scene") or not await join_guests():
 		await finish_online()
 		return
+	var music: Node = session.background_music
+	var music_deadline := Time.get_ticks_msec() + 10000
+	while music.current_track != "kart_coast" and Time.get_ticks_msec() < music_deadline:
+		await process_frame
+	check(music.current_track == "kart_coast" and music.voices[music.leading].playing,
+		"Online starting grid plays the course music from the server ticket")
 	var roster_deadline:=Time.get_ticks_msec()+5000
 	while Time.get_ticks_msec()<roster_deadline and (race.views.size()!=3 or race.ready_count!=3):
 		await process_frame

@@ -11,6 +11,10 @@ const TRACKS := {
 	"jade_day1": ["jade_day1.res", 0.0],
 	"jade_day2": ["jade_day2.res", 0.0],
 	"jade_night1": ["jade_night1.mp3", -1.12],
+	"kart_coast": ["kart_coast.mp3", -3.11],
+	"kart_valley": ["kart_valley.mp3", -2.27],
+	"kart_icefield": ["kart_icefield.res", 0.0],
+	"kart_jade": ["kart_jade.mp3", -2.64],
 	"dec1": ["dec1.mp3", -2.01],
 }
 const ISLAND_DAY := ["day1", "day2"]
@@ -20,7 +24,8 @@ const LOAD_AHEAD_SECONDS := 8.0
 const LOAD_GRACE_SECONDS := 0.5
 const MIX_DB := -8.0
 
-var world: Node
+var scene: Node
+var race_course := ""
 var voices: Array[AudioStreamPlayer] = []
 var leading := 0
 var current_track := ""
@@ -56,10 +61,13 @@ func _process(delta: float) -> void:
 		return
 
 	var tracks: Array = []
-	if is_instance_valid(world) and world.is_inside_tree():
+	if is_instance_valid(scene) and scene.is_inside_tree():
 		missing_world_time = 0.0
-		var building: bool = is_instance_valid(world.build_mode) and world.build_mode.active
-		tracks = playlist(world.map_id, float(world.session.state().time), building)
+		if race_course.is_empty():
+			var building: bool = is_instance_valid(scene.build_mode) and scene.build_mode.active
+			tracks = playlist(scene.map_id, float(scene.session.state().time), building)
+		else:
+			tracks = ["kart_" + race_course]
 		if not unavailable.is_empty():
 			tracks = tracks.filter(func(id): return not unavailable.has(id))
 	else:

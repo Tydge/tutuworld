@@ -509,12 +509,13 @@ func update_audio_bus(bus_name: String, enabled: bool, volume: float) -> void:
 	AudioServer.set_bus_volume_db(index,linear_to_db(maxf(.0001,volume)))
 	AudioServer.set_bus_mute(index,not enabled or volume<=0.0)
 
-func follow_background_music(world_scene: Node) -> void:
+func follow_background_music(scene: Node, race_course := "") -> void:
 	if not is_instance_valid(background_music):
 		background_music=BackgroundMusic.new()
 		background_music.name="BackgroundMusic"
 		add_child(background_music)
-	background_music.world=world_scene
+	background_music.scene=scene
+	background_music.race_course=race_course
 
 func set_setting(key: String,value: Variant) -> void:
 	if not settings.has(key): return

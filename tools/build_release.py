@@ -57,8 +57,10 @@ def main():
             exported = work / 'resources.zip'
             packed = work / 'city.pck'
             export('content', 'Windows', exported, True)
-            subprocess.run([str(args.godot), '--headless', '--path', str(ROOT), '--script',
-                            'res://tools/pack_update.gd', '--', str(exported), str(packed)], check=True)
+            # The packer's compression level only affects this offline build process.
+            (work / 'project.godot').write_text('config_version=5\n[compression]\nformats/zstd/compression_level=16\n')
+            subprocess.run([str(args.godot), '--headless', '--path', str(work), '--script',
+                            str(ROOT / 'tools/pack_update.gd'), '--', str(exported), str(packed)], check=True)
             # Deployed launcher 2 binaries enforce this limit before mounting.
             if packed.stat().st_size > 256 * 1024 * 1024:
                 raise SystemExit('Content exceeds the installed launcher 2 update limit')

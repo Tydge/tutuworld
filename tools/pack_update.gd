@@ -31,7 +31,7 @@ func add_entry(path: String) -> bool:
 	var source := output_path.get_base_dir().path_join(path)
 	if DirAccess.make_dir_recursive_absolute(source.get_base_dir()) != OK:
 		return false
-	if path == "scenes/jade_map.scn":
+	if path in ["scenes/jade_map.scn", "scenes/icefield_map.scn", "scenes/valley_map.scn", "scenes/seabreeze_home.scn", "assets/kart/jade.res"]:
 		# Keep the serialized scene, including its embedded resource offsets, bit-for-bit.
 		# Larger independently seekable blocks compress the baked meshes more efficiently.
 		if not compact_scene(raw, source):
@@ -44,7 +44,7 @@ func add_entry(path: String) -> bool:
 	return pack.add_file("res://" + path, source) == OK
 
 func compact_scene(original: PackedByteArray, destination: String) -> bool:
-	const BLOCK_BYTES := 262144
+	const BLOCK_BYTES := 1048576
 	if original.slice(0, 4).get_string_from_ascii() != "RSCC" or original.decode_u32(4) != FileAccess.COMPRESSION_ZSTD:
 		return false
 	var old_block := original.decode_u32(8)

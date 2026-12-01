@@ -48,6 +48,7 @@ func run() -> void:
 		if not check(is_instance_valid(race),"Local marshal starts "+course):break
 		race.set_physics_process(false)
 		if not check(race.model.track.id==course and session.state().map_id==origin,"Ticket opens this world's course and retains its origin"):break
+		await check_course_music(course)
 		grids.clear()
 		for draw in 7:
 			check_grid(race,course)
@@ -101,6 +102,8 @@ func run() -> void:
 		line_stats[course].last_s=model.cars[model.order().back()].finished
 		city=await ready_world(path,course!="icefield")
 		if not check(is_instance_valid(city) and session.state().map_id==origin,"Exit returns to original "+origin+" world"):break
+		var island_tracks: Array = session.background_music.playlist(origin, session.state().time, false)
+		check(await wait_for_music(island_tracks), "Returning to " + origin + " restores its time-of-day music")
 		check(session.character_entry_scene()==path,"An intentional exit clears the race checkpoint on "+course)
 		check(city.bunny.position.distance_to(city.target_position("kart_marshal"))<4.5,"Return restores the starting marshal location")
 		if course=="icefield":await check_returned_ice_residents(city)
@@ -222,6 +225,44 @@ func check_finish_clearance(race:Node,course:String) -> void:
 		parked.append(view.position)
 		view.present(original,0.,true)
 	check(clear,"Finished karts clear the timing line and park separately on "+course)
+
+func wait_for_music(tracks: Array) -> bool:
+	var music: Node = session.background_music
+	var deadline := Time.get_ticks_msec() + 12000
+	while Time.get_ticks_msec() < deadline:
+		if music.current_track in tracks and music.fade_elapsed == music.FADE_SECONDS:
+			return music.voices[music.leading].playing
+		await process_frame
+	return false
+
+func check_course_music(course: String) -> void:
+	var track := "kart_" + course
+	if not check(await wait_for_music([track]), "Starts dedicated race music on " + course):
+		return
+	var music: Node = session.background_music
+	var player: AudioStreamPlayer = music.voices[music.leading]
+	check(player.bus == "Music", "Race music uses the player's music settings on " + course)
+	var capture := AudioEffectCapture.new()
+	var bus := AudioServer.get_bus_index("Music")
+	AudioServer.add_bus_effect(bus, capture)
+	# The audio driver mixes in real time even when physics uses accelerated fixed ticks.
+	player.seek(10.0)
+	var audible := false
+	var sample_deadline := Time.get_ticks_msec() + 3000
+	while not audible and Time.get_ticks_msec() < sample_deadline:
+		await process_frame
+		for sample in capture.get_buffer(capture.get_frames_available()):
+			if sample.length_squared() > 0.0000001:
+				audible = true
+				break
+	AudioServer.remove_bus_effect(bus, AudioServer.get_bus_effect_count(bus) - 1)
+	check(audible, "The mixer produces race music samples on " + course)
+	player.play(player.stream.get_length() - 2.0)
+	var deadline := Time.get_ticks_msec() + 6000
+	while music.voices[music.leading] == player and Time.get_ticks_msec() < deadline:
+		await process_frame
+	check(music.voices[music.leading] != player and player.playing and music.current_track == track,
+		"Course music overlaps its next loop on " + course)
 
 func check_audio_controls(race:Node) -> void:
 	var model=race.model

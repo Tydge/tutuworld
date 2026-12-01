@@ -84,6 +84,7 @@ func _ready() -> void:
 		checkpoint.path=RaceCheckpoint.filename(session)
 		checkpoint.save(self,true)
 		session.saving.connect(save_race_now)
+	session.follow_background_music(self, model.track.id)
 	session.active=true
 	owns_clock=true
 	circuit=Circuit.new()
