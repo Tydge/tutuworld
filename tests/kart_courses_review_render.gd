@@ -1,7 +1,7 @@
 extends "res://tests/kart_coast_review.gd"
 ## One warmed, full-lap replay per course. The timed pass takes one wall-clock
 ## sample per rendered frame. Capture images outside the timed pass with render counters disabled.
-const IDS := ["coast","valley","icefield","jade"]
+const IDS := preload("res://scripts/kart/courses.gd").IDS
 const STATIONS := [0.04,0.23,0.43,0.64,0.86]
 const COURSE_FRAMES := 300
 const Routes = preload("res://scripts/services/map_routes.gd")
@@ -14,7 +14,7 @@ func run() -> void:
 		return
 	var course := OS.get_environment("TUTU_KART_COURSE")
 	if course not in IDS:
-		push_error("Set TUTU_KART_COURSE to coast, valley, icefield or jade.")
+		push_error("Set TUTU_KART_COURSE to a supported course ID.")
 		quit(1)
 		return
 	root.size=Vector2i(1280,800)
@@ -23,12 +23,18 @@ func run() -> void:
 	session.name="Session"
 	session.test_mode=true
 	root.add_child(session)
-	session.create_character("四岛试车手","bunny","scarf_red")
+	session.create_character("巡回试车手","bunny","scarf_red")
 	session.settings.sound=false
 	session.settings.background_throttle=false
 	session.apply_audio_settings()
 	session.state().time=1800.
 	Engine.max_fps=60
+	var variant := OS.get_environment("TUTU_KART_LAYOUT")
+	var layout := variant.to_int()
+	if not variant.is_empty() and (not variant.is_valid_int() or layout < 0 or layout > 3):
+		push_error("TUTU_KART_LAYOUT must be 0, 1, 2 or 3.")
+		quit(1)
+		return
 	var origin:="city" if course=="coast" else course
 	session.state().map_id=origin
 	session.state().player_position=Routes.arrival(origin)
@@ -47,12 +53,12 @@ func run() -> void:
 	await process_frame
 	await process_frame
 	seed(20261201)
-	session.set_meta("kart_ticket",{"origin_map":origin,"course":course,"residents":grid})
+	session.set_meta("kart_ticket",{"origin_map":origin,"course":course,"layout":layout,"residents":grid})
 	race=load("res://scenes/kart_race.tscn").instantiate()
 	root.add_child(race)
 	current_scene=race
 	race.set_physics_process(false)
-	if race.model.track.get("id")!=course or not make_full_lap():
+	if race.model.track.id!=course or race.model.track.layout!=layout or not make_full_lap():
 		push_error("Selected course did not produce a complete replay: "+course)
 		quit(1)
 		return
@@ -85,7 +91,7 @@ func run() -> void:
 				view.headlamp=null
 	var rid:=root.get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(rid,false)
-	summary={"course":course,"adapter":RenderingServer.get_video_adapter_name(),"renderer":RenderingServer.get_current_rendering_method(),
+	summary={"course":course,"layout":layout,"title":race.model.track.title,"adapter":RenderingServer.get_video_adapter_name(),"renderer":RenderingServer.get_current_rendering_method(),
 		"drivers":race.model.cars.values().map(func(driver):return [driver.name,driver.species]),"size":str(root.size),"drawable_size":str(DisplayServer.window_get_size()),"msaa":root.msaa_3d,"scale":root.scaling_3d_scale,"fps_cap":Engine.max_fps,"samples":COURSE_FRAMES}
 	for period:String in ["day","night"]:
 		var requested:=OS.get_environment("TUTU_KART_PERIOD")

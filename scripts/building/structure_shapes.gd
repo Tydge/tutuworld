@@ -20,6 +20,9 @@ static func prism(n: Node3D,points: Array[Vector2],depth: float,material: Materi
 static func opening(b: RefCounted,n: Node3D,x: float,data: Dictionary) -> void:
 	var w: float=data.width;var h: float=data.height;var bottom: float=b.floor_y+data.bottom;var form: String=data.get("form","classic");var trim: Material=b.material(data.get("color",b.blueprint.materials.trim),1)
 	var jade = preload("res://scripts/building/jade_structure_art.gd")
+	if form in ["aegean_portal","aegean_shutters"]:
+		preload("res://scripts/aegean/facades.gd").opening(n,x,bottom,w,h,form)
+		return
 	if form in ["jade_shop_window","jade_smith_window"]:
 		var frame: Node3D=b.group(n,"ShopWindow",Vector3(x,bottom+h*.5,0))
 		frame.scale=Vector3(w/2.2,h/2.,1.)
@@ -62,6 +65,11 @@ static func door(b: RefCounted,n: Node3D,form: String) -> void:
 	var opening: Dictionary=b.blueprint.walls[0].openings[0];var w: float=opening.width-.14;var h: float=opening.height-.05
 	n.position.y=b.floor_y;var hinge: Node3D=b.group(n,"Hinge",Vector3(-w*.5,0,0));b.root.door_width=w;b.root.door_height=h
 	var oak: Material=b.material("b58b62",1);var brass: Material=b.material("c6aa6a");var cream: Material=b.material("ece1c8")
+	if form=="aegean_portal":
+		preload("res://scripts/aegean/facades.gd").opening(n,0.,0.,w+.14,h+.05,form)
+		preload("res://scripts/aegean/facades.gd").leaf(hinge,w,h)
+		P.box(hinge,"LeafCollision",Vector3(w*.5,h*.5,0),Vector3(w,h,.14));P.box(n,"PortalCollision",Vector3(0,h*.5,0),Vector3(w,h,.24));b.group(n,"ActionAnchor",Vector3(0,.02,.15))
+		return
 	if form == "jade_panel":
 		var width:=w*.5
 		var lacquer: Material=b.material(opening.get("color","984c37"),11)
@@ -100,6 +108,9 @@ static func roof(b: RefCounted,n: Node3D,form: String) -> void:
 	var w: float=b.blueprint.size[0];var d: float=b.blueprint.size[1];var y: float=b.floor_y+b.height
 	P.box(n,"CeilingCollision",Vector3(0,y+(-.98 if form=="jade_veranda" else .02),0),Vector3(w+.3,.14,d+.3))
 	if b.root.get_meta("skip_mesh_baking",false):return
+	if form.begins_with("aegean_"):
+		preload("res://scripts/aegean/rooftops.gd").create(n,form,w,d,y)
+		return
 	var roof: Material=b.material(b.blueprint.materials.roof,2);var trim: Material=b.material("e6dcc5");var rise:=1.8
 	if form not in ["jade_pavilion","jade_walkway","jade_bridge","jade_veranda","jade_stage"]:
 		b.block(n,Vector3(0,y-.03,0),Vector3(w+.3,.16,d+.3),b.material("a38059" if form.begins_with("jade_") else "f0e4cf"),"Ceiling")

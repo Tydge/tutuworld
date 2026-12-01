@@ -1,0 +1,42 @@
+extends Control
+const L=preload("res://scripts/aegean/layout.gd")
+const UI=preload("res://scripts/ui/ui_kit.gd")
+var city:Node3D
+static func build(hud:CanvasLayer) -> void:
+	var map=load("res://scripts/aegean/atlas.gd").new();map.city=hud.city;map.custom_minimum_size=Vector2(770,440);hud.content.add_child(map)
+	hud.content.add_child(UI.label("蓝穹礼堂在港口以北，东坡有四处宅地。渡口北侧的方格旗是赛车报名处。",16,UI.MUTED))
+func loc(p:Vector2) -> Vector2:return Vector2((p.x+100.)*2.85+14.,(p.y+135.)*1.75+10.)
+func _draw() -> void:
+	var font:=ThemeDB.fallback_font;draw_rect(Rect2(Vector2.ZERO,size),Color("98bbc6"));var polygon:=PackedVector2Array()
+	for z in range(-145,120,2):polygon.append(loc(Vector2(L.west(z),z)))
+	polygon.append(Vector2(size.x,size.y));polygon.append(Vector2(size.x,0));draw_colored_polygon(polygon,Color("eee6d3"))
+	for depth:float in [5.,23.,47.,82.]:
+		var lane:=PackedVector2Array()
+		for z in range(-127,103,3):lane.append(loc(Vector2(L.west(z)+depth,z)))
+		draw_polyline(lane,Color("d8c8a9"),3.,true)
+	for h:Array in L.HOUSES:
+		var pos:=loc(L.center(h));draw_rect(Rect2(pos-Vector2(5,3),Vector2(10,6)),Color("5684a1") if h[4]=="dome" else Color("ab9477"))
+	for pair in [["linen","织衣馆",Vector2(12,-5)],["chapel","蓝穹礼堂",Vector2(-84,-3)],["observatory","落日观测台",Vector2(7,-6)],["hall","三钟会馆",Vector2(9,-4)],["fish","晨市",Vector2(-38,-2)]]:
+		for h:Array in L.CIVIC:
+			if h[0]==pair[0]:draw_string(font,loc(L.center(h))+pair[2],pair[1],HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("28465a"))
+	for origin:Vector2 in L.LOT_ORIGINS:draw_rect(Rect2(loc(origin),Vector2(24*2.85,20*1.75)),Color("afbd8c"))
+	draw_string(font,loc(Vector2(16,26)),"临海长廊",HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("425f70"))
+	draw_string(font,loc(Vector2(23,-54)),"临海眺台",HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("425f70"))
+	draw_string(font,loc(Vector2(48,-48)),"东坡宅地",HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("4b6757"))
+	draw_string(font,loc(L.dock())+Vector2(-64,12),"渡船",HORIZONTAL_ALIGNMENT_LEFT,-1,17,Color("294b69"))
+	draw_string(font,Vector2(12,25),"北 ↑",HORIZONTAL_ALIGNMENT_LEFT,-1,17,Color("294b69"))
+	var marshal: Dictionary=city.targets.get("kart_marshal",{})
+	if not marshal.is_empty():
+		var station: Vector3=marshal.position
+		var flag:=loc(Vector2(station.x,station.z))
+		draw_line(flag,flag+Vector2(0,-12),Color("315260"),1.5)
+		for y in 2:
+			for x in 3:draw_rect(Rect2(flag+Vector2(x*3,-12+y*3),Vector2(3,3)),Color("354e61") if (x+y)%2 else Color("fff6da"))
+		draw_string(font,flag+Vector2(12,2),"巡回赛",HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color("294b69"))
+	var here:=loc(Vector2(city.bunny.position.x,city.bunny.position.z))
+	var point:=here.clamp(Vector2.ONE*7,size-Vector2.ONE*7)
+	if not here.is_equal_approx(point):
+		var direction:="东" if here.x>size.x else "西" if here.x<0. else ""
+		direction+=("南" if here.y>size.y else "北" if here.y<0. else "")
+		draw_string(font,Vector2(25,size.y-12),"你位于临海街区以"+direction+"的城郊",HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("294b69"))
+	draw_circle(point,7,Color("fff5df"));draw_circle(point,4,Color("b64553"))

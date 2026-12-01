@@ -3,7 +3,7 @@ const L=preload("res://scripts/icefield/icefield_layout.gd")
 const Land=preload("res://scripts/building/parcels.gd")
 const UI=preload("res://scripts/ui/ui_kit.gd")
 static func build(hud: CanvasLayer) -> void:
-	hud.content.add_child(UI.label("西 · 霜光雪镇与雪松林     东 · 蓝冰原     北 · 极光钟楼与雪山\n南岸码头免费回城 · 码头北侧找雪芽报名极光冰湾 · 棕色边框为可购地皮 · 北坡书屋有踏雪路线",17,UI.MUTED))
+	hud.content.add_child(UI.label("西 · 霜光雪镇与雪松林     东 · 蓝冰原     北 · 极光钟楼与雪山\n南岸码头免费回城 · 码头西北找雪芽报名冰原四条赛道 · 棕色边框为可购地皮 · 北坡书屋有踏雪路线",17,UI.MUTED))
 	var map:=Control.new();map.custom_minimum_size=Vector2(890,480);hud.content.add_child(map);hud.map_draw=map
 	map.draw.connect(func():
 		map.draw_set_transform(Vector2(445,233),0,Vector2(1.44,1.36))

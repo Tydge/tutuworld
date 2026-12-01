@@ -28,6 +28,7 @@ static func run(city: Node3D) -> void:
 	column.add_child(logo)
 	var title:=UI.label("海风正在穿过街道…",25)
 	if city.map_id=="valley": title.text="溪水正在唤醒山谷…"
+	if city.map_id=="aegean":title.text="蓝穹港的渡船正在靠岸…"
 	if city.map_id=="jade":title.text="南津灯市正在开张…"
 	if city.map_id=="icefield":title.text="雪山与冰原正在迎接你…"
 	title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
@@ -48,6 +49,12 @@ static func run(city: Node3D) -> void:
 		focuses=[]
 		for p in [Vector2(0,199),Vector2(4,131),Vector2(0,4),Vector2(106,-25),Vector2(0,-63),Vector2(0,-146)]:
 			focuses.append(preload("res://scripts/jade/layout.gd").point(p.x,p.y)+Vector3.UP*1.4)
+	if city.map_id=="aegean":
+		const Caldera=preload("res://scripts/aegean/layout.gd")
+		focuses=[city.bunny.position+Vector3.UP*1.4]
+		for house_id in [1,8,14]:
+			var house: Array=Caldera.HOUSES[house_id]
+			focuses.append(Caldera.point(Caldera.center(house))+Vector3.UP*1.4)
 	var view_steps:=0
 	if city.map_id=="icefield":
 		focuses=[]

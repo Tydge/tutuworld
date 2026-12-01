@@ -16,8 +16,8 @@ var clock := 0.0
 var countdown := 3.0
 var cutoff := 300.0
 
-func _init(course:String="coast") -> void:
-	track=Track.new(course)
+func _init(course:String="coast", layout := 0) -> void:
+	track=Track.new(course, layout)
 
 func add_driver(id: String, title: String, species: String, bot: bool=false) -> void:
 	var slot := cars.size()
@@ -151,6 +151,10 @@ func bot_input(c: Dictionary) -> int:
 	var aim:=track.at_distance(aim_s)+track.tangent_at(aim_s).orthogonal()*lane
 	var angle:=angle_difference(c.heading,(aim-Vector2(c.p)).angle())
 	var pace:=lerpf(19.6,25.,skill)-smoothstep(.35,1.5,severity)*lerpf(4.,1.5,skill)
+	if track.id=="aegean" and skill<.55:
+		# Inexperienced local drivers lift before the blind crests and steep descents.
+		var grade:=absf(track.elevation(aim)-track.elevation(c.p))/maxf(ahead,1.)
+		pace-=lerpf(3.3,8.2,smoothstep(.025,.17,grade))*(1.-smoothstep(.04,.55,skill))
 	var bits:=GAS if c.speed<pace else 0
 	if c.speed>pace+1.5 and severity>.6:bits|=BRAKE
 	if absf(angle)>lerpf(.055,.025,skill):bits|=RIGHT if angle>0. else LEFT
@@ -243,7 +247,7 @@ func drive(c: Dictionary, bits: int, dt: float, report_impact:bool=true) -> void
 			c.charge=fmod(c.charge,1.)
 	var direction:=Vector2.from_angle(c.course)
 	var ice:=track.ice_amount(c.s)
-	var terrain_driving:=track.id in ["valley","jade","icefield"]
+	var terrain_driving:=track.id != "coast" or track.layout > 0
 	var grade:=0.
 	if terrain_driving:
 		grade=(track.elevation(c.p+direction*.70)-track.elevation(c.p-direction*.70))/1.4
@@ -277,9 +281,35 @@ func drive(c: Dictionary, bits: int, dt: float, report_impact:bool=true) -> void
 				c.heading=lerp_angle(c.heading,c.course,.48)
 			if c.impact<=0.:c.speed*=.65
 			c.impact=.35
+			c.marker_impact=false
 			c.drifting=false
 			c.mini_window=0.
 	var advance:=wrapf(float(road.s)-float(c.s),-track.length*.5,track.length*.5)
+	if track.pad_station >= 0.0 and advance > 0.0 and c.get("air",0.) < .4:
+		var lateral: float = (next - Vector2(road.point)).dot(Vector2(road.tangent).orthogonal())
+		if fposmod(track.pad_station - float(c.s), track.length) < advance and absf(lateral-track.pad_lane) < 2.0:
+			if c.boost < 1.15:
+				c.boost = 1.15
+				c.boost_kind = "pad"
+		for i in track.marker_stations.size():
+			var marker := track.marker_stations[i]
+			if absf(wrapf(float(road.s)-marker.x,-track.length*.5,track.length*.5)) > 3.0:continue
+			var center := track.marker_centers[i]
+			var separation := next - center
+			if separation.length_squared() >= 1.45*1.45:continue
+			# Yield toward the open middle lane on a square hit, so a stopped kart can accelerate out.
+			var free_side: Vector2 = -Vector2(road.tangent).orthogonal()*signf(marker.y)
+			var normal := (separation.normalized()+free_side*.75).normalized()
+			if normal.length_squared()<.1:normal=free_side
+			next = center + normal*1.46
+			if c.impact <= 0.:
+				c.speed *= .65
+				if report_impact:record_impact(c,-normal*.45)
+			c.impact=.32
+			c.marker_impact=true
+			c.course=lerp_angle(c.course,(Vector2(road.tangent)+free_side*.45).angle(),.45)
+			road = track.sample(next,c.s)
+			advance = wrapf(float(road.s)-float(c.s),-track.length*.5,track.length*.5)
 	if terrain_driving:
 		# While supported the wheels follow the road tangent. At a convex crest
 		# gravity may no longer hold them down. Integrate until the next contact.
@@ -314,11 +344,12 @@ func pack_state() -> Dictionary:
 		var p: Vector2=row.p
 		row.p=[p.x,p.y]
 		rows[id]=row
-	return {"course":track.id,"phase":phase,"clock":clock,"countdown":countdown,"cutoff":cutoff,"cars":rows}
+	return {"course":track.id,"layout":track.layout,"phase":phase,"clock":clock,"countdown":countdown,"cutoff":cutoff,"cars":rows}
 
 func unpack_state(state: Dictionary) -> void:
 	var course:String=state.get("course","coast")
-	if track.id!=course:track=Track.new(course)
+	var layout := int(state.get("layout", 0))
+	if track.id!=course or track.layout!=layout:track=Track.new(course, layout)
 	phase=state.phase
 	clock=state.clock
 	countdown=state.countdown

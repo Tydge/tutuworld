@@ -43,7 +43,8 @@ func blocked(space: PhysicsDirectSpaceState3D,x: int,z: int) -> bool:
 	var map_id: String=get_parent().get("map_id")
 	var top:=90. if map_id in ["valley","jade"] else 18.
 	var site=preload("res://scripts/building/site.gd")
-	if map_id=="jade":top=preload("res://scripts/jade/layout.gd").foot(x,z)+.79
+	if map_id=="aegean":top=preload("res://scripts/aegean/layout.gd").foot(x,z)+.85
+	elif map_id=="jade":top=preload("res://scripts/jade/layout.gd").foot(x,z)+.79
 	elif map_id=="icefield" and site.within(Vector2(x,z),map_id):
 		top=preload("res://scripts/building/parcels.gd").base_height(map_id)+.75
 	elif map_id=="city" and site.contains(Vector3(x,0,z)):
@@ -132,8 +133,8 @@ func build() -> void:
 	var survey:Resource
 	if host.map_id=="icefield" and not host.has_meta("survey_icefield") and ResourceLoader.exists("res://scenes/winter/walk_grid.res"):
 		survey=load("res://scenes/winter/walk_grid.res")
-	if host.map_id=="jade" or (survey and survey.get_meta("navigation_bounds",Rect2i())==map_bounds):
-		var source:Object=host.scenery if host.map_id=="jade" else survey
+	if host.map_id in ["jade","aegean"] or (survey and survey.get_meta("navigation_bounds",Rect2i())==map_bounds):
+		var source:Object=host.scenery if host.map_id in ["jade","aegean"] else survey
 		if await restore_baked(space,source) or departing or not is_inside_tree():return
 	var count_:=0
 	var slice_limit:=SERVER_SLICE_USEC if server_host else PLAYER_SLICE_USEC

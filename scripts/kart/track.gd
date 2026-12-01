@@ -3,19 +3,28 @@ extends RefCounted
 const ICE_LIMITS:=Vector2(.235,.465)
 const ICE_RAMP_M:=5.0
 const WIDTH := 7.0 # half the paved width
-const MARSHAL := Vector3(4.8, .12, 9.0)
+const MARSHAL := Vector3(8.0, .12, 10.8)
 const Courses = preload("res://scripts/kart/courses.gd")
 var id:String
 var title:String
+var layout: int
+var route: Dictionary
+var pad_station := -1.0
+var pad_lane := 0.0
+var marker_stations := PackedVector2Array()
+var marker_centers := PackedVector2Array()
+var ice_limits := ICE_LIMITS
 var bounds:=Rect2()
 var points := PackedVector2Array()
 var lengths := PackedFloat32Array()
 var length := 0.0
 
-func _init(course:String="coast") -> void:
+func _init(course:String="coast", layout_number := 0) -> void:
 	id=course if course in Courses.IDS else "coast"
-	title=Courses.TITLES[id]
-	var knots:Array=Courses.LINES[id]
+	layout = layout_number if Courses.valid_layout(layout_number) else 0
+	title = Courses.title_for(id, layout)
+	route = Courses.definition(id,layout)
+	var knots: Array = Courses.LINES[id] if route.is_empty() else route.knots
 	var curve := Curve2D.new()
 	curve.bake_interval = 2.5
 	for i in knots.size()+1:
@@ -31,6 +40,16 @@ func _init(course:String="coast") -> void:
 		bounds=Rect2(p,Vector2.ZERO) if points.is_empty() else bounds.expand(p)
 		points.append(p)
 		lengths.append(length)
+
+	if not route.is_empty():
+		pad_station = route.pad.x * length
+		pad_lane = route.pad.y
+		for marker: Vector2 in route.markers:
+			var station := marker.x * length
+			marker_stations.append(Vector2(station, marker.y))
+			marker_centers.append(at_distance(station)+tangent_at(station).orthogonal()*marker.y)
+		if id == "icefield":
+			ice_limits = [Vector2(.26,.51), Vector2(.31,.46), Vector2(.21,.52)][layout-1]
 
 func at_distance(distance: float) -> Vector2:
 	var s := fposmod(distance,length)
@@ -62,6 +81,7 @@ func sample(p: Vector2, near_s: float=INF) -> Dictionary:
 
 func elevation(p: Vector2) -> float:
 	match id:
+		"aegean":return Courses.Aegean.elevation(p,layout)
 		"valley":
 			var crest:=2.8*exp(-pow((p.x-24.)/9.6,2.))*smoothstep(18.,33.,p.y)
 			var ridge:=2.1*exp(-pow((p.x+14.)/12.,2.))*(1.-smoothstep(-45.,-22.,p.y))
@@ -76,7 +96,7 @@ func podium_center() -> Vector2:
 func ice_amount(s:float) -> float:
 	if id!="icefield":return 0.
 	var distance_on_lap:=fposmod(s,length)
-	return smoothstep(length*ICE_LIMITS.x,length*ICE_LIMITS.x+ICE_RAMP_M,distance_on_lap)*(1.-smoothstep(length*ICE_LIMITS.y-ICE_RAMP_M,length*ICE_LIMITS.y,distance_on_lap))
+	return smoothstep(length*ice_limits.x,length*ice_limits.x+ICE_RAMP_M,distance_on_lap)*(1.-smoothstep(length*ice_limits.y-ICE_RAMP_M,length*ice_limits.y,distance_on_lap))
 
 func xyz(p: Vector2, above: float=0.) -> Vector3:
 	return Vector3(p.x,elevation(p)+above,p.y)

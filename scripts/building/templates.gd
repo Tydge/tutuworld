@@ -2,6 +2,7 @@ extends RefCounted
 const Catalog = preload("res://scripts/building/catalog.gd")
 const JadePlans = preload("res://scripts/building/jade_plans.gd")
 const FILE_SAMPLES := {
+	"aegean_terrace":"希腊白石庭院","aegean_vault":"蓝门筒拱居","aegean_dome":"爱琴圆顶礼堂",
 	"single_one":"温馨小屋","two_storey":"两层楼阁",
 	"snow_tea_house":"松枝茶屋","snow_hearth_cabin":"炉火山舍","snow_ridge_lodge":"雪岭驿馆"
 }

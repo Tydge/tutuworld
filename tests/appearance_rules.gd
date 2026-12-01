@@ -18,7 +18,15 @@ func mesh(n: Node3D,id: String) -> MeshInstance3D:
 	return null
 func run() -> void:
 	for kind in C.OBJECTS:
-		var n:=model(kind);var valid: bool=not A.parts(kind).is_empty() and n.get_meta("appearance_unmatched",[]).is_empty();var ids: Dictionary={}
+		var n:=model(kind)
+		if kind=="jade_flower_paper":
+			var stamps: Array=[[2,0,1],[7,1,2]]
+			F.paint(n,{"kind":kind,"print":stamps})
+			var print_blocks:=n.get_node_or_null("PrintBlocks")
+			check(is_instance_valid(print_blocks) and print_blocks.get_meta("layers",[])==stamps and print_blocks.get_child_count()>0,"Player-printed paper renders its saved stamp design")
+			n.free()
+			continue
+		var valid: bool=not A.parts(kind).is_empty() and n.get_meta("appearance_unmatched",[]).is_empty();var ids: Dictionary={}
 		for row in A.parts(kind):
 			if ids.has(row.id) or mesh(n,row.id)==null:valid=false
 			ids[row.id]=true

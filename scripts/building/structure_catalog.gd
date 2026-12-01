@@ -6,11 +6,13 @@ const PAVILION_WALLS := ["jade_pavilion_entry","jade_pavilion_screen"]
 const TIMBER_WALLS := ["jade_frame","jade_eaves","jade_stage_back"]
 const POST_WALLS := ["jade_post","jade_low_post"]
 const GALLERY_WALLS := ["jade_colonnade","jade_balustrade","jade_eaves_bay"]
-const WALL_FORMS := TIMBER_WALLS+POST_WALLS+GALLERY_WALLS+PAVILION_WALLS
+const AEGEAN_WALLS := ["aegean_lime"]
+const WALL_FORMS := TIMBER_WALLS+POST_WALLS+GALLERY_WALLS+PAVILION_WALLS+AEGEAN_WALLS
 static func supports_mounts(row: Dictionary) -> bool:
 	var form: String=row.get("form","")
-	return form=="" or form in TIMBER_WALLS
+	return form in ["","aegean_lime"] or form in TIMBER_WALLS
 const FINISH_TOOLS := {
+	"wall:aegean_lime":{"name":"爱琴石灰墙","style":"plaster","form":"aegean_lime","color":"f2e7cf"},
 	"wall:jade_lime":{"name":"彩梁粉墙", "style":"jade_frame", "color":"e4d8bd"},
 	"wall:jade_red":{"name":"朱漆殿墙", "style":"jade_lacquer", "form":"jade_frame", "color":"ab5945"},
 	"wall:jade_eaves":{"name":"青瓦披檐墙", "style":"jade_frame", "color":"e4d8bd", "form":"jade_eaves"},
@@ -26,9 +28,9 @@ const FINISH_TOOLS := {
 	"floor:jade_paving":{"name":"青砖地坪", "style":"jade_paving", "color":"beab92"}
 }
 const FORMS:={
-	"door":{"classic":"青藤镶板门","arch":"拱顶橡木门","glass":"花格玻璃门","jade_panel":"朱漆钉门"},
-	"window":{"classic":"十字平开窗","arch":"拱顶花窗","round":"圆形舷窗","jade_lattice":"菱花槅窗","jade_shop_window":"南货陈列窗","jade_smith_window":"百炼铺窗"},
-	"roof":{"classic":"双坡瓦屋顶","hip":"四坡檐屋顶","shed":"单坡采光屋顶","jade_tile":"青瓦飞檐","jade_double":"琉璃重檐","jade_pavilion":"八角攒尖顶","jade_bell":"悬钟楼顶","jade_glazed":"宫苑琉璃檐","jade_stage":"戏楼檐顶","jade_bridge":"过街廊顶","jade_walkway":"园林折廊顶","jade_veranda":"侧廊低檐"}}
+	"door":{"aegean_portal":"钴蓝拱门","classic":"青藤镶板门","arch":"拱顶橡木门","glass":"花格玻璃门","jade_panel":"朱漆钉门"},
+	"window":{"aegean_shutters":"蓝色百叶窗","classic":"十字平开窗","arch":"拱顶花窗","round":"圆形舷窗","jade_lattice":"菱花槅窗","jade_shop_window":"南货陈列窗","jade_smith_window":"百炼铺窗"},
+	"roof":{"aegean_cathedral":"大蓝穹钟堂顶","aegean_pergola":"花架露台顶","aegean_loft":"阶梯白屋顶","aegean_terrace":"白石露台顶","aegean_vault":"石灰筒拱顶","aegean_dome":"钴蓝圆顶","classic":"双坡瓦屋顶","hip":"四坡檐屋顶","shed":"单坡采光屋顶","jade_tile":"青瓦飞檐","jade_double":"琉璃重檐","jade_pavilion":"八角攒尖顶","jade_bell":"悬钟楼顶","jade_glazed":"宫苑琉璃檐","jade_stage":"戏楼檐顶","jade_bridge":"过街廊顶","jade_walkway":"园林折廊顶","jade_veranda":"侧廊低檐"}}
 static func form(row: Dictionary) -> String:return str(row.get("form","classic"))
 static func label(row: Dictionary) -> String:return FORMS.get(row.get("type",""),{}).get(form(row),"")
 static func pattern(style: String,floor_: bool=false) -> int:

@@ -1,5 +1,6 @@
 extends Node3D
 signal grid_ready
+const TrackCourses=preload("res://scripts/kart/courses.gd")
 const Heat=preload("res://scripts/kart/heat.gd")
 const RaceHUD=preload("res://scripts/kart/race_hud.gd")
 const View=preload("res://scripts/kart/kart_view.gd")
@@ -72,7 +73,7 @@ func _ready() -> void:
 		session.online_connection_changed.connect(connection_changed)
 		session.online_update_required.connect(update_required)
 	else:
-		model=Heat.new(str(ticket.get("course","coast")))
+		model=Heat.new(str(ticket.get("course","coast")), int(ticket.get("layout",0)))
 		resident_pool=ticket.get("residents",[])
 		if ticket.get("recovered",false):
 			model.unpack_state(ticket.snapshot)
@@ -116,7 +117,7 @@ func _ready() -> void:
 	# the first camera after all meshes arrive makes the driver initialise every
 	# material, shadow pipeline and racer in a single draw on a cold cache.
 	camera.near=.25
-	camera.far=340.
+	camera.far=760. if model.track.id=="aegean" else 340.
 	camera.current=true
 	add_child(camera)
 	var driver:Dictionary=model.cars[self_id]
@@ -290,7 +291,7 @@ func _process(dt:float) -> void:
 		hud.flash("最后一圈" if c.lap==2 else "单圈  "+RaceHUD.stamp(c.last_lap))
 		play_cue(920)
 	if c.boost>previous_boost+.15:
-		hud.flash("氮气加速" if c.boost_kind=="nitro" else "出弯小喷",.8)
+		hud.flash({"nitro":"氮气加速","pad":"赛道加速"}.get(c.boost_kind,"出弯小喷"),.8)
 		if session.settings.sound:effects.surge(c.boost_kind)
 	previous_lap=c.lap
 	previous_boost=c.boost
@@ -410,34 +411,12 @@ func toggle_menu() -> void:
 	hud.refresh(0.)
 
 func restart() -> void:
-	if online:return
-	effects.reset()
-	if podium:
-		podium.hide()
-		podium.queue_free()
-		podium=null
-	finish_transition=0.
-	finish_watch_age=-1.
-	hud.curtain.color.a=0.
-	marks.show()
-	for view in views.values():view.queue_free()
-	views.clear()
-	marks.clear()
-	model=Heat.new(model.track.id)
-	model.add_driver(self_id,session.authority.actor_name(),session.state().species)
-	model.start(resident_pool)
-	checkpoint.save(self,true)
-	hud.map.heat=model
-	hud.flash_time=0.
-	camera_ready=false
-	menu_open=false
-	previous_lap=0
-	previous_count=0
-	previous_boost=0.
-	previous_phase=""
-	update_views(0.)
-	update_camera(0.)
-	hud.refresh(0.)
+	if online or busy:return
+	busy=true
+	var course := model.track.id
+	var layout := TrackCourses.draw(course,session.kart_course_draws)
+	session.set_meta("kart_ticket",{"course":course,"layout":layout,"residents":resident_pool})
+	preload("res://scripts/kart/registration.gd").switch_map(self,"res://scenes/kart_race.tscn","正在前往%s…" % TrackCourses.title_for(course,layout))
 
 func home_title() -> String:
 	return preload("res://scripts/services/map_routes.gd").title("city" if model.track.id=="coast" else model.track.id)

@@ -160,7 +160,7 @@ func open_nearby_parcel() -> Dictionary:
 # Low-level unscoped entry remains for legacy fixture/import tools; gameplay uses
 # open_nearby_parcel and always supplies a checked parcel ID.
 func open_editor(id: String="") -> Dictionary:
-	if city.map_id not in ["city","icefield","jade"] or (id=="" and city.map_id!="city") or (city.session.is_online() and (id=="" or online_lease=="")):return {"ok":false,"message":"请先在自己的地皮开启施工。"}
+	if city.map_id not in ["city","icefield","jade","aegean"] or (id=="" and city.map_id!="city") or (city.session.is_online() and (id=="" or online_lease=="")):return {"ok":false,"message":"请先在自己的地皮开启施工。"}
 	if city.preparing or city.paused or city.sleep_active or city.nap_active or city.talking_npc!="" or not city.session.job().is_empty():return {"ok":false,"message":"请先结束当前互动，再进入建造园。"}
 	if id!="":
 		var land=preload("res://scripts/building/parcels.gd")

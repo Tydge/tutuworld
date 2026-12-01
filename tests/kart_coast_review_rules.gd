@@ -60,8 +60,7 @@ func run() -> void:
 			break
 		check_pose(c,v)
 	# Restore the grid. Let the normal race model determine order and finish times.
-	race.restart()
-	await process_frame
+	await next_heat()
 	race.set_physics_process(false)
 	session.state().time=3450.
 	session.time_adjusted.emit()
@@ -69,10 +68,16 @@ func run() -> void:
 	session.settings.reduce_motion=true
 	session.state().time=1800.
 	session.time_adjusted.emit()
-	race.restart()
-	await process_frame
+	await next_heat()
 	await complete_heat(true)
 	await finish()
+
+func next_heat() -> void:
+	race.restart()
+	await scene_changed
+	race = current_scene
+	while not race.initialized:await process_frame
+	race.set_physics_process(false)
 
 func relative_head(view:Node3D) -> Vector3:
 	var relative:Transform3D=view.chassis.global_transform.affine_inverse()*view.rider.head.global_transform

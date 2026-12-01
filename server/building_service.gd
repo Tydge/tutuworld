@@ -15,7 +15,7 @@ func public_sites() -> Dictionary:
 func sync_state() -> void:
 	manager.state().building_sites=public_sites()
 	for a in manager.actors.values():
-		a.state.build_layout=manager.state().build_layout;a.state.icefield_build_layout=manager.state().icefield_build_layout;a.state.jade_build_layout=manager.state().jade_build_layout;a.state.land_parcels=manager.state().land_parcels;a.state.building_sites=manager.state().building_sites
+		a.state.build_layout=manager.state().build_layout;a.state.icefield_build_layout=manager.state().icefield_build_layout;a.state.aegean_build_layout=manager.state().aegean_build_layout;a.state.jade_build_layout=manager.state().jade_build_layout;a.state.land_parcels=manager.state().land_parcels;a.state.building_sites=manager.state().building_sites
 func owned_site(owner: String) -> String:
 	for id in leases:
 		if leases[id].owner==owner:return id
@@ -128,7 +128,7 @@ func release(id: String,force: bool=false) -> void:
 	if manager.pawns.has(id):manager.pawns[id].can_move=true;manager.pawns[id].reset_network_motion()
 	sync_state()
 func refresh() -> void:
-	for map_id in ["city","icefield","jade"]:
+	for map_id in ["city","icefield","jade","aegean"]:
 		if manager.maps.has(map_id):Sites.sync(manager.maps[map_id],public_sites())
 	for peer_id in manager.peers:
 		var id: String=manager.peers[peer_id].character

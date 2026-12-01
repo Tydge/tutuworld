@@ -35,7 +35,7 @@ static func build(hud: CanvasLayer) -> void:
 	for i in J.LOTS.size():places[J.LOTS[i]]=[J.LOT_NAMES[i],"查看地牌",Land.bounds(J.LOTS[i]).get_center()]
 	places["pier"]=["南津渡","坐船回海岛城",J.DOCK]
 	var marshal: Vector3=hud.city.targets.kart_marshal.position
-	places["kart_marshal"]=["海风杯发车员","在南津渡北侧找云辔报名玉京灯街",Vector2(marshal.x,marshal.z)]
+	places["kart_marshal"]=["海风杯发车员","在南津渡北侧找云辔报名玉京四条赛道",Vector2(marshal.x,marshal.z)]
 	places["fields"]=["西郊公田","耕作、到田边井打水",J.FIELD_BOUNDS.get_center()]
 	places["lots"]=["六里宅地","在各里的地牌前认购",Vector2(131,111)]
 	for item in ["orange","apple"]:

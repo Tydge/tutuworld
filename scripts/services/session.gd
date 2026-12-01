@@ -19,7 +19,7 @@ const Stats=preload("res://scripts/services/character_stats.gd")
 const DB=preload("res://scripts/services/game_data.gd")
 const BackgroundMusic=preload("res://scripts/services/background_music.gd")
 const SAVE="user://island_city_v2.json"
-const WORLD_KEYS=["jade_court_dismissed_day","winter_outfits","world_id","time","plots","resources","build_layout","icefield_build_layout","jade_build_layout","land_parcels"]
+const WORLD_KEYS=["jade_court_dismissed_day","winter_outfits","world_id","time","plots","resources","build_layout","icefield_build_layout","jade_build_layout","aegean_build_layout","land_parcels"]
 const CHARACTER_KEYS=["player_id","character_name","species","map_id","coins","inventory","equipment","clothing_designs","jade_visits","snow_trail","hearth_ready_at","experience","stamina","stamina_run_elapsed","stamina_recovery_elapsed","rest_mode","rest_bed","attributes","skills","skill_experience","skill_rules_version","food_effect","player_position","watering_water","valley_landscape_revision"]
 var authority=Authority.new()
 var active:=false
@@ -45,6 +45,8 @@ var online_joined:=false
 var online_winter_building_available:=false
 var online_kart_available:=false
 var online_kart_courses: Array=[]
+var online_kart_layouts:=false
+var online_map_ids: Array=[]
 var online_building_available:=false
 var online_token:=""
 var online_username:=""
@@ -54,6 +56,7 @@ var online_doors: Dictionary={}
 var offline_backup: Dictionary={}
 var reconnecting:=false
 var leaving_online:=false
+var kart_course_draws := {}
 var background_music: Node
 func _ready() -> void:
 	preload("res://scripts/services/client_runtime_settings.gd").apply()
@@ -408,6 +411,7 @@ func restore_state(raw: Dictionary):
 	s["land_parcels"]=preload("res://scripts/building/parcels.gd").normalize(raw.get("land_parcels",{}))
 	s["build_layout"]=preload("res://scripts/building/layout.gd").normalize(raw.get("build_layout",{}),"city")
 	s["icefield_build_layout"]=preload("res://scripts/building/layout.gd").normalize(raw.get("icefield_build_layout",{}),"icefield")
+	s["aegean_build_layout"]=preload("res://scripts/building/layout.gd").normalize(raw.get("aegean_build_layout",{}),"aegean")
 	s["jade_build_layout"]=preload("res://scripts/building/layout.gd").normalize(raw.get("jade_build_layout",{}),"jade")
 	s.player_id=str(raw.get("player_id","local_bunny")).left(80)
 	s.character_name=str(raw.get("character_name","")).strip_edges().left(12)
@@ -454,8 +458,9 @@ func restore_state(raw: Dictionary):
 	s.stamina_recovery_elapsed=clampf(float(raw.get("stamina_recovery_elapsed",0)),0,29.999999)
 	s.clothing_designs=preload("res://scripts/appearance/clothing_designs.gd").normalize(raw.get("clothing_designs",{}),s.inventory)
 	var bed_id:=str(raw.get("rest_bed",""));var bed_valid: bool=(bed_id=="home_bed" and s.map_id in ["city","valley"]) or (s.map_id=="icefield" and bed_id in preload("res://scripts/icefield/snow_trail.gd").LODGE_BEDS)
+	if s.map_id=="aegean" and bed_id in ["aegean:inn:bed","aegean:guest:bed"]:bed_valid=true
 	if s.map_id=="jade" and bed_id in ["jade:cot:bed_0","jade:inn:bed_0","jade:cot:Gallery_jade_alcove_bed_0","jade:inn:Gallery_jade_alcove_bed_0"]:bed_valid=true
-	if bed_id.begins_with("build:") and s.map_id in ["city","icefield","jade"]:
+	if bed_id.begins_with("build:") and s.map_id in ["city","icefield","jade","aegean"]:
 		var bed:=preload("res://scripts/building/layout.gd").find(preload("res://scripts/building/parcels.gd").layout_for(s,s.map_id),bed_id.trim_prefix("build:"))
 		bed_valid=bed.get("type","")=="object" and preload("res://scripts/building/catalog.gd").OBJECTS[bed.kind].get("bed",false)
 	s.jade_visits=preload("res://scripts/jade/play_board.gd").normalize(raw.get("jade_visits",{}))
@@ -606,6 +611,8 @@ func remember_race_ticket(result:Dictionary) -> void:
 
 func receive_online_snapshot(data: Dictionary) -> void:
 	if not is_online():return
+	online_map_ids=data.get("map_ids",["city","valley","icefield","jade"])
+	online_kart_layouts=bool(data.get("kart_layouts",false))
 	online_kart_available=bool(data.get("kart_racing",false))
 	online_kart_courses=data.get("kart_courses",["coast"]) if online_kart_available else []
 	online_building_available=int(data.get("building_protocol",0))==1
@@ -617,7 +624,7 @@ func receive_online_snapshot(data: Dictionary) -> void:
 	var journal:Variant=authority.state.get("jade_visits")
 	if not journal is Dictionary or not journal.has_all(["rounds","next_deals","decree","prints","song"]):
 		authority.state.jade_visits=preload("res://scripts/jade/play_board.gd").normalize(journal)
-	for map_id in ["city","icefield","jade"]:
+	for map_id in ["city","icefield","jade","aegean"]:
 		var key: String=preload("res://scripts/building/parcels.gd").layout_key(map_id)
 		if not authority.state.has(key):
 			authority.state[key]=preload("res://scripts/building/parcels.gd").layout_for(prior_state,map_id)
@@ -653,7 +660,7 @@ func leave_online() -> void:
 	recent_chat.clear()
 	online_joined=false;transport_mode="local_authority";server_endpoint=""
 	if has_meta("kart_ticket"):remove_meta("kart_ticket")
-	online_kart_available=false;online_kart_courses=[]
+	online_kart_available=false;online_kart_courses=[];online_kart_layouts=false;online_map_ids=[]
 	var preferences:=settings.duplicate()
 	if not offline_backup.is_empty():restore_checkpoint(offline_backup)
 	settings=preferences;settings.player_species=state().species;offline_backup={};leaving_online=false;active=false

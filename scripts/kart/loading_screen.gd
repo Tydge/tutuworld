@@ -12,7 +12,7 @@ var next_report:=0
 var last_percent:=0
 var online_session:Node
 
-func open(message:String) -> void:
+func open(message:String, note: String = "") -> void:
 	name="KartLoading"
 	layer=110
 	var shade:=ColorRect.new()
@@ -29,6 +29,7 @@ func open(message:String) -> void:
 	center.add_child(words)
 	words.add_child(UI.label("海 风 杯",40,Color("fff0c8")))
 	words.add_child(UI.label(message,20,Color("b3e6d3")))
+	if not note.is_empty():words.add_child(UI.label(note,17,Color("d4e6e3")))
 	meter.custom_minimum_size=Vector2(270,7)
 	meter.show_percentage=false
 	words.add_child(meter)
@@ -53,6 +54,7 @@ func transfer(origin:Node,path:String,assets:Array[String],entering:bool) -> voi
 	var viewport:=tree.root
 	var paths:Array[String]=[path]
 	paths.append_array(assets)
+	var leaving_map := entering and origin.scene_file_path != "res://scenes/kart_race.tscn"
 	var fallback:=origin.scene_file_path
 	var session:Node=origin.session
 	if entering and session.online_joined:
@@ -63,8 +65,12 @@ func transfer(origin:Node,path:String,assets:Array[String],entering:bool) -> voi
 			if entering:
 				await withdraw_ticket(session)
 				if is_instance_valid(origin) and origin.is_inside_tree():
-					origin.preparing=false
-					origin.hud.notify("未能读取赛道，可以重新报名。")
+					if leaving_map:
+						origin.preparing=false
+						origin.hud.notify("未能读取赛道，可以重新报名。")
+					else:
+						origin.busy=false
+						origin.hud.flash("赛道未能载入，请再试一次。")
 			else:
 				# The driver has already left the heat. A second leave request
 				# would strand them in a race that no longer owns a server slot.
@@ -72,7 +78,7 @@ func transfer(origin:Node,path:String,assets:Array[String],entering:bool) -> voi
 				tree.change_scene_to_file("res://scenes/title.tscn")
 			queue_free()
 			return
-	if entering:
+	if leaving_map:
 		# Physics-frame continuations outlive a disabled map. Cancel the old
 		# walk survey before the first frame of the transition.
 		origin.navigation.stop_for_departure()
@@ -82,57 +88,9 @@ func transfer(origin:Node,path:String,assets:Array[String],entering:bool) -> voi
 		await RenderingServer.frame_post_draw
 	stage("正在离开当前场景",4.)
 	await tree.process_frame
-	# Exit normally so world and network callbacks finish while all their nodes
-	# still exist. Free the detached hierarchy a few milliseconds at a time.
-	# Detached nodes live across several frames. Autoload signals must stop
-	# targeting their HUD and actors before any children are deleted.
-	for entry in session.get_signal_list():
-		for connection in session.get_signal_connection_list(entry.name):
-			var callback:Callable=connection.callable
-			var target:=callback.get_object() as Node
-			if is_instance_valid(target) and (target==origin or origin.is_ancestor_of(target)):
-				session.disconnect(entry.name,callback)
-	var total_nodes:=tree.get_node_count()
-	var pending:Array[Node]=[]
-	if entering:
-		# A city has thousands of active meshes. Disconnect small branches over
-		# several frames before exiting the map root. Keep the nodes alive until
-		# all exit callbacks have run, including the map's own cleanup.
-		var branches:Array[Node]=[]
-		branches.append_array(origin.npcs)
-		branches.append_array(origin.scenery.get_children())
-		var next_frame:=Time.get_ticks_usec()+5000
-		var removed:=0
-		for branch:Node in branches:
-			var parent:=branch.get_parent()
-			if parent!=null and branch.is_inside_tree():
-				parent.remove_child(branch)
-				pending.append(branch)
-			removed+=1
-			if Time.get_ticks_usec()>=next_frame:
-				meter.value=4.+8.*removed/branches.size()
-				await tree.process_frame
-				next_frame=Time.get_ticks_usec()+5000
-	tree.current_scene=null
-	viewport.remove_child(origin)
-	var departing_count:=maxi(1,total_nodes-tree.get_node_count())
-	var cleared:=0
-	pending.append(origin)
-	var deadline:=Time.get_ticks_usec()+8000
-	while not pending.is_empty():
-		var node:Node=pending.back()
-		# Mesh outlines and collision shapes have short, passive subtrees.
-		# Let the engine dispose of these together instead of walking every leaf.
-		if node.get_child_count()>0 and not (node is MeshInstance3D or node is CollisionObject3D and not node.get_script()):
-			pending.append(node.get_child(-1))
-		else:
-			pending.pop_back()
-			cleared+=1+node.get_child_count()
-			node.free()
-		if Time.get_ticks_usec()>=deadline:
-			meter.value=12.+18.*minf(1.,float(cleared)/departing_count)
-			await tree.process_frame
-			deadline=Time.get_ticks_usec()+8000
+	await preload("res://scripts/city/scene_departure.gd").dispose(origin, leaving_map, func(portion: float):
+		meter.value = 4.0 + 26.0 * portion
+	)
 	# Load only after releasing the city's meshes. Loading both worlds together
 	# can force the GPU and the OS to page them in and out at the same time.
 	if entering and session.settings.get("render_quality","balanced")=="balanced" and viewport.msaa_3d>Viewport.MSAA_2X:
@@ -154,7 +112,7 @@ func transfer(origin:Node,path:String,assets:Array[String],entering:bool) -> voi
 			elif session.is_online():await session.leave_online()
 			# Returning has already relinquished the heat. The title offers the
 			# saved character again if its destination map could not be read.
-			tree.change_scene_to_file(fallback if entering else "res://scenes/title.tscn")
+			tree.change_scene_to_file(fallback if leaving_map else session.scene_path() if entering else "res://scenes/title.tscn")
 			queue_free()
 			return
 		prepared.append(ResourceLoader.load_threaded_get(asset))

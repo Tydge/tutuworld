@@ -8,7 +8,7 @@ static var _icefield_resources: Array=[]
 const Valley=preload("res://scripts/valley/valley_layout.gd")
 static func sold_here(definition: Dictionary,shop: String,map_id: String) -> bool:
 	if not definition.has("price") or definition.get("shop","")!=shop:return false
-	if map_id=="jade" and shop=="clothes":return definition.get("shop_map","")=="jade"
+	if map_id in ["jade","aegean"] and shop=="clothes":return definition.get("shop_map","")==map_id
 	return definition.get("shop_map",map_id)==map_id
 
 static func catalog() -> Dictionary:
@@ -80,6 +80,7 @@ static func refresh_delay(id: String,generation: int) -> float:
 	return random.randf_range(3600,7200)
 
 static func shops(map_id: String="city") -> Dictionary:
+	if map_id=="aegean":return preload("res://scripts/aegean/layout.gd").shops()
 	if map_id=="jade":return preload("res://scripts/jade/layout.gd").shops()
 	if map_id=="icefield":return preload("res://scripts/icefield/icefield_layout.gd").shop_positions()
 	return {"farm":Vector2(-18,-28.72),"tools":Vector2(-5,-28.72),"clothes":Vector2(8,-28.72)}

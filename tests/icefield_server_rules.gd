@@ -88,7 +88,7 @@ func run() -> void:
 	server=Server.new();root.add_child(server)
 	while not server.ready_for_players or not server.maps.icefield.navigation.ready_for_paths:await process_frame
 	server.set_process(false) # Fixture sockets are in-memory, not connected peers.
-	check(server.maps.size()==4 and server.maps.icefield.npcs.size()==10,"Authority loads four independent collision worlds and new residents")
+	check(server.maps.size()==preload("res://scripts/services/map_routes.gd").IDS.size() and server.maps.icefield.npcs.size()==10,"Authority loads all registered collision worlds and new residents")
 	for i in range(3):
 		var account:="frost-account-"+str(i);var created: Dictionary=server.create_character(account,{"name":"冰原联机"+str(i),"species":["bunny","cat_teacher","panda"][i],"starter":"bow_rose"});ids.append(created.character)
 		server.peers[i+1]={"account":account,"character":"","socket":WebSocketPeer.new()}

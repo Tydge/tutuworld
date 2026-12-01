@@ -31,7 +31,7 @@ func await_scene(path: String, timeout: int = 90000) -> Node:
 	var deadline := Time.get_ticks_msec() + timeout
 	while Time.get_ticks_msec() < deadline:
 		if is_instance_valid(current_scene) and current_scene.scene_file_path == path and not root.has_node("KartLoading"):
-			if path == CITY and (current_scene.preparing or not current_scene.navigation.ready_for_paths):
+			if path != RACE and (current_scene.preparing or not current_scene.navigation.ready_for_paths):
 				await process_frame
 				continue
 			print("Scene ready ", path, " at ", (Time.get_ticks_msec() - trace_started) / 1000., " s")

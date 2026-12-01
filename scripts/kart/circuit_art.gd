@@ -19,7 +19,7 @@ func build(line,staged:bool=false) -> void:
 		await build_regional(staged)
 		return
 	var rng:=RandomNumberGenerator.new()
-	rng.seed=87204
+	rng.seed=87204 + track.layout * 991
 	sea()
 	# Layered roadbed, edge paint, curbs and raised turf form a single continuous island.
 	for verge_sign in [-1.,1.]:
@@ -49,8 +49,27 @@ func build(line,staged:bool=false) -> void:
 			if tree_p.distance_to(track.at_distance(0))>19.:
 				tree(track.xyz(tree_p,-.5),rng.randf_range(.85,1.5),i)
 	# Harbourside landmarks give different identities to the long straight and the tight bends.
-	lighthouse(Vector2(94,37))
-	harbor_village()
+	if track.layout == 0:
+		lighthouse(Vector2(94,37))
+		harbor_village()
+	elif track.layout == 1:
+		harbor_village(Vector3(-10,-2.7,-99))
+		for berth in 6:
+			piece("skiff","hull",Vector3(104+berth%2*6,-3.0,-60+berth*16),Vector3.ONE*1.3,PI*.4)
+	elif track.layout == 2:
+		for hill_x in [-65,0,65]:
+			var hill := G.mesh(self,preload("res://scenes/coastal/hill.res"),Vector3(hill_x,-4,-103),null,"Cape")
+			var mill := preload("res://scenes/coastal/windmill.tscn").instantiate()
+			hill.add_child(mill)
+			mill.position = Vector3(3,12,1)
+	else:
+		lighthouse(Vector2(-118,19))
+		for sail in 9:
+			var hull := Vector3(113+sin(sail*.8)*9,-3.0,-80+sail*17)
+			piece("skiff","hull",hull,Vector3.ONE,PI*.32)
+			piece("tube","bc9466",hull+Vector3.UP*2.8,Vector3(.12,5.6,.12))
+			piece("sail",["f6c85d","e57d68","70a5ac"][sail%3],hull+Vector3.UP*1.0,Vector3(3.5,4.5,1))
+	add_tour_features()
 	bunting(185.)
 	grandstand(12.)
 	start_gate()
@@ -77,11 +96,13 @@ func build(line,staged:bool=false) -> void:
 	await flush_batches(staged)
 
 func build_regional(staged:bool=false) -> void:
-	var region:=preload("res://scripts/kart/regional_scenery.gd").new()
+	var region:Node3D
+	if track.id=="aegean":region=preload("res://scripts/kart/aegean_scenery.gd").new()
+	else:region=preload("res://scripts/kart/regional_scenery.gd").new()
 	add_child(region)
 	await region.build(track,lighting,staged)
 	lighting.region=region
-	var tones:Array={"valley":["b2a084","8b7258","e0bc86"],"icefield":["d4e2e9","58889d","e2ae63"],"jade":["a8a39c","905246","d3a457"]}[track.id]
+	var tones:Array={"valley":["b2a084","8b7258","e0bc86"],"icefield":["d4e2e9","58889d","e2ae63"],"jade":["a8a39c","905246","d3a457"],"aegean":["ccbfa9","e4e0d4","416f91"]}[track.id]
 	add_road()
 	for sign_ in [-1.,1.]:
 		ribbon(7.05*sign_,9.15*sign_,-.13,tones[0])
@@ -103,7 +124,7 @@ func build_regional(staged:bool=false) -> void:
 				# A continuous deck edge and masonry piers carry the road over the water.
 				beam((a+b)*.5-Vector3.UP*1.06,b-a,Vector2(.34,.58),tones[0])
 				if i%2==0:
-					var foot:=region.water_level(p)-1.1
+					var foot:float=region.water_level(p)-1.1
 					var h:=a.y-.8-foot
 					piece("box",tones[1],Vector3(a.x,foot+h*.5,a.z),Vector3(.65,h,.65))
 	for i in LAMPS:
@@ -111,11 +132,47 @@ func build_regional(staged:bool=false) -> void:
 		var p:=track.at_distance(s)+track.tangent_at(s).orthogonal()*(9.35 if i%2==0 else -9.35)
 		region.add_lamp(track.xyz(p,-.13),-track.tangent_at(s).angle(),1.18)
 	await region.flush(staged)
+	add_tour_features()
 	start_gate()
 	for i in range(1,14):
 		var s:=track.length*i/14.
 		if absf(angle_difference(track.tangent_at(s).angle(),track.tangent_at(s+14.).angle()))>.31:chevrons(s)
 	await flush_batches(staged)
+
+func add_tour_features() -> void:
+	if track.pad_station < 0.:return
+	var palette: Array = {"coast":["397c84","fff1ba"],"valley":["5b8053","fff1ba"],"icefield":["316889","d0ffe7"],"jade":["a7423f","ffe7a2"],"aegean":["196692","fff1b1"]}[track.id]
+	var s := track.pad_station
+	# Each painted arrow follows the road height, including bank-side slopes.
+	for row in [-1.8,0.,1.8]:
+		var tip := feature_point(s+row+1.,track.pad_lane,.10)
+		for side in [-1.,1.]:
+			var end := feature_point(s+row-1.,track.pad_lane+side*1.8,.10)
+			beam((tip+end)*.5,tip-end,Vector2(.45,.07),palette[0])
+			beam((tip+end)*.5+Vector3.UP*.045,tip-end,Vector2(.24,.05),palette[1])
+	for marker in track.marker_stations:
+		var foot := feature_point(marker.x,marker.y,.03)
+		match track.id:
+			"coast":
+				piece("tube","bd6e43",foot+Vector3.UP*.48,Vector3(1.25,.96,1.25))
+				for h in [.16,.72]:piece("tube","ffedbd",foot+Vector3.UP*h,Vector3(1.28,.14,1.28))
+			"valley":
+				for side in [-.4,.4]:
+					piece("tube","91663d",foot+Vector3(side,.38,0),Vector3(.75,.75,.75))
+				piece("tube","e3c698",foot+Vector3.UP*.81,Vector3(.64,.91,.64))
+			"icefield":
+				for side in [-.42,0.,.4]:
+					piece("rock","8acbd4",foot+Vector3(side,.55,0),Vector3(.6,1.3-absf(side),.85))
+			"aegean":
+				piece("tube","ad694e",foot+Vector3.UP*.58,Vector3(1.2,1.16,1.2))
+				for h in [.24,.89]:piece("tube","f0c181",foot+Vector3.UP*h,Vector3(1.24,.13,1.24))
+			"jade":
+				piece("box","986854",foot+Vector3.UP*.12,Vector3(1.3,.24,1.3))
+				piece("tube","b04038",foot+Vector3.UP*.62,Vector3(.74,1.12,.74))
+				piece("rock","e7bd65",foot+Vector3.UP*1.22,Vector3(.75,.35,.75))
+
+func feature_point(s: float,lane: float,above: float) -> Vector3:
+	return track.xyz(track.at_distance(s)+track.tangent_at(s).orthogonal()*lane,above)
 
 func sea() -> void:
 	var surface:=PlaneMesh.new()
@@ -126,7 +183,7 @@ func sea() -> void:
 func add_road() -> void:
 	# The bound surface lets the renderer prepare the exact mesh/material
 	# format during threaded loading. Lighting and mirrors belong to this race.
-	var mesh:ArrayMesh=load(Track.Courses.road_path(track.id))
+	var mesh:ArrayMesh=load(Track.Courses.road_path(track.id,track.layout))
 	lighting.road=mesh.surface_get_material(0).duplicate() as ShaderMaterial
 	G.mesh(self,mesh,Vector3.ZERO,lighting.road,"Asphalt").cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
@@ -146,8 +203,13 @@ func bake_road_mesh() -> ArrayMesh:
 			asphalt.set_shader_parameter("surface_color",Color("597381"))
 			asphalt.set_shader_parameter("surface_detail",load(Track.Courses.ROAD_DETAIL[track.id]))
 			asphalt.set_shader_parameter("detail_strength",.5)
-			asphalt.set_shader_parameter("ice_limits",Track.ICE_LIMITS)
+			asphalt.set_shader_parameter("ice_limits",track.ice_limits)
 			asphalt.set_shader_parameter("ice_ramp_m",Track.ICE_RAMP_M)
+		"aegean":
+			asphalt.set_shader_parameter("surface_color",Color("8c908c"))
+			asphalt.set_shader_parameter("surface_detail",load(Track.Courses.ROAD_DETAIL[track.id]))
+			asphalt.set_shader_parameter("detail_strength",.66)
+			asphalt.set_shader_parameter("tile_scale",.18)
 		"jade":
 			asphalt.set_shader_parameter("surface_color",Color("697475"))
 			asphalt.set_shader_parameter("surface_detail",load(Track.Courses.ROAD_DETAIL[track.id]))
@@ -321,8 +383,7 @@ func lighthouse(p:Vector2) -> void:
 	base.add_child(tower)
 	tower.position=Vector3(-5.9,5.42,-2.)
 
-func harbor_village() -> void:
-	var center:=Vector3(-16,-2.7,-88)
+func harbor_village(center := Vector3(-16,-2.7,-88)) -> void:
 	piece("rock","c5af8c",center,Vector3(49,11,29))
 	piece("rock","9fbc88",center+Vector3.UP*.8,Vector3(45,10,26))
 	for i in 6:

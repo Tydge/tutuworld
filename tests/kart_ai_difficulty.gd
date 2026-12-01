@@ -99,7 +99,7 @@ func check_races(course:String) -> void:
 		var histories:={}
 		for id in heat.cars:
 			var car:Dictionary=heat.cars[id]
-			histories[id]={"drifts":0,"nitro":0,"mini":0,"rails":0,"drifting":false,"boost":0.,"impact":0.}
+			histories[id]={"drifts":0,"nitro":0,"mini":0,"pad":0,"rails":0,"drifting":false,"boost":0.,"impact":0.}
 			if run==0 and car.bot:car.skill=[.03,.52,.98][int(car.slot)-1]
 		for i in 14000:
 			heat.tick(STEP,{"reference":reference_input(heat,heat.cars.reference)})
@@ -109,7 +109,7 @@ func check_races(course:String) -> void:
 				var h:Dictionary=histories[id]
 				if car.drifting and not h.drifting:h.drifts+=1
 				if car.boost>h.boost:h[car.boost_kind]+=1
-				if car.impact>h.impact and h.impact<=0.:h.rails+=1
+				if car.impact>h.impact and h.impact<=0. and not car.get("marker_impact",false):h.rails+=1
 				h.drifting=car.drifting
 				h.boost=car.boost
 				h.impact=car.impact

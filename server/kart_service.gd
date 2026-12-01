@@ -6,6 +6,7 @@ const Track = preload("res://scripts/kart/track.gd")
 var heats := {}
 var membership := {}
 var serial := 0
+var course_draws := {}
 var accumulator := 0.
 var broadcast_elapsed := 0.
 const LOAD_GRACE_MS:=20000
@@ -15,8 +16,8 @@ var journal_path:=""
 var journal_elapsed:=0.
 var journal_task:=-1
 
-func new_heat(course:String,origin:String) -> Dictionary:
-	return {"origin_map":origin,"model":Heat.new(course),"inputs":{},"ready":{},"input_at":{},"pulses":{},"looks":{},"send_looks":true,"loading":{},"detached":{}}
+func new_heat(course:String,origin:String,layout:=0) -> Dictionary:
+	return {"origin_map":origin,"model":Heat.new(course,layout),"inputs":{},"ready":{},"input_at":{},"pulses":{},"looks":{},"send_looks":true,"loading":{},"detached":{}}
 
 func save_heats(immediate:bool=true) -> void:
 	if journal_path.is_empty():return
@@ -117,19 +118,20 @@ func command(host: Node, id: String, verb: String, args: Dictionary) -> Dictiona
 			return host.fail("请到本地发车员身旁报名。")
 		var course:=Registration.course_for_map(map_id)
 		if str(args.get("course",course))!=course:
-			return host.fail("本地发车员仅受理%s的报名。"%Track.Courses.TITLES[course])
+			return host.fail("本地发车员仅受理%s巡回赛的报名。"%Registration.Routes.title(map_id))
 		if not actor.job.is_empty() or not actor.state.get("net_pose",{}).is_empty() or host.building.owned_site(id)!="":
 			return host.fail("请先结束手上的事情，再来报名。")
+		var tour:bool=args.get("kart_layouts",false)==true
 		var key:=""
 		for existing in heats:
 			var h=heats[existing].model
-			if h.phase=="lobby" and h.track.id==course and h.cars.size()<Heat.GRID:
+			if h.phase=="lobby" and h.track.id==course and h.cars.size()<Heat.GRID and (tour or h.track.layout==0):
 				key=existing
 				break
 		if key=="":
 			serial+=1
 			key="heat_%d"%serial
-			heats[key]=new_heat(course,map_id)
+			heats[key]=new_heat(course,map_id,Track.Courses.draw(course,course_draws) if tour else 0)
 		membership[id]=key
 		var now:=Time.get_ticks_msec()
 		heats[key].loading[id]={"joined":now,"advanced":now,"percent":0}
@@ -163,7 +165,7 @@ func command(host: Node, id: String, verb: String, args: Dictionary) -> Dictiona
 
 func ticket(id: String) -> Dictionary:
 	var key: String=membership[id]
-	return {"ok":true,"heat_id":key,"course":heats[key].model.track.id,"origin_map":heats[key].origin_map,"snapshot":heats[key].model.pack_state(),"looks":heats[key].looks}
+	return {"ok":true,"heat_id":key,"course":heats[key].model.track.id,"layout":heats[key].model.track.layout,"origin_map":heats[key].origin_map,"snapshot":heats[key].model.pack_state(),"looks":heats[key].looks}
 
 func loading_progress(id:String,packet:Dictionary) -> void:
 	if not membership.has(id) or membership[id]!=packet.get("heat_id"):return

@@ -1,9 +1,12 @@
 extends RefCounted
 const Catalog=preload("res://scripts/characters/animal_catalog.gd")
 const SCENES=Catalog.SCENES
+static var scenes: Dictionary = {}
 static var lit_white: StandardMaterial3D
 static func create(species_id: String="bunny") -> CharacterBody3D:
-	var scene: PackedScene=load(SCENES.get(species_id,SCENES.bunny))
+	var path: String = SCENES.get(species_id,SCENES.bunny)
+	if not scenes.has(path):scenes[path] = load(path)
+	var scene: PackedScene = scenes[path]
 	var animal: CharacterBody3D=scene.instantiate()
 	var head_collision:=CollisionShape3D.new()
 	head_collision.name="HeadCollision"

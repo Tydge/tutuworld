@@ -23,6 +23,8 @@ func build(id:String="coast") -> void:
 	if course=="icefield":
 		sky_material.shader=load(Courses.ICE_ASSETS.sky)
 		sky_material.set_shader_parameter("mountain_panorama",load(Courses.ICE_ASSETS.panorama))
+	elif course=="aegean":
+		sky_material.shader=preload("res://assets/shaders/aegean/sky.gdshader")
 	elif course=="jade":
 		sky_material.set_shader_parameter("star_focus",3.8)
 		sky_material.set_shader_parameter("cloud_detail",1.)
@@ -49,6 +51,9 @@ func build(id:String="coast") -> void:
 	ocean.set_shader_parameter("flow", Vector2(.015,.008))
 	ocean.set_shader_parameter("ripple_strength", .45)
 	ocean.set_shader_parameter("coastal_bay", true)
+	if course=="aegean":
+		ocean.shader=preload("res://assets/shaders/aegean/sea.gdshader")
+		ocean.set_shader_parameter("ripples",Water.NORMALS)
 	lantern = preload("res://scenes/coastal/lantern.res").surface_get_material(0).duplicate()
 
 func sync(world_time: float) -> void:
@@ -67,6 +72,20 @@ func sync(world_time: float) -> void:
 		sky_material.set_shader_parameter("moon_direction",sky_positions.moon_direction)
 		sky_material.set_shader_parameter("solar_visibility",sky_positions.solar)
 		env.fog_density=.00055
+	elif course=="aegean":
+		var angle:=(t-.25)*TAU
+		var height:=sin(angle)
+		var solar:=Vector3(cos(angle),height*.85,.44*maxf(0.,height)+.045).normalized()
+		var evening:=smoothstep(-.12,.02,height)*(1.-smoothstep(.13,.63,height))
+		var blue_hour:=1.-smoothstep(.02,.29,absf(height+.14))
+		var night:=1.-smoothstep(-.32,-.05,height)
+		palette.horizon=Color("a8d5e7").lerp(Color("fbb07e"),evening).lerp(Color("bd9cae"),blue_hour).lerp(Color("363e6b"),night)
+		palette.zenith=Color("338fcb").lerp(Color("6b95c3"),evening).lerp(Color("53588f"),blue_hour).lerp(Color("142949"),night)
+		palette.sea=Color("126386").lerp(Color("535e78"),evening).lerp(Color("304966"),blue_hour).lerp(Color("152942"),night)
+		for material:ShaderMaterial in [sky_material,ocean]:
+			material.set_shader_parameter("solar_direction",solar)
+			material.set_shader_parameter("evening",evening)
+		env.fog_density=.00083
 	elif course=="valley":palette.sea=Color("193747").lerp(Color("437e85"),day)
 	elif course=="jade":palette.sea=Color("1a3844").lerp(Color("527e77"),day)
 	sky_material.set_shader_parameter("zenith_color", palette.zenith)
@@ -81,6 +100,15 @@ func sync(world_time: float) -> void:
 	sun.rotation_degrees = Vector3(-lerpf(38.,maxf(24.,palette.height*67.),day),lerpf(-36.,-80.+t*160.,day),0.)
 	sun.light_color = Color("b5ceff").lerp(Color("fff1d9"),day)
 	sun.light_energy = lerpf(.52,1.33,day)
+	if course=="aegean":
+		var solar:Vector3=sky_material.get_shader_parameter("solar_direction")
+		# The sea and sky share a real sunset. Once the sun is below the rim,
+		# its remaining blue fill no longer projects hard daylight shadows.
+		sun.shadow_opacity=smoothstep(-.065,.12,solar.y)
+		sun.shadow_enabled=sun.shadow_opacity>.002
+		if solar.y>.02:sun.look_at_from_position(solar*150.,Vector3.ZERO)
+		sun.light_color=Color("afc4e8").lerp(Color("fff0d9"),day)
+		sun.light_energy=lerpf(.45,1.17,day)
 	ocean.set_shader_parameter("sea_color",palette.sea)
 	ocean.set_shader_parameter("horizon_color",palette.horizon)
 	ocean.set_shader_parameter("daylight",day)

@@ -6,6 +6,7 @@ const REACH:=3.5
 const SIGN_REACH:=2.6
 const Winter=preload("res://scripts/icefield/building_plots.gd")
 const Jade=preload("res://scripts/jade/layout.gd")
+const Aegean=preload("res://scripts/aegean/layout.gd")
 const SIZE:=Winter.SIZE
 const IDS:=["east_nw","east_ne","east_sw","east_se"]
 const ORIGINS:=[Vector2(77,-14),Vector2(119,-14),Vector2(77,14),Vector2(119,14)]
@@ -14,25 +15,29 @@ static func ids_for(map_id: String) -> Array:
 	match map_id:
 		"city":return IDS
 		"jade":return Jade.LOTS
+		"aegean":return Aegean.LOTS
 		"icefield":return Winter.IDS
 	return []
 static func map_for(id: String) -> String:
+	if id in Aegean.LOTS:return "aegean"
 	if id in Jade.LOTS:return "jade"
 	if id in IDS:return "city"
 	return "icefield" if id in Winter.IDS else ""
-static func layout_key(map_id: String) -> String:return "jade_build_layout" if map_id=="jade" else "icefield_build_layout" if map_id=="icefield" else "build_layout"
+static func layout_key(map_id: String) -> String:return "aegean_build_layout" if map_id=="aegean" else "jade_build_layout" if map_id=="jade" else "icefield_build_layout" if map_id=="icefield" else "build_layout"
 static func layout_for(state: Dictionary,map_id: String) -> Dictionary:
 	var key:=layout_key(map_id)
 	return state[key] if state.has(key) else load("res://scripts/building/layout.gd").empty(map_id)
-static func base_height(map_id: String) -> float:return 2. if map_id=="jade" else Winter.LEVEL if map_id=="icefield" else 0.
+static func base_height(map_id: String) -> float:return Aegean.LOT_LEVEL if map_id=="aegean" else 2. if map_id=="jade" else Winter.LEVEL if map_id=="icefield" else 0.
 static func empty() -> Dictionary:return {"version":1,"plots":{}}
 static func bounds(id: String) -> Rect2:
+	if id in Aegean.LOTS:return Rect2(Aegean.LOT_ORIGINS[Aegean.LOTS.find(id)],SIZE)
 	if id in Jade.LOTS:return Rect2(Jade.LOT_ORIGINS[Jade.LOTS.find(id)],SIZE)
 	var index:=IDS.find(id)
 	if index>=0:return Rect2(ORIGINS[index],SIZE)
 	index=Winter.IDS.find(id)
 	return Winter.bounds(index) if index>=0 else Rect2()
 static func title(id: String) -> String:
+	if id in Aegean.LOTS:return Aegean.LOT_NAMES[Aegean.LOTS.find(id)]
 	if id in Jade.LOTS:return Jade.LOT_NAMES[Jade.LOTS.find(id)]
 	var index:=IDS.find(id)
 	if index>=0:return NAMES[index]
@@ -46,6 +51,7 @@ static func distance_to(id: String,p: Vector3) -> float:
 static func sign_position(id: String) -> Vector3:
 	var index:=IDS.find(id)
 	var rect:=bounds(id)
+	if id in Aegean.LOTS:return Vector3(rect.get_center().x,Aegean.LOT_LEVEL,rect.end.y+1.25)
 	if id in Jade.LOTS:return Vector3(rect.get_center().x,2.,rect.end.y+1.25)
 	if index<0:
 		index=Winter.IDS.find(id)
@@ -64,7 +70,7 @@ static func nearest(p: Vector3,map_id: String="city") -> String:
 static func normalize(raw: Variant) -> Dictionary:
 	var result:=empty()
 	if not raw is Dictionary or not raw.get("plots",{}) is Dictionary:return result
-	for id in IDS+Winter.IDS+Jade.LOTS:
+	for id in IDS+Winter.IDS+Jade.LOTS+Aegean.LOTS:
 		var record: Variant=raw.get("plots",{}).get(id,{})
 		if record is Dictionary and record.get("owner_id","") is String and not record.get("owner_id","").is_empty():
 			result.plots[id]={"owner_id":record.owner_id,"revision":maxi(0,int(record.get("revision",0))),"purchased_at":maxi(0,int(record.get("purchased_at",0)))}

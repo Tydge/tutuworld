@@ -61,6 +61,9 @@ func build_wall(parent: Node3D,data: Dictionary) -> void:
 	var form: String = data.get("form","")
 	var n:=group(parent,data.id,Vector3((a.x+b.x)*.5,0,(a.y+b.y)*.5));n.rotation.y=-atan2(dir.y,dir.x)
 	n.set_meta("module_id",data.id);n.set_meta("module_type","wall");n.set_meta("outward",Vector3(-dir.y,0,dir.x));n.set_meta("length",length_);n.set_meta("view_openings",data.openings);n.set_meta("view_floor",floor_y)
+	if form=="aegean_lime":
+		preload("res://scripts/aegean/facades.gd").masonry(n,length_,data.openings,height,floor_y,data.color)
+		return
 	if form in Styles.PAVILION_WALLS:
 		var dye: String=data.get("color","a16850")
 		for face in wall_finishes.values():

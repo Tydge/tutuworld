@@ -1,4 +1,4 @@
-extends Node
+extends "res://scripts/city/pedestrian_traffic.gd"
 ## Shared by solo play and the authoritative town. Online visitors see the resulting actor poses.
 const J=preload("res://scripts/jade/layout.gd")
 const TRADES={"spice":"cook","almond":"cook","tools":"forge_strike","farm":"sort_seed","furniture":"plane_wood","clothes":"draw_thread","silk":"draw_thread"}
@@ -33,7 +33,6 @@ const DISTRICT_ROUTES={
 # One post per officer. The usher at the steps keeps the central threshold clear.
 const MORNING_COURT={12:Vector2(-6,-150),14:Vector2(4,-164),34:Vector2(-3,-160),
 	35:Vector2(5,-161),36:Vector2(-5,-165),38:Vector2(3,-167)}
-var city: Node3D
 var next_turn: Dictionary={}
 var elapsed:=0.
 var tick:=0.
@@ -59,27 +58,6 @@ static func walk_stops(index: int,origin: Vector3) -> Array[Vector3]:
 	return result
 func _ready() -> void:
 	for actor in city.npcs:next_turn[actor.name]=1.+posmod(str(actor.name).hash(),97)*.105
-func refresh_neighbours() -> void:
-	# In 0.4s even two oncoming residents travel less than 1.4m between samples.
-	var players: Array=city.online_players() if city.has_method("online_players") else [city.bunny]
-	var cells: Dictionary={}
-	for actor in city.npcs:
-		var cell:=Vector2i(floori(actor.position.x/6.),floori(actor.position.z/6.))
-		if not cells.has(cell):cells[cell]=[]
-		cells[cell].append(actor)
-	for actor in city.npcs:
-		var driver: Node=actor.get_node_or_null("NeighbourWalk")
-		if not driver:continue
-		var cell:=Vector2i(floori(actor.position.x/6.),floori(actor.position.z/6.))
-		driver.local_neighbours.clear()
-		driver.nearby_players.clear()
-		for player: CharacterBody3D in players:
-			if is_instance_valid(player) and player.position.distance_squared_to(actor.position)<81.:driver.nearby_players.append(player)
-		for x in range(-1,2):
-			for z in range(-1,2):
-				var key:=cell+Vector2i(x,z)
-				if cells.has(key):driver.local_neighbours.append_array(cells[key])
-		driver.use_local_neighbours=true
 func update_market() -> void:
 	var seconds: float=city.manager.world.state.time if city.has_method("chatting_with") else city.session.state().time
 	var hour:=fposmod(seconds,3600.)/150.

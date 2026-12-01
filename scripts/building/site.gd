@@ -92,7 +92,7 @@ static func ensure(world: Node3D) -> void:
 	var paving: Material=old_path.material_override
 	world.remove_child(old);old.free();build(world,grass,paving)
 static func update_ownership(world: Node3D,state: Dictionary,map_id: String="city") -> void:
-	var root:=world.get_node_or_null("JadeBuildingSite" if map_id=="jade" else "IcefieldBuildingSite" if map_id=="icefield" else "EastBuildingSite")
+	var root:=world.get_node_or_null("AegeanBuildingSite" if map_id=="aegean" else "JadeBuildingSite" if map_id=="jade" else "IcefieldBuildingSite" if map_id=="icefield" else "EastBuildingSite")
 	if root==null:return
 	var key:=str(state.get("land_parcels",{}))+str(state.get("player_id",""))
 	if root.get_meta("ownership_key","")==key:return

@@ -33,6 +33,7 @@ func _init() -> void:
 	state["land_parcels"]=preload("res://scripts/building/parcels.gd").empty()
 	state["build_layout"]=preload("res://scripts/building/layout.gd").empty()
 	state["icefield_build_layout"]=preload("res://scripts/building/layout.gd").empty("icefield")
+	state["aegean_build_layout"]=preload("res://scripts/building/layout.gd").empty("aegean")
 	state["jade_build_layout"]=preload("res://scripts/building/layout.gd").empty("jade")
 	for p in DB.plots()+DB.plots("jade"): state.plots[p.id] = empty_plot()
 	for r in DB.all_resources(): state.resources[r.id] = {"available":true,"respawn_at":0.0,"generation":0}
@@ -217,7 +218,7 @@ func _apply(c: Dictionary) -> Dictionary:
 	if map_id not in ["city","jade"] and verb in ["plant","water","weed","harvest","refill"]:return fail("这件事要回海岛城才能做哦。")
 	if map_id=="valley" and verb in ["craft","eat","rest"]:return fail("这件事要回海岛城才能做哦。")
 	if map_id=="icefield" and verb in ["craft","eat"] and not str(c.get("target","")).begins_with("build:"):return fail("请找岛上可使用的料理台或餐桌。")
-	if map_id not in ["city","icefield","jade"] and verb in ["buy","sell"]:return fail("请来到有商店的镇上。")
+	if map_id not in ["city","icefield","jade","aegean"] and verb in ["buy","sell"]:return fail("请来到有商店的镇上。")
 	var definition := DB.item(item)
 	var quantity := int(c.get("quantity",1))
 	if verb in ["buy","sell"]:
@@ -227,7 +228,7 @@ func _apply(c: Dictionary) -> Dictionary:
 		if quantity<1 or quantity>99 or definition.is_empty(): return fail("物品或数量不正确。")
 		if not job.is_empty(): return fail("先完成手上的事情吧。")
 		if verb=="buy":
-			if definition.get("shop_map",map_id)!=map_id:return fail("请到玉京城的店铺购买。" if definition.shop_map=="jade" else "这件冬装在绒雪裁缝店出售。")
+			if definition.get("shop_map",map_id)!=map_id:return fail("请到玉京城的店铺购买。" if definition.shop_map=="jade" else "请到蓝穹海城购买。" if definition.shop_map=="aegean" else "这件冬装在绒雪裁缝店出售。")
 			if not DB.sold_here(definition,shop,map_id): return fail("这家店没有这件物品。")
 			if definition.kind=="clothing":
 				if DB.Clothes.stock(definition.style).item!=item:return fail("店里按款式出售，配色可以到试衣镜调整。")
@@ -282,7 +283,7 @@ func _apply(c: Dictionary) -> Dictionary:
 		return {"ok":true,"message":""}
 	if verb=="rest":
 		var bed_id:=str(c.get("target",""))
-		if (map_id=="jade" and bed_id.begins_with("jade:")) or (map_id=="icefield" and bed_id in preload("res://scripts/icefield/snow_trail.gd").LODGE_BEDS):
+		if (map_id=="aegean" and bed_id in ["aegean:inn:bed","aegean:guest:bed"]) or (map_id=="jade" and bed_id.begins_with("jade:")) or (map_id=="icefield" and bed_id in preload("res://scripts/icefield/snow_trail.gd").LODGE_BEDS):
 			if not job.is_empty() or not preload("res://scripts/icefield/winter_activities.gd").reachable(self,bed_id,"bed"):return fail("请来到旅舍里，走近一张床。")
 			state.rest_mode="sleep";state.rest_bed=bed_id;sleeping=true;running=false
 			return {"ok":true,"message":""}

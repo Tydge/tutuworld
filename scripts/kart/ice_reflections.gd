@@ -21,8 +21,8 @@ func setup(owner_race:Node) -> void:
 	# away from both no longer submits a second full-resolution 3D view.
 	ice_bounds.append(Vector4(66.,LAKE_LEVEL,-6.,48.))
 	var track=race.model.track
-	var first:float=track.length*track.ICE_LIMITS.x
-	var span:float=track.length*(track.ICE_LIMITS.y-track.ICE_LIMITS.x)
+	var first:float=track.length*track.ice_limits.x
+	var span:float=track.length*(track.ice_limits.y-track.ice_limits.x)
 	var sections:=ceili(span/12.)
 	for i in sections:
 		var station:=first+span*(i+.5)/sections

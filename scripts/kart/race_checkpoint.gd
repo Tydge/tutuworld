@@ -23,13 +23,14 @@ static func read_ticket(session:Node) -> Dictionary:
 		residents=[]
 		for car in state.cars.values():
 			if car.bot and valid_resident(car):residents.append(car)
-	return {"course":course,"snapshot":state,"residents":residents if residents.size()>=3 else [],"recovered":true}
+	return {"course":course,"layout":int(state.get("layout",0)),"snapshot":state,"residents":residents if residents.size()>=3 else [],"recovered":true}
 
 static func valid_resident(row:Variant) -> bool:
 	return row is Dictionary and row.get("name") is String and row.get("species") is String and row.get("npc") is String and row.get("equipment") is Dictionary
 
 static func valid_state(state:Variant) -> bool:
 	if not state is Dictionary or state.get("course") not in preload("res://scripts/kart/courses.gd").IDS:return false
+	if not preload("res://scripts/kart/courses.gd").valid_layout(state.get("layout",0)):return false
 	if state.get("phase") not in ["countdown","racing","results"] or not state.get("cars") is Dictionary or state.cars.size()!=4:return false
 	for key in ["clock","countdown","cutoff"]:
 		if not (state.get(key) is float or state.get(key) is int) or not is_finite(state[key]):return false

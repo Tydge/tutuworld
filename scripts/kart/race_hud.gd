@@ -225,7 +225,8 @@ func refresh(dt:float) -> void:
 	if race.online and race.connection_issue=="" and race.sample_age>.28:
 		prompt.text="网络延迟，正在同步…" if race.sample_age<3. else "等待服务器恢复　·　Esc 菜单"
 	elif c.wrong:prompt.text="逆向行驶　·　按 R 回正"
-	elif c.impact>0:prompt.text="转向驶回赛道　·　按 R 回正"
+	elif c.impact>0:
+		prompt.text="碰到障碍，绕开后继续加速" if c.get("marker_impact",false) else "转向驶回赛道　·　按 R 回正"
 	elif c.mini_window>0:prompt.text="松开油门，再按 ↑ / W 小喷"
 	elif c.drifting:prompt.text="反打方向　·　收漂"
 	elif flash_time>0:prompt.text=flash_text

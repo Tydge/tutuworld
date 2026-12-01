@@ -11,6 +11,7 @@ const EmoteMotion=preload("res://scripts/characters/emote_motion.gd")
 var kart=preload("res://server/kart_service.gd").new()
 var building=preload("res://server/building_service.gd").new()
 var built_room: Node3D
+var aegean_built_room: Node3D
 var jade_built_room: Node3D
 var icefield_built_room: Node3D
 const Land=preload("res://scripts/building/parcels.gd")
@@ -66,7 +67,7 @@ func _ready() -> void:
 		host.map_id=id;host.manager=self;viewport.add_child(host);maps[id]=host
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	for map_id in ["city","icefield","jade"]:
+	for map_id in ["city","icefield","jade","aegean"]:
 		BuildingSync.apply(maps[map_id],Land.layout_for(world.state,map_id),building_room(map_id),false)
 	apply_door_states()
 	if epoch<=0:epoch=Time.get_unix_time_from_system();world.state.time=0
@@ -97,11 +98,12 @@ func load_world() -> void:
 	resources.merge(world.state.resources,true)
 	world.state.resources=resources
 	world.state.build_layout=preload("res://scripts/building/layout.gd").normalize(data.world.get("build_layout",{}),"city")
+	world.state.aegean_build_layout=preload("res://scripts/building/layout.gd").normalize(data.world.get("aegean_build_layout",{}),"aegean")
 	world.state.jade_build_layout=preload("res://scripts/building/layout.gd").normalize(data.world.get("jade_build_layout",{}),"jade")
 	world.state.icefield_build_layout=preload("res://scripts/building/layout.gd").normalize(data.world.get("icefield_build_layout",{}),"icefield")
 	world.state.land_parcels=preload("res://scripts/building/parcels.gd").normalize(data.world.get("land_parcels",{}))
 	for record in records.values():
-		for key in ["build_layout","icefield_build_layout","jade_build_layout","land_parcels","building_sites","building_revision","winter_outfits"]:record.erase(key)
+		for key in ["build_layout","icefield_build_layout","jade_build_layout","aegean_build_layout","land_parcels","building_sites","building_revision","winter_outfits"]:record.erase(key)
 		for token in record.get("seen",{}).keys():
 			if record.seen[token].has("lease"):record.seen.erase(token)
 		record.rest_mode="";record.rest_bed="";record.net_pose={}
@@ -130,7 +132,7 @@ func apply_door_states() -> void:
 func character_record(id: String) -> Dictionary:
 	var a=actors[id]
 	var record: Dictionary=a.state.duplicate()
-	for key in ["plots","resources","world_id","time","net_pose","build_layout","icefield_build_layout","jade_build_layout","land_parcels","building_sites","building_revision","winter_outfits"]:record.erase(key)
+	for key in ["plots","resources","world_id","time","net_pose","build_layout","icefield_build_layout","jade_build_layout","aegean_build_layout","land_parcels","building_sites","building_revision","winter_outfits"]:record.erase(key)
 	record=record.duplicate(true)
 	record.stamina=minf(a.stamina_max(),float(record.stamina)+a.reserved_work_stamina(a.job))
 	record.rest_mode="";record.rest_bed=""
@@ -142,7 +144,7 @@ func character_record(id: String) -> Dictionary:
 	return record
 func save_world() -> bool:
 	for id in actors:records[id]=character_record(id)
-	var data:={"schema":1,"epoch":epoch,"clock_alignment":clock_alignment,"world":{"jade_court_dismissed_day":world.state.get("jade_court_dismissed_day",-1),"winter_outfits":world.state.get("winter_outfits",{}),"time":world.state.time,"plots":world.state.plots,"resources":world.state.resources,"build_layout":world.state.build_layout,"icefield_build_layout":world.state.icefield_build_layout,"jade_build_layout":world.state.jade_build_layout,"land_parcels":world.state.land_parcels,"building_revision":world.state.get("building_revision",0)},"characters":records,"care_history":care_history,"doors":doors}
+	var data:={"schema":1,"epoch":epoch,"clock_alignment":clock_alignment,"world":{"jade_court_dismissed_day":world.state.get("jade_court_dismissed_day",-1),"winter_outfits":world.state.get("winter_outfits",{}),"time":world.state.time,"plots":world.state.plots,"resources":world.state.resources,"build_layout":world.state.build_layout,"icefield_build_layout":world.state.icefield_build_layout,"aegean_build_layout":world.state.aegean_build_layout,"jade_build_layout":world.state.jade_build_layout,"land_parcels":world.state.land_parcels,"building_revision":world.state.get("building_revision",0)},"characters":records,"care_history":care_history,"doors":doors}
 	var old: Variant=JSON.parse_string(FileAccess.get_file_as_string(save_path)) if FileAccess.file_exists(save_path) else null
 	var backup_valid: bool=old is Dictionary and old.get("schema",0)==1 and old.get("world") is Dictionary
 	return preload("res://scripts/services/atomic_file.gd").write(save_path,JSON.stringify(data,"",false,true),backup_valid)
@@ -360,7 +362,7 @@ func create_character(account: String,args: Dictionary) -> Dictionary:
 	a.state.merge({"player_id":id,"account_id":account,"character_name":display_name,"species":species,"coins":500,"inventory":{starter:1},"saved_at":Time.get_unix_time_from_system(),"valley_landscape_revision":preload("res://scripts/valley/valley_layout.gd").REVISION},true)
 	a.state.equipment[DB.item(starter).slot]=starter
 	var record: Dictionary=a.state.duplicate()
-	for key in ["plots","resources","time","world_id","build_layout","icefield_build_layout","jade_build_layout","land_parcels","building_sites","building_revision","winter_outfits"]:record.erase(key)
+	for key in ["plots","resources","time","world_id","build_layout","icefield_build_layout","jade_build_layout","aegean_build_layout","land_parcels","building_sites","building_revision","winter_outfits"]:record.erase(key)
 	records[id]=record
 	if not save_world():records.erase(id);return fail("角色还没有保存成功，请稍后再试。")
 	return {"ok":true,"character":id,"characters":roster(account)}
@@ -372,7 +374,7 @@ func join_world(peer_id: int,id: String) -> Dictionary:
 		if other.account==peer.account and other.character!="":return fail("这个账号已经在另一处进入岛上了。")
 	var record: Dictionary=records[id];var a=Authority.new();a.state.merge(record,true);a.normalize_production_state()
 	a.state.plots=world.state.plots;a.state.resources=world.state.resources;a.state.time=world.state.time;a.state.net_pose={}
-	a.state.build_layout=world.state.build_layout;a.state.icefield_build_layout=world.state.icefield_build_layout;a.state.jade_build_layout=world.state.jade_build_layout;a.state.land_parcels=world.state.land_parcels;a.state.building_sites=world.state.building_sites
+	a.state.build_layout=world.state.build_layout;a.state.icefield_build_layout=world.state.icefield_build_layout;a.state.aegean_build_layout=world.state.aegean_build_layout;a.state.jade_build_layout=world.state.jade_build_layout;a.state.land_parcels=world.state.land_parcels;a.state.building_sites=world.state.building_sites
 	peers[peer_id].building_revision_sent=-1
 	a.seen_commands=record.get("seen",{}).duplicate(true)
 	a.tick_stamina(maxf(0,Time.get_unix_time_from_system()-float(record.get("saved_at",Time.get_unix_time_from_system()))))
@@ -441,7 +443,7 @@ func execute_player(peer_id: int,request: Dictionary,verb: String,args: Dictiona
 			result.line=resident.get_meta("greeting_line")
 		else:
 			result.line=host.choose_line(target,actors[id].state,memory)
-			resident.play_dialogue_gesture(preload("res://scripts/city/dialogue_gestures.gd").BY_LINE.get(result.line,""))
+			resident.play_dialogue_gesture(host.dialogue_gesture(target,result.line))
 			if verb=="greet" and result.line in preload("res://scripts/city/npc_profiles.gd").available_lines(target,fposmod(float(world.state.time)/150.,24.)):
 				resident.set_meta("greeting_until",now+2000)
 				resident.set_meta("greeting_line",result.line)
@@ -506,17 +508,18 @@ func finish_building_request(peer_id: int,request: Dictionary,args: Dictionary) 
 	building_updating=false
 
 func building_room(map_id: String) -> Node3D:
-	var room:=jade_built_room if map_id=="jade" else icefield_built_room if map_id=="icefield" else built_room
+	var room:=aegean_built_room if map_id=="aegean" else jade_built_room if map_id=="jade" else icefield_built_room if map_id=="icefield" else built_room
 	if is_instance_valid(room):return room
 	room=BuildingFactory.shell(maps[map_id])
 	room.set_meta("skip_mesh_baking",true)
-	if map_id=="jade":jade_built_room=room
+	if map_id=="aegean":aegean_built_room=room
+	elif map_id=="jade":jade_built_room=room
 	elif map_id=="icefield":icefield_built_room=room
 	else:built_room=room
 	return room
 func built_seat(map_id: String,seat_id: String) -> Node3D:
 	# Paired chairs are registered on their dining table, not as interaction targets.
-	var room:=jade_built_room if map_id=="jade" else icefield_built_room if map_id=="icefield" else built_room
+	var room:=aegean_built_room if map_id=="aegean" else jade_built_room if map_id=="jade" else icefield_built_room if map_id=="icefield" else built_room
 	if seat_id=="" or not is_instance_valid(room):return null
 	return room.render_cache.get(seat_id,{}).get("node")
 func refresh_building_navigation(map_id: String,room: Node3D) -> void:
@@ -787,7 +790,7 @@ func tick_actor(id: String,delta: float) -> void:
 	var peer: Dictionary=peers.get(int(pawn.get_meta("peer_id",0)),{})
 	if Time.get_ticks_msec()-int(peer.get("motion_at",0))>1000:pawn.network_direction=Vector3.ZERO;pawn.network_jump=false
 	a.state.time=world.state.time;a.state.plots=world.state.plots;a.state.resources=world.state.resources
-	a.state.build_layout=world.state.build_layout;a.state.icefield_build_layout=world.state.icefield_build_layout;a.state.jade_build_layout=world.state.jade_build_layout;a.state.land_parcels=world.state.land_parcels;a.state.building_sites=world.state.building_sites
+	a.state.build_layout=world.state.build_layout;a.state.icefield_build_layout=world.state.icefield_build_layout;a.state.aegean_build_layout=world.state.aegean_build_layout;a.state.jade_build_layout=world.state.jade_build_layout;a.state.land_parcels=world.state.land_parcels;a.state.building_sites=world.state.building_sites
 	a.state.player_position=vector_array(pawn.position);a.running=pawn.is_running;a.sleeping=pawn.sleeping
 	pawn.speed_multiplier=a.multiplier("move");pawn.run_speed_multiplier=a.multiplier("run_speed");pawn.stamina_fraction=float(a.state.stamina)/a.stamina_max()
 	a.tick_stamina(delta)
@@ -924,16 +927,16 @@ func send_snapshot(peer_id: int) -> void:
 	if not actors.has(id):return
 	var a=actors[id];var snapshot: Dictionary=a.state.duplicate()
 	snapshot.erase("account_id");snapshot.erase("seen");snapshot.time=world.state.time
-	snapshot.erase("build_layout");snapshot.erase("icefield_build_layout");snapshot.erase("jade_build_layout")
+	snapshot.erase("build_layout");snapshot.erase("icefield_build_layout");snapshot.erase("jade_build_layout");snapshot.erase("aegean_build_layout")
 	snapshot.land_parcels=world.state.land_parcels;snapshot.building_sites=world.state.building_sites
 	var map_id: String=a.state.map_id
 	var pending: Dictionary=publishing_views.get(map_id,{})
 	var revision: int=pending.get("revision",world.state.get("building_revision",0))
-	if map_id in ["city","icefield","jade"] and (int(peers[peer_id].get("building_revision_sent",-1))!=revision or peers[peer_id].get("building_map_sent","")!=map_id):
+	if map_id in ["city","icefield","jade","aegean"] and (int(peers[peer_id].get("building_revision_sent",-1))!=revision or peers[peer_id].get("building_map_sent","")!=map_id):
 		var key:=Land.layout_key(map_id);snapshot[key]=pending.get("layout",world.state[key])
 		peers[peer_id].building_revision_sent=revision;peers[peer_id].building_map_sent=map_id
 	snapshot.building_revision=revision
-	send(peer_id,{"type":"snapshot","kart_racing":true,"kart_courses":preload("res://scripts/kart/courses.gd").IDS,"building_protocol":1,"winter_building":true,"state":snapshot,"job":a.job,"locks":locks,"care_history":care_history,"doors":doors,"epoch":epoch,"movement":actor_packet(id)})
+	send(peer_id,{"type":"snapshot","map_ids":preload("res://scripts/services/map_routes.gd").IDS,"kart_layouts":true,"kart_racing":true,"kart_courses":preload("res://scripts/kart/courses.gd").IDS,"building_protocol":1,"winter_building":true,"state":snapshot,"job":a.job,"locks":locks,"care_history":care_history,"doors":doors,"epoch":epoch,"movement":actor_packet(id)})
 func chat(peer_id: int,request: Dictionary,text: String) -> void:
 	var peer: Dictionary=peers[peer_id]
 	text=text.strip_edges()

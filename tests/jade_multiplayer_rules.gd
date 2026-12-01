@@ -22,7 +22,7 @@ func run() -> void:
 	server=Server.new();root.add_child(server)
 	while not server.ready_for_players:await process_frame
 	server.set_process(false)
-	check(server.maps.size()==4,"Four separate authoritative maps")
+	check(server.maps.size()==preload("res://scripts/services/map_routes.gd").IDS.size(),"All registered maps have a separate authority")
 	for i in range(2):
 		var account:="jade-fixture-"+str(i)
 		var record: Dictionary=server.create_character(account,{"name":"玉京测试"+str(i),"species":["bunny","panda"][i],"starter":"bow_rose"});ids.append(record.character)

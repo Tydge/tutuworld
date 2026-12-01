@@ -15,10 +15,10 @@ static var walk_cache: Dictionary={}
 static var last_validation_usec:=0
 const STYLES=preload("res://scripts/building/structure_catalog.gd").STYLES
 const Structures=preload("res://scripts/building/structure_catalog.gd")
-static func capacity_multiplier(map_id: String) -> int:return 2 if map_id in ["icefield","jade"] else 1
+static func capacity_multiplier(map_id: String) -> int:return 2 if map_id in ["icefield","jade","aegean"] else 1
 static func empty(map_id: String="city") -> Dictionary:
 	var layout:={"schema":4,"next_id":1,"elements":[],"grandfathered":{},"lighting_version":1}
-	if map_id in ["icefield","jade"]:layout.map_id=map_id
+	if map_id in ["icefield","jade","aegean"]:layout.map_id=map_id
 	return layout
 static func fail(message: String) -> Dictionary:return {"ok":false,"message":message}
 static func point(value: Variant,grid: bool=true,map_id: String="city") -> bool:

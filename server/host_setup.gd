@@ -21,7 +21,7 @@ static func setup(host: Node3D) -> void:
 		preload("res://scripts/building/site.gd").build_winter(host.scenery)
 		host.register_winter_rooms(false)
 	preload("res://scripts/city/room_activities.gd").outfit_shop(host)
-	if host.map_id=="jade":host.register_city(false)
+	if host.map_id in ["jade","aegean"]:host.register_city(false)
 	host.spawn_npcs()
 	for npc in host.npcs:
 		npc.server_resident = true

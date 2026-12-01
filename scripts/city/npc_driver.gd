@@ -50,7 +50,8 @@ func choose_destination() -> void:
 		var next: PackedVector3Array=city.navigation.path_between(bunny.position,destination)
 		if next.size()<2: continue
 		if route.size()!=1:recent.append(candidate)
-		if recent.size()>4: recent.pop_front()
+		var memory_limit:=4 if route.is_empty() else mini(4,maxi(0,route.size()-2))
+		if recent.size()>memory_limit:recent.pop_front()
 		path=next
 		path_index=0
 		progress_clock=0

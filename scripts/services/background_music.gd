@@ -41,7 +41,7 @@ static func playlist(map_id: String, world_time: float, building: bool) -> Array
 	var hour := fposmod(world_time, DAY_SECONDS) * 24.0 / DAY_SECONDS
 	var day := hour >= 6.0 and hour < 18.0
 	match map_id:
-		"city", "valley": return ISLAND_DAY if day else ISLAND_NIGHT
+		"city", "valley", "aegean": return ISLAND_DAY if day else ISLAND_NIGHT
 		"icefield": return ["snow_day1", "day1"] if day else ["snow_day1", "night1"]
 		"jade": return ["jade_day1", "jade_day2"] if day else ["jade_night1"]
 	return []
@@ -67,7 +67,7 @@ func _process(delta: float) -> void:
 			var building: bool = is_instance_valid(scene.build_mode) and scene.build_mode.active
 			tracks = playlist(scene.map_id, float(scene.session.state().time), building)
 		else:
-			tracks = ["kart_" + race_course]
+			tracks = ["kart_coast" if race_course=="aegean" else "kart_" + race_course]
 		if not unavailable.is_empty():
 			tracks = tracks.filter(func(id): return not unavailable.has(id))
 	else:

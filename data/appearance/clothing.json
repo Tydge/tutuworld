@@ -296,6 +296,36 @@
       "rank": "palace",
       "shop": "silk",
       "shop_map": "jade"
+    },
+    "aegean_laurel": {
+      "slot": "head",
+      "price": 64,
+      "description": "两枝橄榄沿太阳穴交叠，叶脉间有磨旧的金色。"
+    },
+    "aegean_fillet": {
+      "slot": "head",
+      "price": 44,
+      "description": "海蓝织带束住额头，两侧垂下窄窄的穗尾。"
+    },
+    "aegean_chiton": {
+      "slot": "body",
+      "price": 95,
+      "description": "细亚麻在肩上以圆扣固定，腰间织带收起垂褶。"
+    },
+    "aegean_peplos": {
+      "slot": "body",
+      "price": 108,
+      "description": "翻折的长披衣绕过单肩，衣缘织着沙色纹饰。"
+    },
+    "aegean_coin": {
+      "slot": "neck",
+      "price": 73,
+      "description": "旧银币铸着守夜鸟的剪影，边缘已磨得光滑。"
+    },
+    "aegean_beads": {
+      "slot": "neck",
+      "price": 56,
+      "description": "海陶蓝珠间隔细小铜环，走动时轻轻相碰。"
     }
   },
   "shop_stock": {
@@ -442,6 +472,30 @@
     "imperial_dragon_robe": {
       "item": "imperial_dragon_robe",
       "name": "衮金盘龙袍"
+    },
+    "aegean_laurel": {
+      "item": "aegean_laurel",
+      "name": "桂冠"
+    },
+    "aegean_fillet": {
+      "item": "aegean_fillet",
+      "name": "靛蓝胜带"
+    },
+    "aegean_chiton": {
+      "item": "aegean_chiton",
+      "name": "象牙褶衣"
+    },
+    "aegean_peplos": {
+      "item": "aegean_peplos",
+      "name": "海蓝披袍"
+    },
+    "aegean_coin": {
+      "item": "aegean_coin",
+      "name": "猫头鹰银币坠"
+    },
+    "aegean_beads": {
+      "item": "aegean_beads",
+      "name": "陶珠短链"
     }
   },
   "items": {
@@ -1011,6 +1065,54 @@
       "pattern": "herringbone",
       "pattern_strength": 0.17,
       "pattern_scale": 6.0
+    },
+    "aegean_laurel": {
+      "name": "桂冠",
+      "style": "aegean_laurel",
+      "collection": "aegean",
+      "shop_map": "aegean",
+      "color": "74875b",
+      "accent": "ceb36a"
+    },
+    "aegean_fillet": {
+      "name": "靛蓝胜带",
+      "style": "aegean_fillet",
+      "collection": "aegean",
+      "shop_map": "aegean",
+      "color": "234b83",
+      "accent": "e1b369"
+    },
+    "aegean_chiton": {
+      "name": "象牙褶衣",
+      "style": "aegean_chiton",
+      "collection": "aegean",
+      "shop_map": "aegean",
+      "color": "eee2c2",
+      "accent": "ac8546"
+    },
+    "aegean_peplos": {
+      "name": "海蓝披袍",
+      "style": "aegean_peplos",
+      "collection": "aegean",
+      "shop_map": "aegean",
+      "color": "437fa3",
+      "accent": "ead7a8"
+    },
+    "aegean_coin": {
+      "name": "猫头鹰银币坠",
+      "style": "aegean_coin",
+      "collection": "aegean",
+      "shop_map": "aegean",
+      "color": "a38a63",
+      "accent": "d6d5bb"
+    },
+    "aegean_beads": {
+      "name": "陶珠短链",
+      "style": "aegean_beads",
+      "collection": "aegean",
+      "shop_map": "aegean",
+      "color": "8f6346",
+      "accent": "3f8699"
     }
   },
   "starters": [

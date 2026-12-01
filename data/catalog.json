@@ -693,6 +693,76 @@
       "effect_text": "恢复24点耐力",
       "description": "金黄酥皮包着酸甜的苹果片。在餐桌享用，恢复24点耐力。",
       "food_category": "baked"
+    },
+    "aegean_round": {
+      "name": "橄榄圆面包",
+      "kind": "food",
+      "shop_map": "aegean",
+      "shop": "bread",
+      "price": 8,
+      "sell": 0,
+      "color": "d6ab6b",
+      "description": "用橄榄木烘烤的亚麻籽圆面包。食用恢复8点耐力。",
+      "edible": {
+        "seconds": 2,
+        "stamina": 8
+      }
+    },
+    "aegean_sardine": {
+      "name": "海盐烤沙丁",
+      "kind": "food",
+      "shop_map": "aegean",
+      "shop": "fish",
+      "price": 9,
+      "sell": 0,
+      "color": "84a2a9",
+      "description": "以柠檬皮与海盐调味，包在干净的油纸里。食用恢复9点耐力。",
+      "edible": {
+        "seconds": 2,
+        "stamina": 9
+      }
+    },
+    "aegean_olive": {
+      "name": "香草渍橄榄",
+      "kind": "food",
+      "shop_map": "aegean",
+      "shop": "oil",
+      "price": 6,
+      "sell": 0,
+      "color": "8f965f",
+      "description": "放进陶罐慢腌的绿橄榄，带一点野茴香。食用恢复5点耐力。",
+      "edible": {
+        "seconds": 2,
+        "stamina": 5
+      }
+    },
+    "aegean_honey": {
+      "name": "百里香蜂蜜饼",
+      "kind": "food",
+      "shop_map": "aegean",
+      "shop": "honey",
+      "price": 10,
+      "sell": 0,
+      "color": "d8a75c",
+      "description": "暮春的百里香蜜夹在两片芝麻脆饼之间。食用恢复10点耐力。",
+      "edible": {
+        "seconds": 2,
+        "stamina": 10
+      }
+    },
+    "aegean_tea": {
+      "name": "柠檬草茶",
+      "kind": "food",
+      "shop_map": "aegean",
+      "shop": "tea",
+      "price": 6,
+      "sell": 0,
+      "color": "b3ab74",
+      "description": "装在小陶瓶里的香草茶，带着一点晒过的柠檬香。食用恢复6点耐力。",
+      "edible": {
+        "seconds": 2,
+        "stamina": 6
+      }
     }
   },
   "recipes": {

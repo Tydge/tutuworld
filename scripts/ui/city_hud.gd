@@ -107,7 +107,7 @@ func _ready() -> void:
 	bar.anchor_bottom=1
 	bar.position=Vector2(-400,-88)
 	bar.custom_minimum_size=Vector2(800,62)
-	if city.map_id in ["city","icefield","jade"] and city.has_building_world():bar.position.x=-460;bar.custom_minimum_size.x=920
+	if city.map_id in ["city","icefield","jade","aegean"] and city.has_building_world():bar.position.x=-460;bar.custom_minimum_size.x=920
 	root_ui.add_child(bar)
 	var buttons:=UI.row(10)
 	bar.add_child(buttons)
@@ -115,7 +115,7 @@ func _ready() -> void:
 		var b:=UI.button(row[0],func(): open_panel(row[1]))
 		b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		buttons.add_child(b)
-	if city.map_id in ["city","icefield","jade"] and city.has_building_world():
+	if city.map_id in ["city","icefield","jade","aegean"] and city.has_building_world():
 		build_button=UI.button("建造",city.open_build_mode);build_button.tooltip_text="建造 · Shift+F6";build_button.name="OpenBuildingEditor";build_button.size_flags_horizontal=Control.SIZE_EXPAND_FILL;buttons.add_child(build_button)
 	if city.map_id=="jade":preload("res://scripts/jade/travel_hud.gd").arrange(bar,buttons)
 	prompt_card=UI.panel(Color("426e5c",.96),23,16)
@@ -347,6 +347,10 @@ func rebuild() -> void:
 		title.text=preload("res://scripts/jade/house_games.gd").entry(building_id).title
 	if mode=="tailor":title.text="裁缝的试衣镜"
 	if mode=="atlas":title.text="踏雪图册"
+	if city.map_id=="aegean":
+		if mode=="map":title.text="蓝穹海城 · 临海街巷"
+		if mode=="land":title.text="蓝穹海城 · 东坡宅地"
+		if mode=="shop":title.text={"clothes":"蓝门织衣馆","bread":"石炉面包房","fish":"鱼市晨摊","oil":"古榨油坊","honey":"百里香蜜坊","tea":"香草茶室"}.get(shop,"港口商店")
 	if city.map_id=="jade":
 		if mode=="land":title.text="玉京城 · 六里宅地"
 		if mode=="map":title.text="玉京城 · 山河坊市图"
@@ -893,6 +897,7 @@ func build_land() -> void:
 	purchase.name="Purchase_"+id;purchase.disabled=int(session.state().coins)<land.PRICE;content.add_child(purchase)
 	var cancel:=UI.button("再想一想",close_panel);cancel.name="CancelLandPurchase";content.add_child(cancel)
 func build_map() -> void:
+	if city.map_id=="aegean":preload("res://scripts/aegean/atlas.gd").build(self);return
 	if city.map_id=="jade":preload("res://scripts/jade/atlas.gd").build(self);return
 	if city.map_id=="icefield":preload("res://scripts/icefield/island_map.gd").build(self);return
 	if city.map_id=="valley": build_valley_map();return
@@ -928,7 +933,7 @@ func toggle_photo() -> void:
 	root_ui.visible=not photo_mode
 
 func build_valley_map() -> void:
-	content.add_child(UI.label("中央溪流与木桥 · 两岸林间小径可登上山腰观景处\n北边是潘达的小屋，南岸码头免费回城，码头西北找山岚报名眠风溪谷",17,UI.MUTED))
+	content.add_child(UI.label("中央溪流与木桥 · 两岸林间小径可登上山腰观景处\n北边是潘达的小屋，南岸码头免费回城，码头西北找山岚报名山谷四条赛道",17,UI.MUTED))
 	var layout=preload("res://scripts/valley/valley_layout.gd")
 	var contours: Array=[]
 	for z in range(-92,106,4):

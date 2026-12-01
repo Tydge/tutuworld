@@ -19,6 +19,7 @@ const FurnitureAccess=preload("res://scripts/city/furniture_access.gd")
 const ConversationAccess=preload("res://scripts/city/conversation_access.gd")
 @export var map_id:="city"
 @export var npc_view_distance:=65.
+@export_flags_3d_physics var detail_camera_mask:=0
 var preparing := false
 var session: Node
 var scenery: Node3D
@@ -81,6 +82,8 @@ var network_action_approved:=false
 var network_interaction_pending:=false
 var kitchen_target:="kitchen"
 var build_mode: Node
+static var resident_brows: Dictionary = {}
+var staging_residents := false
 func _ready() -> void:
 	preload("res://scripts/city/render_budget.gd").ensure(self)
 	session=get_node("/root/Session")
@@ -88,9 +91,37 @@ func _ready() -> void:
 		retry_kart_registration=session.is_online() and session.get_meta("kart_retry_driver")==session.active_character_id
 		session.remove_meta("kart_retry_driver")
 	session.player_started=true
-	scenery=load(preload("res://scripts/services/map_routes.gd").scenery(map_id)).instantiate()
-	add_child(scenery)
-	preload("res://scripts/city/scenery_polish.gd").apply(scenery)
+	staging_residents = map_id=="aegean" and DisplayServer.get_name()!="headless"
+	if staging_residents:
+		preparing=true
+	var scenery_path: String=preload("res://scripts/services/map_routes.gd").scenery(map_id)
+	var packed: PackedScene=session.get_meta("preloaded_map") if session.has_meta("preloaded_map") else null
+	if session.has_meta("preloaded_map"):session.remove_meta("preloaded_map")
+	if not packed or packed.resource_path!=scenery_path:packed=load(scenery_path)
+	scenery=packed.instantiate()
+	if staging_residents:
+		# Godot registers every mesh, collision body and light on entry. Give
+		# the render thread a frame between groups while the travel cover is up.
+		var streamed_houses := scenery.has_method("open_houses")
+		if streamed_houses:scenery.set("staged",true)
+		var street_sections := scenery.get_children()
+		for section in street_sections:
+			section.owner=null
+			scenery.remove_child(section)
+		add_child(scenery)
+		await get_tree().process_frame
+		var budget_end := Time.get_ticks_usec()+3500
+		for section in street_sections:
+			scenery.add_child(section)
+			section.owner=scenery
+			if Time.get_ticks_usec()>=budget_end:
+				await get_tree().process_frame
+				budget_end=Time.get_ticks_usec()+3500
+		if streamed_houses:await scenery.call("open_houses")
+		await get_tree().process_frame
+	else:
+		add_child(scenery)
+	if map_id!="aegean":preload("res://scripts/city/scenery_polish.gd").apply(scenery)
 	scenery.physics_interpolation_mode=Node.PHYSICS_INTERPOLATION_MODE_OFF
 	home=scenery.get_node_or_null("ValleyHome" if map_id=="valley" else "SeabreezeHome")
 	if is_instance_valid(home): interiors.append(home)
@@ -103,7 +134,7 @@ func _ready() -> void:
 	if map_id=="city" and has_building_world():
 		preload("res://scripts/city/town_shore.gd").ensure(scenery)
 		preload("res://scripts/building/site.gd").ensure(scenery)
-	if map_id in ["city","icefield","jade"] and has_building_world():
+	if map_id in ["city","icefield","jade","aegean"] and has_building_world():
 		if map_id=="icefield":preload("res://scripts/building/site.gd").build_winter(scenery)
 		refresh_land_parcels();session.changed.connect(refresh_land_parcels)
 	if map_id=="city":
@@ -184,12 +215,15 @@ func _ready() -> void:
 		pitch=.14
 	bunny.world=self
 	bunny.collision_mask=15
+	if staging_residents:bunny.can_move=false
 	# Clothing nodes are attached at runtime; bunny.tscn remains byte-for-byte intact.
 	Outfit.apply(bunny,session.state().equipment,session.state().get("clothing_designs",{}))
 	camera=Camera3D.new()
 	camera.name="FollowCamera"
 	camera.cull_mask &= ~preload("res://scripts/city/interior_view.gd").REFLECTION_LAYER
 	camera.physics_interpolation_mode=Node.PHYSICS_INTERPOLATION_MODE_OFF
+	var world_layers := camera.cull_mask
+	if staging_residents and get_tree().root.has_node("FerryCrossing"):camera.cull_mask=0
 	camera.current=true
 	camera.fov=48
 	camera.near=.1
@@ -220,7 +254,8 @@ func _ready() -> void:
 	add_child(culinary)
 	navigation=WanderNavigation.new()
 	add_child(navigation)
-	spawn_npcs()
+	if staging_residents:await get_tree().process_frame
+	await spawn_npcs()
 	if session.is_online():
 		online_view=preload("res://scripts/city/online_world.gd").new();online_view.city=self;add_child(online_view)
 	life=AmbientLife.new()
@@ -245,11 +280,19 @@ func _ready() -> void:
 	var spatial:=preload("res://scripts/city/spatial_ambience.gd").new();spatial.name="SpatialAmbience";spatial.city=self;add_child(spatial)
 	session.apply_audio_settings()
 	session.active=true
+	if staging_residents:await get_tree().process_frame
 	refresh_world()
-	if map_id in ["city","icefield","jade"] and has_building_world():
+	if map_id in ["city","icefield","jade","aegean"] and has_building_world():
 		build_mode=preload("res://scripts/building/editor.gd").new();build_mode.name="BuildingEditor";build_mode.city=self;add_child(build_mode)
 	session.follow_background_music(self)
 	if session.state().get("rest_mode","")=="sleep": enter_sleep(true)
+	if staging_residents:
+		await get_tree().process_frame
+		for resident in npcs:refresh_npc_visibility(resident)
+		camera.cull_mask=world_layers
+		staging_residents=false
+		preparing=false
+		bunny.can_move=not sleep_active
 	if not session.test_mode or OS.get_cmdline_user_args().has("--warmup-test"):
 		await preload("res://scripts/city/scene_preparation.gd").run(self)
 func prepare_scenery() -> void: pass
@@ -394,7 +437,7 @@ func update_camera(delta: float) -> void:
 	camera.look_at(camera_focus)
 func camera_safe_position(pivot: Vector3,desired: Vector3) -> Vector3:
 	var view=preload("res://scripts/city/interior_view.gd");var full: bool=view.mode(self)==view.FULL and view.indoors(self,pivot-Vector3.UP*1.35)
-	camera_query.collision_mask=13 if full else 9
+	camera_query.collision_mask=(13 if full else 9)|detail_camera_mask
 	camera_query.exclude=[]
 	if is_instance_valid(build_mode) and is_instance_valid(build_mode.room):
 		build_mode.room.apply_storey_visibility(bunny.global_position)
@@ -495,7 +538,7 @@ func select_interaction_target() -> void:
 			"land": text="E   查看"+preload("res://scripts/building/parcels.gd").title(t.parcel_id)+" · 100贝壳币"
 			"home_door": text="E   "+("轻轻关上门" if t.get("node",home).door_open else "推开门，走进"+t.get("name","海风小屋"))
 			"kart":
-				text="E   找发车员%s报名%s"%[t.name,preload("res://scripts/kart/courses.gd").TITLES[t.course]]
+				text="E   找发车员%s报名%s巡回赛"%[t.name,preload("res://scripts/services/map_routes.gd").title(map_id)]
 				if retry_kart_registration:text="上次的席位已释放　·　E   找%s重新报名"%t.name
 			"landmark": text="E   "+t.label
 			"well":
@@ -684,7 +727,7 @@ func interact() -> void:
 		"shop","npc":
 			if not t.node.get_meta("interaction_available",true):return
 			var line:=conversation_line(current_target)
-			t.node.play_dialogue_gesture(preload("res://scripts/city/dialogue_gestures.gd").BY_LINE.get(line,""))
+			t.node.play_dialogue_gesture(dialogue_gesture(current_target,line))
 			open_conversation(current_target,line)
 		"bench":
 			var seats=preload("res://scripts/city/seating.gd");var slot: int=seats.local_slot(self,t.node,bunny)
@@ -967,6 +1010,8 @@ func online_stand() -> void:
 	var p: Array=session.state().player_position
 	bunny.stand_up(Vector3(float(p[0]),float(p[1]),float(p[2])));sleep_active=false;nap_active=false
 	if is_instance_valid(home) and home.bed_occupant==bunny:home.bed_occupant=null
+func dialogue_gesture(_id:String,line:String) -> String:return preload("res://scripts/city/dialogue_gestures.gd").BY_LINE.get(line,"")
+
 func conversation_line(id: String) -> String:
 	return choose_line(id,session.state(),previous_dialogues)
 
@@ -1000,19 +1045,21 @@ func online_interact(id: String) -> void:
 
 func optimize_npc(n: CharacterBody3D) -> void:
 	var brows: Node3D=n.get_node_or_null("Visual/Head/FixedEyebrows")
-	if brows==null: return
-	var surfaces:=SurfaceTool.new()
-	surfaces.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var material: Material
+	if brows==null or brows.get_child_count()==0:return
+	var species: String=n.rig_profile.species_id
+	var ink: Material=brows.get_child(0).material_override
+	if not resident_brows.has(species):
+		var strokes:=SurfaceTool.new()
+		strokes.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for part in brows.get_children():
+			if part is MeshInstance3D:strokes.append_from(part.mesh,0,part.transform)
+		resident_brows[species]=strokes.commit()
 	for part in brows.get_children():
-		if part is MeshInstance3D:
-			surfaces.append_from(part.mesh,0,part.transform)
-			material=part.material_override
-			brows.remove_child(part)
-			part.queue_free()
+		brows.remove_child(part)
+		part.queue_free()
 	var combined:=MeshInstance3D.new()
-	combined.mesh=surfaces.commit()
-	combined.material_override=material
+	combined.mesh=resident_brows[species]
+	combined.material_override=ink
 	combined.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	brows.add_child(combined)
 func setup_occluders() -> void:

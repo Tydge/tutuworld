@@ -10,6 +10,9 @@ func _initialize() -> void:
 	bake.call_deferred()
 
 func bake() -> void:
+	if OS.get_cmdline_user_args().has("--tour-only"):
+		quit(bake_tour())
+		return
 	if OS.get_cmdline_user_args().has("--karts-only"):
 		quit(bake_karts())
 		return
@@ -144,6 +147,36 @@ func bake_jade_ground(source:ShaderMaterial,kit:Resource) -> ShaderMaterial:
 	material.set_shader_parameter("apron",ImageTexture.create_from_image(picture))
 	return material
 
+func bake_tour() -> int:
+	var art := preload("res://scripts/kart/circuit_art.gd").new()
+	art.add_child(art.lighting)
+	art.lighting.add_child(art.lighting.sun)
+	for region: String in preload("res://scripts/kart/courses.gd").IDS:
+		var status:=bake_tour_region(art,region)
+		if status!=OK:
+			art.free()
+			return status
+	art.free()
+	return OK
+
+func bake_tour_region(art:Node3D,region:String,target_dir:="res://assets/kart") -> int:
+	for layout in range(0 if region=="aegean" else 1,4):
+		art.track=preload("res://scripts/kart/track.gd").new(region,layout)
+		var mesh:ArrayMesh=art.bake_road_mesh()
+		if region!="coast":
+			var scenery:Node3D
+			if region=="aegean":scenery=preload("res://scripts/kart/aegean_scenery.gd").new()
+			else:scenery=preload("res://scripts/kart/regional_scenery.gd").new()
+			scenery.track=art.track
+			scenery.rng.seed=region.hash()+layout*977
+			scenery.populate()
+			mesh.set_meta("placements",scenery.placements)
+			if region=="aegean":mesh.set_meta("terrain_mesh",scenery.terrain_mesh())
+			scenery.free()
+		var result:=ResourceSaver.save(mesh,target_dir.path_join(art.track.Courses.road_path(region,layout).get_file()),ResourceSaver.FLAG_COMPRESS)
+		if result!=OK:return result
+	return OK
+
 func bake_track_surfaces() -> int:
 	var art:=preload("res://scripts/kart/circuit_art.gd").new()
 	art.add_child(art.lighting)
@@ -151,7 +184,7 @@ func bake_track_surfaces() -> int:
 	var water:=preload("res://scripts/kart/regional_scenery.gd").new()
 	var status:=OK
 	for id:String in preload("res://scripts/kart/courses.gd").IDS:
-		if OS.get_cmdline_user_args().has("--jade-only") and id!="jade":continue
+		if id=="aegean" or (OS.get_cmdline_user_args().has("--jade-only") and id!="jade"):continue
 		art.track=preload("res://scripts/kart/track.gd").new(id)
 		status=ResourceSaver.save(art.bake_road_mesh(),art.track.Courses.road_path(id),ResourceSaver.FLAG_COMPRESS)
 		if status!=OK:break
@@ -231,7 +264,9 @@ func visit(n:Node3D,pose:Transform3D) -> void:
 	if n.name in ["LanternHalo","WarmPool"]:return
 	if n is GeometryInstance3D and n.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:return
 	if n is MeshInstance3D and n.mesh:
-		for s in n.mesh.get_surface_count():append_surface(n.mesh,s,n.get_active_material(s),pose)
+		for s in n.mesh.get_surface_count():
+			var mat:Material=n.material_override if n.material_override else n.get_active_material(s)
+			append_surface(n.mesh,s,mat,pose)
 	elif n is MultiMeshInstance3D and n.multimesh:
 		var m:Mesh=n.multimesh.mesh
 		for s in m.get_surface_count():append_surface(m,s,n.material_override if n.material_override else m.surface_get_material(s),pose)

@@ -116,7 +116,7 @@ def main():
     test.add_argument('--allow-network', action='store_true', help='Required for the live update download test')
     test.add_argument('--game-arg', action='append', default=[])
     build = commands.add_parser('build')
-    build.add_argument('map', choices=['city', 'valley', 'icefield', 'jade'])
+    build.add_argument('map', choices=['city', 'valley', 'icefield', 'jade', 'aegean'])
     build.add_argument('--timeout', type=int, default=180)
     for command in (test, build):
         command.add_argument('--show-window', action='store_true', help='Open a visible game window for manual observation')
@@ -128,6 +128,9 @@ def main():
         return subprocess.call([binary, '--path', str(ROOT)], cwd=ROOT)
     output = ROOT / '.qa-artifacts' / dt.datetime.now().strftime('%Y%m%d-%H%M%S-%f')
     if args.command == 'build':
+        if args.map == 'aegean':
+            return guarded(binary, 'build_aegean', ['--headless','--fixed-fps','60','--script',
+                           'res://scripts/aegean/build_map.gd','--','--test'], output, args.timeout)
         script = f'res://scripts/{args.map}/build_{args.map}.gd'
         result = guarded(binary, 'build_' + args.map,
                          graphics_flags(args.show_window) + ['--rendering-method', 'gl_compatibility', '--max-fps', '30', '--script', script],

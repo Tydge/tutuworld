@@ -1,7 +1,7 @@
 extends "res://tests/kart_playtest.gd"
 ## Select all courses through the marshal. Drive the production heat in fixed ticks,
 ## then exercise the live results controls without using the player's saved character.
-const IDS := ["coast","valley","icefield","jade"]
+const IDS := preload("res://scripts/kart/courses.gd").IDS
 const STEP := 1./60.
 const Routes=preload("res://scripts/services/map_routes.gd")
 const Titles=preload("res://scripts/kart/courses.gd")
@@ -54,10 +54,17 @@ func run() -> void:
 			check_grid(race,course)
 			if grids.size()>1:break
 			seed(20261201+IDS.find(course)*97+draw)
+			var previous_layout: int = race.model.track.layout
 			race.restart()
-			await process_frame
+			await scene_changed
+			race = await await_scene(RACE)
+			race.set_physics_process(false)
+			check(race.model.track.layout != previous_layout, "Next heat draws a different local circuit")
 		check(grids.size()>1,"Restart randomly redraws the "+origin+" grid")
-		if course=="coast":await check_audio_controls(race)
+		if course=="coast":
+			await check_audio_controls(race)
+			race = current_scene
+			race.set_physics_process(false)
 		check_route(race,course)
 		check_finish_clearance(race,course)
 		var clock_start:float=session.state().time
@@ -184,7 +191,7 @@ func register_course(world:Node,course:String) -> Node:
 	if not check(is_instance_valid(button) and str(button.name)=="KartRegister","Interaction opens the course register"):return null
 	var titled:=false
 	for label:Label in world.find_children("*","Label",true,false):
-		if label.is_visible_in_tree() and Titles.TITLES[course] in label.text:titled=true
+		if label.is_visible_in_tree() and Titles.title_for(course,0) in label.text:titled=true
 	check(titled and world.find_child("KartCourse",true,false)==null,"Registration advertises the local course alone")
 	button.pressed.emit()
 	return await await_scene(RACE)
@@ -236,8 +243,8 @@ func wait_for_music(tracks: Array) -> bool:
 	return false
 
 func check_course_music(course: String) -> void:
-	var track := "kart_" + course
-	if not check(await wait_for_music([track]), "Starts dedicated race music on " + course):
+	var track := "kart_coast" if course=="aegean" else "kart_" + course
+	if not check(await wait_for_music([track]), "Starts the assigned race music on " + course):
 		return
 	var music: Node = session.background_music
 	var player: AudioStreamPlayer = music.voices[music.leading]
@@ -280,8 +287,9 @@ func check_audio_controls(race:Node) -> void:
 	check(car.boost_kind=="nitro" and effects.boost.playing,"Production nitro input triggers acceleration audio")
 	check(effects.skid.stream.get_length()>.10 and effects.boost.stream.get_length()>.10 and effects.crowd.stream.get_length()>.5,"All three imported recordings decode")
 	race.restart()
-	await process_frame
-	check(not effects.skid.playing and not effects.boost.playing and not effects.crowd.playing,"Restart clears audio from the previous heat")
+	await scene_changed
+	race = await await_scene(RACE)
+	check(not is_instance_valid(effects) and not race.effects.skid.playing and not race.effects.boost.playing and not race.effects.crowd.playing,"Restart clears audio from the previous heat")
 	session.settings.sound=false
 
 func check_route(race:Node,course:String) -> void:
@@ -311,14 +319,14 @@ func check_route(race:Node,course:String) -> void:
 
 func drive_first(race:Node) -> bool:
 	var model=race.model
-	var track=model.track
 	for i in 18000:
 		var car:Dictionary=model.cars[race.self_id]
-		var aim:Vector2=track.at_distance(float(car.s)+10.5)
-		var turn:=angle_difference(car.heading,(aim-Vector2(car.p)).angle())
-		var input:int=model.GAS
-		if absf(turn)>.024:input|=model.RIGHT if turn>0. else model.LEFT
-		model.tick(STEP,{race.self_id:input})
+		# Keep a staggered field to exercise the between-finishers result buttons on any drawn route.
+		var driver_input: int = model.bot_input(car)
+		car.skill = 1.0
+		for peer in model.cars.values():
+			if peer.bot and i < 180 and model.phase == "racing":peer.speed = 0.
+		model.tick(STEP,{race.self_id:driver_input})
 		if car.finished>=0.:
 			var finishers:=0
 			for peer in model.cars.values():

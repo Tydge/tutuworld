@@ -2,6 +2,7 @@ extends "res://tests/kart_playtest.gd"
 ## Two real loopback drivers and a third entrant who withdraws during the race.
 ## python3 tools/dev.py test kart_playtest_online --timeout 300
 
+const MapRoutes = preload("res://scripts/services/map_routes.gd")
 const Heat := preload("res://scripts/kart/heat.gd")
 var heat_id := ""
 var peer_model := Heat.new()
@@ -117,7 +118,7 @@ func join_guests() -> bool:
 			return false
 		if index == 1:
 			clients[index].message_received.connect(peer_state)
-		var joined: Dictionary = await clients[index].request("kart_join")
+		var joined: Dictionary = await clients[index].request("kart_join",{"kart_layouts":true})
 		if not check(joined.get("ok", false), "Client %d registers at the marshal through the game server" % index):
 			print(joined)
 			return false
@@ -131,15 +132,23 @@ func join_guests() -> bool:
 	return true
 
 func run() -> void:
+	var origin := OS.get_environment("TUTU_KART_PLAYTEST_MAP")
+	if origin.is_empty():origin = "city"
+	if not check(origin in MapRoutes.IDS, "Select a playable race region"):
+		quit(2)
+		return
+	OS.set_environment("TUTU_KART_FIXTURE_MAPS", JSON.stringify({"海风联机试车":origin,"联机验收0":origin,"联机验收1":origin}))
+	var source_scene := MapRoutes.scene(origin)
+	var expected_music := "kart_coast" if origin in ["city","aegean"] else "kart_" + origin
 	screenshots = Evidence.output_dir()
 	root.size = Vector2i(1280, 800)
 	if not await prepare_people():
 		await finish_online()
 		return
-	var city: Node = load(CITY).instantiate()
+	var city: Node = load(source_scene).instantiate()
 	root.add_child(city)
 	current_scene = city
-	city = await await_scene(CITY)
+	city = await await_scene(source_scene)
 	if not check(is_instance_valid(city), "Online island is rendered") or not await open_registration(city, "候场区"):
 		await finish_online()
 		return
@@ -150,9 +159,9 @@ func run() -> void:
 		return
 	var music: Node = session.background_music
 	var music_deadline := Time.get_ticks_msec() + 10000
-	while music.current_track != "kart_coast" and Time.get_ticks_msec() < music_deadline:
+	while music.current_track != expected_music and Time.get_ticks_msec() < music_deadline:
 		await process_frame
-	check(music.current_track == "kart_coast" and music.voices[music.leading].playing,
+	check(music.current_track == expected_music and music.voices[music.leading].playing,
 		"Online starting grid plays the course music from the server ticket")
 	var roster_deadline:=Time.get_ticks_msec()+5000
 	while Time.get_ticks_msec()<roster_deadline and (race.views.size()!=3 or race.ready_count!=3):
@@ -179,7 +188,7 @@ func run() -> void:
 		var order: Array = race.model.order()
 		check(order.find(first) >= 0 and order.find(first) < order.find(other), "UI model ranks the two finishers by server time")
 	var outside: Dictionary = await clients[0].request("kart_ready", {"heat_id":heat_id})
-	check(withdraw_result.get("ok", false) and not outside.get("ok", false) and snapshots[0].get("state", {}).get("map_id", "") == "city",
+	check(withdraw_result.get("ok", false) and not outside.get("ok", false) and snapshots[0].get("state", {}).get("map_id", "") == origin,
 		"Withdrawn client is back on the island and no longer enrolled in the heat")
 	var leave: Dictionary = await clients[1].request("kart_leave", {"heat_id":heat_id})
 	check(leave.get("ok", false), "Other finisher leaves independently")
@@ -189,12 +198,12 @@ func run() -> void:
 		for actor in race.podium.actors:
 			if actor.get_meta("driver_id")==ids[1]:
 				check(Wardrobe.dressed(actor),"Remote podium finisher retains all three pieces with the saved dyes and pattern")
-	var back: Button = await wait_button(race, "海岛")
+	var back: Button = await wait_button(race, "返回"+MapRoutes.title(origin))
 	if check(is_instance_valid(back), "Online scoreboard offers return to the island"):
 		await shot("06-online-results")
 		back.pressed.emit()
-		city = await await_scene(CITY)
-		check(is_instance_valid(city) and session.state().map_id == "city", "Result exit returns the host's actual game session to its island")
+		city = await await_scene(source_scene)
+		check(is_instance_valid(city) and session.state().map_id == origin, "Result exit returns the host's actual game session to its island")
 	await finish_online()
 
 func finish_online() -> void:

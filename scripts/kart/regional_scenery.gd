@@ -14,7 +14,7 @@ var lamp_glass:Array[StandardMaterial3D]=[]
 
 func build(line:Track, illumination:Node,staged:bool=false) -> void:
 	track=line
-	rng.seed=track.id.hash()
+	rng.seed=track.id.hash()+track.layout*977
 	var kit:Resource=load("res://assets/kart/"+track.id+".res")
 	models=kit.get_meta("models")
 	shadow_meshes=kit.get_meta("shadow_meshes",{})
@@ -27,13 +27,28 @@ func build(line:Track, illumination:Node,staged:bool=false) -> void:
 		G.mesh(self,kit.get_meta("terrain_mesh"),Vector3.ZERO,ground,"RegionalGround").cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	else:terrain(ground)
 	water(illumination)
-	if kit.has_meta("placements"):
+	if track.layout > 0:
+		var road: Resource = load(Track.Courses.road_path(track.id,track.layout))
+		placements = road.get_meta("placements").duplicate()
+	elif kit.has_meta("placements"):
 		placements=kit.get_meta("placements").duplicate()
 	else:populate()
 	await flush(staged)
 
 func populate() -> void:
-	if track.id=="jade":
+	if track.layout > 0:
+		var landmarks: Array = {
+			"valley":[["fir","lodge"],["flowers","oak"],["lodge","stone"]],
+			"icefield":[["crystal","pine"],["chalet","snowman"],["chapel","chalet"]],
+			"jade":[["market","shop"],["garden","pine"],["drum","gate"]]
+		}[track.id][track.layout-1]
+		for i in 22:
+			var s := track.length*(float(i)+.5)/22.
+			var outward := track.tangent_at(s).orthogonal()*(1. if i%2 else -1.)
+			var kind: String = landmarks[i%2]
+			var k := 2.5 if kind in ["flowers","crystal","stone"] else 1.1
+			place(kind,track.at_distance(s)+outward*(17.+i%3*4.),k,atan2(-outward.x,-outward.y),5.8)
+	if track.id=="jade" and track.layout==0:
 		place("gate",Vector2(104.,65.),1.2,-PI/2.,8.7)
 		place("hall",Vector2(121.,65.),1.38,-PI/2.,11.9)
 	for i in range(0,ceili(track.length/5.)):
@@ -46,12 +61,12 @@ func populate() -> void:
 			match track.id:
 				"valley":
 					if i%23==3:place("lodge",p+side_dir*23.,.85,yaw,7.5)
-					if i%2==0:place("fir" if rng.randf()<.64 else "oak",p+side_dir*rng.randf_range(13.,24.),rng.randf_range(.44,.74),rng.randf()*TAU,2.9)
+					if i%2==0:place("fir" if rng.randf()<[.64,.90,.24,.77][track.layout] else "oak",p+side_dir*rng.randf_range(13.,24.),rng.randf_range(.44,.74),rng.randf()*TAU,2.9)
 					if i%4==1:place("stone",p+side_dir*10.6,rng.randf_range(.59,1.15),yaw,.7)
 					if i%3==0:place("flowers",p+side_dir*12.65,.64,yaw,2.4)
 					if i%3!=0:place("fern",p+side_dir*rng.randf_range(11.4,16.4),rng.randf_range(.72,1.3),yaw,.73)
 				"icefield":
-					if i%12==2 and p.x<32.:place("chapel" if i%36==2 else "chalet",p+side_dir*23.,.85,yaw,7.8)
+					if i%[12,26,8,14][track.layout]==2 and p.x<32.:place("chapel" if i%36==2 else "chalet",p+side_dir*23.,.85,yaw,7.8)
 					if i%4==0:place("pine",p+side_dir*rng.randf_range(14.,25.),rng.randf_range(.82,1.38),rng.randf()*TAU,3.4)
 					if p.x>48. and i%4==2:place("crystal",p+side_dir*13.,rng.randf_range(2.3,3.8),yaw,2.6)
 					if i%17==0 and p.x<35.:place("snowman",p+side_dir*11.1,1.,yaw,1.)
@@ -61,7 +76,7 @@ func populate() -> void:
 						place(kind,p+side_dir*(22. if kind!="garden" else 16.),.88,yaw,7.9 if kind!="garden" else 5.)
 					if i%6==2:place("pine",p+side_dir*15.8,.68,yaw,3.7)
 	# Beyond the first row of scenery, native vegetation and buildings give bends depth.
-	for i in (440 if track.id=="valley" else 275):
+	for i in ([440,385,260,330][track.layout] if track.id=="valley" else [275,240,200,235][track.layout]):
 		var p:=Vector2(rng.randf_range(-177.,177.),rng.randf_range(-153.,153.))
 		var name_:String
 		var scale_:float

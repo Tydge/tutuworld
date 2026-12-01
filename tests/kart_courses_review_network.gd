@@ -30,6 +30,8 @@ func run() -> void:
 	check(owner.heat_id==friend.heat_id and owner.heat_id!=visitor.heat_id,"Only players who choose the same circuit share a starting grid")
 	var again:Dictionary=await session.request_online("kart_join",{"course":"valley"})
 	check(again.get("heat_id")==owner.heat_id,"A repeated registration retains its heat")
+	check(owner.layout==0 and visitor.layout==0,"Clients without route-layout support receive their original circuits")
+	check(owner.layout == friend.layout and again.layout == owner.layout and owner.layout == owner.snapshot.layout, "Shared lobby and repeated registration retain the authority's route draw")
 	var valley:Dictionary={"heat_id":owner.heat_id}
 	var ice:Dictionary={"heat_id":visitor.heat_id}
 	await session.request_online("kart_ready",valley)
