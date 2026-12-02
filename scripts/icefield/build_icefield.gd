@@ -213,6 +213,7 @@ func build_dressing() -> void:
 		var z:=rng.randf_range(-135.,130.);var x:=L.shore_x(z)+rng.randf_range(-4.,5.)
 		if absf(z-16.)<6.:continue
 		var p:=at(x,z);var size_:=Vector3(rng.randf_range(.35,1.15),rng.randf_range(.25,.55),rng.randf_range(.4,.95))
+		if absf(z+12.)<23. and preload("res://scripts/spa/sites.gd").landscape_distance("icefield",Vector2(x,z))<1.4:continue
 		G.ball(stones,p,size_,Props.mat("697d88"));G.ball(stones,p+Vector3(0,size_.y*.57,0),size_*Vector3(.95,.47,.95),Props.mat("snow"))
 	Props.merge(stones)
 	# Thin snow rafts along the southern sea, outside the walkable island.

@@ -2,7 +2,8 @@ extends SceneTree
 var server: Node
 var players: Dictionary = {}
 var sequence: Dictionary = {}
-const FINAL_SCENARIO := "four maps+six players"
+const FINAL_SCENARIO := "five maps+six players+spa guests"
+const Sites = preload("res://scripts/spa/sites.gd")
 var passed := false
 
 func _initialize() -> void:
@@ -27,9 +28,9 @@ func run() -> void:
 	add_player("jade",j.point(j.lane(147.),147.))
 	await create_timer(.8).timeout
 	await measure("city+jade",8.)
-	add_player("icefield",Vector3(-79,6.,4))
+	add_player("icefield",Sites.outside("icefield"))
 	add_player("valley",server.maps.valley.respawn_position())
-	add_player("jade",j.point(82.,-118.))
+	add_player("aegean",Sites.outside("aegean"))
 	add_player("jade",j.point(-137.,34.))
 	await create_timer(1.0).timeout
 	await measure(FINAL_SCENARIO, 12.)
@@ -66,6 +67,7 @@ func measure(label: String, seconds: float) -> void:
 	var buffer:=0
 	var move_seen: Dictionary={}
 	var last_positions: Dictionary={}
+	var moving_guests := {}
 	var before:=sequence.duplicate()
 	while Time.get_ticks_usec()-begin < int(seconds*1000000):
 		await process_frame
@@ -85,11 +87,18 @@ func measure(label: String, seconds: float) -> void:
 		for host in server.maps.values():
 			for npc: CharacterBody3D in host.npcs:
 				var key: String=host.map_id+":"+str(npc.name)
-				if npc.position.distance_squared_to(last_positions.get(key,npc.position))>.00025:
+				if last_positions.has(key) and npc.position.distance_squared_to(last_positions[key])>.00025:
 					var active: Dictionary = move_seen.get(host.map_id,{})
 					active[key]=true
 					move_seen[host.map_id]=active
 				last_positions[key]=npc.position
+		for map_id: String in ["icefield","aegean"]:
+			for guest: Dictionary in server.spa.live(map_id).guests:
+				var key: String="guest:"+guest.key
+				var point:=Vector2(guest.x,guest.z)
+				if last_positions.has(key) and point.distance_squared_to(last_positions[key])>.00025:
+					moving_guests[map_id]=true
+				last_positions[key]=point
 	times.sort()
 	var moved: Dictionary={}
 	for id in move_seen:
@@ -106,7 +115,7 @@ func measure(label: String, seconds: float) -> void:
 		var all_npcs_active := true
 		for host in server.maps.values():
 			all_npcs_active = all_npcs_active and live[host.map_id] == host.npcs.size()
-		passed = all_npcs_active and moved.size() == 4 and max_pending <= 10 and physics_hz >= 58.0
-	print("MULTIMAP_METRICS ",label," fps=",snappedf(times.size()/wall,.1)," hz=",snappedf(physics_hz,.1)," p95_ms=",snappedf(times[int((times.size()-1)*.95)],.1)," max_ms=",snappedf(times[-1],.1)," max_buffer=",buffer," pending=",max_pending," moving_npcs=",moved," active=",live)
+		passed = all_npcs_active and moved.size() == Sites.MAPS.size() and moving_guests.size()==2 and max_pending <= 10 and physics_hz >= 58.0
+	print("MULTIMAP_METRICS ",label," fps=",snappedf(times.size()/wall,.1)," hz=",snappedf(physics_hz,.1)," p95_ms=",snappedf(times[int((times.size()-1)*.95)],.1)," max_ms=",snappedf(times[-1],.1)," max_buffer=",buffer," pending=",max_pending," moving_npcs=",moved," active=",live," spa_guests=",moving_guests.keys())
 	for id in players:
 		server.pawns[id].network_queue.clear()

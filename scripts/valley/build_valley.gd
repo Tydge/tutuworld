@@ -109,6 +109,7 @@ func build_house() -> void:
 	var door:=house.get_node("Door");house.remove_child(door);door.free();HomeBuilder.pack_module(world,house,"res://scenes/valley_home.scn")
 func nature_clear(point: Vector3) -> bool:
 	if not Layout.can_walk(point) or Layout.on_path(point.x,point.z):return false
+	if not Layout.SpringTerrace.clear_for_tree(point):return false
 	if Vector2(point.x-Layout.HOUSE.x,point.z-Layout.HOUSE.z).length()<13:return false
 	if Layout.on_dock(point) or Vector2(point.x+21,point.z-91).length()<9:return false
 	if Vector2(point.x+36,point.z-40).length()<3. or Vector2(point.x-44,point.z+32).length()<3.:return false
@@ -142,10 +143,17 @@ func build_backing() -> void:
 		for slice in range(sector*8,sector*8+8):
 			var middle: float=(slice+.5)*TAU/192.
 			if sin(middle)>.72 and absf(cos(middle)*106)<65:continue
+			# Resolve the narrow trail cut and mossy shoulder at the same points in
+			# the visible hillside and its baked collision mesh.
+			var steps:=4 if absf(middle-PI)<.52 else 1
 			for band in range(radii.size()-1):
-				for corner in [Vector2i(0,0),Vector2i(0,1),Vector2i(1,0),Vector2i(1,0),Vector2i(0,1),Vector2i(1,1)]:
-					var a: float=(slice+corner.x)*TAU/192.;var radius: float=radii[band+corner.y]
-					st.set_uv(Vector2(a,radius*.1));st.add_vertex(Vector3(cos(a)*radius,Layout.backdrop_height(radius,a),sin(a)*radius*.88))
+				var strips:=ceili((radii[band+1]-radii[band])/2.) if steps>1 else 1
+				for part in range(steps):
+					for strip in range(strips):
+						for corner in [Vector2i(0,0),Vector2i(0,1),Vector2i(1,0),Vector2i(1,0),Vector2i(0,1),Vector2i(1,1)]:
+							var a:float=(slice+float(part+corner.x)/steps)*TAU/192.
+							var radius:float=lerpf(radii[band],radii[band+1],float(strip+corner.y)/strips)
+							st.set_uv(Vector2(a,radius*.1));st.add_vertex(Vector3(cos(a)*radius,Layout.backdrop_height(radius,a),sin(a)*radius*.88))
 		st.generate_normals();var mesh:=G.mesh(rim,st.commit(),Vector3.ZERO,material,"RoundedRidge");mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var body:=StaticBody3D.new();body.collision_layer=8;body.collision_mask=0;mesh.add_child(body)
 		var collision:=CollisionShape3D.new();collision.shape=mesh.mesh.create_trimesh_shape();body.add_child(collision)

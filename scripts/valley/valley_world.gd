@@ -5,7 +5,8 @@ var sun_initialized:=false
 func _process(delta: float) -> void:
 	super._process(delta)
 	if sun_initialized:sun.quaternion=sun.quaternion.slerp(sun_target,1.-exp(-delta*8.))
-func can_walk(p: Vector3) -> bool: return Layout.can_walk(p)
+func can_walk(p: Vector3) -> bool:
+	return not construction_at(p) and (spa_deck(p) or Layout.can_walk(p))
 func can_navigate(p: Vector3) -> bool: return Layout.can_navigate(p)
 func navigation_bounds() -> Rect2i: return Rect2i(-108,-96,217,220)
 func respawn_position() -> Vector3: return Vector3(-22,Layout.walk_height(-22,86)+.035,86)

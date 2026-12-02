@@ -9,6 +9,7 @@ const STRUCTURE_ICONS := "res://assets/ui/building_structure_icons.res"
 var cache: Dictionary={}
 var pending: Array[String]=[]
 var variants: Dictionary={}
+var model_provider: Callable
 var use_baked_icons:=true
 var icon_pack: Resource
 var rendering_enabled:=true
@@ -74,7 +75,9 @@ func render_next() -> void:
 	if id.contains(":"):
 		var parts:=id.split(":");id=parts[0];form=parts[1]
 	var finish: Dictionary = preload("res://scripts/building/structure_catalog.gd").FINISH_TOOLS.get(key,{})
-	if not finish.is_empty():
+	if model_provider.is_valid():
+		model.add_child(model_provider.call(id))
+	elif not finish.is_empty():
 		if id == "wall":
 			var width := .5 if finish.style == "jade_post" else 4.
 			builder.build_wall(model, {"id":"wall","a":[-width*.5,0.],"b":[width*.5,0.],"openings":[],"style":finish.style,"color":finish.color,"form":finish.get("form",finish.style)})

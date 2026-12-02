@@ -42,7 +42,8 @@ func register_winter_rooms(render_rooms: bool) -> void:
 func _process(delta: float) -> void:
 	super._process(delta)
 	if sun_ready:sun.quaternion=sun.quaternion.slerp(sun_target,1.-exp(-delta*6.))
-func can_walk(p: Vector3) -> bool:return not construction_at(p) and IceLayout.can_walk(p)
+func can_walk(p: Vector3) -> bool:
+	return not construction_at(p) and (spa_deck(p) or IceLayout.can_walk(p))
 func can_navigate(p: Vector3) -> bool:return can_walk(p) and IceLayout.normal_at(p.x,p.z).y>.86
 func navigation_bounds() -> Rect2i:return Rect2i(-175,-154,351,309)
 func respawn_position() -> Vector3:
@@ -51,13 +52,15 @@ func player_spawn_position(pos: Array) -> Vector3:
 	var p:=Vector3(pos[0],pos[1],pos[2])
 	return Vector3(p.x,maxf(p.y,IceLayout.walk_height(p.x,p.z)+.035),p.z) if can_walk(p) else respawn_position()
 func move_on_shore(actor: CharacterBody3D,delta: float,grounded: bool) -> void:
+	if spa_deck(actor.position):
+		actor.move_on_ground(delta,grounded);return
 	var before_step:=actor.global_position
 	var default_angle:=actor.floor_max_angle
 	actor.floor_max_angle=IceLayout.bank_floor_angle(before_step,default_angle)
 	actor.move_on_ground(delta,grounded)
 	actor.floor_max_angle=default_angle
 	var point:=actor.global_position
-	if point.y>IceLayout.SEA_LEVEL and IceLayout.can_walk(point):return
+	if spa_deck(point) or (point.y>IceLayout.SEA_LEVEL and IceLayout.can_walk(point)):return
 	# Collision response can push an airborne actor farther than its input step.
 	if before_step.y>IceLayout.SEA_LEVEL and IceLayout.can_walk(before_step):
 		var ground:=IceLayout.walk_height(before_step.x,before_step.z)

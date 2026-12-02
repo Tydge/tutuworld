@@ -485,6 +485,33 @@ func animate_pose(delta: float) -> void:
 				mouth.scale=Vector3(.72,1.+phase.chew*(.35+absf(sin(t*13))*.40),1.)
 				right_arm.position=arm_rest_right+Vector3(-.045,-.075,.12)*smoothstep(0,.3,t)
 				bob=0
+			"spa_bathe","spa_sauna","spa_footbath","spa_sit","spa_massage","spa_rest":
+				leg_l.x=-1.12
+				leg_r.x=-1.06+.04*sin(t*1.45)
+				arm_l=Vector3(-.32,0,-.13)
+				arm_r=Vector3(-.29,0,.18)
+				lean=-.08+.018*sin(t*1.3)
+				head_roll=.048*sin(t*.67)
+				if action=="spa_massage":bob+=.014*sin(t*21.);lean=-.18
+				if action=="spa_rest":lean=-.72;leg_l.x=-.76;leg_r.x=-.70
+				if action=="spa_bathe":arm_l.z=-.34;arm_r.z=.34
+				if action=="spa_footbath":leg_r.x+=.18*sin(t*2.);leg_l.x-=.14*sin(t*2.)
+			"spa_drink","spa_tea":
+				var sip:=smoothstep(.12,.62,t)*(.55+.45*cos(t*1.75))
+				arm_r=Vector3(-.74-sip*1.17,-.33*sip,.12)
+				head_roll=-.05*sip;lean=-.06*sip
+			"spa_shower","spa_cascade","spa_cool":
+				var splash:=.5+.5*sin(t*2.2)
+				arm_l=Vector3(-.68-.43*splash,0,-.18)
+				arm_r=Vector3(-.65-.36*(1.-splash),0,.2)
+				head_roll=.08*sin(t*2.2)
+				if action=="spa_cool":arm_r.x=-2.12+1.63*smoothstep(.25,1.,fmod(t,3.));bob+=.04*splash
+				if action=="spa_cascade":lean=.16;arm_l.x=-.46
+			"spa_aroma","spa_wash":
+				lean=.26+.035*cos(t*1.8);arm_l.x=-.99;arm_r.x=-1.06
+				if action=="spa_wash":
+					leg_l.x=-1.12;leg_r.x=-1.12
+					arm_r.z=.28*sin(t*4.1);arm_l.x-=.26*sin(t*4.1)
 			"warm":
 				var reach:=smoothstep(0.,.6,t)*(1.-smoothstep(4.2,5.,t))
 				lean=.13*reach;head_roll=sin(t*1.9)*.025

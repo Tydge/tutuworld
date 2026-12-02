@@ -10,7 +10,8 @@ var camera_room: Node3D
 var gallery_view:=false
 var gallery_camera_hides_model:=false
 var skip_gallery_assist:=false
-func can_walk(p: Vector3) -> bool:return L.can_walk(p) and not construction_at(p)
+func can_walk(p: Vector3) -> bool:
+	return not construction_at(p) and (spa_deck(p) or L.can_walk(p))
 func navigation_bounds() -> Rect2i:return L.NAVIGATION
 func respawn_position() -> Vector3:
 	var p:=L.arrival();return Vector3(p[0],p[1],p[2])

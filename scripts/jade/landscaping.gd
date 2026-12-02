@@ -51,6 +51,7 @@ static func planting(builder: SceneTree,district: Image,mask: Image) -> void:
 			if J.LOT_ORIGINS.any(func(q):return Rect2(q,Vector2(24,20)).grow(.80).has_point(Vector2(p.x,p.z))):continue
 			if absf(p.x-J.lane(p.z))<40. and p.z>39. and p.z<193.:continue
 			var flat:=Vector2(p.x,p.z)
+			if J.spring_land.has_point(flat) and J.SpaSites.landscape_distance("jade",flat)<.65:continue
 			var cell:=Vector2i(Paint.coord(p.x),Paint.coord(p.z))
 			if mask.get_pixelv(cell).r<.5:continue
 			var surface:=district.get_pixelv(cell)

@@ -48,10 +48,13 @@ static func countryside(root: Node3D) -> void:
 		var z:=rng.randf_range(-222,151);var x:=rng.randf_range(L.west(z)+2.,L.east(z)-3.)
 		if Rect2(38,-52,71,66).has_point(Vector2(x,z)) or (z> -145 and z<111 and x<L.west(z)+91.):continue
 		var p:=L.point(Vector2(x,z))
+		var garden:=z< -118. and x<55. and L.SpaSites.landscape_distance("aegean",Vector2(x,z))<3.8
 		if i%7==0:
+			if garden:continue
 			m.turned(p,Vector2(.26,.25),[Vector2(1,0),Vector2(.65,2.45)],"766e53",8)
 			for side in 3:
 				var a:=side*2.1;m.ellipsoid(p+Vector3(cos(a)*.9,2.55+side*.11,sin(a)*.9),Vector3(1.6,1.05,1.45),["798661","8a9268","9ca176"][side])
 		else:
-			m.ellipsoid(p,Vector3(rng.randf_range(.6,1.7),rng.randf_range(.2,.7),rng.randf_range(.5,1.35)),"aa9a86" if i%3 else "98966d")
+			var size_:=Vector3(rng.randf_range(.6,1.7),rng.randf_range(.2,.7),rng.randf_range(.5,1.35))
+			if not garden:m.ellipsoid(p,size_,"aa9a86" if i%3 else "98966d")
 	m.build(root,"OliveAndThyme")

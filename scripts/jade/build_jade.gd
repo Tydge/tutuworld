@@ -155,6 +155,9 @@ func streets() -> void:
 		var side:=1. if int(z)%2==0 else -1.
 		var post:=fixture(world,"jade_lamp",J.point(side*(7.5+.6*sin(z))+J.lane(z),z))
 		preload("res://scripts/jade/streetscape.gd").lamplight(world,post.to_global(A.POST_LANTERN),Color("ffd098"),8.4)
+	# A lantern marks the turn from the lotus garden to the new woodland path at dusk.
+	var garden_light:=fixture(world,"jade_lamp",J.point(134.2,-49.2),.18)
+	preload("res://scripts/jade/streetscape.gd").lamplight(world,garden_light.to_global(A.POST_LANTERN),Color("ffc88d"),7.)
 	for z in [115.5,69.]:
 		var walkway:=fixture(world,"jade_street_gallery_reverse" if z>100. else "jade_street_gallery",J.point(J.lane(z),z),.035*sin(z))
 		for side in [-1.,1.]:
@@ -294,5 +297,6 @@ func tree_at_jade(x: float,z: float,variant: int) -> void:
 	var angle := rng.randf_range(0,TAU)
 	var size_factor := rng.randf_range(.79,1.23)
 	if J.FIELD_BOUNDS.grow(3.).has_point(p) or p.distance_to(J.FIELD_WELL)<5.:return
+	if J.spring_land.has_point(p) and J.SpaSites.landscape_distance("jade",p)<2.2:return
 	var t:=group(world,"Grove",J.point(x,z));t.set_meta("grove",true);t.rotation.y=angle;t.scale=Vector3.ONE*size_factor
 	preload("res://scripts/jade/grove.gd").place(t,variant,true)

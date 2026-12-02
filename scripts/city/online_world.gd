@@ -189,6 +189,7 @@ func apply_local(row: Dictionary,delta: float) -> void:
 	actor.sync_emote(row)
 
 func apply_actor(actor: CharacterBody3D,row: Dictionary,delta: float) -> void:
+	if row.get("pose",{}).get("kind","")=="spa" and actor.action.begins_with("spa_"):return
 	var target:=from_array(row.position)
 	actor.position=target
 	actor.velocity=from_array(row.get("velocity",[0,0,0]));actor.walking=row.get("walking",false);actor.network_grounded=row.get("grounded",true)

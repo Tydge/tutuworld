@@ -9,6 +9,7 @@ const FurnitureAccess=preload("res://scripts/city/furniture_access.gd")
 const Storeys=preload("res://scripts/building/storeys.gd")
 const EmoteMotion=preload("res://scripts/characters/emote_motion.gd")
 var kart=preload("res://server/kart_service.gd").new()
+var spa = preload("res://server/spa_service.gd").new()
 var building=preload("res://server/building_service.gd").new()
 var built_room: Node3D
 var aegean_built_room: Node3D
@@ -50,6 +51,10 @@ func _exit_tree() -> void:
 	if ready_for_players:kart.save_heats()
 
 func state() -> Dictionary:return world.state
+func spa_site(map_id: String) -> Dictionary:return world.state.spa_sites[map_id]
+func spa_live(map_id: String) -> Dictionary:return spa.live(map_id)
+func spa_available() -> bool:return true
+func spa_builder(map_id: String) -> String:return spa.builder(map_id)
 func _ready() -> void:
 	var directory:=OS.get_environment("TUTU_STATE_DIR")
 	if directory=="":directory="user://multiplayer-server"
@@ -57,6 +62,7 @@ func _ready() -> void:
 	save_path=directory.path_join("world.json")
 	auth_url="http://127.0.0.1:"+env("TUTU_AUTH_PORT","18892")+"/"
 	building.manager=self
+	spa.manager=self
 	load_world()
 	kart.restore(directory.path_join("kart-heats.json"),records)
 	world.state.building_sites={}
@@ -94,6 +100,7 @@ func load_world() -> void:
 	var resources: Dictionary=world.state.resources
 	var default_plots: Dictionary=world.state.plots
 	world.state.merge(data.world,true)
+	world.state.spa_sites=preload("res://scripts/spa/rules.gd").normalize(data.world.get("spa_sites",{}))
 	default_plots.merge(world.state.plots,true);world.state.plots=default_plots
 	resources.merge(world.state.resources,true)
 	world.state.resources=resources
@@ -103,7 +110,7 @@ func load_world() -> void:
 	world.state.icefield_build_layout=preload("res://scripts/building/layout.gd").normalize(data.world.get("icefield_build_layout",{}),"icefield")
 	world.state.land_parcels=preload("res://scripts/building/parcels.gd").normalize(data.world.get("land_parcels",{}))
 	for record in records.values():
-		for key in ["build_layout","icefield_build_layout","jade_build_layout","aegean_build_layout","land_parcels","building_sites","building_revision","winter_outfits"]:record.erase(key)
+		for key in ["build_layout","icefield_build_layout","jade_build_layout","aegean_build_layout","land_parcels","building_sites","building_revision","winter_outfits","spa_sites"]:record.erase(key)
 		for token in record.get("seen",{}).keys():
 			if record.seen[token].has("lease"):record.seen.erase(token)
 		record.rest_mode="";record.rest_bed="";record.net_pose={}
@@ -132,7 +139,7 @@ func apply_door_states() -> void:
 func character_record(id: String) -> Dictionary:
 	var a=actors[id]
 	var record: Dictionary=a.state.duplicate()
-	for key in ["plots","resources","world_id","time","net_pose","build_layout","icefield_build_layout","jade_build_layout","aegean_build_layout","land_parcels","building_sites","building_revision","winter_outfits"]:record.erase(key)
+	for key in ["plots","resources","world_id","time","net_pose","build_layout","icefield_build_layout","jade_build_layout","aegean_build_layout","land_parcels","building_sites","building_revision","winter_outfits","spa_sites"]:record.erase(key)
 	record=record.duplicate(true)
 	record.stamina=minf(a.stamina_max(),float(record.stamina)+a.reserved_work_stamina(a.job))
 	record.rest_mode="";record.rest_bed=""
@@ -144,7 +151,7 @@ func character_record(id: String) -> Dictionary:
 	return record
 func save_world() -> bool:
 	for id in actors:records[id]=character_record(id)
-	var data:={"schema":1,"epoch":epoch,"clock_alignment":clock_alignment,"world":{"jade_court_dismissed_day":world.state.get("jade_court_dismissed_day",-1),"winter_outfits":world.state.get("winter_outfits",{}),"time":world.state.time,"plots":world.state.plots,"resources":world.state.resources,"build_layout":world.state.build_layout,"icefield_build_layout":world.state.icefield_build_layout,"aegean_build_layout":world.state.aegean_build_layout,"jade_build_layout":world.state.jade_build_layout,"land_parcels":world.state.land_parcels,"building_revision":world.state.get("building_revision",0)},"characters":records,"care_history":care_history,"doors":doors}
+	var data:={"schema":1,"epoch":epoch,"clock_alignment":clock_alignment,"world":{"spa_sites":world.state.spa_sites,"jade_court_dismissed_day":world.state.get("jade_court_dismissed_day",-1),"winter_outfits":world.state.get("winter_outfits",{}),"time":world.state.time,"plots":world.state.plots,"resources":world.state.resources,"build_layout":world.state.build_layout,"icefield_build_layout":world.state.icefield_build_layout,"aegean_build_layout":world.state.aegean_build_layout,"jade_build_layout":world.state.jade_build_layout,"land_parcels":world.state.land_parcels,"building_revision":world.state.get("building_revision",0)},"characters":records,"care_history":care_history,"doors":doors}
 	var old: Variant=JSON.parse_string(FileAccess.get_file_as_string(save_path)) if FileAccess.file_exists(save_path) else null
 	var backup_valid: bool=old is Dictionary and old.get("schema",0)==1 and old.get("world") is Dictionary
 	return preload("res://scripts/services/atomic_file.gd").write(save_path,JSON.stringify(data,"",false,true),backup_valid)
@@ -188,6 +195,7 @@ func _process(delta: float) -> void:
 			if not data.is_empty():receive(peer_id,data)
 		if Time.get_ticks_msec()-int(peer.last)>45000:socket.close(1001,"Connection timed out")
 	kart.update(self,delta)
+	spa.update(delta)
 	var now:=Time.get_unix_time_from_system()
 	var elapsed:=maxf(0,now-last_wall);last_wall=maxf(last_wall,now)
 	world.tick(elapsed)
@@ -247,7 +255,7 @@ func send(peer_id: int,data: Dictionary) -> void:
 	if peers.has(peer_id) and peers[peer_id].socket.get_ready_state()==WebSocketPeer.STATE_OPEN:
 		peers[peer_id].socket.put_packet(Codec.encode(data))
 func answer(peer_id: int,request: Dictionary,result: Dictionary) -> void:
-	if peers.has(peer_id) and peers[peer_id].character!="" and (request.get("verb","")!="build_ping" or not result.get("ok",false)):send_snapshot(peer_id)
+	if peers.has(peer_id) and peers[peer_id].character!="" and (request.get("verb","") not in ["build_ping","spa_ping"] or not result.get("ok",false)):send_snapshot(peer_id)
 	send(peer_id,{"type":"result","id":str(request.get("id","")),"result":result})
 func receive(peer_id: int,data: Dictionary) -> void:
 	var peer: Dictionary=peers[peer_id]
@@ -303,6 +311,8 @@ func receive(peer_id: int,data: Dictionary) -> void:
 	if peer.character=="":answer(peer_id,data,fail("请选择角色。"));return
 	if verb=="chat":chat(peer_id,data,str(args.get("text","")));return
 	if verb.begins_with("kart_"):
+		if actors.has(peer.character) and (spa.builder(actors[peer.character].state.map_id) == peer.character or actors[peer.character].state.get("net_pose",{}).get("kind","") == "spa"):
+			answer(peer_id,data,fail("请先结束温泉活动。"));return
 		answer(peer_id,data,kart.command(self,peer.character,verb,args));return
 	if kart.membership.has(peer.character):answer(peer_id,data,fail("请先离开比赛，再进行这项操作。"));return
 	if verb=="emote":answer(peer_id,data,perform_emote(peer.character,args));return
@@ -362,7 +372,7 @@ func create_character(account: String,args: Dictionary) -> Dictionary:
 	a.state.merge({"player_id":id,"account_id":account,"character_name":display_name,"species":species,"coins":500,"inventory":{starter:1},"saved_at":Time.get_unix_time_from_system(),"valley_landscape_revision":preload("res://scripts/valley/valley_layout.gd").REVISION},true)
 	a.state.equipment[DB.item(starter).slot]=starter
 	var record: Dictionary=a.state.duplicate()
-	for key in ["plots","resources","time","world_id","build_layout","icefield_build_layout","jade_build_layout","aegean_build_layout","land_parcels","building_sites","building_revision","winter_outfits"]:record.erase(key)
+	for key in ["plots","resources","time","world_id","build_layout","icefield_build_layout","jade_build_layout","aegean_build_layout","land_parcels","building_sites","building_revision","winter_outfits","spa_sites"]:record.erase(key)
 	records[id]=record
 	if not save_world():records.erase(id);return fail("角色还没有保存成功，请稍后再试。")
 	return {"ok":true,"character":id,"characters":roster(account)}
@@ -376,6 +386,7 @@ func join_world(peer_id: int,id: String) -> Dictionary:
 	a.state.plots=world.state.plots;a.state.resources=world.state.resources;a.state.time=world.state.time;a.state.net_pose={}
 	a.state.build_layout=world.state.build_layout;a.state.icefield_build_layout=world.state.icefield_build_layout;a.state.aegean_build_layout=world.state.aegean_build_layout;a.state.jade_build_layout=world.state.jade_build_layout;a.state.land_parcels=world.state.land_parcels;a.state.building_sites=world.state.building_sites
 	peers[peer_id].building_revision_sent=-1
+	peers[peer_id].spa_revision=-1
 	a.seen_commands=record.get("seen",{}).duplicate(true)
 	a.tick_stamina(maxf(0,Time.get_unix_time_from_system()-float(record.get("saved_at",Time.get_unix_time_from_system()))))
 	var map_id: String=str(a.state.get("map_id","city"))
@@ -417,6 +428,9 @@ func standing_exit(id: String) -> Array:
 	return vector_array(pawn.position)
 func execute_player(peer_id: int,request: Dictionary,verb: String,args: Dictionary,defer_building: bool=false) -> Dictionary:
 	var id: String=peers[peer_id].character
+	if verb.begins_with("spa_"):return spa.apply(peer_id,request,verb,args)
+	var spa_map_id: String = actors[id].state.map_id
+	if spa.builder(spa_map_id) == id or actors[id].state.get("net_pose",{}).get("kind","") == "spa":return fail("请先结束温泉施工或设施互动。")
 	# Renewals only extend a private, in-memory deadline.
 	if verb=="build_ping":return building.apply(id,verb,args)
 	var backup:=runtime_checkpoint(id);var old_leases: Dictionary=building.leases.duplicate(true);var others: Dictionary={}
@@ -873,7 +887,7 @@ func safe_position(map_id: String,desired: Vector3,ignore: String,pawn: Characte
 			var floor_hit:=preload("res://scripts/city/local_landing.gd").floor_hit(space,floor_query)
 			if floor_hit.is_empty() or floor_hit.normal.y<.7:continue
 			p.y=float(floor_hit.position.y)+.025
-			if map_id=="jade" and not preload("res://scripts/jade/layout.gd").dry_footing(p):continue
+			if map_id=="jade" and not preload("res://scripts/spa/sites.gd").on_deck(map_id,p) and not preload("res://scripts/jade/layout.gd").dry_footing(p):continue
 			if absf(p.y-desired.y)>1.2 or (filtered and not accept.call(p)):continue
 			if not body_clear(map_id,p,ignore):continue
 			query.shape=capsule;query.transform=Transform3D(Basis.IDENTITY,p+Vector3(0,.65,0))
@@ -919,14 +933,14 @@ func broadcast_motion() -> void:
 						resident.court_request=npc.get_meta("court_request","")
 						if npc.seated:resident.pose={"kind":"sit","target":preload("res://scripts/jade/imperial_court.gd").THRONE}
 					rows.append(resident)
-			packets[map_id] = Codec.encode({"type":"motion","tick":tick,"actors":rows})
+			packets[map_id] = Codec.encode({"type":"motion","tick":tick,"actors":rows,"spa_map":map_id,"spa_guests":spa.cached_motion.get(map_id,[])})
 		socket.put_packet(packets[map_id])
 func send_snapshot(peer_id: int) -> void:
 	if not peers.has(peer_id):return
 	var id: String=peers[peer_id].character
 	if not actors.has(id):return
 	var a=actors[id];var snapshot: Dictionary=a.state.duplicate()
-	snapshot.erase("account_id");snapshot.erase("seen");snapshot.time=world.state.time
+	snapshot.erase("spa_sites");snapshot.erase("account_id");snapshot.erase("seen");snapshot.time=world.state.time
 	snapshot.erase("build_layout");snapshot.erase("icefield_build_layout");snapshot.erase("jade_build_layout");snapshot.erase("aegean_build_layout")
 	snapshot.land_parcels=world.state.land_parcels;snapshot.building_sites=world.state.building_sites
 	var map_id: String=a.state.map_id
@@ -936,7 +950,7 @@ func send_snapshot(peer_id: int) -> void:
 		var key:=Land.layout_key(map_id);snapshot[key]=pending.get("layout",world.state[key])
 		peers[peer_id].building_revision_sent=revision;peers[peer_id].building_map_sent=map_id
 	snapshot.building_revision=revision
-	send(peer_id,{"type":"snapshot","map_ids":preload("res://scripts/services/map_routes.gd").IDS,"kart_layouts":true,"kart_racing":true,"kart_courses":preload("res://scripts/kart/courses.gd").IDS,"building_protocol":1,"winter_building":true,"state":snapshot,"job":a.job,"locks":locks,"care_history":care_history,"doors":doors,"epoch":epoch,"movement":actor_packet(id)})
+	send(peer_id,{"type":"snapshot","spa_protocol":1,"spa":spa.snapshot(map_id,peers[peer_id]),"map_ids":preload("res://scripts/services/map_routes.gd").IDS,"kart_layouts":true,"kart_racing":true,"kart_courses":preload("res://scripts/kart/courses.gd").IDS,"building_protocol":1,"winter_building":true,"state":snapshot,"job":a.job,"locks":locks,"care_history":care_history,"doors":doors,"epoch":epoch,"movement":actor_packet(id)})
 func chat(peer_id: int,request: Dictionary,text: String) -> void:
 	var peer: Dictionary=peers[peer_id]
 	text=text.strip_edges()
@@ -956,6 +970,10 @@ func leave_world(peer_id: int,disconnected:bool=false) -> void:
 	if not peers.has(peer_id):return
 	var id: String=peers[peer_id].character
 	if actors.has(id):
+		var map_id: String = actors[id].state.map_id
+		var was_spa_builder: bool = spa.builder(map_id) == id
+		spa.release(id)
+		if was_spa_builder:spa.sync_grounds(map_id)
 		if disconnected:kart.disconnect_driver(self,id)
 		else:kart.leave(self,id)
 		building.release(id)

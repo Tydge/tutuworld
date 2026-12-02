@@ -720,18 +720,7 @@ func update_ghost(point_: Vector2) -> void:
 	if not result.ok:ui.message(result.message,true)
 	else:ui.message("点击放置 · "+Catalog.name_for(row)+(" · 自动补齐 %.1f㎡上层楼板"%(result.landing_cells.size()*.25) if row.type=="stairs" and not result.get("landing_cells",{}).is_empty() else ""))
 func update_camera() -> void:
-	if top_down:
-		city.camera.projection=Camera3D.PROJECTION_ORTHOGONAL;city.camera.size=distance_*2.*tan(deg_to_rad(city.camera.fov)*.5)
-		var shift: float=city.camera.size*minf(.19,163./get_viewport().get_visible_rect().size.y)
-		var center: Vector3=focus+Vector3.BACK*shift+Vector3.UP*build_base();city.camera.position=center+Vector3.UP*40.;city.camera.look_at(center,Vector3.FORWARD)
-		if active:apply_editor_cutaway()
-		return
-	city.camera.projection=Camera3D.PROJECTION_PERSPECTIVE
-	var pivot:=focus+Vector3.UP*build_base()
-	city.camera.position=pivot+Vector3(sin(yaw)*cos(pitch),sin(pitch),cos(yaw)*cos(pitch))*distance_;city.camera.look_at(pivot)
-	# Center the working plot in the visible area above the bottom catalog.
-	var shift:=distance_*tan(deg_to_rad(city.camera.fov)*.5)*minf(.38,326./get_viewport().get_visible_rect().size.y)
-	city.camera.look_at(pivot-city.camera.global_basis.y*shift)
+	preload("res://scripts/building/editor_view.gd").frame(city.camera,focus+Vector3.UP*build_base(),yaw,pitch,distance_,top_down,get_viewport().get_visible_rect().size.y)
 	if active:apply_editor_cutaway()
 func pan_camera(local_offset: Vector2) -> void:
 	focus+=Vector3(local_offset.x,0,local_offset.y).rotated(Vector3.UP,0. if top_down else yaw)

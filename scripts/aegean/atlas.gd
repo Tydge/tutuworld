@@ -4,11 +4,12 @@ const UI=preload("res://scripts/ui/ui_kit.gd")
 var city:Node3D
 static func build(hud:CanvasLayer) -> void:
 	var map=load("res://scripts/aegean/atlas.gd").new();map.city=hud.city;map.custom_minimum_size=Vector2(770,440);hud.content.add_child(map)
-	hud.content.add_child(UI.label("蓝穹礼堂在港口以北，东坡有四处宅地。渡口北侧的方格旗是赛车报名处。",16,UI.MUTED))
-func loc(p:Vector2) -> Vector2:return Vector2((p.x+100.)*2.85+14.,(p.y+135.)*1.75+10.)
+	hud.content.add_child(UI.label("蓝穹礼堂在港口以北，东坡有四处宅地。落日观测台东北的橄榄坡通往白崖星汤。",16,UI.MUTED))
+const SCALE := Vector2(2.85,1.35)
+func loc(p:Vector2) -> Vector2:return (p+Vector2(100.,190.))*SCALE+Vector2(14.,10.)
 func _draw() -> void:
 	var font:=ThemeDB.fallback_font;draw_rect(Rect2(Vector2.ZERO,size),Color("98bbc6"));var polygon:=PackedVector2Array()
-	for z in range(-145,120,2):polygon.append(loc(Vector2(L.west(z),z)))
+	for z in range(-200,138,2):polygon.append(loc(Vector2(L.west(z),z)))
 	polygon.append(Vector2(size.x,size.y));polygon.append(Vector2(size.x,0));draw_colored_polygon(polygon,Color("eee6d3"))
 	for depth:float in [5.,23.,47.,82.]:
 		var lane:=PackedVector2Array()
@@ -19,12 +20,18 @@ func _draw() -> void:
 	for pair in [["linen","织衣馆",Vector2(12,-5)],["chapel","蓝穹礼堂",Vector2(-84,-3)],["observatory","落日观测台",Vector2(7,-6)],["hall","三钟会馆",Vector2(9,-4)],["fish","晨市",Vector2(-38,-2)]]:
 		for h:Array in L.CIVIC:
 			if h[0]==pair[0]:draw_string(font,loc(L.center(h))+pair[2],pair[1],HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("28465a"))
-	for origin:Vector2 in L.LOT_ORIGINS:draw_rect(Rect2(loc(origin),Vector2(24*2.85,20*1.75)),Color("afbd8c"))
+	for origin:Vector2 in L.LOT_ORIGINS:draw_rect(Rect2(loc(origin),Vector2(24,20)*SCALE),Color("afbd8c"))
 	draw_string(font,loc(Vector2(16,26)),"临海长廊",HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("425f70"))
 	draw_string(font,loc(Vector2(23,-54)),"临海眺台",HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("425f70"))
 	draw_string(font,loc(Vector2(48,-48)),"东坡宅地",HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("4b6757"))
 	draw_string(font,loc(L.dock())+Vector2(-64,12),"渡船",HORIZONTAL_ALIGNMENT_LEFT,-1,17,Color("294b69"))
 	draw_string(font,Vector2(12,25),"北 ↑",HORIZONTAL_ALIGNMENT_LEFT,-1,17,Color("294b69"))
+	if city.session.spa_available():
+		const Sites=preload("res://scripts/spa/sites.gd")
+		draw_set_transform(loc(Vector2.ZERO),0,SCALE)
+		Sites.draw_map_site(self,"aegean")
+		draw_set_transform(Vector2.ZERO,0,Vector2.ONE)
+		draw_string(font,loc(Sites.bounds("aegean").get_center())+Vector2(65,5),"白崖星汤",HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("28465a"))
 	var marshal: Dictionary=city.targets.get("kart_marshal",{})
 	if not marshal.is_empty():
 		var station: Vector3=marshal.position

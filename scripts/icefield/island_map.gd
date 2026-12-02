@@ -6,7 +6,7 @@ static func build(hud: CanvasLayer) -> void:
 	hud.content.add_child(UI.label("西 · 霜光雪镇与雪松林     东 · 蓝冰原     北 · 极光钟楼与雪山\n南岸码头免费回城 · 码头西北找雪芽报名冰原四条赛道 · 棕色边框为可购地皮 · 北坡书屋有踏雪路线",17,UI.MUTED))
 	var map:=Control.new();map.custom_minimum_size=Vector2(890,480);hud.content.add_child(map);hud.map_draw=map
 	map.draw.connect(func():
-		map.draw_set_transform(Vector2(445,233),0,Vector2(1.44,1.36))
+		map.draw_set_transform(Vector2(445,223),0,Vector2(1.44,1.34))
 		var outline:=PackedVector2Array()
 		for i in range(96):var a: float=i*TAU/96.;outline.append(Vector2(cos(a)*178.,sin(a)*158.))
 		map.draw_colored_polygon(outline,Color("bad4e4"))
@@ -26,4 +26,5 @@ static func build(hud: CanvasLayer) -> void:
 		map.draw_rect(Rect2(-108,119,14,4),Color("a88b6b"))
 		var marshal: Vector3=hud.city.targets.kart_marshal.position
 		map.draw_circle(Vector2(marshal.x,marshal.z),2.6,Color("277b87"))
+		if hud.session.spa_available():preload("res://scripts/spa/sites.gd").draw_map_site(map,"icefield")
 		var p: Vector3=hud.city.bunny.position;map.draw_circle(Vector2(p.x,p.z),3.2,Color("ffffff"));map.draw_circle(Vector2(p.x,p.z),2.,Color("c47563")))

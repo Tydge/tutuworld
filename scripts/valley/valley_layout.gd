@@ -10,6 +10,7 @@ const DOCK_HEIGHT:=.18
 const DOCK_DECK:=Rect2(-22.4,DOCK.y-1.85,11.2,3.7)
 const BRIDGE_DECK:=Rect2(-12.185,BRIDGE_Z-1.95,24.37,3.9)
 const DECK_GROUND_CLEARANCE:=.12
+const SpringTerrace=preload("res://scripts/valley/spring_terrace.gd")
 static func river_x(z: float) -> float:return sin(z*.035)*4.
 static func river_half_width(z: float) -> float:return 6.1+smoothstep(56.,116.,z)*12.
 static func water_level(z: float) -> float:return lerpf(5.8,-1.55,smoothstep(-94.,117.,z))
@@ -17,6 +18,8 @@ static func bank_height(z: float) -> float:return water_level(z)+.65
 static func terrain_contains(x: float,z: float) -> bool:
 	return Vector2(x,z/.88).length()<106 or Vector2((x+26)/28.,(z-84)/38.).length()<1 or Vector2(x/58.,(z-98)/44.).length()<1
 static func height_at(x: float,z: float) -> float:
+	return SpringTerrace.ground(x,z,original_height(x,z))
+static func original_height(x: float,z: float) -> float:
 	var bank_distance:=absf(x-river_x(z))-river_half_width(z)
 	var inland:=smoothstep(.8,73.,bank_distance)
 	var rolling:=29.+4.5*sin(x*.040+z*.035)+3.0*cos(z*.045-x*.025)+1.8*sin(z*.083+x*.028)
@@ -49,12 +52,19 @@ static func ground_below_deck(ground: float,x: float,z: float,deck: Rect2,top: f
 	var weight:=1.-smoothstep(0.,1.4,outside.length())
 	return lerpf(ground,minf(ground,top-DECK_GROUND_CLEARANCE),weight)
 static func backdrop_height(radius: float,angle: float) -> float:
-	var base:=height_at(cos(angle)*103.,sin(angle)*103.*.88)
+	var base:=original_height(cos(angle)*103.,sin(angle)*103.*.88)
 	var radii: Array=[103.,109.,122.,140.,160.,185.];var rises: Array=[-.25,2.8,10.,16.,11.,-2.]
 	var rise: float=rises[-1]
 	for i in range(radii.size()-1):
 		if radius<=radii[i+1]:rise=lerpf(rises[i],rises[i+1],clampf((radius-radii[i])/(radii[i+1]-radii[i]),0,1));break
-	return base+rise*(1.+.20*sin(angle*5+.3)+.13*sin(angle*9))
+	var original:=base+rise*(1.+.20*sin(angle*5+.3)+.13*sin(angle*9))
+	return SpringTerrace.ground(cos(angle)*radius,sin(angle)*radius*.88,original)
+static func ridge_surface(x:float,z:float) -> float:
+	var radial:=Vector2(x,z/.88)
+	return backdrop_height(radial.length(),radial.angle())
+static func ridge_normal_at(x:float,z:float) -> Vector3:
+	var step:=.3
+	return Vector3(ridge_surface(x-step,z)-ridge_surface(x+step,z),step*2.,ridge_surface(x,z-step)-ridge_surface(x,z+step)).normalized()
 static func normal_at(x: float,z: float) -> Vector3:
 	var step:=.25
 	return Vector3(height_at(x-step,z)-height_at(x+step,z),step*2.,height_at(x,z-step)-height_at(x,z+step)).normalized()
@@ -76,6 +86,7 @@ static func can_navigate(p: Vector3) -> bool:
 	return can_walk(p) and normal_at(p.x,p.z).y>.76
 static func valid_saved_position(map_id: String,p: Vector3) -> bool:
 	if not p.is_finite():return false
+	if preload("res://scripts/spa/sites.gd").saved_position(map_id,p):return true
 	if map_id=="jade":return p.y<80. and preload("res://scripts/jade/layout.gd").dry_footing(p)
 	if map_id=="icefield":return preload("res://scripts/icefield/icefield_layout.gd").valid_position(p)
 	if map_id=="valley":return absf(p.x)<110 and p.z> -98 and p.z<124 and p.y> -8 and p.y<80

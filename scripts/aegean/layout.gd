@@ -1,5 +1,6 @@
 extends RefCounted
 ## Horizontal dimensions in metres. The town follows the west rim of a volcanic island.
+const SpaSites = preload("res://scripts/spa/sites.gd")
 const CENTER := Vector2(165,-36)
 const RADII := Vector2(235,200)
 const QUAY_Z := 64.
@@ -159,6 +160,10 @@ static func init_houses() -> void:
 				cells[k].append(i)
 static func foot(x: float,z: float) -> float:
 	var level:=base(x,z)
+	# The northern olive terrace joins the street behind the observatory.
+	# The older streets, stair foundations and their doorstep heights stay outside it.
+	if z < -119. and x > -14. and x < 53. and z > -195. and SpaSites.landscape_distance("aegean",Vector2(x,z))<6.5:
+		return SpaSites.landscaped_height("aegean",Vector2(x,z),level)
 	if Rect2(-74,-7,52,83).has_point(Vector2(x,z)):
 		var climb:=along(Vector2(x,z),harbour_walk())
 		if climb.x<2.60:return climb.y

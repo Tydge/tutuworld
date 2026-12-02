@@ -21,7 +21,7 @@ static func build(hud: CanvasLayer) -> void:
 	picker.get_popup().add_theme_color_override("font_color",UI.INK)
 	var line:=UI.label("点选去处　·　坊印 %d / %d"%[journal.marks.size(),Games.STATIONS.size()],18)
 	row.add_child(line)
-	var map:=Control.new();map.custom_minimum_size=Vector2(890,480);hud.content.add_child(map);hud.map_draw=map
+	var map:=Control.new();map.custom_minimum_size=Vector2(890,535);hud.content.add_child(map);hud.map_draw=map
 	map.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 	var places: Dictionary={}
 	for house in J.HOUSES:
@@ -34,6 +34,8 @@ static func build(hud: CanvasLayer) -> void:
 		places[id]=[landmark.name,landmark.label,landmark.at]
 	for i in J.LOTS.size():places[J.LOTS[i]]=[J.LOT_NAMES[i],"查看地牌",Land.bounds(J.LOTS[i]).get_center()]
 	places["pier"]=["南津渡","坐船回海岛城",J.DOCK]
+	if hud.session.spa_available():
+		places["public_spa"]=["玉津兰汤",J.SpaSites.MAPS.jade.directions,J.SpaSites.bounds("jade").get_center()]
 	var marshal: Vector3=hud.city.targets.kart_marshal.position
 	places["kart_marshal"]=["海风杯发车员","在南津渡北侧找云辔报名玉京四条赛道",Vector2(marshal.x,marshal.z)]
 	places["fields"]=["西郊公田","耕作、到田边井打水",J.FIELD_BOUNDS.get_center()]
@@ -112,6 +114,7 @@ static func build(hud: CanvasLayer) -> void:
 		map.draw_circle(Vector2(marshal.x,marshal.z),2.8,Color("277b87"))
 		for id in J.LOTS:map.draw_rect(Land.bounds(id),Color("87a98b") if Land.owns(hud.session.state(),id) else Color("dbca96"));map.draw_rect(Land.bounds(id),Color("8a7659"),false,1.)
 		map.draw_rect(J.FIELD_BOUNDS,Color("8d704e"))
+		if hud.session.spa_available():preload("res://scripts/spa/sites.gd").draw_map_site(map,"jade")
 		if places.has(hud.jade_map_target):map.draw_arc(places[hud.jade_map_target][2],10.,0,TAU,32,Color("a2372a"),2.,true)
 		map.draw_set_transform(Vector2.ZERO,0,Vector2.ONE)
 		var font:=map.get_theme_default_font()

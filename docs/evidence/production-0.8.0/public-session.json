@@ -1,0 +1,187 @@
+{
+  "server": "wss://47.119.37.251/tutuworld/ws",
+  "date_utc": "2026-12-02T18:17:29+00:00",
+  "delivery": {
+    "health": {
+      "ok": true,
+      "version": "0.8.0",
+      "build": 21
+    },
+    "manifest_sha256": "7849fc615ad9b0d49cdff5d1505bc5bcefdf6c848fc3656b0f0e77fc277b3389",
+    "payload_signature_verified": true,
+    "city": {
+      "download": "https://47.119.37.251/tutuworld/releases/0.8.0/city.pck",
+      "sha256": "475389f49e733f8e52a7d218df7bbda5a3c9912777a2653515577aea491dacfb",
+      "bytes": 260094372
+    },
+    "installers": {
+      "windows": {
+        "url": "https://47.119.37.251/tutuworld/releases/0.8.0/TutuWorld-Windows.zip",
+        "bytes": 332749011,
+        "http_status": 200
+      },
+      "macos": {
+        "url": "https://47.119.37.251/tutuworld/releases/0.8.0/TutuWorld-macOS.zip",
+        "bytes": 345012482,
+        "http_status": 200
+      }
+    },
+    "completed_utc": "2026-12-02T18:15:06Z"
+  },
+  "public_test_accounts": "Ordinary isolated QA accounts, public game routes and ordinary personal wallets.",
+  "spa_release_walk": {
+    "metrics": {
+      "checks": 21,
+      "failures": [],
+      "latest_rtt_ms": [
+        244.0,
+        271.0
+      ],
+      "motion_arrivals": [
+        {
+          "max_ms": 404,
+          "p95_ms": 143,
+          "samples": 593
+        },
+        {
+          "max_ms": 403,
+          "p95_ms": 152,
+          "samples": 568
+        }
+      ],
+      "visitor_phases": 9
+    },
+    "passed": [
+      "ordinary account 0 connects",
+      "client 0 enters the released world",
+      "client 0 receives public garden and movement",
+      "ordinary account 1 connects",
+      "client 1 enters the released world",
+      "client 1 receives public garden and movement",
+      "first visitor opens the shared site",
+      "second client sees the closure",
+      "other visitor moved out of the construction area",
+      "successful publication preserves all objects and wallet",
+      "observer receives revision and reopening",
+      "second visitor can also build",
+      "second visitor can cancel and reopen",
+      "actual pool grants a bathing seat",
+      "bathing seat and action reach other client",
+      "bather stands and regains movement",
+      "an independently moving visitor uses a facility",
+      "completed visits generate the same natural tip balance on both clients",
+      "both simultaneous tip claims answered",
+      "one wallet receives the entire 6-shell tip",
+      "both public boxes clear"
+    ]
+  },
+  "spa_release_ferries": {
+    "metrics": {
+      "checks": 35,
+      "failures": [],
+      "latest_rtt_ms": [
+        267.0
+      ],
+      "motion_arrivals": [
+        {
+          "max_ms": 236,
+          "p95_ms": 159,
+          "samples": 151
+        }
+      ],
+      "visitor_phases": 1
+    },
+    "passed": [
+      "ordinary account 0 connects",
+      "client 0 enters the released world",
+      "client 0 receives public garden and movement",
+      "ferry to valley 出发，前往眠风山谷。",
+      "valley arrival delivers an authoritative position and current garden",
+      "valley outbound ticket costs 10",
+      "valley receives the island's layout, inventory and ledger",
+      "valley undeveloped garden has its regional bath and seven furnishings",
+      "ferry to city 出发，前往海岛城。",
+      "city arrival delivers an authoritative position and current garden",
+      "valley return journey is free",
+      "ferry to icefield 出发，前往冰原岛。",
+      "icefield arrival delivers an authoritative position and current garden",
+      "icefield outbound ticket costs 10",
+      "icefield receives the island's layout, inventory and ledger",
+      "icefield undeveloped garden has its regional bath and seven furnishings",
+      "ferry to city 出发，前往海岛城。",
+      "city arrival delivers an authoritative position and current garden",
+      "icefield return journey is free",
+      "ferry to jade 出发，前往玉京城。",
+      "jade arrival delivers an authoritative position and current garden",
+      "jade outbound ticket costs 10",
+      "jade receives the island's layout, inventory and ledger",
+      "jade undeveloped garden has its regional bath and seven furnishings",
+      "ferry to city 出发，前往海岛城。",
+      "city arrival delivers an authoritative position and current garden",
+      "jade return journey is free",
+      "ferry to aegean 出发，前往蓝穹海城。",
+      "aegean arrival delivers an authoritative position and current garden",
+      "aegean outbound ticket costs 10",
+      "aegean receives the island's layout, inventory and ledger",
+      "aegean undeveloped garden has its regional bath and seven furnishings",
+      "ferry to city 出发，前往海岛城。",
+      "city arrival delivers an authoritative position and current garden",
+      "aegean return journey is free"
+    ],
+    "islands": [
+      {
+        "map": "valley",
+        "objects": [
+          "pool_rock/herbal",
+          "footbath",
+          "tea",
+          "bamboo",
+          "pine",
+          "raked_gravel",
+          "spring_deer"
+        ],
+        "revision": 0.0
+      },
+      {
+        "map": "icefield",
+        "objects": [
+          "pool_cedar/milk",
+          "sauna",
+          "vending",
+          "stone_lantern",
+          "pine",
+          "lanterns",
+          "screen"
+        ],
+        "revision": 0.0
+      },
+      {
+        "map": "jade",
+        "objects": [
+          "pool_lotus/sakura",
+          "tea",
+          "scrub",
+          "bamboo",
+          "maple",
+          "noren",
+          "raked_gravel"
+        ],
+        "revision": 0.0
+      },
+      {
+        "map": "aegean",
+        "objects": [
+          "pool_marble/mineral",
+          "shower",
+          "lounger",
+          "hydrangea",
+          "lanterns",
+          "stone_lantern",
+          "hydrangea"
+        ],
+        "revision": 0.0
+      }
+    ]
+  },
+  "tls_and_version_negotiation": "MULTIPLAYER_PUBLIC_RESULT PASS checks=4 failures=[]"
+}

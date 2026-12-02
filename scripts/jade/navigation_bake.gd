@@ -25,4 +25,6 @@ static func bake(tree: SceneTree,world: Node3D) -> bool:
 	var valid:=nav.component_of.size()>count/2
 	if valid:
 		world.set_meta("navigation_heights",h);world.set_meta("navigation_components",groups)
-	sample.free();return valid
+	# The final survey step resumes this coroutine from the navigation node's own signal.
+	sample.queue_free()
+	return valid

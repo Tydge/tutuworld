@@ -19,7 +19,7 @@ const Stats=preload("res://scripts/services/character_stats.gd")
 const DB=preload("res://scripts/services/game_data.gd")
 const BackgroundMusic=preload("res://scripts/services/background_music.gd")
 const SAVE="user://island_city_v2.json"
-const WORLD_KEYS=["jade_court_dismissed_day","winter_outfits","world_id","time","plots","resources","build_layout","icefield_build_layout","jade_build_layout","aegean_build_layout","land_parcels"]
+const WORLD_KEYS=["spa_sites","jade_court_dismissed_day","winter_outfits","world_id","time","plots","resources","build_layout","icefield_build_layout","jade_build_layout","aegean_build_layout","land_parcels"]
 const CHARACTER_KEYS=["player_id","character_name","species","map_id","coins","inventory","equipment","clothing_designs","jade_visits","snow_trail","hearth_ready_at","experience","stamina","stamina_run_elapsed","stamina_recovery_elapsed","rest_mode","rest_bed","attributes","skills","skill_experience","skill_rules_version","food_effect","player_position","watering_water","valley_landscape_revision"]
 var authority=Authority.new()
 var active:=false
@@ -57,6 +57,16 @@ var offline_backup: Dictionary={}
 var reconnecting:=false
 var leaving_online:=false
 var kart_course_draws := {}
+const SpaBaths = preload("res://scripts/spa/baths.gd")
+const SpaRules = preload("res://scripts/spa/rules.gd")
+const SpaSites = preload("res://scripts/spa/sites.gd")
+var local_baths := SpaBaths.new()
+var online_spa_available := false
+var public_spa_sites := {}
+var public_spa_live := {}
+var spa_lease := ""
+var spa_ping_after := 0.0
+var spa_elapsed := 0.0
 var background_music: Node
 func _ready() -> void:
 	preload("res://scripts/services/client_runtime_settings.gd").apply()
@@ -160,11 +170,25 @@ func real_time_now() -> float:
 func _process(delta: float) -> void:
 	if is_online():
 		if online_joined:
+			if not spa_lease.is_empty():
+				spa_ping_after -= delta
+				if spa_ping_after <= 0.:
+					spa_ping_after = 25.
+					renew_spa(spa_lease)
 			state().time+=delta
 			if not job().is_empty():job().elapsed=minf(float(job().duration),float(job().elapsed)+delta)
 		return
 	var previous_stamina: float=state().stamina
 	if active:
+		spa_elapsed += delta
+		if spa_elapsed >= .10:
+			var map_id := str(state().map_id)
+			var p := SpaBaths.point(state().player_position)
+			if p.distance_squared_to(SpaSites.center(map_id)) < 62.*62.:
+				if local_baths.step(map_id,spa_site(map_id),minf(spa_elapsed,.35)):save_game()
+			elif local_baths.visits.has(map_id) and not local_baths.visits[map_id].guests.is_empty():
+				local_baths.visits[map_id].reset()
+			spa_elapsed = 0.
 		var backup: Dictionary={}
 		if not job().is_empty() and float(job().elapsed)+delta>=float(job().duration):
 			backup={"state":snapshot(),"job":job().duplicate(true),"revision":authority.revision,"random":authority.reward_random.state,"world":world.duplicate(true),"characters":characters.duplicate(true)}
@@ -205,6 +229,8 @@ func sync_current() -> void:
 		state().player_id=active_character_id
 		settings.player_species=state().species
 		var record:=extract(state(),CHARACTER_KEYS)
+		var spa_use: Dictionary = local_baths.active_uses(str(state().map_id)).get(active_character_id,{})
+		if not spa_use.is_empty():record.player_position = spa_use.exit.duplicate()
 		# Unfinished jobs are not restored after loading: their reserved point is refunded in the saved snapshot.
 		if job().get("stamina_reserved",false): record.stamina=minf(authority.stamina_max(),float(record.stamina)+authority.reserved_work_stamina(job()))
 		record["last_seen"]=state().time
@@ -273,6 +299,7 @@ func restore_checkpoint(backup: Dictionary) -> void:
 	settings=backup.settings
 	player_started=backup.started
 func activate_record(id: String,recover_rest: bool=true) -> void:
+	local_baths.release(active_character_id)
 	var record: Dictionary=characters[id]
 	var combined:=world.duplicate(true)
 	combined.merge(record,true)
@@ -408,6 +435,7 @@ func load_save() -> void:
 func restore_state(raw: Dictionary):
 	var restored:=Authority.new()
 	var s: Dictionary=restored.state
+	s.spa_sites = SpaRules.normalize(raw.get("spa_sites",{}))
 	s["land_parcels"]=preload("res://scripts/building/parcels.gd").normalize(raw.get("land_parcels",{}))
 	s["build_layout"]=preload("res://scripts/building/layout.gd").normalize(raw.get("build_layout",{}),"city")
 	s["icefield_build_layout"]=preload("res://scripts/building/layout.gd").normalize(raw.get("icefield_build_layout",{}),"icefield")
@@ -489,7 +517,7 @@ func restore_state(raw: Dictionary):
 		var point:=Vector3(float(pos[0]),float(pos[1]),float(pos[2]))
 		var migrated: bool=s.map_id=="valley" and int(raw.get("valley_landscape_revision",1))<valley.REVISION
 		if migrated:point=valley.legacy_position(point)
-		if valley.valid_saved_position(s.map_id,point):s.player_position=[point.x,point.y,point.z] if migrated else pos.duplicate()
+		if SpaSites.saved_position(s.map_id,point) or valley.valid_saved_position(s.map_id,point):s.player_position=[point.x,point.y,point.z] if migrated else pos.duplicate()
 	s["valley_landscape_revision"]=valley.REVISION
 	restored.normalize_production_state()
 	return restored
@@ -564,6 +592,9 @@ func ensure_remote() -> void:
 	add_child(remote)
 	remote.snapshot_received.connect(receive_online_snapshot)
 	remote.message_received.connect(func(message: Dictionary):
+		if message.get("type","") == "motion" and message.has("spa_guests") and is_online():
+			var map_id := str(message.get("spa_map",""))
+			if public_spa_live.has(map_id):public_spa_live[map_id].guests = message.spa_guests
 		if message.get("type","")=="event":event_received.emit(message.event)
 		if message.get("type","")=="chat" and is_online() and not leaving_online:remember_chat(message)
 		online_message.emit(message))
@@ -611,6 +642,15 @@ func remember_race_ticket(result:Dictionary) -> void:
 
 func receive_online_snapshot(data: Dictionary) -> void:
 	if not is_online():return
+	online_spa_available = int(data.get("spa_protocol",0)) == 1
+	var spa_packet: Dictionary = data.get("spa",{})
+	if online_spa_available and not spa_packet.is_empty():
+		var map_id: String = data.state.map_id
+		var public_site: Dictionary = public_spa_sites.get(map_id,{})
+		public_site.merge(spa_packet.get("site",{}),true)
+		public_spa_sites[map_id] = public_site
+		public_spa_live[map_id] = spa_packet.get("live",{})
+		if public_spa_live[map_id].get("builder","") != data.state.player_id:spa_lease = ""
 	online_map_ids=data.get("map_ids",["city","valley","icefield","jade"])
 	online_kart_layouts=bool(data.get("kart_layouts",false))
 	online_kart_available=bool(data.get("kart_racing",false))
@@ -660,6 +700,7 @@ func leave_online() -> void:
 	recent_chat.clear()
 	online_joined=false;transport_mode="local_authority";server_endpoint=""
 	if has_meta("kart_ticket"):remove_meta("kart_ticket")
+	online_spa_available=false;public_spa_sites.clear();public_spa_live.clear();spa_lease=""
 	online_kart_available=false;online_kart_courses=[];online_kart_layouts=false;online_map_ids=[]
 	var preferences:=settings.duplicate()
 	if not offline_backup.is_empty():restore_checkpoint(offline_backup)
@@ -667,6 +708,7 @@ func leave_online() -> void:
 	save_game()
 func on_connection_lost() -> void:
 	if not is_online() or leaving_online or reconnecting:return
+	spa_lease="";public_spa_live.clear()
 	online_joined=false;online_connection_changed.emit(false)
 	reconnect_online()
 func logout_online() -> void:
@@ -695,3 +737,55 @@ func reconnect_online() -> void:
 			online_connection_changed.emit(true)
 			return
 	reconnecting=false
+
+func spa_builder(map_id: String) -> String:
+	return str(public_spa_live.get(map_id,{}).get("builder","")) if is_online() else local_baths.builder(map_id)
+
+func spa_available() -> bool:
+	return not is_online() or online_spa_available
+
+func spa_site(map_id: String) -> Dictionary:
+	if is_online():return public_spa_sites.get(map_id,{})
+	return state().get("spa_sites",{}).get(map_id,{})
+
+func spa_live(map_id: String) -> Dictionary:
+	if is_online():return public_spa_live.get(map_id,{"builder":"", "uses":{}, "guests":[]})
+	return local_baths.live(map_id)
+
+func renew_spa(token: String) -> void:
+	var result := await request_online("spa_ping",{"lease":token})
+	if spa_lease == token and not result.get("ok",false):
+		spa_lease = ""
+		event_received.emit({"type":"notice","ok":false,"message":result.get("message","温泉施工连接已结束。")})
+
+func spa_request(verb: String, args: Dictionary = {}) -> Dictionary:
+	if not spa_available():return SpaRules.fail("当前小岛未开放露天温泉。")
+	if is_online():
+		var remote_result := await request_online(verb,args)
+		if remote_result.get("ok",false):
+			if verb == "spa_begin":spa_lease = remote_result.lease; spa_ping_after = 25.
+			elif verb in ["spa_cancel", "spa_finish"]:spa_lease = ""
+		return remote_result
+	var map_id := str(state().map_id)
+	if verb in ["spa_begin", "spa_use"] and (not job().is_empty() or state().rest_mode != ""):
+		return SpaRules.fail("请先结束手上的活动。")
+	var old_site := spa_site(map_id).duplicate(true)
+	var old_coins := int(state().coins)
+	var old_stamina := float(state().stamina)
+	var old_uses := local_baths.active_uses(map_id).duplicate(true)
+	var old_leases := local_baths.leases.duplicate(true)
+	var at := SpaBaths.point(state().player_position)
+	var result := local_baths.command(state().spa_sites,authority,at,verb,args)
+	if not result.ok:return result
+	if verb == "spa_begin":
+		local_baths.close_grounds(map_id)
+		if SpaSites.within(map_id,at,.5):result.position = SpaBaths.arr(SpaSites.outside(map_id))
+	if verb in ["spa_finish", "spa_collect"] or state().coins != old_coins or state().stamina != old_stamina:
+		if not save_game():
+			state().spa_sites[map_id] = old_site
+			state().coins = old_coins; state().stamina = old_stamina
+			local_baths.uses[map_id] = old_uses; local_baths.leases = old_leases
+			sync_current()
+			return SpaRules.fail("温泉进度未能保存，请再试一次。")
+	changed.emit()
+	return result

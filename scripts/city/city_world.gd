@@ -81,6 +81,8 @@ var network_action_pending:=false
 var network_action_approved:=false
 var network_interaction_pending:=false
 var kitchen_target:="kitchen"
+const SpaSites=preload("res://scripts/spa/sites.gd")
+var spa:Node3D
 var build_mode: Node
 static var resident_brows: Dictionary = {}
 var staging_residents := false
@@ -214,7 +216,7 @@ func _ready() -> void:
 	bunny.name="Player"
 	add_child(bunny)
 	var pos: Array=session.state().player_position
-	bunny.position=player_spawn_position(pos)
+	bunny.position=spawn_on_ground(pos)
 	# Frame the skyline at the starting plaza, with the usual orbit controls available immediately.
 	if map_id=="city" and Vector2(bunny.position.x,bunny.position.z).distance_to(Vector2(0,9))<1.0:
 		yaw=.28
@@ -255,6 +257,9 @@ func _ready() -> void:
 	setup_targets()
 	preload("res://scripts/valley/boat_travel.gd").attach(self)
 	preload("res://scripts/kart/registration.gd").attach(self)
+	if session.spa_available():
+		spa=preload("res://scripts/spa/world.gd").new()
+		spa.install(self)
 	culinary=Culinary.new()
 	culinary.city=self
 	add_child(culinary)
@@ -390,7 +395,7 @@ func refresh_npc_visibility(actor: Node3D) -> void:
 
 func _process(delta: float) -> void:
 	if preparing: return
-	if is_instance_valid(build_mode) and build_mode.active:return
+	if spa_editing() or (is_instance_valid(build_mode) and build_mode.active):return
 	clock+=delta
 	bunny.speed_multiplier=session.authority.multiplier("move")
 	bunny.run_speed_multiplier=session.authority.multiplier("run_speed")
@@ -467,6 +472,16 @@ func camera_safe_position(pivot: Vector3,desired: Vector3,cutaway_bodies: Array[
 	if fractions.size()==2 and fractions[0]<1:
 		safe=pivot+(desired-pivot)*maxf(0,fractions[0]-.05/maxf(.1,pivot.distance_to(desired)))
 	return view.roof_limit(self,pivot,safe) if full else safe
+func spa_editing() -> bool:
+	return is_instance_valid(spa) and is_instance_valid(spa.editor) and spa.editor.active
+func spa_deck(p:Vector3) -> bool:
+	return is_instance_valid(spa) and SpaSites.on_deck(map_id,p)
+func spawn_on_ground(pos:Array) -> Vector3:
+	var p:=Vector3(pos[0],pos[1],pos[2])
+	if session.spa_available() and SpaSites.saved_position(map_id,p):
+		if session.spa_builder(map_id)!="" and SpaSites.within(map_id,p,.5):return SpaSites.outside(map_id)
+		return Vector3(p.x,SpaSites.floor_height(map_id,p)+.05,p.z)
+	return player_spawn_position(pos)
 func player_spawn_position(pos: Array) -> Vector3:return Vector3(pos[0],maxf(.1,pos[1]),pos[2])
 func respawn_position() -> Vector3: return Vector3(0,1,7)
 func has_building_world() -> bool:
@@ -475,9 +490,11 @@ func navigation_bounds() -> Rect2i:
 	return Rect2i(-52,-46,215,93) if has_building_world() else Rect2i(-52,-46,105,93)
 func can_navigate(p: Vector3) -> bool: return can_walk(p)
 func construction_at(p: Vector3) -> bool:
+	if is_instance_valid(spa) and spa.builder!="" and SpaSites.within(map_id,p,.45):return true
 	return preload("res://scripts/building/construction_sites.gd").at(session.state().get("building_sites",{}).merged(get_meta("pending_construction_sites",{})),p,.55,map_id)!=""
 func can_walk(p: Vector3) -> bool:
 	if construction_at(p):return false
+	if spa_deck(p):return true
 	for building_ in interiors:
 		if building_.contains_position(p):return true
 	return (preload("res://scripts/city/town_shore.gd").can_walk(p) or preload("res://scripts/building/site.gd").contains(p)) if has_building_world() else Vector2(p.x,p.z/.88).length()<52
@@ -495,6 +512,7 @@ func update_target() -> void:
 	if is_instance_valid(marker):update_interaction_marker()
 
 func select_interaction_target() -> void:
+	if is_instance_valid(spa) and spa.show_prompt():return
 	preload("res://scripts/city/production_facilities.gd").refresh(self,session.authority)
 	if sleep_active:
 		current_target=str(session.state().get("rest_bed","home_bed"));quick_action.clear();hud.set_prompt("E   起床，伸个懒腰     ·     睡眠中 · 耐力恢复 +100%")
@@ -615,10 +633,11 @@ func is_text_entry_active() -> bool:
 	return focus is LineEdit or focus is TextEdit
 func _unhandled_input(event: InputEvent) -> void:
 	if preparing:return
-	if is_instance_valid(build_mode) and build_mode.active:return
+	if spa_editing() or (is_instance_valid(build_mode) and build_mode.active):return
 	if is_instance_valid(online_view) and is_instance_valid(online_view.chat_card) and online_view.chat_card.visible:return
 	if event.is_action_pressed("pause"):
-		if sleep_active and not hud.overlay.visible: wake_from_bed()
+		if is_instance_valid(spa) and not spa.local_use.is_empty() and not hud.overlay.visible:spa.leave()
+		elif sleep_active and not hud.overlay.visible: wake_from_bed()
 		elif talking_npc!="": end_dialogue()
 		elif not session.job().is_empty(): cancel_action()
 		elif hud.overlay.visible: hud.close_panel()
@@ -658,7 +677,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("quick_interact") and not event.is_echo():
 		quick_interact()
 		get_viewport().set_input_as_handled()
-	if event.is_action_pressed("interact") and (bunny.action=="" or sleep_active or nap_active): interact()
+	if event.is_action_pressed("interact") and (bunny.action=="" or bunny.action.begins_with("spa_") or sleep_active or nap_active): interact()
 	if event.is_action_pressed("daydream") and bunny.action=="": bunny.play_action("confused",2.5,"?")
 func handle_emote(id: String) -> void:
 	if talking_npc != "" or network_interaction_pending or network_action_pending or not session.job().is_empty() or not bunny.can_emote():
@@ -683,10 +702,13 @@ func refresh_land_parcels() -> void:
 		targets["land:"+id]={"kind":"land","parcel_id":id,"position":land.sign_position(id),"radius":land.SIGN_REACH}
 
 func open_build_mode() -> void:
+	if is_instance_valid(spa) and spa.can_build_here(bunny.position):
+		spa.editor.begin();return
 	if not is_instance_valid(build_mode):hud.notify("这里暂未开放建造。");return
 	var result: Dictionary=await build_mode.open_nearby_parcel()
 	if not result.ok:hud.notify(result.message)
 func interact() -> void:
+	if is_instance_valid(spa) and spa.interact():return
 	if sleep_active: wake_from_bed();return
 	if session.is_online() and nap_active:online_stand();return
 	if nap_active:leave_seat();return

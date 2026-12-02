@@ -11,6 +11,7 @@ const FIELD_PATHS=[
 	[Vector2(-175,-194),Vector2(-103,-199),Vector2(0,-194),Vector2(88,-198),Vector2(143,-193),Vector2(198,-192)],
 	[Vector2(64,-183),Vector2(88,-198)]]
 static var alleys: Array=FIELD_PATHS+[
+	[Vector2(119,-39),Vector2(123,-40),Vector2(126,-40),Vector2(131,-41),Vector2(131,-49),Vector2(129,-52),Vector2(129,-54)],
 	[Vector2(-7,25),Vector2(-22,19),Vector2(-43,17),Vector2(-74,19),Vector2(-108,18)],
 	[Vector2(6,27),Vector2(25,19),Vector2(48,19),Vector2(55,31),Vector2(80,39),Vector2(110,23)],
 	[Vector2(-8,-33),Vector2(-29,-32),Vector2(-49,-27),Vector2(-68,-27),Vector2(-87,-24),Vector2(-108,-24)],

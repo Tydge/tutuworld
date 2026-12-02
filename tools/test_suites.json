@@ -1,5 +1,8 @@
 {
   "suites": {
+    "spa_client": ["spa_material_seams", "aegean_paving", "spa_catalog_review", "spa_guestbook", "spa_playthrough", "spa_cat_wardrobe", "spa_panda_wardrobe", "spa_camera_review", "spa_island_walk", "spa_occupied_performance"],
+    "spa_server": ["spa_authority_rules", "spa_multiplayer_acceptance", "multimap_movement_cadence"],
+    "spa": ["spa_authority_rules", "spa_multiplayer_acceptance", "spa_online_view", "spa_material_seams", "spa_catalog_review", "spa_guestbook", "spa_playthrough", "spa_cat_wardrobe", "spa_panda_wardrobe", "spa_island_walk", "spa_camera_review", "spa_occupied_performance"],
     "kart": ["kart_aegean_network", "kart_tour_rules", "kart_courses_review_handling", "kart_ai_difficulty", "kart_surface_stability", "kart_courses_review_rules", "kart_courses_review_network"],
     "aegean": ["aegean_paving", "ferry_menu_journey", "aegean_indoor_camera", "aegean_city_rules", "aegean_multiplayer_rules", "kart_tour_rules", "kart_aegean_network"],
     "building": [
@@ -334,6 +337,21 @@
     ]
   },
   "tests": {
+    "spa_authority_rules": {"headless": true},
+    "spa_release_walk": {"headless": true},
+    "spa_release_ferries": {"headless": true},
+    "spa_public_view": {"resolution":"1280x800"},
+    "spa_material_seams": {"headless": true},
+    "spa_multiplayer_acceptance": {"headless": true},
+    "spa_online_view": {"script":"spa_multiplayer_acceptance","resolution":"1280x800","args":["--render-peer"]},
+    "spa_catalog_review": {"resolution":"360x248"},
+    "spa_guestbook": {"script":"spa_playthrough","resolution":"1280x800","args":["--ledger-only"]},
+    "spa_occupied_performance": {"script":"spa_playthrough","resolution":"1280x800","args":["--benchmark-garden"]},
+    "spa_cat_wardrobe": {"script":"spa_playthrough","resolution":"1280x800","args":["--outfit-only","--species=cat_teacher"]},
+    "spa_panda_wardrobe": {"script":"spa_playthrough","resolution":"1280x800","args":["--outfit-only","--species=panda"]},
+    "spa_playthrough": {"resolution":"1280x800"},
+    "spa_island_walk": {"resolution":"1280x800"},
+    "spa_camera_review": {"resolution":"2304x1440"},
     "kart_ai_difficulty": {"headless": true},
     "kart_courses_review_render": {"resolution": "1280x800"},
     "kart_entry_pacing": {"resolution": "1280x800", "args": ["--benchmark"]},

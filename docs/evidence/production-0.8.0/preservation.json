@@ -1,0 +1,27 @@
+{
+  "version": "0.8.0",
+  "build": 21,
+  "cutover_started_utc": "2026-12-02T18:13:18+00:00",
+  "backup_while_services_stopped": true,
+  "active_game_connections_before_stop": 0,
+  "ok": true,
+  "checks": {
+    "accounts_and_sessions": true,
+    "characters_including_wallet_inventory_equipment_stats": true,
+    "clock": true,
+    "existing_house_layouts": true,
+    "parcels": true,
+    "existing_farm_plots": true,
+    "existing_resources": true,
+    "care_history": true,
+    "old_doors": true,
+    "other_world": true,
+    "spa_starters": true,
+    "new_aegean": true
+  },
+  "accounts": 3,
+  "characters": 4,
+  "existing_plots": 336,
+  "existing_resources": 134,
+  "spa_sites": 5
+}

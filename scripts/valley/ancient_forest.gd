@@ -71,7 +71,7 @@ func prototype(index: int,low: bool,shadow: bool=false) -> Dictionary:
 	else:broadleaf(crown,index,low)
 	trunk.generate_normals();crown.generate_normals();trunk.index();crown.index()
 	return {"trunk":trunk.commit(),"leaves":crown.commit()}
-func add_batch(parent: Node3D,rows: Array,mesh: Mesh,material: Material,label_: String,far: bool) -> void:
+func add_batch(parent: Node3D,rows: Array,mesh: Mesh,material: Material,label_: String,far: bool,ridge_surface:=false) -> void:
 	var mm:=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.use_colors=true;mm.use_custom_data=true;mm.mesh=mesh;mm.instance_count=rows.size()
 	var center:=Vector3.ZERO
 	for row in rows:center+=row.transform.origin
@@ -79,7 +79,9 @@ func add_batch(parent: Node3D,rows: Array,mesh: Mesh,material: Material,label_: 
 	for i in range(rows.size()):
 		var transform_: Transform3D=rows[i].transform;transform_.origin-=center
 		mm.set_instance_transform(i,transform_);mm.set_instance_color(i,rows[i].tint)
-		var world_transform: Transform3D=rows[i].transform;var normal:=L.normal_at(world_transform.origin.x,world_transform.origin.z)
+		var world_transform: Transform3D=rows[i].transform
+		var origin:=world_transform.origin
+		var normal:=L.ridge_normal_at(origin.x,origin.z) if ridge_surface else L.normal_at(origin.x,origin.z)
 		var scale_: float=world_transform.basis.x.length();var local_x: float=-normal.dot(world_transform.basis.x)/(normal.y*scale_);var local_z: float=-normal.dot(world_transform.basis.z)/(normal.y*scale_)
 		mm.set_instance_custom_data(i,Color(local_x*.5+.5,local_z*.5+.5,0,1))
 	var node:=MultiMeshInstance3D.new();node.name=label_;node.position=center;node.multimesh=mm;node.material_override=material
@@ -165,6 +167,7 @@ func build(builder) -> void:
 func backdrop_trees(builder) -> void:
 	var holder:=Node3D.new();holder.name="WoodedRidges";holder.set_meta("buildable_reference",true);builder.world.add_child(holder)
 	var background: Dictionary={};var positions: Array[Vector3]=[]
+	var drawn:=0
 	for attempt in range(1800):
 		var angle:=rng.randf()*TAU;var radius:=rng.randf_range(110,153)
 		if sin(angle)>.65:continue
@@ -175,11 +178,62 @@ func backdrop_trees(builder) -> void:
 		if not clear:continue
 		positions.append(p)
 		var index:=rng.randi_range(0,3);var size_:=rng.randf_range(.65,1.08);var key:=str(floori(angle/TAU*8))+":"+str(index)
-		if not background.has(key):background[key]={"index":index,"rows":[]}
-		background[key].rows.append({"transform":Transform3D(Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3.ONE*size_),p),"tint":Color.WHITE})
+		var basis:=Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3.ONE*size_)
+		var tree:=Transform3D(basis,p)
+		if L.SpringTerrace.clear_for_tree(p) and crown_clear(prototypes[index].far.leaves,tree):
+			if not background.has(key):background[key]={"index":index,"rows":[]}
+			background[key].rows.append({"transform":tree,"tint":Color.WHITE})
+			drawn+=1
 		if positions.size()>=240:break
+	# A grove on the higher, western bank frames the bath. The eastern
+	# opening looks back to the old valley and the ascending trail.
+	for offset:Vector2 in [Vector2(-27,-21),Vector2(-34,-12),Vector2(-29,1),Vector2(-36,14),Vector2(-27,25),Vector2(-10,30),Vector2(7,29),Vector2(-13,-29),Vector2(9,-33)]:
+		var x:=L.SpringTerrace.CENTER.x+offset.x
+		var z:=L.SpringTerrace.CENTER.z+offset.y
+		var radius:=Vector2(x,z/.88).length()
+		var angle:=fposmod(atan2(z/.88,x),TAU)
+		var p:=Vector3(x,L.backdrop_height(radius,angle)-.33,z)
+		if positions.any(func(other:Vector3):return Vector2(other.x-x,other.z-z).length()<5.2):continue
+		var index:=int(absf(offset.x+offset.y))%2
+		var key:=str(floori(angle/TAU*8))+":"+str(index)
+		var basis:=Basis(Vector3.UP,angle*2.).scaled(Vector3.ONE*(.61+fposmod(offset.y*.13,.26)))
+		var tree:=Transform3D(basis,p)
+		if not crown_clear(prototypes[index].far.leaves,tree):continue
+		if not background.has(key):background[key]={"index":index,"rows":[]}
+		background[key].rows.append({"transform":tree,"tint":Color.WHITE})
+		drawn+=1
 	for entry in background.values():
 		for part in ["trunk","leaves"]:
-			add_batch(holder,entry.rows,prototypes[entry.index].far[part],bark if part=="trunk" else leaves,"RidgeTrees",true)
+			add_batch(holder,entry.rows,prototypes[entry.index].far[part],bark if part=="trunk" else leaves,"RidgeTrees",true,true)
 			var node: MultiMeshInstance3D=holder.get_child(-1);node.visibility_range_begin=0.;node.visibility_range_end=0.;node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	builder.world.set_meta("ridge_tree_count",positions.size())
+	builder.world.set_meta("ridge_tree_count",drawn)
+
+## Some crowns lean several metres beyond their trunk. Reserve the complete
+## vertical column above the 40-m garden plus a 65-cm foliage margin. This
+## runs while baking, and only inspects triangle faces for neighbouring trees.
+func crown_clear(mesh:Mesh,tree:Transform3D) -> bool:
+	var center:=Vector2(L.SpringTerrace.CENTER.x,L.SpringTerrace.CENTER.z)
+	var half_size:=20.65
+	var plot:=Rect2(center-Vector2.ONE*half_size,Vector2.ONE*(half_size*2.))
+	var extents:=tree*mesh.get_aabb()
+	if not Rect2(extents.position.x,extents.position.z,extents.size.x,extents.size.z).intersects(plot,true):return true
+	var points:=mesh.get_faces()
+	for index in range(0,points.size(),3):
+		var a3:=tree*points[index]
+		var b3:=tree*points[index+1]
+		var c3:=tree*points[index+2]
+		var a:=Vector2(a3.x,a3.z)-center
+		var b:=Vector2(b3.x,b3.z)-center
+		var c:=Vector2(c3.x,c3.z)-center
+		if minf(a.x,minf(b.x,c.x))>half_size or maxf(a.x,maxf(b.x,c.x))< -half_size:continue
+		if minf(a.y,minf(b.y,c.y))>half_size or maxf(a.y,maxf(b.y,c.y))< -half_size:continue
+		var separated:=false
+		for edge:Vector2 in [b-a,c-b,a-c]:
+			var axis:=edge.orthogonal()
+			var radius:=half_size*(absf(axis.x)+absf(axis.y))
+			var u:=a.dot(axis);var v:=b.dot(axis);var w:=c.dot(axis)
+			if minf(u,minf(v,w))>radius or maxf(u,maxf(v,w))< -radius:
+				separated=true
+				break
+		if not separated:return false
+	return true

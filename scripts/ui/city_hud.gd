@@ -108,7 +108,8 @@ func _ready() -> void:
 	bar.anchor_bottom=1
 	bar.position=Vector2(-400,-88)
 	bar.custom_minimum_size=Vector2(800,62)
-	if city.map_id in ["city","icefield","jade","aegean"] and city.has_building_world():bar.position.x=-460;bar.custom_minimum_size.x=920
+	var has_build_tools:bool=session.spa_available() or (city.map_id in ["city","icefield","jade","aegean"] and city.has_building_world())
+	if has_build_tools:bar.position.x=-460;bar.custom_minimum_size.x=920
 	root_ui.add_child(bar)
 	var buttons:=UI.row(10)
 	bar.add_child(buttons)
@@ -116,7 +117,7 @@ func _ready() -> void:
 		var b:=UI.button(row[0],func(): open_panel(row[1]))
 		b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		buttons.add_child(b)
-	if city.map_id in ["city","icefield","jade","aegean"] and city.has_building_world():
+	if has_build_tools:
 		build_button=UI.button("建造",city.open_build_mode);build_button.tooltip_text="建造 · Shift+F6";build_button.name="OpenBuildingEditor";build_button.size_flags_horizontal=Control.SIZE_EXPAND_FILL;buttons.add_child(build_button)
 	if city.map_id=="jade":preload("res://scripts/jade/travel_hud.gd").arrange(bar,buttons)
 	prompt_card=UI.panel(Color("426e5c",.96),23,16)
@@ -226,9 +227,14 @@ func _process(delta: float) -> void:
 	var inside: bool=preload("res://scripts/city/interior_view.gd").indoors(city,city.bunny.get_global_transform_interpolated().origin)
 	camera_control.update_context(inside and not photo_mode and not overlay.visible and not city.paused and not city.preparing,delta)
 	if is_instance_valid(build_button):
-		var land=preload("res://scripts/building/parcels.gd");var id: String=land.nearest(city.bunny.global_position,city.map_id)
-		build_button.disabled=id=="" or not land.owns(session.state(),id)
-		build_button.tooltip_text="靠近已购买的地皮后，只建造该地皮" if id=="" else land.title(id)+" · 24×20米"
+		if is_instance_valid(city.spa) and city.spa.can_build_here(city.bunny.position):
+			build_button.disabled=city.spa.builder!="" or not city.spa.local_use.is_empty()
+			build_button.tooltip_text="公共温泉 · 40×40 米 · Shift+F6"
+		else:
+			var land=preload("res://scripts/building/parcels.gd")
+			var id:String=land.nearest(city.bunny.global_position,city.map_id)
+			build_button.disabled=id=="" or not land.owns(session.state(),id)
+			build_button.tooltip_text="到公共温泉或已购地皮旁开始建造" if id=="" else land.title(id)+" · 24×20米"
 	player_status.visible=not photo_mode
 	prompt_card.position=Vector2((root_ui.size.x-prompt_card.size.x)*.5,root_ui.size.y-190)
 	prompt_card.visible=prompt.text!="" and not photo_mode and not overlay.visible
@@ -338,6 +344,10 @@ func rebuild() -> void:
 	if mode=="kart":
 		width_=minf(780.,get_viewport().get_visible_rect().size.x-24.)
 		height=386
+	if mode=="spa":
+		var viewport_size:=get_viewport().get_visible_rect().size
+		width_=minf(720.,viewport_size.x-24.)
+		height=mini(374,int(viewport_size.y)-24)
 	if mode=="travel":
 		_fit_ferry_panel()
 		modal.set_anchors_preset(Control.PRESET_TOP_LEFT)
@@ -358,6 +368,7 @@ func rebuild() -> void:
 				break
 		title.text=preload("res://scripts/jade/house_games.gd").entry(building_id).title
 	if mode=="tailor":title.text="裁缝的试衣镜"
+	if mode=="spa":title.text=preload("res://scripts/spa/sites.gd").MAPS[city.map_id].name
 	if mode=="atlas":title.text="踏雪图册"
 	if city.map_id=="aegean":
 		if mode=="map":title.text="蓝穹海城 · 临海街巷"
@@ -397,6 +408,7 @@ func rebuild() -> void:
 		"atlas":preload("res://scripts/ui/snow_atlas.gd").build(self)
 		"tailor":
 			tailoring=preload("res://scripts/ui/tailoring.gd").new();tailoring.build(self)
+		"spa":city.spa.menu(self)
 		"kart": preload("res://scripts/kart/registration.gd").menu(self)
 		"travel": FerryMenu.build(self)
 		"land": build_land()
@@ -911,6 +923,11 @@ func build_land() -> void:
 	purchase.name="Purchase_"+id;purchase.disabled=int(session.state().coins)<land.PRICE;content.add_child(purchase)
 	var cancel:=UI.button("再想一想",close_panel);cancel.name="CancelLandPurchase";content.add_child(cancel)
 func build_map() -> void:
+	if session.spa_available():
+		var spring:Dictionary=preload("res://scripts/spa/sites.gd").MAPS[city.map_id]
+		var entry:Vector3=preload("res://scripts/spa/sites.gd").entrance(city.map_id)
+		var distance:=Vector2(city.bunny.position.x-entry.x,city.bunny.position.z-entry.z).length()
+		content.add_child(UI.label("露天温泉 · %s　｜　%s　｜　距入口 %d 米"%[spring.name,spring.directions,roundi(distance)],16,UI.GREEN))
 	if city.map_id=="aegean":preload("res://scripts/aegean/atlas.gd").build(self);return
 	if city.map_id=="jade":preload("res://scripts/jade/atlas.gd").build(self);return
 	if city.map_id=="icefield":preload("res://scripts/icefield/island_map.gd").build(self);return
@@ -922,8 +939,8 @@ func build_map() -> void:
 	map_draw.custom_minimum_size=Vector2(890,480)
 	content.add_child(map_draw)
 	map_draw.draw.connect(func():
-		var center:=Vector2(445,238)
-		map_draw.draw_set_transform(center-Vector2(53.5*3.65,0) if east_building else center,0,Vector2(3.65,3.25) if east_building else Vector2(4.6,4.1))
+		var center:=Vector2(445,171)
+		map_draw.draw_set_transform(center-Vector2(53.5*3.65,0) if east_building else center,0,Vector2(3.65,2.98) if east_building else Vector2(4.6,2.98))
 		if east_building:
 			map_draw.draw_rect(preload("res://scripts/building/site.gd").PAD,Color("a8c68c"));map_draw.draw_rect(preload("res://scripts/building/site.gd").CONNECTOR,Color("eee4c8"))
 			var land=preload("res://scripts/building/parcels.gd")
@@ -939,6 +956,7 @@ func build_map() -> void:
 		map_draw.draw_line(Vector2(-42,-13),Vector2(43,-13),Color("eee4c8"),3)
 		var marshal: Vector3=city.targets.kart_marshal.position
 		map_draw.draw_circle(Vector2(marshal.x,marshal.z),1.35,Color("277b87"))
+		if session.spa_available():preload("res://scripts/spa/sites.gd").draw_map_site(map_draw,"city")
 		var p: Vector3=city.bunny.position
 		map_draw.draw_circle(Vector2(p.x,p.z),1.7,Color("fff8e0"))
 		map_draw.draw_circle(Vector2(p.x,p.z),1.1,Color("ca7f66")))
@@ -963,7 +981,7 @@ func build_valley_map() -> void:
 				if intersections.size()>=2:contours.append(intersections)
 	map_draw=Control.new();map_draw.custom_minimum_size=Vector2(890,480);content.add_child(map_draw)
 	map_draw.draw.connect(func():
-		map_draw.draw_set_transform(Vector2(445,214),0,Vector2(2.05,1.85))
+		map_draw.draw_set_transform(Vector2(445,175),0,Vector2(2.05,1.78))
 		var outline:=PackedVector2Array();var harbor:=PackedVector2Array()
 		for i in range(96):
 			var angle: float=i*TAU/96
@@ -988,5 +1006,6 @@ func build_valley_map() -> void:
 		map_draw.draw_rect(Rect2(-22.4,layout.DOCK.y-1.9,11.2,3.8),Color("d8b987"))
 		var marshal: Vector3=city.targets.kart_marshal.position
 		map_draw.draw_circle(Vector2(marshal.x,marshal.z),2.2,Color("277b87"))
+		if session.spa_available():preload("res://scripts/spa/sites.gd").draw_map_site(map_draw,"valley")
 		var point: Vector3=city.bunny.position
 		map_draw.draw_circle(Vector2(point.x,point.z),3.2,Color("fff8e0"));map_draw.draw_circle(Vector2(point.x,point.z),1.9,Color("ca7f66")))

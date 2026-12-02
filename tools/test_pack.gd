@@ -1,0 +1,25 @@
+extends SceneTree
+## Start with the shipped resources only, then mount test scripts in their own namespace.
+func _initialize() -> void:
+	var args:=OS.get_cmdline_user_args()
+	var fixture_path:=""
+	var test_path:=""
+	for arg:String in args:
+		if arg.begins_with("--qa-fixtures="):fixture_path=arg.trim_prefix("--qa-fixtures=")
+		if arg.begins_with("--qa-script="):test_path=arg.trim_prefix("--qa-script=")
+	if not args.has("--test") or not test_path.begins_with("res://tests/") or FileAccess.file_exists(test_path):
+		push_error("Expected a release pack without the QA script")
+		quit(2);return
+	var shipped:={}
+	for resource:String in ["res://scripts/services/session.gd","res://scenes/title.tscn","res://scripts/spa/world.gd","res://scenes/aegean.tscn"]:
+		shipped[resource]=ResourceLoader.exists(resource)
+	print("PACK_GAME_RESOURCES_BEFORE_TEST_MOUNT ",JSON.stringify(shipped)," version=",ProjectSettings.get_setting("application/config/version"))
+	if not shipped["res://scripts/services/session.gd"] or not shipped["res://scenes/title.tscn"] or not ProjectSettings.load_resource_pack(fixture_path,false):
+		push_error("Failed to mount isolated test fixtures over the release")
+		quit(2);return
+	var script:=ResourceLoader.load(test_path) as Script
+	if script==null:
+		push_error("Test script failed to load: "+test_path)
+		quit(2);return
+	set_script.call_deferred(script)
+	call_deferred("_initialize")

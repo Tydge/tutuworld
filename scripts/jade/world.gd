@@ -17,7 +17,8 @@ func choose_line(id: String,listener: Dictionary,memory: Dictionary) -> String:
 			memory[key]=true
 			return preload("res://scripts/jade/rounds/scholars.gd").REQUESTS[int(book.decree[district])][int(district)+4]+"。多亏殿里那道朱批。"
 	return super.choose_line(id,listener,memory)
-func can_walk(p: Vector3) -> bool:return J.can_walk(p) and not construction_at(p)
+func can_walk(p: Vector3) -> bool:
+	return not construction_at(p) and (spa_deck(p) or J.can_walk(p))
 func navigation_bounds() -> Rect2i:return J.NAVIGATION
 func respawn_position() -> Vector3:return Vector3(0,2.12,203)
 func player_spawn_position(pos: Array) -> Vector3:
@@ -37,6 +38,8 @@ func along_shore_velocity(p: Vector3,velocity: Vector3,delta: float) -> Vector3:
 	return Vector3(target.x-p.x,0.,target.z-p.z)/delta if can_walk(target) else Vector3.ZERO
 
 func move_on_shore(actor: CharacterBody3D,delta: float,grounded: bool) -> void:
+	if spa_deck(actor.position):
+		actor.move_on_ground(delta,grounded);return
 	var before:=actor.global_position
 	var on_bank:=false
 	if J.by_water(before) and J.can_walk(before) and not is_finite(J.crossing_height(before)):
@@ -57,7 +60,7 @@ func move_on_shore(actor: CharacterBody3D,delta: float,grounded: bool) -> void:
 		actor.floor_constant_speed=constant_speed
 	else:
 		actor.move_on_ground(delta,grounded)
-	if J.dry_footing(actor.global_position):return
+	if spa_deck(actor.position) or J.dry_footing(actor.global_position):return
 	# Sliding, stepping and jump landings can cross the line after the input check.
 	if J.dry_footing(before):
 		var corrected:=J.clip_bank_step(before,actor.global_position) if on_bank else before

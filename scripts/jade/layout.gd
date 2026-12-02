@@ -1,4 +1,6 @@
 extends RefCounted
+const SpaSites = preload("res://scripts/spa/sites.gd")
+static var spring_land := SpaSites.bounds("jade").expand(Vector2(SpaSites.approach("jade").x,SpaSites.approach("jade").z)).grow(8.)
 ## All distances in metres. North is -Z. The palace starts at the terrace at z=-82.
 const NAVIGATION:=Rect2i(-183,-186,376,387)
 const DOCK:=Vector2(0,209)
@@ -117,6 +119,9 @@ static func height_at(x: float,z: float) -> float:
 		var distance: float=(local_.abs()-cap[2]).max(Vector2.ZERO).length()
 		# Every vertex of a 2 m terrain triangle touching a floor fits inside this diagonal.
 		height=lerpf(cap[3],height,smoothstep(2.83,5.3,distance))
+	var flat := Vector2(x,z)
+	if spring_land.has_point(flat):
+		return SpaSites.landscaped_height("jade",flat,height)
 	return height
 
 static func foundation_height(x: float,z: float) -> float:

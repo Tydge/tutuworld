@@ -3,6 +3,7 @@
 import argparse
 import datetime as dt
 import json
+import hashlib
 import os
 from pathlib import Path
 import re
@@ -10,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import time
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SUITES = json.loads((ROOT / 'tools/test_suites.json').read_text(encoding='utf-8'))
@@ -55,7 +57,7 @@ def graphics_flags(show_window=False, windowed=False, resolution=None):
     return flags
 
 
-def guarded(binary, name, arguments, output, timeout):
+def guarded(binary, name, arguments, output, timeout, project=ROOT, pack_evidence=""):
     folder = output / name
     folder.mkdir(parents=True, exist_ok=True)
     log = folder / 'run.log'
@@ -64,11 +66,13 @@ def guarded(binary, name, arguments, output, timeout):
     start = time.monotonic()
     reason = ''
     with log.open('w', encoding='utf-8') as handle:
+        if pack_evidence:
+            print(pack_evidence, file=handle, flush=True)
         if '--embedded' in arguments:
             size = arguments[arguments.index('--resolution') + 1] if '--resolution' in arguments else 'default'
             print(f'QA display: macOS embedded GPU, initial surface {size}', file=handle, flush=True)
-        process = subprocess.Popen([binary, '--path', str(ROOT)] + arguments,
-                                   cwd=ROOT, env=env, stdin=subprocess.DEVNULL, stdout=handle, stderr=subprocess.STDOUT)
+        process = subprocess.Popen([binary, '--path', str(project)] + arguments,
+                                   cwd=project, env=env, stdin=subprocess.DEVNULL, stdout=handle, stderr=subprocess.STDOUT)
         try:
             while process.poll() is None:
                 content = log.read_text(encoding='utf-8', errors='replace')
@@ -102,6 +106,32 @@ def guarded(binary, name, arguments, output, timeout):
     return 1 if failed else 0
 
 
+def pack_harness(output, pack):
+    project = output / 'pack-harness'
+    project.mkdir(parents=True)
+    # Release builders replace the output path between candidates. Keep every
+    # check in this run attached to the same exported bytes and fingerprint.
+    snapshot = project / 'under-test.pck'
+    try:
+        os.link(pack, snapshot)
+    except OSError:
+        shutil.copyfile(pack, snapshot)
+    scripts = project / 'test-fixtures.zip'
+    with zipfile.ZipFile(scripts, 'w', compression=zipfile.ZIP_DEFLATED) as fixture:
+        for path in sorted((ROOT / 'tests').rglob('*')):
+            if path.is_file() and (path.suffix == '.gd' or 'fixtures' in path.parts):
+                fixture.write(path, path.relative_to(ROOT))
+    boot = project / 'test_pack.gd'
+    shutil.copyfile(ROOT / 'tools/test_pack.gd', boot)
+    digest = hashlib.sha256()
+    with snapshot.open('rb') as source:
+        for block in iter(lambda: source.read(1024 * 1024), b''):
+            digest.update(block)
+    evidence = f'PACK_UNDER_TEST {pack} sha256={digest.hexdigest()} unpacked_game_files=0'
+    print(evidence)
+    return project, boot, scripts, snapshot, evidence
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--godot', help='Godot executable (or set GODOT_BIN)')
@@ -110,6 +140,7 @@ def main():
     commands.add_parser('run')
     test = commands.add_parser('test')
     test.add_argument('names', nargs='*', help='tests/<name>.gd, or a named entry in test_suites.json')
+    test.add_argument('--pack', type=Path, help='Run against this exported client PCK in an isolated folder with test-only fixtures')
     test.add_argument('--suite', choices=SUITES['suites'], help='Run sequentially; default smoke')
     test.add_argument('--timeout', type=int, default=180)
     test.add_argument('--windowed', action='store_true', help='Use windowed test framing (macOS renders in the background by default)')
@@ -148,6 +179,12 @@ def main():
         return result
     if args.names and args.suite:
         parser.error('Choose explicit test names or --suite, not both.')
+    harness = None
+    if args.pack:
+        args.pack = args.pack.resolve()
+        if not args.pack.is_file():
+            parser.error('The exported pack does not exist: ' + str(args.pack))
+        harness = pack_harness(output, args.pack)
     names = args.names or SUITES['suites'][args.suite or 'smoke']
     for name in names:
         name = name.removesuffix('.gd')
@@ -163,11 +200,18 @@ def main():
             parser.error('update_integrity requires --game-arg=--fixture --game-arg=/path/to/signed/manifest.json')
         flags = ['--headless'] if entry.get('headless', False) else graphics_flags(args.show_window, args.windowed, entry.get('resolution'))
         flags += entry.get('engine_args', [])
-        flags += ['--script', f'res://tests/{script}.gd', '--', '--test']
+        test_path = f'res://tests/{script}.gd'
+        if harness:
+            project, boot, fixtures, snapshot, evidence = harness
+            flags += ['--main-pack', str(snapshot), '--script', str(boot), '--', '--test',
+                      '--qa-script=' + test_path, '--qa-fixtures=' + str(fixtures)]
+        else:
+            project, evidence = ROOT, ''
+            flags += ['--script', test_path, '--', '--test']
         if args.windowed and script == 'valley_performance':
             flags.append('--benchmark-window')
         flags += entry.get('args', []) + args.game_arg
-        if guarded(binary, name, flags, output, args.timeout):
+        if guarded(binary, name, flags, output, args.timeout, project, evidence):
             return 1
     print('All selected checks passed. Evidence:', output)
     return 0
