@@ -54,6 +54,24 @@ func run() -> void:
 		var result: Dictionary = await clients[i].request("travel",{"destination":"aegean"})
 		if not check(result.ok and server.actors[ids[i]].state.map_id=="aegean" and server.actors[ids[i]].state.coins==old_coins-10,"Both travellers reach Blue Caldera for one fare each"):await finish();return
 	var town: Node3D = server.maps.aegean
+	# A bystander receives both the gesture and its cancellation on the neutral reply.
+	var speaker: Node3D = town.targets.CalderaCitizen0.node
+	var seen := {}
+	clients[1].message_received.connect(func(message: Dictionary):
+		if message.get("type")!="motion":return
+		for actor: Dictionary in message.actors:
+			if actor.id==speaker.name:seen.merge(actor,true))
+	for expected: String in ["point",""]:
+		place(0,speaker.position+Vector3.BACK*.9)
+		var talk: Dictionary = await clients[0].request("talk",{"target":str(speaker.name)})
+		if not check(talk.ok and not str(talk.get("line","")).is_empty(),"Talk to the harbour pilot"):break
+		check(speaker.emote==expected,"The pilot gestures only when describing the tide mark")
+		var revision: int = speaker.emote_revision
+		server.broadcast_motion()
+		var until := Time.get_ticks_msec()+2500
+		while int(seen.get("emote_revision",-1))<revision and Time.get_ticks_msec()<until:await process_frame
+		check(seen.get("emote_revision",-1)==revision and seen.get("emote") == expected,"Second traveller sees the same gesture state")
+		await clients[0].request("end_talk",{"target":str(speaker.name)})
 	var tailor: Node3D = town.targets.CalderaSeller_clothes.node
 	var garments := ["aegean_laurel","aegean_fillet","aegean_chiton","aegean_peplos","aegean_coin","aegean_beads"]
 	for i in garments.size():

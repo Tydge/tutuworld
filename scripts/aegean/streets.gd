@@ -27,7 +27,7 @@ static func rim(root: Node3D) -> void:
 			var z:float=-128.+cluster*23.4+k*2.6
 			if absf(z-L.QUAY_Z)<8.:continue
 			var a:=L.point(Vector2(L.west(z)+1.35,z))
-			var b:=L.point(Vector2(L.west(z+2.65)+1.35,z+2.65))
+			var b:=L.point(Vector2(L.west(z+2.6)+1.35,z+2.6))
 			rail(unit,m,a,b,.88,"e4dbc9",.49)
 			if k in [1,6]:
 				m.box(a+Vector3.UP*.49,Vector3(.68,1.01,.66),"e5d9c4")
@@ -60,9 +60,9 @@ static func harbour(root:Node3D) -> void:
 		var skiff:=Art.group(root,"LateenBoat%d"%i,p);skiff.rotation.y=.45+i*.98
 		var hull:=M.new()
 		hull.ellipsoid(Vector3(0,.01,0),Vector3(.69,.39,2.33),"254e6e",16,6);hull.ellipsoid(Vector3(0,.22,0),Vector3(.62,.15,2.05),"e7dbba",14,4)
-		hull.box(Vector3(0,1.98,.13),Vector3(.065,3.69,.065),"ac835b")
-		hull.polygon([Vector3(.035,3.7,.2),Vector3(.035,.75,-1.50),Vector3(.035,.89,1.21)],Vector3.RIGHT,M.ink("e8d9b2"))
-		hull.polygon([Vector3(-.035,3.7,.2),Vector3(-.035,.75,-1.50),Vector3(-.035,.89,1.21)],Vector3.LEFT,M.ink("eee0c6"));hull.build(skiff,"CanvasAndHull")
+		hull.box(Vector3(0,1.98,.13),Vector3(.10,3.69,.10),"ac835b")
+		hull.polygon([Vector3(.058,3.7,.2),Vector3(.058,.75,-1.50),Vector3(.058,.89,1.21)],Vector3.RIGHT,M.ink("e8d9b2"))
+		hull.polygon([Vector3(-.058,3.7,.2),Vector3(-.058,.75,-1.50),Vector3(-.058,.89,1.21)],Vector3.LEFT,M.ink("eee0c6"));hull.build(skiff,"CanvasAndHull")
 static func street_clear(p:Vector2,gap:float) -> bool:
 	if Rect2(41,-49,62,58).grow(gap).has_point(p) or L.avenue(p).x<6.+gap or L.along(p,L.harbour_walk()).x<3.+gap or L.along(p,L.RIDGE_WALK).x<2.7+gap:return false
 	for h:Array in L.HOUSES:
@@ -87,13 +87,26 @@ static func steps(root:Node3D) -> void:
 					count+=1
 					var width_:=2.50 if count%3==0 else 3.1
 					var steps_:=roundi(length_/.72);var rise:float=(b.y-a.y)/steps_
+					var tops:=PackedFloat32Array()
 					for j in steps_:
 						var xx:=x+j*.72
-						var alt:=maxf(a.y+rise*(j+1),L.foot(xx+.65,z))+.12
-						m.box(Vector3(xx+.36,alt-.13,z),Vector3(.73,.26,width_),["b9afa0","beb5a7","c7bcae"][j%3])
-						m.box(Vector3(xx+.053,alt-.015,z),Vector3(.11,.03,width_+.03),"ded5c6")
+						tops.append(maxf(a.y+rise*(j+1),L.foot(xx+.65,z))+.12)
+					for j in steps_:
+						var xx:=x+j*.72
+						var alt:=tops[j]
+						var before:=tops[j-1] if j>0 else a.y
+						var after:=tops[j+1] if j+1<steps_ else b.y
+						# A solid stone rests below both neighbours, including where the
+						# hill rises or dips more quickly than the walking ramp.
+						var bed:=minf(alt-.26,minf(before,after))
+						for side:float in [-1.,1.]:
+							var side_z:=z+side*width_*.5
+							bed=minf(bed,minf(L.foot(xx,side_z),L.foot(xx+.72,side_z))-.20)
+						var middle:=(alt+bed)*.5
+						m.box(Vector3(xx+.055,middle,z),Vector3(.11,alt-bed,width_),"ded5c6")
+						m.box(Vector3(xx+.415,middle,z),Vector3(.61,alt-bed,width_),["b9afa0","beb5a7","c7bcae"][j%3])
 					for side:float in [-1.,1.]:
-						var off:=Vector3(0,0,side*(width_*.5+.15));rail(unit,m,a+off,b+off,.58,"e7dfce",.39)
+						var off:=Vector3(0,0,side*(width_*.5+.195));rail(unit,m,a+off,b+off,.58,"e7dfce",.39)
 					var p1:=a+Vector3(0,.18,-width_*.52);var p2:=a+Vector3(0,.18,width_*.52)
 					var p3:=b+Vector3(0,.18,-width_*.52);var p4:=b+Vector3(0,.18,width_*.52)
 					triangles.append_array(PackedVector3Array([p1,p3,p4,p1,p4,p2]))
@@ -111,7 +124,7 @@ static func pergola(root:Node3D,p:Vector2,turn:float,index:int) -> void:
 		for z:float in [-1.85,1.85]:
 			var foot:=n.global_transform*Vector3(side*2.03,0,z)
 			var start:=L.foot(foot.x,foot.z)-n.position.y
-			m.box(Vector3(side*2.03,(3.72+start)*.5,z),Vector3(.18,3.72-start,.16),"86694f")
+			m.box(Vector3(side*2.03,(3.72+start+.79)*.5,z),Vector3(.18,3.72-start-.79,.16),"86694f")
 			m.box(Vector3(side*2.03,start+.40,z),Vector3(.33,.8,.31),"d7c7b1")
 			P.box(n,"PergolaPost",Vector3(side*2.03,(3.72+start)*.5,z),Vector3(.23,3.72-start,.23))
 			var trunk:=Vector3(side*2.04,start+.13,z)
@@ -143,7 +156,7 @@ static func terrace_lanes(root:Node3D) -> void:
 	for depth:float in [17.,39.,65.]:
 		for row in range(-36,24):
 			var z:=row*3.75;var p:=Vector2(L.west(z)+depth,z)
-			var q:=Vector2(L.west(z+3.8)+depth,z+3.8)
+			var q:=Vector2(L.west(z+3.75)+depth,z+3.75)
 			if absf(z-L.QUAY_Z)<10. or not street_clear(p,.55) or not street_clear(q,.55):continue
 			if posmod(row,7) in [0,1]:continue
 			var a:=L.point(p);var b:=L.point(q)

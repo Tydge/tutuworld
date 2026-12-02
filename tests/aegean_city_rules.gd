@@ -34,11 +34,23 @@ func run() -> void:
 	check(game.npcs.size()>=26,"居民和商贩")
 	var tower:=game.scenery.get_node_or_null("House_chapel/Roof/CampanileAndNave/CrossVaultAndBells") as MeshInstance3D
 	check(tower!=null and tower.get_aabb().size.y>9.,"圣堂十字拱、主穹顶和双层钟楼应实例化")
+	var spoken := 0
+	var gestured := 0
 	for i in 22:
 		var walk:PackedVector3Array=game.scenery.get_meta("resident_walks")[i]
 		check(walk.size()>=6,"居民独立巡游的街巷太短 "+str(i))
 		var key:="CalderaCitizen%d"%i;var memory:={};var first:String=game.choose_line(key,session.state(),memory);var second:String=game.choose_line(key,session.state(),memory)
-		check(first!=second and not game.dialogue_gesture(key,first).is_empty(),"人物对白或动作 "+key)
+		check(first!=second,"同一居民重复对白 "+key)
+		for line in [first,second]:
+			spoken+=1
+			if not game.dialogue_gesture(key,line).is_empty():gestured+=1
+	for id: String in game.MERCHANTS:
+		var key := "CalderaSeller_"+id
+		var line: String=game.choose_line(key,session.state(),{})
+		spoken+=1
+		if not game.dialogue_gesture(key,line).is_empty():gestured+=1
+	check(gestured*5>=spoken and gestured*4<=spoken,"居民与商贩说出的对白应有 20%–25% 配动作")
+	print("AEGEAN_DIALOGUE lines=",spoken," gestured=",gestured)
 	var panes:=game.scenery.get_node("House_chapel/TwilightWindows/AmberGlass") as MeshInstance3D
 	check(panes!=null and panes.get_aabb().size.x>8. and panes.get_aabb().size.z>6.,"灯窗应按四面开口的真实坐标烘焙")
 	var homes:=0

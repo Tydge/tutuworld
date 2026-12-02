@@ -1,10 +1,12 @@
 extends "res://scripts/city/city_world.gd"
+const InteriorView=preload("res://scripts/city/interior_view.gd")
 const L=preload("res://scripts/aegean/layout.gd")
 const Neighbours=preload("res://scripts/aegean/residents.gd")
 const Interiors=preload("res://scripts/aegean/interiors.gd")
 const MERCHANTS={"clothes":"阿里娅","bread":"阿诺","fish":"波尔","oil":"西蒙","honey":"莱妮","tea":"米拉"}
 var station_visits: Dictionary={}
 var lookout_framing:=0.
+var camera_room: Node3D
 var gallery_view:=false
 var gallery_camera_hides_model:=false
 var skip_gallery_assist:=false
@@ -63,17 +65,12 @@ func spawn_npcs() -> void:
 	add_child(traffic)
 func choose_line(id: String,listener: Dictionary,memory: Dictionary) -> String:
 	if id.begins_with("CalderaSeller_"):
-		return {"clothes":"欢迎摸摸布样。亚麻的垂褶、橄榄桂冠和我们的陶珠短链都在这儿。","bread":"今天的第一炉刚出，路上饿了可以慢慢吃。","fish":"这批小鱼刚起网，盐花还挂在鱼皮上。","oil":"咬开橄榄才知道，这座山晒过多少太阳。","honey":"这一罐有百里香的尾香，是北坡蜂箱酿的。","tea":"坐一阵吧，我给你看看今早封好的草茶。"}.get(id.trim_prefix("CalderaSeller_"),"请进来坐坐。")
+		return Neighbours.GREETINGS.get(id.trim_prefix("CalderaSeller_"),"请进来坐坐。")
 	if not id.begins_with("CalderaCitizen"):return super.choose_line(id,listener,memory)
 	var i:=int(id.trim_prefix("CalderaCitizen"));var p:Array=Neighbours.PEOPLE[i]
 	var line:String=p[3] if memory.get(id,"")==p[2] else p[2]
 	memory[id]=line
 	return line
-func dialogue_gesture(id:String,line:String) -> String:
-	if id.begins_with("CalderaCitizen"):
-		var profile:Array=Neighbours.PEOPLE[int(id.trim_prefix("CalderaCitizen"))]
-		return {"nod":"agree","shy":"sweat"}.get(profile[4],profile[4])
-	return "wave" if id.begins_with("CalderaSeller_") else super.dialogue_gesture(id,line)
 func _unhandled_input(event:InputEvent) -> void:
 	if gallery_view and (event.is_action_pressed("pause") or event.is_action_pressed("interact")):
 		gallery_view=false;skip_gallery_assist=true
@@ -139,11 +136,20 @@ func refresh_npc_visibility(actor:Node3D) -> void:
 	if eye.distance_squared_to(body_line)<1.25*1.25:actor.visible=false
 
 func update_camera(delta:float) -> void:
+	var feet:=bunny.get_global_transform_interpolated().origin
+	if is_instance_valid(camera_room):
+		var stayed:bool=camera_room.camera_contains(feet,true) if camera_room.has_method("camera_contains") else camera_room.contains_position(feet)
+		if not stayed:camera_room=null
+	if not is_instance_valid(camera_room):
+		for room in interiors:
+			if is_instance_valid(room) and room.contains_position(feet):
+				camera_room=room
+				break
 	super.update_camera(delta)
 	var p:=Vector2(bunny.position.x,bunny.position.z)
 	var in_quarter:=Rect2(-65,-18,72,57).has_point(p)
-	var framing:float=1.-smoothstep(3.,12.,L.avenue(p).x) if in_quarter and interior_weight()<.1 else 0.
-	var at_port:=1.-smoothstep(2.8,9.,p.distance_to(L.dock()))
+	var framing:float=1.-smoothstep(3.,12.,L.avenue(p).x) if in_quarter and camera_room==null else 0.
+	var at_port:=1.-smoothstep(2.8,9.,p.distance_to(L.dock())) if camera_room==null else 0.
 	framing=maxf(framing,at_port)
 	lookout_framing=lerpf(lookout_framing,framing,1.-exp(-delta*6.))
 	camera.fov=lerpf(48.,57.,lookout_framing)
@@ -157,8 +163,8 @@ func update_camera(delta:float) -> void:
 	var orbit_back:=camera.position-(bunny.position+Vector3.UP*1.35)
 	var looking_seaward:=cos(yaw-1.)>.78
 	var meets_wall:=orbit_back.length()<distance_*.64 or orbit_back.y>orbit_back.length()*.72
-	var assist:=deck_distance<6.3 and looking_seaward and meets_wall and not skip_gallery_assist
-	var use_eye:=gallery_view or assist
+	var assist:=camera_room==null and deck_distance<6.3 and looking_seaward and meets_wall and not skip_gallery_assist
+	var use_eye:=camera_room==null and (gallery_view or assist)
 	if use_eye:
 		var horizon:=Vector3(-sin(yaw),-tan(.11+pitch*.38),-cos(yaw)).normalized()
 		camera.position=bunny.get_global_transform_interpolated().origin+Vector3.UP*2.27+horizon*.17
@@ -167,8 +173,21 @@ func update_camera(delta:float) -> void:
 	if use_eye!=gallery_camera_hides_model:
 		bunny.visual.visible=not use_eye;gallery_camera_hides_model=use_eye
 
-func camera_safe_position(pivot:Vector3,desired:Vector3) -> Vector3:
-	var standard:=super.camera_safe_position(pivot,desired)
+func camera_follow_position(pivot:Vector3,desired:Vector3,delta:float) -> Vector3:
+	var blend:=1.-exp(-delta*8.)
+	if is_instance_valid(camera_room):
+		var ignored:Array[RID]=[]
+		if InteriorView.mode(self)!=InteriorView.FULL and camera_room.has_method("camera_cutaway_bodies"):
+			ignored=camera_room.camera_cutaway_bodies()
+		var target:=camera_safe_position(pivot,desired,ignored)
+		return camera_safe_position(pivot,camera.position.lerp(target,blend),ignored)
+	# Pick the street sightline from the requested orbit. Testing a partly eased
+	# camera against the threshold would repeatedly re-trigger the detour.
+	var outdoor:=street_camera_target(pivot,desired)
+	return camera_safe_position(pivot,camera.position.lerp(outdoor,blend))
+
+func street_camera_target(pivot:Vector3,desired:Vector3) -> Vector3:
+	var standard:=camera_safe_position(pivot,desired)
 	if standard.distance_squared_to(pivot)>=minf(distance_*.70,4.6)**2 or distance_<3.:return standard
 	var dir:=Vector3(sin(yaw),0.,cos(yaw))
 	# In narrow switchbacks the desired camera can meet a wall immediately behind the ears.
@@ -179,7 +198,7 @@ func camera_safe_position(pivot:Vector3,desired:Vector3) -> Vector3:
 		var lateral:=dir.rotated(Vector3.UP,angle)
 		for tilt:float in [.38,.91]:
 			var eye:=pivot+(lateral*cos(tilt)+Vector3.UP*sin(tilt))*radius
-			var safe:=super.camera_safe_position(pivot,eye)
+			var safe:=camera_safe_position(pivot,eye)
 			var clearance:=safe.distance_to(pivot)
 			var score:=minf(clearance,4.8)-absf(angle)*.40-tilt*.22
 			if is_instance_valid(camera):score-=minf(camera.global_position.distance_to(safe),8.)*.05

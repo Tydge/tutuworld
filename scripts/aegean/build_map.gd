@@ -15,7 +15,7 @@ func build() -> void:
 	Art.group(world,"Streetlights")
 	var island:=Art.group(world,"Island");var ocean:=ShaderMaterial.new();ocean.shader=preload("res://assets/shaders/aegean/sea.gdshader");island.set_meta("sea_material",ocean)
 	var plane:=PlaneMesh.new();plane.size=Vector2(2400,2400);var sea:=G.mesh(island,plane,Vector3(50,-.75,0),ocean,"AegeanSea");sea.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	Island.terrain(island);Island.distant_shores(world);Island.countryside(world)
+	Island.distant_shores(world);Island.countryside(world)
 	var streets:=preload("res://scripts/aegean/streets.gd")
 	preload("res://scripts/aegean/sacred_way.gd").build(world)
 	preload("res://scripts/aegean/harbour_lane.gd").build(world)
@@ -53,6 +53,9 @@ func build() -> void:
 			plots.box(Vector3(origin.x+12.+side*12.15,L.LOT_LEVEL+.04,origin.y+10.),Vector3(.20,.11,20.5),"baad8d")
 			plots.box(Vector3(origin.x+12.,L.LOT_LEVEL+.04,origin.y+10.+side*10.15),Vector3(24.5,.11,.20),"baad8d")
 	plots.build(site,"GardenBorders")
+	var banks:=preload("res://scripts/aegean/terrain_cut.gd").new()
+	banks.collect(world)
+	Island.terrain(island,banks)
 	var survey:=preload("res://scripts/aegean/navigation_bake.gd")
 	if not await survey.bake(self,world):push_error("Disconnected Aegean street survey");quit(1);return
 	# Embed the authored rooms individually to avoid instantiating several

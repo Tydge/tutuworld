@@ -104,15 +104,21 @@ func _ready() -> void:
 		# the render thread a frame between groups while the travel cover is up.
 		var streamed_houses := scenery.has_method("open_houses")
 		if streamed_houses:scenery.set("staged",true)
-		var street_sections := scenery.get_children()
-		for section in street_sections:
+		var attachments: Dictionary[Node,Node]={}
+		for section in scenery.get_children():
+			attachments[section]=scenery
+			if section.name=="Island":
+				# Each cliff strip registers its own triangle-mesh ground collider.
+				for strip in section.get_children():
+					attachments[strip]=section
+					section.remove_child(strip)
 			section.owner=null
 			scenery.remove_child(section)
 		add_child(scenery)
 		await get_tree().process_frame
 		var budget_end := Time.get_ticks_usec()+3500
-		for section in street_sections:
-			scenery.add_child(section)
+		for section:Node in attachments:
+			attachments[section].add_child(section)
 			section.owner=scenery
 			if Time.get_ticks_usec()>=budget_end:
 				await get_tree().process_frame
@@ -430,18 +436,21 @@ func update_camera(delta: float) -> void:
 	var view_pitch: float=lerpf(pitch,maxf(pitch,.65),room_weight) if preload("res://scripts/city/interior_view.gd").mode(self)==0 else pitch
 	var offset:=Vector3(sin(yaw)*cos(view_pitch),sin(view_pitch),cos(yaw)*cos(view_pitch))*distance_
 	var desired:=camera_focus+offset
-	var candidate: Vector3=camera.position.lerp(desired,1-exp(-delta*8))
 	var pivot: Vector3=bunny.get_global_transform_interpolated().origin+Vector3(0,1.35,0)
-	camera.position=camera_safe_position(pivot,candidate)
+	camera.position=camera_follow_position(pivot,desired,delta)
 	camera.position.y=maxf(1,camera.position.y)
 	camera.look_at(camera_focus)
-func camera_safe_position(pivot: Vector3,desired: Vector3) -> Vector3:
+func camera_follow_position(pivot:Vector3,desired:Vector3,delta:float) -> Vector3:
+	return camera_safe_position(pivot,camera.position.lerp(desired,1.-exp(-delta*8.)))
+
+func camera_safe_position(pivot: Vector3,desired: Vector3,cutaway_bodies: Array[RID]=[]) -> Vector3:
 	var view=preload("res://scripts/city/interior_view.gd");var full: bool=view.mode(self)==view.FULL and view.indoors(self,pivot-Vector3.UP*1.35)
 	camera_query.collision_mask=(13 if full else 9)|detail_camera_mask
-	camera_query.exclude=[]
+	camera_query.exclude=cutaway_bodies
 	if is_instance_valid(build_mode) and is_instance_valid(build_mode.room):
 		build_mode.room.apply_storey_visibility(bunny.global_position)
-		camera_query.exclude=build_mode.room.hidden_camera_bodies
+		if not build_mode.room.hidden_camera_bodies.is_empty():
+			camera_query.exclude=cutaway_bodies+build_mode.room.hidden_camera_bodies
 	var space:=get_world_3d().direct_space_state
 	# A cliff can overlap the small camera pivot even when the avatar's feet are clear.
 	# Resolve that overlap before sweeping; cast_motion intentionally ignores initial overlaps.

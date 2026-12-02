@@ -181,7 +181,7 @@ static func foot(x: float,z: float) -> float:
 		var doorstep:=Vector2(maxf(absf(local.x)-2.15,0.),maxf(maxf(local.y-half_size.y-apron,-local.y+half_size.y),0.)).length()
 		var gap:=minf(inside_gap,doorstep)
 		if gap>=8.:continue
-		var foundation:=base(c.x,c.y)
+		var foundation:float=SACRED_WAY[-1].y if HOUSES[i][0]=="chapel" else base(c.x,c.y)
 		if gap<.01:return foundation
 		var blend:=1.-smoothstep(0.,8.,gap)
 		combined+=(foundation-level)*blend*blend

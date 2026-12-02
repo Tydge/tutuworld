@@ -12,14 +12,14 @@ static func coast_point(z: float,i: int) -> Vector3:
 	var dense:=minf(width*.79,167.)
 	x=west+dense*i/167. if i<=167 else lerpf(west+dense,east,(i-167.)/30.)
 	return Vector3(x,L.foot(x,z),z)
-static func terrain(root: Node3D) -> void:
+static func terrain(root: Node3D,banks: RefCounted) -> void:
 	var rng:=RandomNumberGenerator.new();rng.seed=42181
 	for strip in range(10):
 		var m:=M.new();var from:float=L.CENTER.y-L.RADII.y+strip*40
 		var rows:Array=[]
 		for j in range(41):
 			var row:=PackedVector3Array()
-			for i in range(-5,203):row.append(coast_point(from+j,i))
+			for i in range(-5,203):row.append(banks.grade(coast_point(from+j,i)))
 			rows.append(row)
 		for j in 40:
 			for i in range(rows[j].size()-1):
@@ -34,7 +34,7 @@ static func terrain(root: Node3D) -> void:
 					col="b5a77a" if shrubs>.65 else "c8b98d" if shrubs>-.6 else "d3bfa0"
 					if a.x-L.west(a.z)<90. and a.z> -127. and a.z<101.:col="b3aa97"
 				var pigment:=M.ink(col)*rng.randf_range(.992,1.008);pigment.a=1.
-				m.polygon([a,b,c],(c-a).cross(b-a).normalized(),pigment);m.polygon([a,c,d],(d-a).cross(c-a).normalized(),pigment)
+				banks.emit_triangle(m,a,b,c,pigment);banks.emit_triangle(m,a,c,d,pigment)
 		var tile:=m.build(root,"CalderaBank%d"%strip)
 		var surf:=ShaderMaterial.new();surf.shader=preload("res://assets/shaders/aegean/ground.gdshader");surf.set_shader_parameter("tuff",load("res://assets/terrain/aegean/caldera_tuff.jpg"));surf.set_shader_parameter("flagstones",preload("res://assets/terrain/village_stone_paving_v1.png"));tile.material_override=surf
 		var body:=StaticBody3D.new();body.name="Ground";body.collision_layer=8;tile.add_child(body)

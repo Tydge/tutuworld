@@ -15,7 +15,14 @@ func _initialize() -> void:
 func frame_drawn() -> void:
 	var now := Time.get_ticks_usec()
 	if previous_tick:
-		samples[stage].append((now - previous_tick) / 1000.0)
+		var elapsed:=(now-previous_tick)/1000.0
+		samples[stage].append(elapsed)
+		if elapsed>100.:
+			var actor:Node3D=current_scene.get("bunny") if is_instance_valid(current_scene) else null
+			print("AEGEAN_LONG_FRAME stage=",stage," frame=",samples[stage].size()," ms=",elapsed,
+				" position=",actor.global_position if is_instance_valid(actor) else null,
+				" draw_calls=",Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+				" physics_ms=",Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)*1000.)
 	previous_tick = now
 
 func ready_map(id: String) -> Node:

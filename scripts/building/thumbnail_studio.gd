@@ -5,9 +5,13 @@ signal draw_ready
 var exiting:=false
 const Catalog=preload("res://scripts/building/catalog.gd")
 const Factory=preload("res://scripts/building/module_factory.gd")
+const STRUCTURE_ICONS := "res://assets/ui/building_structure_icons.res"
 var cache: Dictionary={}
 var pending: Array[String]=[]
 var variants: Dictionary={}
+var use_baked_icons:=true
+var icon_pack: Resource
+var rendering_enabled:=true
 var busy:=false
 var active_key:=""
 var retries: Dictionary={}
@@ -27,10 +31,18 @@ func variant_key(row: Dictionary) -> String:
 	if not row.get("painted",false) and row.get("appearance",{}).is_empty():return kind
 	return kind+"@"+JSON.stringify([row.get("color",""),row.get("style","original"),row.get("painted",false),row.get("appearance",{})]).sha256_text()
 func request_variant(row: Dictionary) -> void:
+	if not rendering_enabled:return
 	var key:=variant_key(row)
 	if key.contains("@"):variants[key]=row.duplicate(true)
 	request(key)
+func set_rendering_enabled(value: bool) -> void:
+	rendering_enabled=value
+	if not value:
+		pending.clear()
+		retries.clear()
+
 func request(id: String) -> void:
+	if not rendering_enabled:return
 	if cache.has(id):
 		if valid_image(cache[id].get_image()):thumbnail_ready.emit(id,cache[id]);return
 		cache.erase(id)
@@ -38,9 +50,25 @@ func request(id: String) -> void:
 	if not pending.has(id):pending.append(id);retries[id]=0
 	if not busy:render_next.call_deferred()
 func render_next() -> void:
-	if busy or pending.is_empty():return
+	if not rendering_enabled or busy or pending.is_empty():return
 	busy=true
-	var key: String=pending.pop_front();active_key=key;var variant: Dictionary=variants.get(key,{});var id: String=variant.get("kind",key);var model:=Node3D.new();stage.add_child(model)
+	var key: String=pending.pop_front()
+	active_key=key
+	if use_baked_icons and not variants.has(key):
+		if icon_pack==null:icon_pack=load(STRUCTURE_ICONS)
+		var packed: Dictionary=icon_pack.get_meta("images")
+		if packed.has(key):
+			var image:=Image.new()
+			if image.load_png_from_buffer(packed[key])==OK:
+				cache[key]=ImageTexture.create_from_image(image)
+				retries.erase(key)
+				thumbnail_ready.emit(key,cache[key])
+				await draw_ready
+				if not exiting:finish_job()
+				return
+	var variant: Dictionary=variants.get(key,{})
+	var id: String=variant.get("kind",key)
+	var model:=Node3D.new();stage.add_child(model)
 	var builder:=Factory.builder(model)
 	var form:="classic"
 	if id.contains(":"):
@@ -83,16 +111,22 @@ func render_next() -> void:
 	for attempt in range(4):
 		await draw_ready
 		if exiting or not is_inside_tree():return
+		if not rendering_enabled:break
 		if attempt==0:continue
 		img=viewport.get_texture().get_image()
 		if valid_image(img):break
 	viewport.render_target_update_mode=SubViewport.UPDATE_DISABLED
 	if valid_image(img):
 		cache[key]=ImageTexture.create_from_image(img);retries.erase(key);thumbnail_ready.emit(key,cache[key])
-	else:
+	elif rendering_enabled:
 		retries[key]=int(retries.get(key,0))+1
 		if retries[key]<3 and not pending.has(key):pending.append(key)
-	stage.remove_child(model);model.free();busy=false;active_key=""
+	stage.remove_child(model);model.free()
+	finish_job()
+
+func finish_job() -> void:
+	busy=false
+	active_key=""
 
 	if variants.size()>64:
 		var oldest: String=variants.keys()[0];variants.erase(oldest);cache.erase(oldest)

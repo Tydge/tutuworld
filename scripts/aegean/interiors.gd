@@ -45,7 +45,7 @@ static func furnish(root: Node3D,use: String,w: float,d: float,idx: int) -> void
 	elif use in ["clothes","weave"]:
 		for side in [-1,1]:items.box(Vector3(side*.85,.6,0),Vector3(.10,1.25,.12),"916b46")
 		for i in 15:items.box(Vector3((i-7)*.095,.58,0),Vector3(.091,.86,.06),["4c7293","e7d9b8","89999a"][i%3])
-		items.box(Vector3(0,1.13,0),Vector3(1.84,.1,.12),"9d764f")
+		items.box(Vector3(0,1.13,0),Vector3(1.84,.1,.16),"9d764f")
 	elif use in ["music","bells"]:
 		for side in [-1,1]:items.box(Vector3(side*.51,.66,0),Vector3(.13,1.18,.14),"99724c")
 		items.box(Vector3(0,1.21,0),Vector3(1.22,.13,.16),"b38c59")

@@ -21,7 +21,7 @@ static func create(parent: Node3D,form: String,w: float,d: float,y: float) -> vo
 		var cap_y:=y+drum+r*.94+.23
 		m.ellipsoid(Vector3(0,cap_y+.06,0),Vector3.ONE*.19,"efe2bc")
 		m.box(Vector3(0,cap_y+.42,0),Vector3(.10,.72,.12),white)
-		m.box(Vector3(0,cap_y+.49,0),Vector3(.43,.09,.12),white)
+		m.box(Vector3(0,cap_y+.49,0),Vector3(.43,.09,.14),white)
 		# A freestanding campanile occupies the front corner of the same roof plan.
 		var anchor:=Vector3(-w*.38,y,d*.39);var spacing:=.65
 		for post in [-1,1]:
@@ -38,7 +38,7 @@ static func create(parent: Node3D,form: String,w: float,d: float,y: float) -> vo
 		m.box(anchor+Vector3.UP*2.60,Vector3(.06,.51,.07),"867355")
 		m.turned(anchor+Vector3.UP*1.70,Vector2.ONE*.31,[Vector2(1,0),Vector2(.94,.07),Vector2(.55,.25),Vector2(.44,.39),Vector2(.14,.46)],"9b784b",20)
 		m.ellipsoid(anchor+Vector3.UP*1.68,Vector3.ONE*.06,"806a48")
-		m.box(anchor+Vector3.UP*3.25,Vector3(.09,.50,.10),white);m.box(anchor+Vector3.UP*3.31,Vector3(.33,.085,.10),white)
+		m.box(anchor+Vector3.UP*3.25,Vector3(.09,.50,.10),white);m.box(anchor+Vector3.UP*3.31,Vector3(.33,.085,.12),white)
 	elif form=="aegean_vault":
 		var last:=Vector2.ZERO
 		for i in range(25):
@@ -50,7 +50,7 @@ static func create(parent: Node3D,form: String,w: float,d: float,y: float) -> vo
 			last=here
 	else:
 		for side in [-1,1]:
-			m.box(Vector3(side*(w*.5-.10),y+.29,0),Vector3(.20,.45,d),white)
+			m.box(Vector3(side*(w*.5-.10),y+.29,0),Vector3(.20,.45,d-.40),white)
 			m.box(Vector3(0,y+.29,side*(d*.5-.1)),Vector3(w,.45,.20),white)
 		m.box(Vector3(w*.30,y+.66,-d*.28),Vector3(.62,1.22,.62),"f4e2c6")
 		m.box(Vector3(w*.30,y+1.30,-d*.28),Vector3(.82,.16,.82),white)
@@ -61,7 +61,7 @@ static func create(parent: Node3D,form: String,w: float,d: float,y: float) -> vo
 			m.box(c+Vector3(.25,2.09,span.z*.5+.08),Vector3(1.32,.12,.17),"ddcbb2")
 			for step in 7:
 				var size_y:float=(step+1)*.33
-				m.box(c+Vector3(span.x*.5+.61,size_y*.5,span.z*.54-step*.39),Vector3(1.13,size_y,.40),"e0d4bf")
+				m.box(c+Vector3(span.x*.5+.61,size_y*.5,span.z*.54-step*.39),Vector3(1.13,size_y,.39),"e0d4bf")
 		elif form=="aegean_pergola":
 			var c:=Vector3(-w*.18,y+.15,-d*.08)
 			for side in [-1,1]:

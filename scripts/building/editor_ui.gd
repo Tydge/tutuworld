@@ -140,7 +140,19 @@ func _ready() -> void:
 	color.color_changed.connect(func(_value):preview_surface())
 	style.item_selected.connect(func(_index):preview_surface())
 	var footer:=UI.column(2);column.add_child(footer);status=UI.label("",13);footer.add_child(status);help=UI.label("",12,UI.MUTED);footer.add_child(help)
-	catalog_area.resized.connect(resize_grid);show_category("结构");hide()
+	catalog_area.resized.connect(resize_grid)
+	hide()
+	studio.set_rendering_enabled(false)
+	show_category("结构")
+	visibility_changed.connect(sync_thumbnail_visibility)
+
+func sync_thumbnail_visibility() -> void:
+	studio.set_rendering_enabled(visible)
+	if visible:
+		for id: String in cards:
+			if cards[id].visible and card_images[id].texture==null:
+				studio.request(id.trim_prefix("object:").trim_prefix("make:"))
+
 func preview_surface() -> void:
 	if updating:return
 	editor.brush_painted=true;editor.preview_surface(color.color,STYLES[style.selected])

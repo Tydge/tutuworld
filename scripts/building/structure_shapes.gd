@@ -66,7 +66,6 @@ static func door(b: RefCounted,n: Node3D,form: String) -> void:
 	n.position.y=b.floor_y;var hinge: Node3D=b.group(n,"Hinge",Vector3(-w*.5,0,0));b.root.door_width=w;b.root.door_height=h
 	var oak: Material=b.material("b58b62",1);var brass: Material=b.material("c6aa6a");var cream: Material=b.material("ece1c8")
 	if form=="aegean_portal":
-		preload("res://scripts/aegean/facades.gd").opening(n,0.,0.,w+.14,h+.05,form)
 		preload("res://scripts/aegean/facades.gd").leaf(hinge,w,h)
 		P.box(hinge,"LeafCollision",Vector3(w*.5,h*.5,0),Vector3(w,h,.14));P.box(n,"PortalCollision",Vector3(0,h*.5,0),Vector3(w,h,.24));b.group(n,"ActionAnchor",Vector3(0,.02,.15))
 		return

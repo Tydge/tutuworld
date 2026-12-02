@@ -57,7 +57,7 @@ static func build(parent:Node3D,w:float,d:float,y:float) -> void:
 	for side:float in [-1,1]:
 		for end:float in [-1,1]:
 			var post:=t+Vector3(side*1.30,2.38,end*1.30)
-			m.box(post+Vector3.UP*1.41,Vector3(.53,2.82,.53),"e6d7c1");m.box(post+Vector3.UP*.11,Vector3(.67,.22,.67),SUNLIT);m.box(post+Vector3.UP*2.22,Vector3(.66,.19,.66),SUNLIT)
+			m.box(post+Vector3.UP*1.52,Vector3(.53,2.60,.53),"e6d7c1");m.box(post+Vector3.UP*.11,Vector3(.67,.22,.67),SUNLIT);m.box(post+Vector3.UP*2.22,Vector3(.66,.19,.66),SUNLIT)
 		arch(m,t+Vector3(0,4.72,side*1.30),1.04,.31,.51,true,SUNLIT)
 		arch(m,t+Vector3(side*1.30,4.72,0),1.04,.31,.51,false,SUNLIT)
 	m.box(t+Vector3.UP*5.56,Vector3(2.73,.16,.19),"7a6b57")

@@ -374,7 +374,7 @@ static func geometry_key(layout: Dictionary,row: Dictionary) -> String:
 		"wall":
 			var data:=wall_data(layout,row,Vector2.ZERO)
 			for opening in data.openings:opening.erase("id")
-			return "wall:"+JSON.stringify([Layout.rect(row).size.length(),row.get("form",""),row.color,row.style,row.get("faces",{}),data.get("pavilion",[]),data.get("frame_span",[]),row.a[0]<row.b[0] if is_equal_approx(row.a[1],row.b[1]) else row.a[1]>row.b[1],data.openings,Storeys.of(row)>0])
+			return "wall:"+JSON.stringify([Layout.rect(row).size.length(),row.get("form",""),row.color,row.style,row.get("faces",{}),data.get("pavilion",[]),data.get("frame_span",[]),data.get("end_joins",Vector2i.ZERO),row.a[0]<row.b[0] if is_equal_approx(row.a[1],row.b[1]) else row.a[1]>row.b[1],data.openings,Storeys.of(row)>0])
 		"joint":return "joint:"+JSON.stringify([row.corner,row.color,row.axis])
 	return ""
 static func pose_wall(module: Node3D,row: Dictionary) -> void:
@@ -399,6 +399,19 @@ static func build_floor_mesh(module: Node3D,row: Dictionary) -> void:
 		var arrays: Array=[];arrays.resize(Mesh.ARRAY_MAX);arrays[Mesh.ARRAY_VERTEX]=entry.vertices;arrays[Mesh.ARRAY_NORMAL]=entry.normals;arrays[Mesh.ARRAY_TEX_UV]=entry.uv;arrays[Mesh.ARRAY_INDEX]=entry.indices
 		var mesh:=ArrayMesh.new();mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays);G.mesh(module,mesh,Vector3.ZERO,entry.material,"FloorBatch")
 
+static func lime_wall_end(walls: Dictionary, end: Array, axis: int) -> int:
+	var vertex:=Vector3i(roundi(float(end[0])*2.),roundi(float(end[1])*2.),axis)
+	var step:=Vector3i.RIGHT if axis==0 else Vector3i.UP
+	if walls.get(vertex,{}).get("form","")=="aegean_lime" and walls.get(vertex-step,{}).get("form","")=="aegean_lime":
+		return 0  # Two collinear pieces already meet here.
+	var across:=Vector3i(vertex.x,vertex.y,1-axis)
+	var cross_step:=Vector3i.UP if axis==0 else Vector3i.RIGHT
+	var positive:bool=walls.get(across,{}).get("form","")=="aegean_lime"
+	var negative:bool=walls.get(across-cross_step,{}).get("form","")=="aegean_lime"
+	if not positive and not negative:return 0
+	if positive and negative:return -1  # End this branch against the continuous wall at a T.
+	return 1 if axis==0 else -1
+
 static func wall_data(layout: Dictionary,row: Dictionary,center: Vector2) -> Dictionary:
 	var openings: Array=[];var axis:=0 if is_equal_approx(row.a[1],row.b[1]) else 1;var first:=minf(row.a[axis],row.b[axis]);var last:=maxf(row.a[axis],row.b[axis]);var plane_: float=row.a[1-axis]
 	for item in layout.elements:
@@ -416,6 +429,10 @@ static func wall_data(layout: Dictionary,row: Dictionary,center: Vector2) -> Dic
 		var mid:=(left+right)*.5;var offset:=absf(mid-float(row.a[axis]))
 		openings.append({"id":item.id,"type":item.type,"offset":offset,"color":item.color,"style":item.style,"width":right-left,"height":3.5 if item.type=="door" else 2.,"bottom":0. if item.type=="door" else 1.1,"geometry_only":true,"form":item.get("form","classic"),"full_width":width,"center_shift":absf(p[axis]-float(row.a[axis]))-offset})
 	var data:={"id":row.id,"a":[row.a[0]-center.x,row.a[1]-center.y],"b":[row.b[0]-center.x,row.b[1]-center.y],"openings":openings,"color":row.color,"style":row.style,"form":row.get("form",""),"faces":row.get("faces",{})}
+
+	if row.get("form","")=="aegean_lime":
+		var walls:Dictionary=Layout.compiled(layout,Storeys.of(row)).walls
+		data.end_joins=Vector2i(lime_wall_end(walls,row.a,axis),lime_wall_end(walls,row.b,axis))
 
 	# Paint may split a wall into many rows. Keep column locations tied to the
 	# complete straight frame so recolouring one cell never adds or moves a pier.

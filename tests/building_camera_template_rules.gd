@@ -46,6 +46,16 @@ func run() -> void:
 					var side: String="positive" if old_normal.rotated(Vector3.UP,deg_to_rad(turn)).dot(canonical)>.5 else "negative"
 					check(row.faces.get(side,{})==old.faces.get("positive",{}),"Physical wall side keeps its finish")
 		check(JSON.stringify(source)==original,"Template catalog data is never mutated")
+	const Factory=preload("res://scripts/building/module_factory.gd")
+	var plan:=T.player_sample("aegean_terrace")
+	var front:=L.find(plan,"build_2")
+	var side:=L.find(plan,"build_6")
+	check(Factory.wall_data(plan,front,Vector2.ZERO).end_joins==Vector2i.ONE and Factory.wall_data(plan,side,Vector2.ZERO).end_joins==-Vector2i.ONE,"The two plaster caps meet edge-to-edge at each corner")
+	var opened:=L.remove(plan,side.id)
+	check(Factory.wall_data(opened,front,Vector2.ZERO).end_joins==Vector2i(0,1),"Deleting a return wall restores the free end")
+	check(Factory.geometry_key(opened,front)!=Factory.geometry_key(plan,front),"Wall prototypes track changes at neighbouring corners")
+	var spur:=L.add(plan,{"type":"wall","form":"aegean_lime","style":front.style,"color":front.color,"a":[139.,14.],"b":[139.,17.]})
+	check(Factory.wall_data(spur,spur.elements[-1],Vector2.ZERO).end_joins==Vector2i(-1,0),"A branch ends against a continuous plaster wall")
 	# An odd-width template must still land on the half-metre structure grid.
 	var odd:=L.add(L.empty(),{"type":"floor","a":[70.,0.],"b":[73.5,4.]})
 	check(L.validate(L.merge_template(L.empty(),odd,Vector2(100,10),90.)).ok,"Odd tile counts rotate on grid")

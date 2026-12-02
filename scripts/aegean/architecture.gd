@@ -13,7 +13,7 @@ static func shell_wall(room: Node3D,plan: Dictionary,row: Dictionary,center:Vect
 	var a:=Vector2(data.a[0],data.a[1]);var b:=Vector2(data.b[0],data.b[1]);var mid:=(a+b)*.5
 	var panel:=group(room,face,Vector3(mid.x,0,mid.y));panel.rotation.y=-atan2(b.y-a.y,b.x-a.x)
 	var len_:=a.distance_to(b);var kit:=preload("res://scripts/aegean/facades.gd")
-	kit.masonry(panel,len_,data.openings,HEIGHT,.18,color)
+	kit.masonry(panel,len_,data.openings,HEIGHT,.18,color,Vector2i.ONE if face in ["Front","Rear"] else -Vector2i.ONE)
 	for h:Dictionary in data.openings:
 		var x:float=h.offset-len_*.5
 		kit.opening(panel,x,h.bottom+.18,h.width,h.height,h.form)
@@ -72,7 +72,7 @@ static func make(root: Node3D,h: Array,idx: int) -> void:
 	room.set_meta("roof_form",roof_form)
 	preload("res://scripts/aegean/rooftops.gd").create(top,roof_form,w,d,HEIGHT+.18)
 	var sign:=G.text3d(room,h[1],Vector3(w*.30,2.91,d*.5+.24),21,Color("214973"));sign.name="ShopName";sign.visibility_range_end=24.;sign.double_sided=false
-	var lamp:=M.new();lamp.box(Vector3(w*.32,2.94,d*.5+.23),Vector3(.66,.13,.15),"95673a")
+	var lamp:=M.new();lamp.box(Vector3(w*.32,2.94,d*.5+.265),Vector3(.66,.13,.15),"95673a")
 	var glow:=M.new()
 	for k in 2:
 		var xx:=w*.32 if k==0 else -w*.38
@@ -89,10 +89,16 @@ static func foundation(room:Node3D,w:float,d:float,paint:String,idx:int) -> void
 	var out:=.63 if idx%2 else .87
 	var width_:=w+2.*out;var dep:=d+2.*out
 	terrace.box(Vector3(0,-.38,0),Vector3(width_,.91,dep),paint)
-	terrace.box(Vector3(0,.077,0),Vector3(width_+.12,.085,dep+.12),"e5dcca")
+	# Frame the indoor floor instead of burying another top within 3.5 mm of its tiles.
+	var outer:=Vector2(width_+.12,dep+.12)
+	var inner:=Vector2(w+.17,d+.17)
+	var band:=(outer-inner)*.5
+	for side in [-1.,1.]:
+		terrace.box(Vector3(side*(inner.x+band.x)*.5,.077,0),Vector3(band.x,.085,outer.y),"e5dcca")
+		terrace.box(Vector3(0,.077,side*(inner.y+band.y)*.5),Vector3(inner.x,.085,band.y),"e5dcca")
 	# The approach is open across the front. On the downhill and side faces a short parapet defines the next lane.
 	for side in [-1,1]:
 		var x:float=side*(width_*.5-.08)
 		terrace.box(Vector3(x,.32,-dep*.08),Vector3(.23,.48,dep*.77),"e4d9c5")
-		terrace.box(Vector3(x,.59,-dep*.08),Vector3(.28,.083,dep*.77+.08),"eee5d6")
+		terrace.box(Vector3(x,.59,-dep*.08),Vector3(.30,.083,dep*.77+.08),"eee5d6")
 	var base:=terrace.build(room,"FoundationTerrace");base.visibility_range_end=190.

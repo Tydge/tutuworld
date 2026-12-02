@@ -2,6 +2,7 @@ extends SceneTree
 
 const Profiles = preload("res://scripts/city/npc_profiles.gd")
 const Jade = preload("res://scripts/jade/residents.gd")
+const Aegean = preload("res://scripts/aegean/residents.gd")
 const Winter = preload("res://scripts/icefield/winter_neighbors.gd")
 const Gestures = preload("res://scripts/city/dialogue_gestures.gd")
 const Emotes = preload("res://scripts/characters/emote_motion.gd")
@@ -19,7 +20,12 @@ func _initialize() -> void:
 	for row in Jade.AFTER_WORK.values():lines[row[1]]=true
 	for request in preload("res://scripts/jade/rounds/scholars.gd").REQUESTS:
 		for district in range(4,7):lines[request[district]+"。多亏殿里那道朱批。"]=true
-	var ok := Gestures.BY_LINE.size()*5 >= lines.size()
+	for neighbour: Array in Aegean.PEOPLE:
+		lines[neighbour[2]]=true
+		lines[neighbour[3]]=true
+	for greeting: String in Aegean.GREETINGS.values():lines[greeting]=true
+	var matched := Gestures.BY_LINE.size()
+	var ok := matched*5 >= lines.size() and matched*4 <= lines.size()
 	for line in Gestures.BY_LINE:
 		var action: String=Gestures.BY_LINE[line]
 		if not lines.has(line) or not Emotes.is_known(action) or Emotes.is_dance(action):

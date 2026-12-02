@@ -35,14 +35,14 @@ static func arch_gate(parent:Node3D,p:Vector3,heading:float) -> void:
 		for hand:float in [-1.,1.]:
 			m.box(Vector3(hand*1.80,-4.63,z),Vector3(.72,8.32,.55),"d4c6ad")
 			m.box(Vector3(hand*1.80,-1.69,z),Vector3(.85,.20,.67),"e5d8bf")
-		preload("res://scripts/aegean/basilica.gd").arch(m,Vector3(0,-2.83,z),1.47,.52,.55,true,"e3d4ba")
+		preload("res://scripts/aegean/basilica.gd").arch(m,Vector3(0,-2.83,z),1.47,.52,.50,true,"e3d4ba")
 	m.box(Vector3(0,-.57,.04),Vector3(4.30,1.14,3.82),"e3d5be")
 	m.box(Vector3(0,-.02,.04),Vector3(4.40,.15,3.91),"eae0ce")
 	var foundation:=StaticBody3D.new();foundation.collision_layer=8;n.add_child(foundation)
 	var slab:=CollisionShape3D.new();var bounds:=BoxShape3D.new();bounds.size=Vector3(4.36,.37,3.85);slab.shape=bounds;slab.position=Vector3(0,-.14,.04);foundation.add_child(slab)
 	# A garden portal opens onto the actual side landing. The cobalt leaves are folded against the walls.
 	for side in [-1,1]:
-		m.box(Vector3(side*1.17,1.37,0),Vector3(.52,2.74,.62),"e2d5bd");m.box(Vector3(side*1.17,.20,0),Vector3(.67,.4,.78),CAP)
+		m.box(Vector3(side*1.17,1.52,0),Vector3(.52,2.24,.62),"e2d5bd");m.box(Vector3(side*1.17,.20,0),Vector3(.67,.4,.78),CAP)
 		m.box(Vector3(side*1.17,2.66,0),Vector3(.64,.18,.71),CAP)
 		for board in 8:
 			m.box(Vector3(side*.94,.90,(board+.5)*.16),Vector3(.10,1.87+sin(board*.36)*.12,.15),["265b92","326a9a","2b608e"][board%3])
@@ -72,7 +72,7 @@ static func stall(parent:Node3D,p:Vector3,turn:float,use:int) -> void:
 	m.box(Vector3(0,.82,0),Vector3(3.2,.18,1.52),"a78761")
 	for y:float in [.18,.62]:m.box(Vector3(0,y,.1),Vector3(2.83,.08,1.23),"ad8b63")
 	for i in 10:
-		var lo:float=-1.71+i*.342;var hi:float=lo+.343
+		var lo:float=-1.71+i*.342;var hi:float=-1.71+(i+1)*.342
 		var dye:String=["ece0c8","42788d"][i%2] if use==0 else ["ead9b9","b67059"][i%2]
 		m.face(Vector3(lo,3.31,-.91),Vector3(hi,3.31,-.91),Vector3(hi,2.92,.91),Vector3(lo,2.92,.91),Vector3(0,.99,.21),dye)
 		m.face(Vector3(lo,3.30,-.91),Vector3(hi,3.30,-.91),Vector3(hi,2.91,.91),Vector3(lo,2.91,.91),Vector3(0,-.99,-.21),dye)
@@ -81,7 +81,7 @@ static func stall(parent:Node3D,p:Vector3,turn:float,use:int) -> void:
 		var q:=Vector3(-1.31+(i%5)*.60,.92,-.33+(i/5)*.61)
 		if use==0:Art.amphora(m,q,rng.randf_range(.30,.56),["b38160","d2baa0","5f9298","d0a074"][i%4])
 		else:
-			for j in 4:m.ellipsoid(q+Vector3(rng.randf_range(-.13,.13),.11,rng.randf_range(-.10,.10)),Vector3(.11,.10,.15),["b8a449","c9b555","849051"][j%3],9,4)
+			for j in 4:m.ellipsoid(q+Vector3(rng.randf_range(-.13,.13),.10+j*.016,rng.randf_range(-.10,.10)),Vector3(.11,.10,.15),["b8a449","c9b555","849051"][j%3],9,4)
 	P.box(n,"Counter",Vector3(0,.48,0),Vector3(3.1,.92,1.49));m.build(n,"CanvasAndGoods")
 static func build(root:Node3D) -> void:
 	var n:=Node3D.new();n.name="SacredWay";n.set_script(load("res://scripts/aegean/sacred_way.gd"));root.add_child(n)

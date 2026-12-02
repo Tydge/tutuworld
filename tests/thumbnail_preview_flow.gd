@@ -27,7 +27,19 @@ func run() -> void:
 	city=load("res://scenes/city.tscn").instantiate();root.add_child(city);current_scene=city
 	while city.camera==null:await process_frame
 	await create_timer(.6).timeout;root.mode=Window.MODE_WINDOWED;root.size=Vector2i(1920,1080);await create_timer(1.2).timeout;await frames(8)
-	editor=city.build_mode;editor.open_editor()
+	editor=city.build_mode
+	check(editor.ui.studio.cache.is_empty() and editor.ui.studio.pending.is_empty() and not editor.ui.studio.busy,"Walking in town leaves the closed building catalogue idle")
+	editor.open_editor()
+	editor.close_editor()
+	await frames(5)
+	check(editor.ui.studio.pending.is_empty() and not editor.ui.studio.busy and editor.ui.studio.cache.is_empty(),"Closing before the first draw cancels queued thumbnails")
+	editor.open_editor()
+	await wait_for(editor.ui.studio,["room","floor"])
+	check(ready_for(editor.ui.studio,["room","floor"]),"Reopening the same category restores its unfinished icons")
+	var packed:Dictionary=editor.ui.studio.icon_pack.get_meta("images")
+	for id: String in editor.ui.cards:
+		if editor.ui.cards[id].visible:
+			check(packed.has(id.trim_prefix("object:")),"Default architecture card is shipped with an actual image: "+id)
 	var ids: Array=["stairs:straight","stairs:l","stairs:u"]
 	for category in C.CATEGORIES:
 		editor.ui.show_category(category)
@@ -45,7 +57,7 @@ func run() -> void:
 	await photo("lighting-catalog-icons");editor.ui.show_category("结构");editor.choose_tool("floor");await photo("floor-catalog-and-detail-icons")
 	check(editor.ui.selected_preview.texture!=null and editor.ui.studio.valid_image(editor.ui.selected_preview.texture.get_image()),"Floor detail icon and its catalog icon both render actual geometry")
 	for i in range(3):
-		var cold:=Studio.new();editor.ui.add_child(cold);cold.request("floor");cold.request("table_lamp");await wait_for(cold,["floor","table_lamp"])
+		var cold:=Studio.new();cold.use_baked_icons=false;editor.ui.add_child(cold);cold.request("floor");cold.request("table_lamp");await wait_for(cold,["floor","table_lamp"])
 		check(ready_for(cold,["floor","table_lamp"]),"A cold offscreen viewport renders its first floor and lamp: round "+str(i+1))
 		check(ready_for(cold,["table_lamp"]) and cold.cache.table_lamp.get_image().get_used_rect().size.y>=56,"A lamp stays legibly framed immediately after a large floor: round "+str(i+1));cold.free()
 	for id in ["floor","table_lamp","floor","table_lamp"]:
