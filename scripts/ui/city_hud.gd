@@ -4,6 +4,7 @@ const DB=preload("res://scripts/services/game_data.gd")
 const Icon=preload("res://scripts/ui/item_icon.gd")
 const BuffIcon=preload("res://scripts/ui/buff_icon.gd")
 const CharacterSheet=preload("res://scripts/ui/character_sheet.gd")
+const FerryMenu=preload("res://scripts/icefield/ferry_menu.gd")
 const Ring=preload("res://scripts/ui/progress_ring.gd")
 var city: Node3D
 var session: Node
@@ -261,10 +262,16 @@ func _process(delta: float) -> void:
 	if overlay.visible:
 		overlay.position=Vector2.ZERO
 		overlay.size=get_viewport().get_visible_rect().size
+		if mode=="travel": _fit_ferry_panel()
 		modal.set_anchors_preset(Control.PRESET_TOP_LEFT)
 		modal.position=(overlay.size-modal.size)*.5
 		if mode=="jade_game" and overlay.size.x>=1120:modal.position.x=overlay.size.x-modal.size.x-28.
 	if mode=="map" and is_instance_valid(map_draw): map_draw.queue_redraw()
+func _fit_ferry_panel() -> void:
+	var ticket_size:=FerryMenu.panel_size(get_viewport().get_visible_rect().size)
+	if modal.custom_minimum_size!=ticket_size: modal.custom_minimum_size=ticket_size
+	if modal.size!=ticket_size: modal.size=ticket_size
+
 func gain_experience(amount: int) -> void:
 	if amount>0: gain_timer=1.2; work_gain.text="+%d ★"%amount
 func show_dialogue(target: Node3D, speaker: String, message: String, hint_: String="E · 继续散步") -> void:
@@ -331,9 +338,14 @@ func rebuild() -> void:
 	if mode=="kart":
 		width_=minf(780.,get_viewport().get_visible_rect().size.x-24.)
 		height=386
-	modal.custom_minimum_size=Vector2(width_,height)
-	modal.size=Vector2(width_,height)
-	modal.position=Vector2(-width_*.5,-height*.5)
+	if mode=="travel":
+		_fit_ferry_panel()
+		modal.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		modal.position=(overlay.size-modal.size)*.5
+	else:
+		modal.custom_minimum_size=Vector2(width_,height)
+		modal.size=Vector2(width_,height)
+		modal.position=Vector2(-width_*.5,-height*.5)
 	var head:=UI.row()
 	content.add_child(head)
 	var titles:={"bag":session.authority.actor_name()+"的随身口袋","wardrobe":"今天穿什么？","shop":{"farm":"春芽种子商店","tools":"木木工具铺","clothes":"云朵服装店"}.get(shop,"商店"),"settings":"歇一小会儿","map":"眠风山谷" if city.map_id=="valley" else "慢慢来海岛城","dialogue":"路上遇见的邻居","plot":"照料这块小菜地","kitchen":"海风小厨房 · 今日菜谱","workshop":"铜叶工坊 · 制造道具","dining":"坐下来，好好吃一餐","profile":"我的小岛生活","land":"海风花庭 · 地皮认购"}
@@ -359,7 +371,9 @@ func rebuild() -> void:
 		if mode=="shop":title.text={"farm":"南货行","tools":"百炼铺","clothes":"云锦庄","silk":"尚衣局","furniture":"榫卯行","spice":"桂香茶肆","almond":"杏花食店"}.get(shop,"坊市")
 	if mode=="land" and city.map_id=="icefield":title.text="冰原岛 · 地皮认购"
 	if mode=="kart":title.text="海风杯 · 赛事报名"
-	if mode=="travel":title.text="乘船出发 · 选择目的地"
+	if mode=="travel":
+		title.text="乘船出发 · 选择目的地"
+		title.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	if mode=="map" and city.map_id=="icefield":title.text="冰原岛 · 霜光雪镇"
 	if mode=="shop" and city.map_id=="icefield":title.text={"farm":"雪芽杂货铺","tools":"霜石工具铺","clothes":"绒雪裁缝店"}.get(shop,"商店")
 	title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
@@ -384,7 +398,7 @@ func rebuild() -> void:
 		"tailor":
 			tailoring=preload("res://scripts/ui/tailoring.gd").new();tailoring.build(self)
 		"kart": preload("res://scripts/kart/registration.gd").menu(self)
-		"travel": preload("res://scripts/icefield/ferry_menu.gd").build(self)
+		"travel": FerryMenu.build(self)
 		"land": build_land()
 		"dialogue":
 			var speech:=UI.label(city.dialogue_text,24)

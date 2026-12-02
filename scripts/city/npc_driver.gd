@@ -28,6 +28,16 @@ func _ready() -> void:
 	rng.randomize()
 	progress_origin=bunny.position
 	server_step_phase = posmod(str(bunny.name).hash(), SERVER_STEP_INTERVAL)
+	# Look toward the street even before the first route is available.
+	var heading := -Vector2(bunny.position.x,bunny.position.z)
+	var nearest := INF
+	for stop in route:
+		var toward := Vector2(stop.x-bunny.position.x,stop.z-bunny.position.z)
+		var distance := toward.length_squared()
+		if distance>9. and distance<nearest:
+			heading=toward
+			nearest=distance
+	if heading.length_squared()>.001:bunny.set_visual_heading(atan2(heading.x,heading.y))
 func choose_destination() -> void:
 	if city==null or not city.navigation.ready_for_paths: return
 	if route.size()==1:

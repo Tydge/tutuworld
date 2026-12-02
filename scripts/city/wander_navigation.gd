@@ -15,6 +15,11 @@ var flat_survey_cells: Dictionary={}
 var stair_reservations: Array=[]
 var server_host := false
 var departing:=false
+const SURVEYS := {
+	"city": "res://scenes/coastal/walk_grid.res",
+	"valley": "res://scenes/valley_walk_grid.res",
+	"icefield": "res://scenes/winter/walk_grid.res",
+}
 const SERVER_SLICE_USEC := 2000
 const PLAYER_SLICE_USEC := 4000
 const GROUND_MARGIN:=.45
@@ -131,8 +136,9 @@ func build() -> void:
 	var space: PhysicsDirectSpaceState3D=get_parent().get_world_3d().direct_space_state
 	var host:=get_parent()
 	var survey:Resource
-	if host.map_id=="icefield" and not host.has_meta("survey_icefield") and ResourceLoader.exists("res://scenes/winter/walk_grid.res"):
-		survey=load("res://scenes/winter/walk_grid.res")
+	if SURVEYS.has(host.map_id) and not host.has_meta("survey_static_ground"):
+		var survey_path: String=SURVEYS[host.map_id]
+		if ResourceLoader.exists(survey_path):survey=load(survey_path)
 	if host.map_id in ["jade","aegean"] or (survey and survey.get_meta("navigation_bounds",Rect2i())==map_bounds):
 		var source:Object=host.scenery if host.map_id in ["jade","aegean"] else survey
 		if await restore_baked(space,source) or departing or not is_inside_tree():return
@@ -164,6 +170,17 @@ func restore_baked(space: PhysicsDirectSpaceState3D, source:Object) -> bool:
 	for id in land.ids_for(host.map_id):
 		if sites.has(id) or layout.get("elements",[]).any(func(row):return land.contains_row(id,row,layout)):
 			changed.append(Rect2i(land.bounds(id).grow(2.)).intersection(map_bounds))
+	# Early coastal saves could place pieces on the commons, outside today's parcels.
+	if host.map_id=="city":
+		var legacy_bounds := Rect2()
+		var have_legacy := false
+		for row in layout.get("elements",[]):
+			if land.IDS.any(func(id):return land.contains_row(id,row,layout)):continue
+			var bounds:Rect2=land.row_bounds(row,layout)
+			if not bounds.position.is_finite():continue
+			legacy_bounds=legacy_bounds.merge(bounds) if have_legacy else bounds
+			have_legacy=true
+		if have_legacy:changed.append(Rect2i(legacy_bounds.grow(2.)).intersection(map_bounds))
 	var i:=0
 	var slice:=Time.get_ticks_usec()
 	var slice_limit:=SERVER_SLICE_USEC if server_host else PLAYER_SLICE_USEC

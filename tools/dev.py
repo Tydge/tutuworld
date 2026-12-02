@@ -125,6 +125,13 @@ def main():
     if args.command == 'doctor':
         return doctor(binary)
     if args.command == 'run':
+        # The game executable skips editor imports when a checkout gains new assets.
+        cache = ROOT / '.godot'
+        cache.mkdir(exist_ok=True)
+        imported = subprocess.run([binary, '--headless', '--path', str(ROOT), '--import',
+                                   '--log-file', str(cache / 'local-run-import.log')], cwd=ROOT)
+        if imported.returncode:
+            return imported.returncode
         return subprocess.call([binary, '--path', str(ROOT)], cwd=ROOT)
     output = ROOT / '.qa-artifacts' / dt.datetime.now().strftime('%Y%m%d-%H%M%S-%f')
     if args.command == 'build':
@@ -135,9 +142,9 @@ def main():
         result = guarded(binary, 'build_' + args.map,
                          graphics_flags(args.show_window) + ['--rendering-method', 'gl_compatibility', '--max-fps', '30', '--script', script],
                          output, args.timeout)
-        if result == 0 and args.map == 'icefield':
-            return guarded(binary, 'icefield_navigation', ['--headless', '--fixed-fps', '60', '--script',
-                           'res://tools/bake_icefield_navigation.gd', '--', '--test'], output, args.timeout)
+        if result == 0 and args.map in ('city', 'valley', 'icefield'):
+            return guarded(binary, args.map + '_navigation', ['--headless', '--fixed-fps', '60', '--script',
+                           'res://tools/bake_walk_grid.gd', '--', '--test', '--map=' + args.map], output, args.timeout)
         return result
     if args.names and args.suite:
         parser.error('Choose explicit test names or --suite, not both.')

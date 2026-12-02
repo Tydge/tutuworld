@@ -1,7 +1,7 @@
 {
   "suites": {
     "kart": ["kart_aegean_network", "kart_tour_rules", "kart_courses_review_handling", "kart_ai_difficulty", "kart_surface_stability", "kart_courses_review_rules", "kart_courses_review_network"],
-    "aegean": ["aegean_city_rules", "aegean_multiplayer_rules", "kart_tour_rules", "kart_aegean_network"],
+    "aegean": ["ferry_menu_journey", "aegean_city_rules", "aegean_multiplayer_rules", "kart_tour_rules", "kart_aegean_network"],
     "building": [
       "project_integrity",
       "building_rules",
@@ -649,6 +649,7 @@
     "palace_multiplayer_flow": {
       "headless": true
     },
+    "ferry_menu_journey": {"resolution":"1280x800"},
     "aegean_city_pacing": {"resolution":"1280x800","args":["--warmup-test"]},
     "aegean_city_rules": {"headless": true, "engine_args": ["--fixed-fps","60"]},
     "aegean_multiplayer_rules": {"headless": true},

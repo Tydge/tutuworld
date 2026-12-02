@@ -3,6 +3,7 @@ extends "res://tests/kart_playtest.gd"
 ## then exercise the live results controls without using the player's saved character.
 const IDS := preload("res://scripts/kart/courses.gd").IDS
 const STEP := 1./60.
+const ResidentDriver=preload("res://scripts/city/npc_driver.gd")
 const Routes=preload("res://scripts/services/map_routes.gd")
 const Titles=preload("res://scripts/kart/courses.gd")
 var local_people:Dictionary={}
@@ -24,9 +25,11 @@ func run() -> void:
 	session.settings.sound=false
 	session.settings.background_throttle=false
 	session.create_character("四岛验收车手","bunny","scarf_red")
+	session.state().build_layout=preload("res://scripts/building/templates.gd").two_storey()
 	for course:String in IDS:
 		var origin:="city" if course=="coast" else course
 		var path:=Routes.scene(origin)
+		session.state().time=12.*150.
 		session.state().map_id=origin
 		session.state().player_position=Routes.arrival(origin)
 		change_scene_to_file(path)
@@ -107,44 +110,54 @@ func run() -> void:
 		check(finished and model.phase=="results","All four finish all three laps on "+course)
 		line_stats[course].winning_s=model.cars[model.order()[0]].finished
 		line_stats[course].last_s=model.cars[model.order().back()].finished
-		city=await ready_world(path,course!="icefield")
+		city=await ready_world(path)
 		if not check(is_instance_valid(city) and session.state().map_id==origin,"Exit returns to original "+origin+" world"):break
 		var island_tracks: Array = session.background_music.playlist(origin, session.state().time, false)
 		check(await wait_for_music(island_tracks), "Returning to " + origin + " restores its time-of-day music")
 		check(session.character_entry_scene()==path,"An intentional exit clears the race checkpoint on "+course)
 		check(city.bunny.position.distance_to(city.target_position("kart_marshal"))<4.5,"Return restores the starting marshal location")
-		if course=="icefield":await check_returned_ice_residents(city)
+		if course in ["coast","valley","icefield"]:
+			await check_returned_residents(city,course)
 		var returned:=people_in(city)
 		check(returned.size()==local_people.size() and local_people.keys().all(func(id):return returned.has(id) and returned[id].name==local_people[id].name and returned[id].species==local_people[id].species),"All original residents remain in "+origin+" after racing")
 	print("KART_COURSES_ROUTE ",JSON.stringify(line_stats))
 	print("KART_COURSES_RULES_RESULT ","PASS" if failures==0 else "FAIL"," ",failures)
 	await finish()
 
-func check_returned_ice_residents(city:Node) -> void:
+func check_returned_residents(city:Node,course:String) -> void:
 	var start:Dictionary={}
 	var headings:Dictionary={}
-	for entry in city.RESIDENTS:
-		var resident:CharacterBody3D=city.targets[entry.id].node
-		start[entry.id]=resident.position
-		headings[roundi(rad_to_deg(resident.visual_heading())/10.)]=true
-	check(headings.size()>=3,"Returning icefield residents start facing different directions")
-	await check_resident_faces_player(city,"SnowCat")
+	for resident in city.npcs:
+		for child in resident.get_children():
+			if child is ResidentDriver:
+				start[resident.name]=resident.position
+				headings[roundi(rad_to_deg(resident.visual_heading())/10.)]=true
+	check(headings.size()>=2,"Returning "+course+" residents have individual headings before their first path")
 	var walkers:Dictionary={}
 	for frame in 240:
 		await physics_frame
 		for id in start:
 			var actor:CharacterBody3D=city.targets[id].node
-			if actor.walking and Vector2(actor.position.x-start[id].x,actor.position.z-start[id].z).length()>.25:walkers[id]=true
+			var displacement:Vector3=actor.position-start[id]
+			if actor.walking and Vector2(displacement.x,displacement.z).length()>.25:walkers[id]=true
 		if walkers.size()==start.size():break
-	check(walkers.size()==start.size(),"All six returning icefield residents actually walk within four seconds")
-	await check_resident_faces_player(city,"SnowBaker")
+	check(not walkers.is_empty() and walkers.size()==start.size(),"All returning "+course+" walkers move within four seconds")
+	if course=="coast":await check_resident_faces_player(city,"Passerby0")
+	if course=="icefield":
+		await check_resident_faces_player(city,"SnowCat")
+		await check_resident_faces_player(city,"SnowBaker")
 
 func check_resident_faces_player(city:Node, id:String) -> void:
 	var resident:CharacterBody3D=city.targets[id].node
-	city.bunny.position=resident.position+Vector3(1.6,.03,0.)
-	city.bunny.velocity=Vector3.ZERO
-	city.bunny.reset_physics_interpolation()
-	city.update_target()
+	var heading:float=resident.visual_heading()
+	for turn in [PI*.5,-PI*.5,PI]:
+		var near:=resident.position+Vector3(sin(heading+turn)*1.6,.03,cos(heading+turn)*1.6)
+		if not city.can_walk(near):continue
+		city.bunny.position=near
+		city.bunny.velocity=Vector3.ZERO
+		city.bunny.reset_physics_interpolation()
+		city.update_target()
+		if city.current_target==id:break
 	check(city.current_target==id,"Returning player can select "+id+" at their side")
 	city.interact()
 	for frame in 35:await physics_frame
@@ -152,12 +165,12 @@ func check_resident_faces_player(city:Node, id:String) -> void:
 	check(city.talking_npc==id and absf(angle_difference(resident.visual_heading(),atan2(toward.x,toward.z)))<.15,id+" faces the player during conversation after returning")
 	city.end_dialogue()
 
-func ready_world(path:String,wait_for_routes:=false) -> Node:
+func ready_world(path:String) -> Node:
 	var city:=await await_scene(path)
 	if not is_instance_valid(city):return null
 	var deadline:=Time.get_ticks_msec()+90000
 	# A player can register as soon as the island accepts input, while NPC paths are still building.
-	while city.preparing or (wait_for_routes and not city.navigation.ready_for_paths):
+	while city.preparing:
 		if Time.get_ticks_msec()>deadline:return null
 		await process_frame
 	return city

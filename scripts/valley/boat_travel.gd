@@ -33,6 +33,14 @@ static func attach(city: Node3D) -> void:
 	G.text3d(sign,"回城 · 免费" if city.map_id!="city" else "山谷 · 冰原 · 玉京 · 蓝穹\n船票 10",Vector3(0,1.3,.075),20,Color("426d63"))
 	preload("res://scripts/city/prop_collisions.gd").cylinder(sign,"SignCollision",Vector3(0,.7,0),.15,1.4)
 	preload("res://scripts/city/prop_collisions.gd").box(sign,"SignBoardCollision",Vector3(0,1.3,0),Vector3(1.8,.64,.16))
+static func load_crossing_scene(tree: SceneTree, path: String) -> PackedScene:
+	if ResourceLoader.load_threaded_request(path,"PackedScene") != OK:
+		return null
+	while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		await tree.process_frame
+	# Godot retains failed requests too. Collect the result so the next sailing can retry.
+	return ResourceLoader.load_threaded_get(path) as PackedScene
+
 static func go(city: Node3D,destination: String="") -> void:
 	if city.preparing or not city.session.job().is_empty(): return
 	if destination=="":
@@ -58,14 +66,15 @@ static func go(city: Node3D,destination: String="") -> void:
 	var files: Array[String]=[path,scene_path]
 	var prepared: Dictionary={}
 	for file in files:
-		var error:=ResourceLoader.load_threaded_request(file,"PackedScene")
-		if error==OK:
-			while ResourceLoader.load_threaded_get_status(file)==ResourceLoader.THREAD_LOAD_IN_PROGRESS:await tree.process_frame
-		if error!=OK or ResourceLoader.load_threaded_get_status(file)!=ResourceLoader.THREAD_LOAD_LOADED:
+		var resource := await load_crossing_scene(tree,file)
+		if resource == null:
 			city.camera.cull_mask=prior_layers
 			cover.queue_free();city.preparing=false;city.paused=false;city.bunny.can_move=true;session.active=true
-			city.hud.notify("小船还没准备好，请稍后再来。");return
-		prepared[file]=ResourceLoader.load_threaded_get(file)
+			push_error("Ferry could not load "+file)
+			var advice := "请重新导入工程资源后再试。" if OS.has_feature("editor") else "请检查客户端游戏资源后再试。"
+			city.hud.notify("未能加载"+Routes.title(destination)+"，本次航行未扣费。"+advice)
+			return
+		prepared[file]=resource
 	var result: Dictionary
 	if session.is_online():result=await session.request_online("travel",{"destination":destination})
 	else:result=session.dispatch("travel",{"destination":destination})

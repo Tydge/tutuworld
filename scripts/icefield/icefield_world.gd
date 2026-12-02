@@ -94,13 +94,8 @@ func spawn_npcs() -> void:
 		var d: Dictionary=RESIDENTS[i];var p:=Vector3(d.p.x,IceLayout.height_at(d.p.x,d.p.y)+.03,d.p.y)
 		var n:=spawn_npc(d.id,d.name,p,{"head":d.head,"body":d.body,"neck":d.neck},d.species)
 		var driver:=Driver.new();driver.name="WinterWander";driver.bunny=n;driver.city=self
-		var first_heading:=Vector2.ZERO
 		for point:Vector2 in tour:
 			driver.route.append(Vector3(point.x,IceLayout.walk_height(point.x,point.y)+.03,point.y))
-			var direction:=point-Vector2(p.x,p.z)
-			if direction.length_squared()>9. and (first_heading==Vector2.ZERO or direction.length_squared()<first_heading.length_squared()):
-				first_heading=direction
-		n.set_visual_heading(atan2(first_heading.x,first_heading.y))
 		n.add_child(driver)
 		targets[d.id]={"kind":"npc","position":p,"radius":2.8,"node":n,"name":d.name,"profile":9+i}
 	var bakery:=scenery.get_node("Room_bakery") as Node3D
