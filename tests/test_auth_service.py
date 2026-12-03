@@ -55,6 +55,15 @@ class AccountRules(unittest.TestCase):
 
 
 class DownloadRules(unittest.TestCase):
+    def test_qualified_release_must_match_the_signed_pack_url(self):
+        for url in [
+            'https://47.119.37.251/tutuworld/releases/0.8.0/city.pck',
+            'https://47.119.37.251/tutuworld/releases/0.8.0-build23/city.pck',
+            'https://example.invalid/tutuworld/releases/0.8.0-build22/city.pck',
+        ]:
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                auth.installer_directory({'version': '0.8.0', 'build': 22, 'pack': {'url': url}})
+
     def test_platforms_and_manifest_promotion(self):
         with tempfile.TemporaryDirectory() as folder:
             release = Path(folder) / 'manifest.json'
@@ -62,14 +71,19 @@ class DownloadRules(unittest.TestCase):
                 thread = threading.Thread(target=server.serve_forever, daemon=True)
                 thread.start()
                 try:
-                    for version in ['1.2.3', '1.2.4']:
-                        release.write_text(json.dumps({'payload': json.dumps({'version': version})}))
+                    releases = [({'version': '1.2.3'}, '1.2.3'), ({'version': '1.2.4'}, '1.2.4')]
+                    for build, directory in [(21, '0.8.0'), (22, '0.8.0-build22')]:
+                        payload = {'version': '0.8.0', 'build': build, 'pack': {
+                            'url': f'https://47.119.37.251/tutuworld/releases/{directory}/city.pck'}}
+                        releases.append((payload, directory))
+                    for payload, directory in releases:
+                        release.write_text(json.dumps({'payload': json.dumps(payload)}))
                         for ua, name in [('Windows NT 10.0', 'Windows'), ('Macintosh', 'macOS')]:
                             connection = http.client.HTTPConnection(*server.server_address)
                             connection.request('HEAD', '/tutuworld/download', headers={'User-Agent': ua})
                             response = connection.getresponse()
                             self.assertEqual(response.status, 302)
-                            self.assertEqual(response.getheader('Location'), f'/tutuworld/releases/{version}/TutuWorld-{name}.zip')
+                            self.assertEqual(response.getheader('Location'), f'/tutuworld/releases/{directory}/TutuWorld-{name}.zip')
                             self.assertEqual(response.getheader('Cache-Control'), 'no-store')
                             self.assertEqual(response.read(), b'')
                             connection.close()

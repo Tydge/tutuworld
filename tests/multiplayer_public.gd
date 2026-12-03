@@ -12,9 +12,12 @@ func run() -> void:
 	var updater=Updates.new();root.add_child(updater);updater.check_updates()
 	var start:=Time.get_ticks_msec()
 	while updater.state=="checking" and Time.get_ticks_msec()-start<25000:await process_frame
+	print("PUBLIC_SIGNED_ROOT state=",updater.state," expected=",Release.BUILD," served=",updater.manifest.get("build",0)," detail=",updater.message)
 	check(updater.state=="latest" and int(updater.manifest.get("build",0))==Release.BUILD,"Public HTTPS manifest signed and current")
 	var client=Transport.new();root.add_child(client)
-	check(await client.ensure_connected(),"Public TLS WebSocket current build accepted")
+	var connected:bool=await client.ensure_connected()
+	print("PUBLIC_HANDSHAKE connected=",connected," expected=",Release.BUILD," required=",client.required_version)
+	check(connected,"Public TLS WebSocket current build accepted")
 	var result: Dictionary=await client.request("characters")
 	check(not result.get("ok",false),"Unauthenticated roster denied")
 	client.close();client.queue_free()

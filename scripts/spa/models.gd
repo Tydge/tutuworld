@@ -7,7 +7,8 @@ const Garden = preload("res://scripts/spa/garden_art.gd")
 const G = preload("res://scripts/geometry.gd")
 static var meshes := {}
 static var water_materials := {}
-static var vapor_material: ShaderMaterial
+static var vapor_materials: Dictionary = {}
+static var floating_finish: ShaderMaterial
 static var stream_material: ShaderMaterial
 
 static func part(parent: Node3D,id: String,shape: Mesh) -> MeshInstance3D:
@@ -43,19 +44,21 @@ static func water_material(water: String) -> ShaderMaterial:
 	return water_materials[water]
 
 static func add_steam(parent: Node3D,p: Vector3,size_: Vector2,phase: float=0.) -> MeshInstance3D:
-	if vapor_material==null:
-		vapor_material=ShaderMaterial.new()
-		vapor_material.shader=preload("res://assets/shaders/spa/steam.gdshader")
+	if not vapor_materials.has(phase):
+		var material:=ShaderMaterial.new()
+		material.shader=preload("res://assets/shaders/spa/steam.gdshader")
+		material.set_shader_parameter("phase",phase)
+		vapor_materials[phase]=material
 	var key: String = "vapor_%s" % size_
 	if not meshes.has(key):
 		var q := QuadMesh.new()
-		q.size=size_; q.material=vapor_material
+		q.size=size_
 		meshes[key]=q
 	var node:=part(parent,"ThermalMist",meshes[key])
 	node.position = p+Vector3.UP*size_.y*.5
 	node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	node.visibility_range_end=37.
-	node.set_instance_shader_parameter("phase",phase)
+	node.material_override=vapor_materials[phase]
 	return node
 
 static func garnish(id: String, water: String) -> ArrayMesh:
@@ -122,7 +125,10 @@ static func make(id: String, water: String="clear") -> Node3D:
 		add_steam(model,Vector3(.64,C.surface_height(id),.37),Vector2(1.04,.92),3.75)
 		if water in ["yuzu","sakura","herbal","lavender"]:
 			var floating:=part(model,"Floating",garnish(id,water))
-			floating.set_instance_shader_parameter("float_motion",1.)
+			if floating_finish==null:
+				floating_finish=floating.get_active_material(0).duplicate() as ShaderMaterial
+				floating_finish.set_shader_parameter("float_motion",1.)
+			floating.material_override=floating_finish
 			floating.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	elif C.ITEMS[id].group=="facility":
 		add_work_parts(model,id)

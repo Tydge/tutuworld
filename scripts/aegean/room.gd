@@ -8,6 +8,7 @@ var interior_weight:=0.
 var inside:=false
 var roof_cut:=false
 var floodlights:Array[Node]=[]
+var chapel_finish:ShaderMaterial
 var night_glass:=false
 var lantern_energy:=3.1
 var cutaway_bodies:Array[RID]=[]
@@ -43,9 +44,10 @@ func update_lighting(day: float) -> void:
 	if has_meta("house_id") and get_meta("house_id")=="chapel":
 		if floodlights.is_empty():floodlights=find_children("SanctuaryLamp*","SpotLight3D",true,false)
 		var glow:=1.-smoothstep(.10,.86,day)
-		var basilica:MeshInstance3D=get_node("Roof/CampanileAndNave/CrossVaultAndBells")
-		basilica.set_instance_shader_parameter("landmark_lights",2)
-		basilica.set_instance_shader_parameter("evening_accents",glow)
+		if chapel_finish==null:
+			var basilica:MeshInstance3D=get_node("Roof/CampanileAndNave/CrossVaultAndBells")
+			chapel_finish=preload("res://scripts/aegean/masonry.gd").landmark_material(basilica,2)
+		chapel_finish.set_shader_parameter("evening_accents",glow)
 		for lamp:SpotLight3D in floodlights:
 			lamp.visible=glow>.01;lamp.light_energy=float(lamp.get_meta("watts"))*glow
 	var lantern:=get_node_or_null("Lantern") as OmniLight3D

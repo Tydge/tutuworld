@@ -28,7 +28,8 @@ def main():
         with log.open('w') as handle:
             result = subprocess.run(command, stdout=handle, stderr=subprocess.STDOUT)
         text = log.read_text()
-        if result.returncode or 'SCRIPT ERROR' in text or 'SHADER ERROR' in text or not destination.exists():
+        export_error = re.search(r'(?m)^\s*(?:SCRIPT ERROR|SHADER ERROR|ERROR):', text)
+        if result.returncode or export_error or not destination.is_file() or destination.stat().st_size == 0:
             raise SystemExit(f'{part} export failed. See {log}\n' + '\n'.join(text.splitlines()[-15:]))
         print(f'{part}: OK ({destination.stat().st_size:,} bytes) log={log}', flush=True)
 

@@ -1,0 +1,1295 @@
+{
+  "display_version": "0.8.0",
+  "build": 22,
+  "environment": "Isolated candidate, same physical 2 vCPU / 3627 MiB virtual machine as public server. Six independent WebSocket sessions ran on the tester Mac through one SSH tunnel. Production load and fixtures are separate.",
+  "stage_controls": {
+    "cpu_weight": 10,
+    "nice": 8,
+    "memory_high_mib": 1150,
+    "memory_max_mib": 1250,
+    "swap_max_mib": 0,
+    "yield_if_public_connected_or_available_mib_below": 400
+  },
+  "clock_alignment": "Client wall time adjusted to server UTC by minimum-RTT SSH midpoint, estimated within 0.24 seconds. Complete windows have their full 30 seconds inside the measured period.",
+  "metrics": "NET_SERVER averages and maxima are wall-clock gaps between headless process iterations, not client render times. Scheduler waiting may overlap measured elapsed-time sections. Inputs were produced at 60/s per actor.",
+  "signed_22b_five_maps_uninstrumented": {
+    "seconds_all_joined": 76,
+    "estimated_server_start_utc": "2026-12-02T18:42:44.375Z",
+    "estimated_server_end_utc": "2026-12-02T18:44:00.383Z",
+    "public_connections_on_guard_polls": 0,
+    "min_vm_available_mib": 795,
+    "startup_or_partly_overlapping": [
+      {
+        "players_at_end": 6,
+        "queued_inputs_at_end": 0,
+        "average_loop_ms": 35.6,
+        "longest_loop_ms": 194.0,
+        "end_utc": "2026-12-02T18:43:04.285Z"
+      }
+    ],
+    "steady_full_windows": [
+      {
+        "players_at_end": 6,
+        "queued_inputs_at_end": 0,
+        "average_loop_ms": 35.2,
+        "longest_loop_ms": 113.1,
+        "end_utc": "2026-12-02T18:43:34.288Z"
+      }
+    ],
+    "ordinary_residents_observed": {
+      "aegean": 28,
+      "city": 9,
+      "icefield": 10,
+      "jade": 48,
+      "valley": 3
+    },
+    "ordinary_residents_moving": {
+      "aegean": 22,
+      "city": 6,
+      "icefield": 6,
+      "jade": 41,
+      "valley": 3
+    },
+    "spa_visitors_observed": {
+      "aegean": 5,
+      "city": 5,
+      "icefield": 5,
+      "jade": 4,
+      "valley": 5
+    },
+    "spa_visitors_moving": {
+      "aegean": 5,
+      "city": 5,
+      "icefield": 5,
+      "jade": 4,
+      "valley": 5
+    },
+    "client_motion_messages": [
+      701,
+      687,
+      674,
+      661,
+      649,
+      636
+    ],
+    "client_steps_awaiting_network_ack_at_end": [
+      21,
+      21,
+      21,
+      21,
+      21,
+      21
+    ]
+  },
+  "instrumented_same_island_batched": {
+    "seconds_all_joined": 113,
+    "estimated_server_start_utc": "2026-12-02T18:48:32.136Z",
+    "estimated_server_end_utc": "2026-12-02T18:50:25.139Z",
+    "public_connections_on_guard_polls": 0,
+    "min_vm_available_mib": 802,
+    "startup_or_partly_overlapping": [
+      {
+        "players_at_end": 6,
+        "queued_inputs_at_end": 0,
+        "average_loop_ms": 33.7,
+        "longest_loop_ms": 188.5,
+        "end_utc": "2026-12-02T18:48:51.571Z"
+      }
+    ],
+    "steady_full_windows": [
+      {
+        "players_at_end": 6,
+        "queued_inputs_at_end": 0,
+        "average_loop_ms": 33.3,
+        "longest_loop_ms": 62.7,
+        "end_utc": "2026-12-02T18:49:21.573Z"
+      },
+      {
+        "players_at_end": 6,
+        "queued_inputs_at_end": 0,
+        "average_loop_ms": 33.4,
+        "longest_loop_ms": 74.9,
+        "end_utc": "2026-12-02T18:49:51.586Z"
+      },
+      {
+        "players_at_end": 6,
+        "queued_inputs_at_end": 0,
+        "average_loop_ms": 33.4,
+        "longest_loop_ms": 72.0,
+        "end_utc": "2026-12-02T18:50:21.604Z"
+      }
+    ],
+    "ordinary_residents_observed": {
+      "city": 9
+    },
+    "ordinary_residents_moving": {
+      "city": 6
+    },
+    "spa_visitors_observed": {
+      "city": 7
+    },
+    "spa_visitors_moving": {
+      "city": 7
+    },
+    "client_motion_messages": [
+      1012,
+      999,
+      984,
+      971,
+      957,
+      944
+    ],
+    "per_player": [
+      {
+        "map": "city",
+        "max_distance_from_spawn_m": 2.46,
+        "packet_gap_max_ms": 946,
+        "packet_gap_p95_ms": 147,
+        "walked_path_m": 303.36
+      },
+      {
+        "map": "city",
+        "max_distance_from_spawn_m": 1.86,
+        "packet_gap_max_ms": 949,
+        "packet_gap_p95_ms": 148,
+        "walked_path_m": 302.12
+      },
+      {
+        "map": "city",
+        "max_distance_from_spawn_m": 1.87,
+        "packet_gap_max_ms": 952,
+        "packet_gap_p95_ms": 148,
+        "walked_path_m": 300.03
+      },
+      {
+        "map": "city",
+        "max_distance_from_spawn_m": 2.73,
+        "packet_gap_max_ms": 956,
+        "packet_gap_p95_ms": 148,
+        "walked_path_m": 302.52
+      },
+      {
+        "map": "city",
+        "max_distance_from_spawn_m": 2.86,
+        "packet_gap_max_ms": 958,
+        "packet_gap_p95_ms": 148,
+        "walked_path_m": 300.9
+      },
+      {
+        "map": "city",
+        "max_distance_from_spawn_m": 1.08,
+        "packet_gap_max_ms": 961,
+        "packet_gap_p95_ms": 148,
+        "walked_path_m": 140.06
+      }
+    ],
+    "steady_profile": {
+      "frames_above_55ms": 17,
+      "frames_above_100ms": 0,
+      "max_periodic_snapshot_cost_on_long_frames_ms": 47.77,
+      "three_longest": [
+        {
+          "utc": "2026-12-02T18:49:45.675Z",
+          "gap_ms": 74.871,
+          "main_thread_executing_ms": 27.872379,
+          "main_thread_scheduler_wait_ms": 47.325451,
+          "physics_callbacks_ms": 37.956,
+          "physics_steps": 4,
+          "snapshot_batch_ms": 0.001,
+          "periodic_save_ms": 0.001,
+          "ordinary_driver_elapsed_by_map_ms": {}
+        },
+        {
+          "utc": "2026-12-02T18:49:26.084Z",
+          "gap_ms": 74.829,
+          "main_thread_executing_ms": 21.207421,
+          "main_thread_scheduler_wait_ms": 34.13206,
+          "physics_callbacks_ms": 44.642,
+          "physics_steps": 3,
+          "snapshot_batch_ms": 0.002,
+          "periodic_save_ms": 0.001,
+          "ordinary_driver_elapsed_by_map_ms": {}
+        },
+        {
+          "utc": "2026-12-02T18:50:20.962Z",
+          "gap_ms": 72.018,
+          "main_thread_executing_ms": 71.623809,
+          "main_thread_scheduler_wait_ms": 0.666155,
+          "physics_callbacks_ms": 13.525,
+          "physics_steps": 4,
+          "snapshot_batch_ms": 0.012,
+          "periodic_save_ms": 0.003,
+          "ordinary_driver_elapsed_by_map_ms": {}
+        }
+      ]
+    }
+  },
+  "instrumented_five_maps_batched": {
+    "seconds_all_joined": 113,
+    "estimated_server_start_utc": "2026-12-02T18:50:54.203Z",
+    "estimated_server_end_utc": "2026-12-02T18:52:47.200Z",
+    "public_connections_on_guard_polls": 0,
+    "min_vm_available_mib": 823,
+    "startup_or_partly_overlapping": [
+      {
+        "players_at_end": 6,
+        "queued_inputs_at_end": 0,
+        "average_loop_ms": 43.5,
+        "longest_loop_ms": 210.6,
+        "end_utc": "2026-12-02T18:51:13.689Z"
+      }
+    ],
+    "steady_full_windows": [
+      {
+        "players_at_end": 6,
+        "queued_inputs_at_end": 0,
+        "average_loop_ms": 49.7,
+        "longest_loop_ms": 188.9,
+        "end_utc": "2026-12-02T18:51:43.736Z"
+      },
+      {
+        "players_at_end": 6,
+        "queued_inputs_at_end": 0,
+        "average_loop_ms": 43.1,
+        "longest_loop_ms": 136.7,
+        "end_utc": "2026-12-02T18:52:13.745Z"
+      },
+      {
+        "players_at_end": 6,
+        "queued_inputs_at_end": 0,
+        "average_loop_ms": 47.8,
+        "longest_loop_ms": 199.0,
+        "end_utc": "2026-12-02T18:52:43.791Z"
+      }
+    ],
+    "ordinary_residents_observed": {
+      "aegean": 28,
+      "city": 9,
+      "icefield": 10,
+      "jade": 48,
+      "valley": 3
+    },
+    "ordinary_residents_moving": {
+      "aegean": 22,
+      "city": 6,
+      "icefield": 6,
+      "jade": 41,
+      "valley": 3
+    },
+    "spa_visitors_observed": {
+      "aegean": 6,
+      "city": 7,
+      "icefield": 7,
+      "jade": 7,
+      "valley": 7
+    },
+    "spa_visitors_moving": {
+      "aegean": 6,
+      "city": 7,
+      "icefield": 7,
+      "jade": 7,
+      "valley": 7
+    },
+    "client_motion_messages": [
+      969,
+      955,
+      941,
+      928,
+      915,
+      904
+    ],
+    "per_player": [
+      {
+        "map": "city",
+        "max_distance_from_spawn_m": 3.79,
+        "packet_gap_max_ms": 382,
+        "packet_gap_p95_ms": 188,
+        "walked_path_m": 321.67
+      },
+      {
+        "map": "valley",
+        "max_distance_from_spawn_m": 4.47,
+        "packet_gap_max_ms": 384,
+        "packet_gap_p95_ms": 188,
+        "walked_path_m": 321.49
+      },
+      {
+        "map": "icefield",
+        "max_distance_from_spawn_m": 3.79,
+        "packet_gap_max_ms": 384,
+        "packet_gap_p95_ms": 197,
+        "walked_path_m": 321.67
+      },
+      {
+        "map": "jade",
+        "max_distance_from_spawn_m": 3.79,
+        "packet_gap_max_ms": 384,
+        "packet_gap_p95_ms": 194,
+        "walked_path_m": 321.59
+      },
+      {
+        "map": "aegean",
+        "max_distance_from_spawn_m": 3.79,
+        "packet_gap_max_ms": 385,
+        "packet_gap_p95_ms": 198,
+        "walked_path_m": 321.59
+      },
+      {
+        "map": "city",
+        "max_distance_from_spawn_m": 3.48,
+        "packet_gap_max_ms": 386,
+        "packet_gap_p95_ms": 196,
+        "walked_path_m": 321.28
+      }
+    ],
+    "client_steps_awaiting_network_ack_at_end": [
+      30,
+      30,
+      30,
+      30,
+      30,
+      30
+    ],
+    "steady_profile": {
+      "frames_above_55ms": 680,
+      "frames_above_100ms": 84,
+      "max_periodic_snapshot_cost_on_long_frames_ms": 68.01,
+      "three_longest": [
+        {
+          "utc": "2026-12-02T18:52:14.361Z",
+          "gap_ms": 199.028,
+          "main_thread_executing_ms": 175.538819,
+          "main_thread_scheduler_wait_ms": 23.164177,
+          "physics_callbacks_ms": 102.945,
+          "physics_steps": 8,
+          "snapshot_batch_ms": 63.427,
+          "periodic_save_ms": 0.007,
+          "ordinary_driver_elapsed_by_map_ms": {}
+        },
+        {
+          "utc": "2026-12-02T18:51:35.054Z",
+          "gap_ms": 188.912,
+          "main_thread_executing_ms": 166.612692,
+          "main_thread_scheduler_wait_ms": 22.049365,
+          "physics_callbacks_ms": 97.351,
+          "physics_steps": 8,
+          "snapshot_batch_ms": 56.014,
+          "periodic_save_ms": 0.011,
+          "ordinary_driver_elapsed_by_map_ms": {}
+        },
+        {
+          "utc": "2026-12-02T18:50:55.909Z",
+          "gap_ms": 187.455,
+          "main_thread_executing_ms": 108.96195,
+          "main_thread_scheduler_wait_ms": 77.939451,
+          "physics_callbacks_ms": 145.57,
+          "physics_steps": 5,
+          "snapshot_batch_ms": 0.006,
+          "periodic_save_ms": 0.002,
+          "ordinary_driver_elapsed_by_map_ms": {}
+        }
+      ]
+    }
+  },
+  "instrumented_five_maps_staggered": {
+    "seconds_all_joined": 113,
+    "estimated_server_start_utc": "2026-12-02T18:53:19.105Z",
+    "estimated_server_end_utc": "2026-12-02T18:55:12.110Z",
+    "public_connections_on_guard_polls": 0,
+    "min_vm_available_mib": 789,
+    "startup_or_partly_overlapping": [
+      {
+        "players_at_end": 6,
+        "queued_inputs_at_end": 0,
+        "average_loop_ms": 41.9,
+        "longest_loop_ms": 271.6,
+        "end_utc": "2026-12-02T18:53:38.551Z"
+      }
+    ],
+    "steady_full_windows": [
+      {
+        "players_at_end": 6,
+        "queued_inputs_at_end": 0,
+        "average_loop_ms": 43.2,
+        "longest_loop_ms": 129.1,
+        "end_utc": "2026-12-02T18:54:08.571Z"
+      },
+      {
+        "players_at_end": 6,
+        "queued_inputs_at_end": 0,
+        "average_loop_ms": 43.3,
+        "longest_loop_ms": 138.2,
+        "end_utc": "2026-12-02T18:54:38.618Z"
+      },
+      {
+        "players_at_end": 6,
+        "queued_inputs_at_end": 0,
+        "average_loop_ms": 37.2,
+        "longest_loop_ms": 105.4,
+        "end_utc": "2026-12-02T18:55:08.626Z"
+      }
+    ],
+    "ordinary_residents_observed": {
+      "aegean": 28,
+      "city": 9,
+      "icefield": 10,
+      "jade": 48,
+      "valley": 3
+    },
+    "ordinary_residents_moving": {
+      "aegean": 22,
+      "city": 6,
+      "icefield": 6,
+      "jade": 40,
+      "valley": 3
+    },
+    "spa_visitors_observed": {
+      "aegean": 6,
+      "city": 7,
+      "icefield": 7,
+      "jade": 6,
+      "valley": 7
+    },
+    "spa_visitors_moving": {
+      "aegean": 6,
+      "city": 7,
+      "icefield": 7,
+      "jade": 6,
+      "valley": 7
+    },
+    "client_motion_messages": [
+      991,
+      978,
+      964,
+      950,
+      937,
+      925
+    ],
+    "per_player": [
+      {
+        "generation": 1,
+        "generation_resets": 0,
+        "latest_confirmed": 6760,
+        "map": "city",
+        "max_confirmed": 6760,
+        "max_distance_from_spawn_m": 3.43,
+        "packet_gap_max_ms": 1417,
+        "packet_gap_p95_ms": 172,
+        "total_steps": 6780,
+        "walked_path_m": 319.64,
+        "wire_sent_in_current_generation": 6780
+      },
+      {
+        "generation": 1,
+        "generation_resets": 0,
+        "latest_confirmed": 6760,
+        "map": "valley",
+        "max_confirmed": 6760,
+        "max_distance_from_spawn_m": 3.9,
+        "packet_gap_max_ms": 1422,
+        "packet_gap_p95_ms": 174,
+        "total_steps": 6780,
+        "walked_path_m": 319.4,
+        "wire_sent_in_current_generation": 6780
+      },
+      {
+        "generation": 1,
+        "generation_resets": 0,
+        "latest_confirmed": 6760,
+        "map": "icefield",
+        "max_confirmed": 6760,
+        "max_distance_from_spawn_m": 3.44,
+        "packet_gap_max_ms": 1426,
+        "packet_gap_p95_ms": 179,
+        "total_steps": 6780,
+        "walked_path_m": 319.71,
+        "wire_sent_in_current_generation": 6780
+      },
+      {
+        "generation": 1,
+        "generation_resets": 0,
+        "latest_confirmed": 6760,
+        "map": "jade",
+        "max_confirmed": 6760,
+        "max_distance_from_spawn_m": 3.44,
+        "packet_gap_max_ms": 1419,
+        "packet_gap_p95_ms": 177,
+        "total_steps": 6780,
+        "walked_path_m": 319.63,
+        "wire_sent_in_current_generation": 6780
+      },
+      {
+        "generation": 1,
+        "generation_resets": 0,
+        "latest_confirmed": 6760,
+        "map": "aegean",
+        "max_confirmed": 6760,
+        "max_distance_from_spawn_m": 3.44,
+        "packet_gap_max_ms": 1440,
+        "packet_gap_p95_ms": 178,
+        "total_steps": 6780,
+        "walked_path_m": 319.62,
+        "wire_sent_in_current_generation": 6780
+      },
+      {
+        "generation": 1,
+        "generation_resets": 0,
+        "latest_confirmed": 6760,
+        "map": "city",
+        "max_confirmed": 6760,
+        "max_distance_from_spawn_m": 3.23,
+        "packet_gap_max_ms": 1456,
+        "packet_gap_p95_ms": 179,
+        "total_steps": 6780,
+        "walked_path_m": 319.42,
+        "wire_sent_in_current_generation": 6780
+      }
+    ],
+    "client_steps_awaiting_network_ack_at_end": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "steady_profile": {
+      "frames_above_55ms": 469,
+      "frames_above_100ms": 42,
+      "max_periodic_snapshot_cost_on_long_frames_ms": 30.1,
+      "three_longest": [
+        {
+          "utc": "2026-12-02T18:54:34.626Z",
+          "gap_ms": 138.15,
+          "main_thread_executing_ms": 84.574608,
+          "main_thread_scheduler_wait_ms": 53.167419,
+          "physics_callbacks_ms": 91.463,
+          "physics_steps": 4,
+          "snapshot_batch_ms": 11.242,
+          "periodic_save_ms": 0.012,
+          "ordinary_driver_elapsed_by_map_ms": {}
+        },
+        {
+          "utc": "2026-12-02T18:54:09.508Z",
+          "gap_ms": 136.521,
+          "main_thread_executing_ms": 112.854038,
+          "main_thread_scheduler_wait_ms": 22.76409,
+          "physics_callbacks_ms": 81.712,
+          "physics_steps": 7,
+          "snapshot_batch_ms": 10.869,
+          "periodic_save_ms": 0.011,
+          "ordinary_driver_elapsed_by_map_ms": {}
+        },
+        {
+          "utc": "2026-12-02T18:53:54.682Z",
+          "gap_ms": 129.147,
+          "main_thread_executing_ms": 107.404131,
+          "main_thread_scheduler_wait_ms": 19.964299,
+          "physics_callbacks_ms": 86.932,
+          "physics_steps": 5,
+          "snapshot_batch_ms": 2.215,
+          "periodic_save_ms": 0.011,
+          "ordinary_driver_elapsed_by_map_ms": {}
+        }
+      ]
+    }
+  },
+  "note": "The invalid end-of-run ACK measure in the earliest single-island client harness is omitted. Packet gaps on the first two instrumented runs include paced joins. The later client collects gaps during the joined interval and tracks input generation changes explicitly.",
+  "controlled_same_world_adaptive_cadence": {
+    "seconds_all_joined": 232,
+    "estimated_server_start_utc": "2026-12-02T19:01:47.112Z",
+    "estimated_server_end_utc": "2026-12-02T19:05:39.107Z",
+    "public_connections_on_guard_polls": 0,
+    "min_vm_available_mib": 797,
+    "startup_or_partly_overlapping": [
+      {
+        "players_at_end": 6,
+        "queued_inputs_at_end": 0,
+        "average_loop_ms": 35.1,
+        "longest_loop_ms": 181.5,
+        "end_utc": "2026-12-02T19:02:06.830Z"
+      }
+    ],
+    "steady_full_windows": [
+      {
+        "players_at_end": 6,
+        "queued_inputs_at_end": 0,
+        "average_loop_ms": 35.6,
+        "longest_loop_ms": 99.7,
+        "end_utc": "2026-12-02T19:02:36.859Z"
+      },
+      {
+        "players_at_end": 6,
+        "queued_inputs_at_end": 0,
+        "average_loop_ms": 35.6,
+        "longest_loop_ms": 109.1,
+        "end_utc": "2026-12-02T19:03:06.862Z"
+      },
+      {
+        "players_at_end": 6,
+        "queued_inputs_at_end": 0,
+        "average_loop_ms": 35.5,
+        "longest_loop_ms": 86.7,
+        "end_utc": "2026-12-02T19:03:36.873Z"
+      },
+      {
+        "players_at_end": 6,
+        "queued_inputs_at_end": 0,
+        "average_loop_ms": 33.4,
+        "longest_loop_ms": 71.5,
+        "end_utc": "2026-12-02T19:04:06.898Z"
+      },
+      {
+        "players_at_end": 6,
+        "queued_inputs_at_end": 0,
+        "average_loop_ms": 33.4,
+        "longest_loop_ms": 82.4,
+        "end_utc": "2026-12-02T19:04:36.923Z"
+      },
+      {
+        "players_at_end": 6,
+        "queued_inputs_at_end": 0,
+        "average_loop_ms": 33.4,
+        "longest_loop_ms": 71.7,
+        "end_utc": "2026-12-02T19:05:06.971Z"
+      },
+      {
+        "players_at_end": 6,
+        "queued_inputs_at_end": 0,
+        "average_loop_ms": 33.4,
+        "longest_loop_ms": 75.9,
+        "end_utc": "2026-12-02T19:05:36.975Z"
+      }
+    ],
+    "ordinary_residents_observed": {
+      "aegean": 28,
+      "city": 9,
+      "icefield": 10,
+      "jade": 48,
+      "valley": 3
+    },
+    "ordinary_residents_moving": {
+      "aegean": 22,
+      "city": 6,
+      "icefield": 6,
+      "jade": 41,
+      "valley": 3
+    },
+    "spa_visitors_observed": {
+      "aegean": 13,
+      "city": 13,
+      "icefield": 13,
+      "jade": 13,
+      "valley": 12
+    },
+    "spa_visitors_moving": {
+      "aegean": 13,
+      "city": 13,
+      "icefield": 13,
+      "jade": 13,
+      "valley": 12
+    },
+    "client_motion_messages": [
+      2003,
+      1989,
+      1975,
+      1961,
+      1948,
+      1935
+    ],
+    "per_player": [
+      {
+        "generation": 1,
+        "generation_resets": 0,
+        "latest_confirmed": 13897,
+        "map": "city",
+        "max_confirmed": 13897,
+        "max_distance_from_spawn_m": 3.32,
+        "mean_periodic_snapshot_gap_ms": 750.0,
+        "packet_gap_max_ms": 220,
+        "packet_gap_p95_ms": 152,
+        "snapshots": 309,
+        "total_steps": 13920,
+        "walked_path_m": 664.09,
+        "wire_sent_in_current_generation": 13920
+      },
+      {
+        "generation": 1,
+        "generation_resets": 0,
+        "latest_confirmed": 13897,
+        "map": "valley",
+        "max_confirmed": 13897,
+        "max_distance_from_spawn_m": 4.18,
+        "mean_periodic_snapshot_gap_ms": 750.0,
+        "packet_gap_max_ms": 220,
+        "packet_gap_p95_ms": 152,
+        "snapshots": 309,
+        "total_steps": 13920,
+        "walked_path_m": 663.57,
+        "wire_sent_in_current_generation": 13920
+      },
+      {
+        "generation": 1,
+        "generation_resets": 0,
+        "latest_confirmed": 13897,
+        "map": "icefield",
+        "max_confirmed": 13897,
+        "max_distance_from_spawn_m": 3.32,
+        "mean_periodic_snapshot_gap_ms": 750.0,
+        "packet_gap_max_ms": 221,
+        "packet_gap_p95_ms": 152,
+        "snapshots": 309,
+        "total_steps": 13920,
+        "walked_path_m": 664.13,
+        "wire_sent_in_current_generation": 13920
+      },
+      {
+        "generation": 1,
+        "generation_resets": 0,
+        "latest_confirmed": 13897,
+        "map": "jade",
+        "max_confirmed": 13897,
+        "max_distance_from_spawn_m": 3.32,
+        "mean_periodic_snapshot_gap_ms": 750.0,
+        "packet_gap_max_ms": 221,
+        "packet_gap_p95_ms": 152,
+        "snapshots": 310,
+        "total_steps": 13920,
+        "walked_path_m": 664.15,
+        "wire_sent_in_current_generation": 13920
+      },
+      {
+        "generation": 1,
+        "generation_resets": 0,
+        "latest_confirmed": 13897,
+        "map": "aegean",
+        "max_confirmed": 13897,
+        "max_distance_from_spawn_m": 3.32,
+        "mean_periodic_snapshot_gap_ms": 750.0,
+        "packet_gap_max_ms": 243,
+        "packet_gap_p95_ms": 151,
+        "snapshots": 310,
+        "total_steps": 13920,
+        "walked_path_m": 664.22,
+        "wire_sent_in_current_generation": 13920
+      },
+      {
+        "generation": 1,
+        "generation_resets": 0,
+        "latest_confirmed": 13897,
+        "map": "city",
+        "max_confirmed": 13897,
+        "max_distance_from_spawn_m": 3.51,
+        "mean_periodic_snapshot_gap_ms": 750.0,
+        "packet_gap_max_ms": 251,
+        "packet_gap_p95_ms": 151,
+        "snapshots": 309,
+        "total_steps": 13920,
+        "walked_path_m": 665.6,
+        "wire_sent_in_current_generation": 13920
+      }
+    ],
+    "client_steps_awaiting_network_ack_at_end": [
+      23,
+      23,
+      23,
+      23,
+      23,
+      23
+    ],
+    "steady_profile": {
+      "frames_above_55ms": 212,
+      "frames_above_100ms": 2,
+      "max_periodic_snapshot_cost_on_long_frames_ms": 14.31,
+      "three_longest": [
+        {
+          "utc": "2026-12-02T19:02:42.039Z",
+          "gap_ms": 109.119,
+          "main_thread_executing_ms": 93.489684,
+          "main_thread_scheduler_wait_ms": 16.32564,
+          "physics_callbacks_ms": 60.08,
+          "physics_steps": 5,
+          "snapshot_batch_ms": 12.984,
+          "periodic_save_ms": 0.01,
+          "ordinary_driver_elapsed_by_map_ms": {
+            "aegean": 13.73,
+            "city": 4.73,
+            "icefield": 6.97,
+            "jade": 20.61,
+            "valley": 3.12
+          }
+        },
+        {
+          "utc": "2026-12-02T19:02:56.051Z",
+          "gap_ms": 102.7,
+          "main_thread_executing_ms": 88.306365,
+          "main_thread_scheduler_wait_ms": 14.313651,
+          "physics_callbacks_ms": 74.034,
+          "physics_steps": 5,
+          "snapshot_batch_ms": 7.792,
+          "periodic_save_ms": 0.009,
+          "ordinary_driver_elapsed_by_map_ms": {
+            "aegean": 20.52,
+            "city": 5.95,
+            "icefield": 12.1,
+            "jade": 20.72,
+            "valley": 4.63
+          }
+        },
+        {
+          "utc": "2026-12-02T19:02:16.852Z",
+          "gap_ms": 99.657,
+          "main_thread_executing_ms": 81.630382,
+          "main_thread_scheduler_wait_ms": 18.30737,
+          "physics_callbacks_ms": 72.602,
+          "physics_steps": 3,
+          "snapshot_batch_ms": 0.031,
+          "periodic_save_ms": 10.278,
+          "ordinary_driver_elapsed_by_map_ms": {
+            "aegean": 20.0,
+            "city": 10.41,
+            "icefield": 6.12,
+            "jade": 24.79,
+            "valley": 4.3
+          }
+        }
+      ]
+    },
+    "within_same_run": {
+      "all_residents_20hz": {
+        "complete_windows": [
+          {
+            "players_at_end": 6,
+            "queued_inputs_at_end": 0,
+            "average_loop_ms": 35.6,
+            "longest_loop_ms": 99.7,
+            "end_utc": "2026-12-02T19:02:36.859Z"
+          },
+          {
+            "players_at_end": 6,
+            "queued_inputs_at_end": 0,
+            "average_loop_ms": 35.6,
+            "longest_loop_ms": 109.1,
+            "end_utc": "2026-12-02T19:03:06.862Z"
+          }
+        ],
+        "profile": {
+          "frames_above_55ms": 153,
+          "frames_above_100ms": 2,
+          "max_periodic_snapshot_cost_on_long_frames_ms": 13.76,
+          "three_longest": [
+            {
+              "utc": "2026-12-02T19:02:42.039Z",
+              "gap_ms": 109.119,
+              "main_thread_executing_ms": 93.489684,
+              "main_thread_scheduler_wait_ms": 16.32564,
+              "physics_callbacks_ms": 60.08,
+              "physics_steps": 5,
+              "snapshot_batch_ms": 12.984,
+              "periodic_save_ms": 0.01,
+              "ordinary_driver_elapsed_by_map_ms": {
+                "aegean": 13.73,
+                "city": 4.73,
+                "icefield": 6.97,
+                "jade": 20.61,
+                "valley": 3.12
+              }
+            },
+            {
+              "utc": "2026-12-02T19:02:56.051Z",
+              "gap_ms": 102.7,
+              "main_thread_executing_ms": 88.306365,
+              "main_thread_scheduler_wait_ms": 14.313651,
+              "physics_callbacks_ms": 74.034,
+              "physics_steps": 5,
+              "snapshot_batch_ms": 7.792,
+              "periodic_save_ms": 0.009,
+              "ordinary_driver_elapsed_by_map_ms": {
+                "aegean": 20.52,
+                "city": 5.95,
+                "icefield": 12.1,
+                "jade": 20.72,
+                "valley": 4.63
+              }
+            },
+            {
+              "utc": "2026-12-02T19:02:16.852Z",
+              "gap_ms": 99.657,
+              "main_thread_executing_ms": 81.630382,
+              "main_thread_scheduler_wait_ms": 18.30737,
+              "physics_callbacks_ms": 72.602,
+              "physics_steps": 3,
+              "snapshot_batch_ms": 0.031,
+              "periodic_save_ms": 10.278,
+              "ordinary_driver_elapsed_by_map_ms": {
+                "aegean": 20.0,
+                "city": 10.41,
+                "icefield": 6.12,
+                "jade": 24.79,
+                "valley": 4.3
+              }
+            }
+          ]
+        }
+      },
+      "distant_residents_10hz_nearby_20hz": {
+        "complete_windows": [
+          {
+            "players_at_end": 6,
+            "queued_inputs_at_end": 0,
+            "average_loop_ms": 33.4,
+            "longest_loop_ms": 71.5,
+            "end_utc": "2026-12-02T19:04:06.898Z"
+          },
+          {
+            "players_at_end": 6,
+            "queued_inputs_at_end": 0,
+            "average_loop_ms": 33.4,
+            "longest_loop_ms": 82.4,
+            "end_utc": "2026-12-02T19:04:36.923Z"
+          },
+          {
+            "players_at_end": 6,
+            "queued_inputs_at_end": 0,
+            "average_loop_ms": 33.4,
+            "longest_loop_ms": 71.7,
+            "end_utc": "2026-12-02T19:05:06.971Z"
+          },
+          {
+            "players_at_end": 6,
+            "queued_inputs_at_end": 0,
+            "average_loop_ms": 33.4,
+            "longest_loop_ms": 75.9,
+            "end_utc": "2026-12-02T19:05:36.975Z"
+          }
+        ],
+        "profile": {
+          "frames_above_55ms": 58,
+          "frames_above_100ms": 0,
+          "max_periodic_snapshot_cost_on_long_frames_ms": 14.31,
+          "three_longest": [
+            {
+              "utc": "2026-12-02T19:04:28.149Z",
+              "gap_ms": 82.376,
+              "main_thread_executing_ms": 69.866792,
+              "main_thread_scheduler_wait_ms": 12.82638,
+              "physics_callbacks_ms": 31.682,
+              "physics_steps": 5,
+              "snapshot_batch_ms": 14.306,
+              "periodic_save_ms": 0.013,
+              "ordinary_driver_elapsed_by_map_ms": {
+                "aegean": 5.83,
+                "city": 2.82,
+                "icefield": 2.64,
+                "jade": 7.62,
+                "valley": 2.37
+              }
+            },
+            {
+              "utc": "2026-12-02T19:05:32.244Z",
+              "gap_ms": 75.932,
+              "main_thread_executing_ms": 57.438338,
+              "main_thread_scheduler_wait_ms": 18.969876,
+              "physics_callbacks_ms": 45.677,
+              "physics_steps": 2,
+              "snapshot_batch_ms": 4.636,
+              "periodic_save_ms": 0.013,
+              "ordinary_driver_elapsed_by_map_ms": {
+                "aegean": 14.62,
+                "city": 2.13,
+                "icefield": 2.11,
+                "jade": 12.54,
+                "valley": 2.19
+              }
+            },
+            {
+              "utc": "2026-12-02T19:05:21.160Z",
+              "gap_ms": 74.424,
+              "main_thread_executing_ms": 57.608928,
+              "main_thread_scheduler_wait_ms": 16.288487,
+              "physics_callbacks_ms": 36.841,
+              "physics_steps": 4,
+              "snapshot_batch_ms": 0.067,
+              "periodic_save_ms": 0.002,
+              "ordinary_driver_elapsed_by_map_ms": {
+                "aegean": 6.16,
+                "city": 2.88,
+                "icefield": 1.77,
+                "jade": 12.76,
+                "valley": 2.94
+              }
+            }
+          ]
+        }
+      },
+      "resident_measurements": [
+        {
+          "adaptive": false,
+          "driver_ms_per_30s": {
+            "aegean": 4623.564,
+            "city": 1965.8,
+            "icefield": 1393.053,
+            "jade": 5476.912,
+            "valley": 1031.664
+          },
+          "maps": {
+            "aegean": {
+              "far10": 0,
+              "near20": 22,
+              "near_only_second_player": 0
+            },
+            "city": {
+              "far10": 0,
+              "near20": 6,
+              "near_only_second_player": 2
+            },
+            "icefield": {
+              "far10": 0,
+              "near20": 6,
+              "near_only_second_player": 0
+            },
+            "jade": {
+              "far10": 0,
+              "near20": 40,
+              "near_only_second_player": 0
+            },
+            "valley": {
+              "far10": 0,
+              "near20": 3,
+              "near_only_second_player": 0
+            }
+          },
+          "utc": 1796238136.97104
+        },
+        {
+          "adaptive": false,
+          "driver_ms_per_30s": {
+            "aegean": 4506.57600000001,
+            "city": 1474.038,
+            "icefield": 1482.201,
+            "jade": 4974.09400000001,
+            "valley": 944.289
+          },
+          "maps": {
+            "aegean": {
+              "far10": 0,
+              "near20": 22,
+              "near_only_second_player": 0
+            },
+            "city": {
+              "far10": 0,
+              "near20": 6,
+              "near_only_second_player": 2
+            },
+            "icefield": {
+              "far10": 0,
+              "near20": 6,
+              "near_only_second_player": 0
+            },
+            "jade": {
+              "far10": 0,
+              "near20": 40,
+              "near_only_second_player": 0
+            },
+            "valley": {
+              "far10": 0,
+              "near20": 3,
+              "near_only_second_player": 0
+            }
+          },
+          "utc": 1796238166.99342
+        },
+        {
+          "adaptive": false,
+          "driver_ms_per_30s": {
+            "aegean": 4515.785,
+            "city": 1623.694,
+            "icefield": 1856.871,
+            "jade": 4674.105,
+            "valley": 978.547
+          },
+          "maps": {
+            "aegean": {
+              "far10": 0,
+              "near20": 22,
+              "near_only_second_player": 0
+            },
+            "city": {
+              "far10": 0,
+              "near20": 6,
+              "near_only_second_player": 3
+            },
+            "icefield": {
+              "far10": 0,
+              "near20": 6,
+              "near_only_second_player": 0
+            },
+            "jade": {
+              "far10": 0,
+              "near20": 40,
+              "near_only_second_player": 0
+            },
+            "valley": {
+              "far10": 0,
+              "near20": 3,
+              "near_only_second_player": 0
+            }
+          },
+          "utc": 1796238197.00204
+        },
+        {
+          "adaptive": true,
+          "driver_ms_per_30s": {
+            "aegean": 2364.162,
+            "city": 1112.819,
+            "icefield": 1036.944,
+            "jade": 2655.704,
+            "valley": 515.179
+          },
+          "maps": {
+            "aegean": {
+              "far10": 22,
+              "near20": 0,
+              "near_only_second_player": 0
+            },
+            "city": {
+              "far10": 5,
+              "near20": 1,
+              "near_only_second_player": 0
+            },
+            "icefield": {
+              "far10": 6,
+              "near20": 0,
+              "near_only_second_player": 0
+            },
+            "jade": {
+              "far10": 39,
+              "near20": 1,
+              "near_only_second_player": 0
+            },
+            "valley": {
+              "far10": 3,
+              "near20": 0,
+              "near_only_second_player": 0
+            }
+          },
+          "utc": 1796238244.9891
+        },
+        {
+          "adaptive": true,
+          "driver_ms_per_30s": {
+            "aegean": 2336.755,
+            "city": 920.984,
+            "icefield": 1175.314,
+            "jade": 2806.355,
+            "valley": 540.912999999999
+          },
+          "maps": {
+            "aegean": {
+              "far10": 22,
+              "near20": 0,
+              "near_only_second_player": 0
+            },
+            "city": {
+              "far10": 5,
+              "near20": 1,
+              "near_only_second_player": 1
+            },
+            "icefield": {
+              "far10": 5,
+              "near20": 1,
+              "near_only_second_player": 0
+            },
+            "jade": {
+              "far10": 39,
+              "near20": 1,
+              "near_only_second_player": 0
+            },
+            "valley": {
+              "far10": 3,
+              "near20": 0,
+              "near_only_second_player": 0
+            }
+          },
+          "utc": 1796238274.99281
+        },
+        {
+          "adaptive": true,
+          "driver_ms_per_30s": {
+            "aegean": 2365.314,
+            "city": 1180.748,
+            "icefield": 1007.236,
+            "jade": 2796.812,
+            "valley": 554.333999999999
+          },
+          "maps": {
+            "aegean": {
+              "far10": 22,
+              "near20": 0,
+              "near_only_second_player": 0
+            },
+            "city": {
+              "far10": 4,
+              "near20": 2,
+              "near_only_second_player": 1
+            },
+            "icefield": {
+              "far10": 6,
+              "near20": 0,
+              "near_only_second_player": 0
+            },
+            "jade": {
+              "far10": 39,
+              "near20": 1,
+              "near_only_second_player": 0
+            },
+            "valley": {
+              "far10": 3,
+              "near20": 0,
+              "near_only_second_player": 0
+            }
+          },
+          "utc": 1796238305.02414
+        },
+        {
+          "adaptive": true,
+          "driver_ms_per_30s": {
+            "aegean": 2350.256,
+            "city": 1074.533,
+            "icefield": 955.236000000001,
+            "jade": 2864.521,
+            "valley": 513.092
+          },
+          "maps": {
+            "aegean": {
+              "far10": 22,
+              "near20": 0,
+              "near_only_second_player": 0
+            },
+            "city": {
+              "far10": 5,
+              "near20": 1,
+              "near_only_second_player": 1
+            },
+            "icefield": {
+              "far10": 6,
+              "near20": 0,
+              "near_only_second_player": 0
+            },
+            "jade": {
+              "far10": 39,
+              "near20": 1,
+              "near_only_second_player": 0
+            },
+            "valley": {
+              "far10": 3,
+              "near20": 0,
+              "near_only_second_player": 0
+            }
+          },
+          "utc": 1796238335.04156
+        }
+      ]
+    }
+  }
+}

@@ -23,11 +23,12 @@ var recovery_count:=0
 var repath_count:=0
 var cooldown:=0.0
 var server_step_phase := 0
+var server_step_interval := SERVER_STEP_INTERVAL
 var server_step_elapsed := 0.0
 func _ready() -> void:
 	rng.randomize()
 	progress_origin=bunny.position
-	server_step_phase = posmod(str(bunny.name).hash(), SERVER_STEP_INTERVAL)
+	server_step_phase = str(bunny.name).hash()
 	# Look toward the street even before the first route is available.
 	var heading := -Vector2(bunny.position.x,bunny.position.z)
 	var nearest := INF
@@ -117,7 +118,7 @@ func _physics_process(delta: float) -> void:
 		# Each server step integrates the full elapsed time. Clients still
 		# interpolate the same 10 Hz authoritative positions.
 		server_step_elapsed += delta
-		if Engine.get_physics_frames() % SERVER_STEP_INTERVAL != server_step_phase:
+		if Engine.get_physics_frames() % server_step_interval != posmod(server_step_phase, server_step_interval):
 			return
 		step_scale = server_step_elapsed / delta
 		delta = server_step_elapsed

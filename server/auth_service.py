@@ -33,6 +33,21 @@ def password_hash(password, salt):
     return hashlib.scrypt(password.encode('utf-8'), salt=salt, n=32768, r=8, p=1, maxmem=64 * 1024 * 1024)
 
 
+def installer_directory(payload):
+    version = payload['version']
+    build = payload.get('build', 0)
+    if not isinstance(version, str) or not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', version):
+        raise ValueError('Invalid release version')
+    if type(build) is not int or build < 0:
+        raise ValueError('Invalid release build')
+    directory = version if build <= 21 else f'{version}-build{build}'
+    if 'pack' in payload or build > 21:
+        expected = f'https://47.119.37.251/tutuworld/releases/{directory}/city.pck'
+        if payload['pack']['url'] != expected:
+            raise ValueError('Pack does not match the release directory')
+    return directory
+
+
 def handle(action, data):
     now = time.time()
     with database() as db:
@@ -109,10 +124,8 @@ class Handler(BaseHTTPRequestHandler):
         if platform:
             manifest = Path(os.environ.get('TUTU_RELEASE_MANIFEST', '/srv/illuminati/www/tutuworld/manifest.json'))
             try:
-                version = json.loads(json.loads(manifest.read_text())['payload'])['version']
-                if not isinstance(version, str) or not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', version):
-                    raise ValueError('Invalid release version')
-                location = '/tutuworld/releases/' + version + '/' + filenames[platform]
+                payload = json.loads(json.loads(manifest.read_text())['payload'])
+                location = '/tutuworld/releases/' + installer_directory(payload) + '/' + filenames[platform]
                 status = 302
             except (OSError, KeyError, ValueError, TypeError):
                 status = 503

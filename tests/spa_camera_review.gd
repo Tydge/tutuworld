@@ -10,6 +10,7 @@ var world: Node3D
 var output: String
 var failures: Array[String] = []
 var rows := []
+var seam_pixels := []
 
 func _initialize() -> void:
 	run.call_deferred()
@@ -53,6 +54,7 @@ func run() -> void:
 		promo.current=true
 		var toward_land:=Sites.shore_direction(map_id)
 		var tangent:=toward_land.cross(Vector3.UP)
+		await measure_paving(map_id, promo, c, toward_land)
 		await photograph(promo,map_id+"-garden",c-toward_land*25.+tangent*19.+Vector3.UP*13.,c+toward_land*3.5+Vector3.UP*1.0,53.)
 		if map_id in ["icefield","aegean"]:
 			await photograph(promo,map_id+"-by-the-pool",front+Vector3(2.5,2.1,4.8),front+Vector3(-1.2,.65,-1.65),53.)
@@ -74,7 +76,7 @@ func run() -> void:
 	await process_frame
 	await process_frame
 	var json:=FileAccess.open(output.path_join("camera.json"),FileAccess.WRITE)
-	if json:json.store_string(JSON.stringify({"measurements":rows,"failures":failures},"  "))
+	if json:json.store_string(JSON.stringify({"measurements":rows,"seam_pixels":seam_pixels,"failures":failures},"  "))
 	print("SPA_CAMERA_REVIEW_RESULT ","PASS" if failures.is_empty() else "FAIL"," scenes=",rows.size()," failures=",failures)
 	quit(0 if failures.is_empty() else 1)
 
@@ -103,6 +105,47 @@ func place(at: Vector3) -> void:
 	world.bunny.reset_physics_interpolation()
 	session.set_player_position(world.bunny.position)
 	for i in 12:await physics_frame
+
+## An orthographic dolly changes the depth-buffer values while leaving every stone
+## in the same screen pixel. The return shot also measures ordinary lighting noise.
+func measure_paving(map_id: String, camera: Camera3D, center: Vector3, land: Vector3) -> void:
+	var tangent:=land.cross(Vector3.UP)
+	camera.set_orthogonal(4.8,.09,180.)
+	for seam:float in [20.4, Sites.PORCH_END]:
+		var focus:=center+land*seam+tangent*.65
+		var start:=focus+land*3.8+Vector3.UP*5.5
+		camera.global_position=start
+		camera.look_at(focus)
+		camera.reset_physics_interpolation()
+		var first:=await paving_crop(14)
+		camera.global_position=start+(focus-start).normalized()*.075
+		camera.reset_physics_interpolation()
+		var moved:=await paving_crop(6)
+		camera.global_position=start
+		camera.reset_physics_interpolation()
+		var returned:=await paving_crop(6)
+		var changed:=0
+		var control:=0
+		var count:=first.get_width()*first.get_height()
+		for y in first.get_height():
+			for x in first.get_width():
+				var reference:=first.get_pixel(x,y)
+				if strong_change(reference,moved.get_pixel(x,y)):changed+=1
+				if strong_change(reference,returned.get_pixel(x,y)):control+=1
+		var row:={"map":map_id,"seam_metres":seam,"camera_travel_cm":7.5,"pixels":count,"strong_changes":changed,"return_changes":control}
+		seam_pixels.append(row)
+		print("SPA_RENDERED_SEAM ",JSON.stringify(row))
+		if changed>count*.02 or control>count*.02:failures.append("实拍铺面接缝出现连续跳色 "+str(row))
+	camera.set_perspective(53.,.05,4000.)
+
+func paving_crop(frames: int) -> Image:
+	for i in frames:await RenderingServer.frame_post_draw
+	var picture:=root.get_texture().get_image()
+	var size_:=Vector2i(160,52)
+	return picture.get_region(Rect2i((picture.get_size()-size_)/2,size_))
+
+func strong_change(a: Color, b: Color) -> bool:
+	return maxf(absf(a.r-b.r),maxf(absf(a.g-b.g),absf(a.b-b.b)))>.13
 
 func photograph(camera: Camera3D, label_text: String, at: Vector3, subject: Vector3, field: float) -> void:
 	camera.global_position=at

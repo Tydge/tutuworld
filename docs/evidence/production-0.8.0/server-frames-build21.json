@@ -1,0 +1,86 @@
+{
+  "version": "0.8.0",
+  "build": 21,
+  "service": "tutuworld-world",
+  "measurement": "30-second wall-time intervals between dedicated-server main-loop iterations; player and queue counts sampled at interval end",
+  "stable_bathing_start_utc": "2026-12-02T18:17:59.000Z",
+  "stable_bathing_end_utc": "2026-12-02T18:19:32.000Z",
+  "samples": [
+    {
+      "end_utc": "2026-12-02T18:14:50.237Z",
+      "players_at_end": 1,
+      "queued_inputs_at_end": 0,
+      "average_loop_ms": 33.4,
+      "longest_loop_ms": 133.6
+    },
+    {
+      "end_utc": "2026-12-02T18:15:20.256Z",
+      "players_at_end": 2,
+      "queued_inputs_at_end": 0,
+      "average_loop_ms": 33.4,
+      "longest_loop_ms": 94.4
+    },
+    {
+      "end_utc": "2026-12-02T18:15:50.291Z",
+      "players_at_end": 2,
+      "queued_inputs_at_end": 0,
+      "average_loop_ms": 33.3,
+      "longest_loop_ms": 60.0
+    },
+    {
+      "end_utc": "2026-12-02T18:16:20.293Z",
+      "players_at_end": 2,
+      "queued_inputs_at_end": 0,
+      "average_loop_ms": 33.3,
+      "longest_loop_ms": 78.2
+    },
+    {
+      "end_utc": "2026-12-02T18:17:50.361Z",
+      "players_at_end": 1,
+      "queued_inputs_at_end": 0,
+      "average_loop_ms": 33.3,
+      "longest_loop_ms": 54.1
+    },
+    {
+      "end_utc": "2026-12-02T18:18:20.362Z",
+      "players_at_end": 2,
+      "queued_inputs_at_end": 0,
+      "average_loop_ms": 33.3,
+      "longest_loop_ms": 51.0
+    },
+    {
+      "end_utc": "2026-12-02T18:18:50.364Z",
+      "players_at_end": 2,
+      "queued_inputs_at_end": 0,
+      "average_loop_ms": 33.3,
+      "longest_loop_ms": 42.3,
+      "fully_within_two_player_bathing": true,
+      "os_observation": {
+        "one_second_samples": 29,
+        "world_process_mean_cpu_pct_of_one_core": 28.6,
+        "world_process_max_cpu_pct_of_one_core": 32.9,
+        "max_main_thread_runnable_wait_per_100ms_ms": 1.42,
+        "host_steal_ticks": 0,
+        "cgroup_throttled_ms": 0.0,
+        "world_file_replacements_observed": 4
+      }
+    },
+    {
+      "end_utc": "2026-12-02T18:19:20.395Z",
+      "players_at_end": 2,
+      "queued_inputs_at_end": 0,
+      "average_loop_ms": 33.3,
+      "longest_loop_ms": 44.9,
+      "fully_within_two_player_bathing": true,
+      "os_observation": {
+        "one_second_samples": 30,
+        "world_process_mean_cpu_pct_of_one_core": 25.7,
+        "world_process_max_cpu_pct_of_one_core": 32.8,
+        "max_main_thread_runnable_wait_per_100ms_ms": 6.2,
+        "host_steal_ticks": 0,
+        "cgroup_throttled_ms": 0.0,
+        "world_file_replacements_observed": 3
+      }
+    }
+  ]
+}

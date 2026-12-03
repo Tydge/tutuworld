@@ -1,0 +1,49 @@
+{
+  "display_version": "0.8.0",
+  "client_build": 22,
+  "public_update_sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b",
+  "environment": "Apple M1 Pro, macOS, Metal, 1280 × 800, balanced quality; Windows test VM suspended. An offline isolated save used the public update pack.",
+  "layout": "Thirty pools with eight water types, four usable facilities and 146 walk-through decorations. All 180 objects are bought in one normal finish transaction, then a real guest arrives and the ordinary camera pans.",
+  "checks": {
+    "legal_item_cap": 180,
+    "rejected_item_count": 181
+  },
+  "observed": {
+    "decorations": 146,
+    "facilities": 4,
+    "first_guest": {
+      "current_and_next_ms": [
+        23.618,
+        9.884,
+        20.45
+      ],
+      "previous_ms": [
+        14.502,
+        14.36
+      ]
+    },
+    "fps": 59.9951703887837,
+    "frames": 240,
+    "gpu": "Apple M1 Pro (Apple7)",
+    "instance_shaders": {
+      "lamplight.gdshader": 76,
+      "spring_water.gdshader": 30
+    },
+    "instances_using_shader_parameters": 106,
+    "map": "aegean",
+    "max_draw_calls": 590,
+    "max_ms": 23.217,
+    "models": 180,
+    "over_50ms": 0,
+    "p95_ms": 20.528,
+    "paid_commit_to_all_models_ms": 3079.659,
+    "pool_water_instances": 30,
+    "price_paid": 6443,
+    "reachable_pools": 30,
+    "rendering_method": "forward_plus",
+    "resolution": "(1280, 800)",
+    "scale_3d": 1.0,
+    "scene_mesh_instances": 3506,
+    "visible_guests": 1
+  }
+}

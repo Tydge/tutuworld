@@ -9,6 +9,11 @@ import subprocess
 import tarfile
 import tempfile
 
+if __package__:
+    from .release_layout import release_directory
+else:
+    from release_layout import release_directory
+
 ROOT = Path(__file__).resolve().parents[1]
 HOST = 'root@47.119.37.251'
 PREPARE = r'''
@@ -20,10 +25,10 @@ try:account=pwd.getpwnam('tutuworld')
 except KeyError:
  subprocess.run(['useradd','--system','--home-dir','/var/lib/tutuworld','--shell','/usr/sbin/nologin','tutuworld'],check=True)
  account=pwd.getpwnam('tutuworld')
-staging=Path('/var/lib/tutuworld-staging-'+VERSION)
+staging=Path('/var/lib/tutuworld-staging-'+RELEASE_ID)
 for name in ['/var/lib/tutuworld',str(staging)]:
  p=Path(name);p.mkdir(parents=True,exist_ok=True);p.chmod(0o700);os.chown(p,account.pw_uid,account.pw_gid)
-release=Path('/srv/tutuworld/releases')/VERSION;release.mkdir(parents=True,exist_ok=True)
+release=Path('/srv/tutuworld/releases')/RELEASE_ID;release.mkdir(parents=True,exist_ok=True)
 if (release/'released.json').exists():raise SystemExit('Refusing to overwrite a released service')
 for unit in ['tutuworld-stage-world','tutuworld-stage-auth']:subprocess.run(['systemctl','stop',unit],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 engine=Path('/srv/tutuworld/engine/4.6.3/godot');engine.parent.mkdir(parents=True,exist_ok=True)
@@ -43,27 +48,27 @@ subprocess.run([str(engine),'--headless','--version'],check=True)
 common=['systemd-run','--collect','--property=User=tutuworld','--property=Group=tutuworld','--setenv=TUTU_STATE_DIR='+str(staging),'--setenv=TUTU_AUTH_PORT=18896','--setenv=TUTU_GAME_PORT=18895','--setenv=TUTU_VERSION='+VERSION,'--setenv=TUTU_BUILD='+str(BUILD)]
 subprocess.run(common+['--unit=tutuworld-stage-auth','/usr/bin/python3',str(release/'auth_service.py')],check=True)
 subprocess.run(common+['--unit=tutuworld-stage-world',str(engine),'--headless','--main-pack',str(release/'server.pck'),'--script','res://server/main.gd'],check=True)
-print(json.dumps({'prepared':True,'version':VERSION,'staging_game_port':18895,'staging_auth_port':18896}))
+print(json.dumps({'prepared':True,'version':VERSION,'build':BUILD,'release_id':RELEASE_ID,'staging_game_port':18895,'staging_auth_port':18896}))
 '''
 ACTIVATE = r'''
 import datetime,json,os,shutil,subprocess,time,urllib.request
 from pathlib import Path
-release=Path('/srv/tutuworld/releases')/VERSION
+release=Path('/srv/tutuworld/releases')/RELEASE_ID
 if not (release/'server.pck').exists():raise SystemExit('Prepare the service first')
 subprocess.run(['systemctl','start','tutuworld-backup.service'],check=False,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 subprocess.run(['systemctl','stop','tutuworld-world.service','tutuworld-auth.service'],check=False)
 state=Path('/var/lib/tutuworld/world.json')
 if state.exists():
  snapshot=Path('/root/tutuworld-deploy-backups');snapshot.mkdir(mode=0o700,exist_ok=True)
- shutil.copy2(state,snapshot/('world-before-'+VERSION+'.json'))
+ shutil.copy2(state,snapshot/('world-before-'+RELEASE_ID+'.json'))
 root=Path('/srv/tutuworld');link=root/'current.next'
 if link.is_symlink():link.unlink()
 link.symlink_to(release);os.replace(link,root/'current')
 environment=f'Environment=TUTU_STATE_DIR=/var/lib/tutuworld\nEnvironment=TUTU_AUTH_PORT=18892\nEnvironment=TUTU_GAME_PORT=18891\nEnvironment=TUTU_VERSION={VERSION}\nEnvironment=TUTU_BUILD={BUILD}\nEnvironment=TUTU_RELEASE_MANIFEST=/srv/illuminati/www/tutuworld/manifest.json\n'
 base='[Service]\nType=simple\nUser=tutuworld\nGroup=tutuworld\nWorkingDirectory=/srv/tutuworld/current\nUMask=0077\n'+environment+'Restart=on-failure\nRestartSec=3\nNoNewPrivileges=true\nPrivateTmp=true\nProtectSystem=strict\nProtectHome=true\nReadWritePaths=/var/lib/tutuworld\n'
 units={
- 'tutuworld-auth.service':'[Unit]\nDescription=TutuWorld account service\nAfter=network.target\n'+base+'ExecStart=/usr/bin/python3 /srv/tutuworld/current/auth_service.py\nMemoryMax=640M\n[Install]\nWantedBy=multi-user.target\n',
- 'tutuworld-world.service':'[Unit]\nDescription=TutuWorld persistent public world\nRequires=tutuworld-auth.service\nAfter=network.target tutuworld-auth.service\n'+base+'ExecStart=/srv/tutuworld/engine/4.6.3/godot --headless --main-pack /srv/tutuworld/current/server.pck --script res://server/main.gd\nMemoryMax=1500M\nTimeoutStopSec=15\n[Install]\nWantedBy=multi-user.target\n',
+ 'tutuworld-auth.service':'[Unit]\nDescription=TutuWorld account service\nAfter=network.target\n'+base+'ExecStart=/usr/bin/python3 /srv/tutuworld/current/auth_service.py\nCPUWeight=40\nMemoryMax=640M\n[Install]\nWantedBy=multi-user.target\n',
+ 'tutuworld-world.service':'[Unit]\nDescription=TutuWorld persistent public world\nRequires=tutuworld-auth.service\nAfter=network.target tutuworld-auth.service\n'+base+'ExecStart=/srv/tutuworld/engine/4.6.3/godot --headless --main-pack /srv/tutuworld/current/server.pck --script res://server/main.gd\nCPUWeight=160\nMemoryMax=1500M\nTimeoutStopSec=15\n[Install]\nWantedBy=multi-user.target\n',
  'tutuworld-backup.service':'[Unit]\nDescription=TutuWorld private world backup\n[Service]\nType=oneshot\nUMask=0077\nExecStart=/usr/bin/python3 /srv/tutuworld/current/backup.py\n',
  'tutuworld-backup.timer':'[Unit]\nDescription=TutuWorld hourly private backup\n[Timer]\nOnCalendar=hourly\nPersistent=true\n[Install]\nWantedBy=timers.target\n'}
 for name,text in units.items():Path('/etc/systemd/system',name).write_text(text.replace('\n','\n'))
@@ -117,7 +122,7 @@ for attempt in range(60):
 if not ready:raise SystemExit('World did not become ready; do not promote the public manifest')
 subprocess.run(['systemctl','reload','nginx'],check=True)
 for name in ['tutuworld-stage-world','tutuworld-stage-auth']:subprocess.run(['systemctl','stop',name],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-(release/'released.json').write_text(json.dumps({'version':VERSION,'activated_at':datetime.datetime.now(datetime.timezone.utc).isoformat()}))
+(release/'released.json').write_text(json.dumps({'version':VERSION,'build':BUILD,'release_id':RELEASE_ID,'activated_at':datetime.datetime.now(datetime.timezone.utc).isoformat()}))
 print(json.dumps({'activated':True,'public_port':443,'internal_ports':[18891,18892],'existing_vhost_preserved':True}))
 '''
 STATUS = r'''
@@ -163,8 +168,10 @@ def main():
     version=re.search(r'const VERSION := "([^"]+)"',release_source).group(1)
     build=int(re.search(r'const BUILD := (\d+)',release_source).group(1))
 
+    release_id=release_directory(version,build)
+
     def remote(code):
-        code='VERSION='+repr(version)+'\nBUILD='+str(build)+'\n'+code
+        code='VERSION='+repr(version)+'\nBUILD='+str(build)+'\nRELEASE_ID='+repr(release_id)+'\n'+code
         subprocess.run(ssh + ['python3', '-'], input=code, text=True, check=True)
 
     if args.action == 'prepare':

@@ -1,0 +1,644 @@
+{
+  "version": "0.8.0",
+  "build": 21,
+  "client_update_sha256": "475389f49e733f8e52a7d218df7bbda5a3c9912777a2653515577aea491dacfb",
+  "server_sha256": "1898cc1a2530f605ff3822dc8280e4d4b2c5641447a20510ebfedb71e6ad5d25",
+  "environment": {
+    "engine": "Godot 4.6.3.stable",
+    "os": "macOS 15.6.1 arm64",
+    "renderer": "Metal Forward+ / Apple M1 Pro",
+    "frame_budget_resolution": [
+      1280,
+      800
+    ],
+    "screenshot_resolution": [
+      2304,
+      1440
+    ],
+    "screenshot_render_scale": 1.0,
+    "authority": "two independent WebSocket sessions and isolated test users; single-player interaction run through engine keyboard/mouse input in a real GPU client"
+  },
+  "local_client": {
+    "island_walk": {
+      "log": ".qa-artifacts/20261203-020818-301129/spa_island_walk/run.log",
+      "first_full_run_frame_exceptions": [
+        "jade playable camera pan P95 ≤25 ms and all frames ≤50 ms"
+      ],
+      "independent_remeasurements": [
+        {
+          "map": "jade",
+          "first": {
+            "entry_40m": {
+              "current_and_next_ms": [
+                18.618,
+                15.093,
+                16.281
+              ],
+              "previous_ms": [
+                15.46,
+                17.076
+              ]
+            },
+            "fps": 60.4864408885093,
+            "guest_arrivals_on_approach": [
+              {
+                "current_and_next_ms": [
+                  19.954,
+                  12.734,
+                  19.396
+                ],
+                "previous_ms": [
+                  17.037,
+                  17.542
+                ],
+                "visible": 1
+              }
+            ],
+            "location": "(128.9981, 8.201, -68.6167)",
+            "max_ms": 26.283,
+            "over_50ms": 0,
+            "p95_ms": 25.313,
+            "samples": 149,
+            "scale_3d": 1.0
+          },
+          "retest": {
+            "entry_40m": {
+              "current_and_next_ms": [
+                17.953,
+                15.542,
+                17.318
+              ],
+              "previous_ms": [
+                16.47,
+                15.296
+              ]
+            },
+            "fps": 60.5456011995343,
+            "guest_arrivals_on_approach": [
+              {
+                "current_and_next_ms": [
+                  22.587,
+                  13.138,
+                  11.929
+                ],
+                "previous_ms": [
+                  20.243,
+                  16.573
+                ],
+                "visible": 1
+              }
+            ],
+            "location": "(128.9981, 8.201, -68.6167)",
+            "max_ms": 21.936,
+            "over_50ms": 0,
+            "p95_ms": 19.083,
+            "samples": 149,
+            "scale_3d": 1.0
+          },
+          "retest_log": ".qa-artifacts/20261203-021132-463445/spa_island_walk/run.log"
+        }
+      ],
+      "editable_size_m": [
+        40,
+        40
+      ],
+      "terrain_probe_count": {
+        "city": 355,
+        "valley": 347,
+        "icefield": 345,
+        "jade": 347,
+        "aegean": 351
+      },
+      "five_original_landmark_roundtrips": 5,
+      "views": {
+        "aegean": {
+          "entry_40m": {
+            "current_and_next_ms": [
+              15.425,
+              17.644,
+              13.62
+            ],
+            "previous_ms": [
+              14.396,
+              19.183
+            ]
+          },
+          "fps": 60.5753848468032,
+          "guest_arrivals_on_approach": [
+            {
+              "current_and_next_ms": [
+                20.216,
+                13.494,
+                15.318
+              ],
+              "previous_ms": [
+                19.779,
+                15.053
+              ],
+              "visible": 1
+            }
+          ],
+          "location": "(19.50761, 43.00101, -147.5843)",
+          "max_ms": 22.458,
+          "over_50ms": 0,
+          "p95_ms": 19.538,
+          "samples": 149,
+          "scale_3d": 1.0
+        },
+        "city": {
+          "entry_40m": {
+            "current_and_next_ms": [
+              17.236,
+              13.477,
+              18.974
+            ],
+            "previous_ms": [
+              16.331,
+              17.322
+            ]
+          },
+          "fps": 60.5034864626494,
+          "guest_arrivals_on_approach": [
+            {
+              "current_and_next_ms": [
+                18.876,
+                11.941,
+                19.719
+              ],
+              "previous_ms": [
+                16.261,
+                20.924
+              ],
+              "visible": 1
+            }
+          ],
+          "location": "(-18.00158, 0.191, 64.59944)",
+          "max_ms": 24.258,
+          "over_50ms": 0,
+          "p95_ms": 21.835,
+          "samples": 149,
+          "scale_3d": 1.0
+        },
+        "icefield": {
+          "entry_40m": {
+            "current_and_next_ms": [
+              20.76,
+              14.169,
+              18.464
+            ],
+            "previous_ms": [
+              17.53,
+              13.444
+            ]
+          },
+          "fps": 60.4477188085714,
+          "guest_arrivals_on_approach": [
+            {
+              "current_and_next_ms": [
+                17.89,
+                14.55,
+                17.63
+              ],
+              "previous_ms": [
+                15.925,
+                17.277
+              ],
+              "visible": 1
+            }
+          ],
+          "location": "(-10.47879, 1.101, -11.99963)",
+          "max_ms": 27.718,
+          "over_50ms": 0,
+          "p95_ms": 20.827,
+          "samples": 149,
+          "scale_3d": 1.0
+        },
+        "jade": {
+          "entry_40m": {
+            "current_and_next_ms": [
+              17.953,
+              15.542,
+              17.318
+            ],
+            "previous_ms": [
+              16.47,
+              15.296
+            ]
+          },
+          "fps": 60.5456011995343,
+          "guest_arrivals_on_approach": [
+            {
+              "current_and_next_ms": [
+                22.587,
+                13.138,
+                11.929
+              ],
+              "previous_ms": [
+                20.243,
+                16.573
+              ],
+              "visible": 1
+            }
+          ],
+          "location": "(128.9981, 8.201, -68.6167)",
+          "max_ms": 21.936,
+          "over_50ms": 0,
+          "p95_ms": 19.083,
+          "samples": 149,
+          "scale_3d": 1.0
+        },
+        "valley": {
+          "entry_40m": {
+            "current_and_next_ms": [
+              15.477,
+              17.471,
+              17.385
+            ],
+            "previous_ms": [
+              15.919,
+              18.278
+            ]
+          },
+          "fps": 60.3981005000071,
+          "guest_arrivals_on_approach": [
+            {
+              "current_and_next_ms": [
+                17.024,
+                13.634,
+                17.092
+              ],
+              "previous_ms": [
+                20.362,
+                16.556
+              ],
+              "visible": 1
+            }
+          ],
+          "location": "(-120.5626, 48.001, -8.001462)",
+          "max_ms": 28.553,
+          "over_50ms": 0,
+          "p95_ms": 23.79,
+          "samples": 149,
+          "scale_3d": 1.0
+        }
+      }
+    },
+    "fully_operating_garden": {
+      "log": ".qa-artifacts/20261203-021132-463445/spa_occupied_performance/run.log",
+      "fps": 59.9950204133057,
+      "frames": 240,
+      "gpu": "Apple M1 Pro (Apple7)",
+      "max_draw_calls": 1370,
+      "max_ms": 21.504,
+      "models": 32,
+      "over_50ms": 0,
+      "p95_ms": 19.625,
+      "resolution": "(1280, 800)",
+      "scale_3d": 1.0,
+      "visible_guests": 1
+    },
+    "camera": {
+      "log": ".qa-artifacts/20261203-020542-628808/spa_camera_review/run.log",
+      "viewpoints_tested": 21,
+      "largest_stationary_step_m": 0.00070569064700976,
+      "allowed_step_m": 0.015,
+      "maps": [
+        "aegean",
+        "city",
+        "icefield",
+        "jade",
+        "valley"
+      ]
+    },
+    "spa_geometry": {
+      "log": ".qa-artifacts/20261203-020542-628808/spa_material_seams/run.log",
+      "terrace_junctions": 10,
+      "pools": 8,
+      "actual_game_horizontal_faces": 5080,
+      "actual_game_material_conflicts": 0,
+      "checker_rejects_known_overlap": true
+    },
+    "aegean_masonry": {
+      "log": ".qa-artifacts/20261203-020542-628808/aegean_paving/run.log",
+      "mesh_surfaces": 871,
+      "horizontal_faces": 57705,
+      "stair_junctions": 396,
+      "failures": 0
+    },
+    "spa_playthrough": {
+      "log": ".qa-artifacts/20261203-020542-628808/spa_playthrough/run.log",
+      "assertions": 125,
+      "failures": 0
+    },
+    "spa_guestbook": {
+      "log": ".qa-artifacts/20261203-020542-628808/spa_guestbook/run.log",
+      "assertions": 10,
+      "failures": 0
+    },
+    "spa_cat_wardrobe": {
+      "log": ".qa-artifacts/20261203-021603-903488/spa_cat_wardrobe/run.log",
+      "assertions": 7,
+      "failures": 0
+    },
+    "spa_panda_wardrobe": {
+      "log": ".qa-artifacts/20261203-021603-903488/spa_panda_wardrobe/run.log",
+      "assertions": 7,
+      "failures": 0
+    },
+    "catalog": {
+      "log": ".qa-artifacts/20261203-020542-628808/spa_catalog_review/run.log",
+      "pools": 8,
+      "waters": 8,
+      "usable_facilities": 12,
+      "decorations": 12,
+      "individual_gallery_images_inspected": 4
+    },
+    "two_rendered_bathers": {
+      "log": ".qa-artifacts/20261203-014727-132850/spa_online_view/run.log",
+      "environment": "local source client and isolated WebSocket authority",
+      "separate_seats": true,
+      "outfit_restored": true,
+      "largest_step_m": 0.197998046875,
+      "max_backward_m": 0.0,
+      "meters": 9.48009014129639,
+      "rendered_frames": 134,
+      "viewer_prediction_hard_corrections": 0,
+      "wire_intervals": 26,
+      "wire_max_ms": 119.698,
+      "wire_p95_ms": 116.015
+    }
+  },
+  "local_server": {
+    "rules": {
+      "log": ".qa-artifacts/20261203-020548-493137/spa_authority_rules/run.log",
+      "assertions": 694,
+      "failures": 0
+    },
+    "shared_wallet": {
+      "log": ".qa-artifacts/20261203-020548-493137/spa_multiplayer_acceptance/run.log",
+      "clients": 2,
+      "tip_box_before": 100,
+      "tip_box_after_both_clients": [
+        0,
+        0
+      ],
+      "wallet_changes_sorted": [
+        0,
+        100
+      ],
+      "builder_disconnect_reopens": true,
+      "failures": 0
+    },
+    "five_map_load": {
+      "log": ".qa-artifacts/20261203-020548-493137/multimap_movement_cadence/run.log",
+      "simulated_clients": 6,
+      "physics_hz": 60.0,
+      "server_process_p95_ms": 41.2,
+      "server_process_max_ms": 54.1,
+      "largest_input_queue": 0,
+      "unacknowledged_at_finish": 3,
+      "resident_movement_on_all_maps": true,
+      "spa_guest_movement_on": [
+        "icefield",
+        "aegean"
+      ]
+    }
+  },
+  "public_download": {
+    "sha256": "475389f49e733f8e52a7d218df7bbda5a3c9912777a2653515577aea491dacfb",
+    "matches_release_pack": true,
+    "verified_after_deployment": {
+      "spa_playthrough": {
+        "log": ".qa-artifacts/20261203-021517-370987/spa_playthrough/run.log",
+        "result": "pass"
+      },
+      "spa_material_seams": {
+        "log": ".qa-artifacts/20261203-021517-370987/spa_material_seams/run.log",
+        "result": "pass"
+      },
+      "aegean_paving": {
+        "log": ".qa-artifacts/20261203-021517-370987/aegean_paving/run.log",
+        "result": "pass"
+      },
+      "spa_guestbook": {
+        "log": ".qa-artifacts/20261203-021517-370987/spa_guestbook/run.log",
+        "result": "pass"
+      },
+      "spa_cat_wardrobe": {
+        "log": ".qa-artifacts/20261203-021517-370987/spa_cat_wardrobe/run.log",
+        "result": "pass"
+      },
+      "spa_panda_wardrobe": {
+        "log": ".qa-artifacts/20261203-021517-370987/spa_panda_wardrobe/run.log",
+        "result": "pass"
+      },
+      "spa_camera_review": {
+        "log": ".qa-artifacts/20261203-021517-370987/spa_camera_review/run.log",
+        "result": "pass"
+      },
+      "island_walk": {
+        "log": ".qa-artifacts/20261203-021935-083894/spa_island_walk/run.log",
+        "first_full_run_frame_exceptions": [],
+        "independent_remeasurements": [],
+        "editable_size_m": [
+          40,
+          40
+        ],
+        "terrain_probe_count": {
+          "city": 355,
+          "valley": 347,
+          "icefield": 345,
+          "jade": 347,
+          "aegean": 351
+        },
+        "five_original_landmark_roundtrips": 5,
+        "views": {
+          "aegean": {
+            "entry_40m": {
+              "current_and_next_ms": [
+                16.273,
+                17.429,
+                16.015
+              ],
+              "previous_ms": [
+                17.614,
+                16.59
+              ]
+            },
+            "fps": 60.5631478529348,
+            "guest_arrivals_on_approach": [
+              {
+                "current_and_next_ms": [
+                  17.407,
+                  16.872,
+                  15.229
+                ],
+                "previous_ms": [
+                  13.755,
+                  18.691
+                ],
+                "visible": 1
+              }
+            ],
+            "location": "(19.50761, 43.00101, -147.5843)",
+            "max_ms": 26.282,
+            "over_50ms": 0,
+            "p95_ms": 24.414,
+            "samples": 149,
+            "scale_3d": 1.0
+          },
+          "city": {
+            "entry_40m": {
+              "current_and_next_ms": [
+                14.438,
+                19.27,
+                10.162
+              ],
+              "previous_ms": [
+                21.974,
+                14.835
+              ]
+            },
+            "fps": 60.567160648093,
+            "guest_arrivals_on_approach": [
+              {
+                "current_and_next_ms": [
+                  26.216,
+                  8.426,
+                  14.668
+                ],
+                "previous_ms": [
+                  22.234,
+                  11.209
+                ],
+                "visible": 1
+              }
+            ],
+            "location": "(-18.00158, 0.191, 64.59944)",
+            "max_ms": 26.642,
+            "over_50ms": 0,
+            "p95_ms": 23.585,
+            "samples": 149,
+            "scale_3d": 1.0
+          },
+          "icefield": {
+            "entry_40m": {
+              "current_and_next_ms": [
+                18.087,
+                15.792,
+                17.106
+              ],
+              "previous_ms": [
+                18.413,
+                16.088
+              ]
+            },
+            "fps": 60.5003664535619,
+            "guest_arrivals_on_approach": [
+              {
+                "current_and_next_ms": [
+                  16.396,
+                  15.049,
+                  17.779
+                ],
+                "previous_ms": [
+                  16.338,
+                  19.128
+                ],
+                "visible": 1
+              }
+            ],
+            "location": "(-10.47879, 1.101, -11.99963)",
+            "max_ms": 24.989,
+            "over_50ms": 0,
+            "p95_ms": 21.252,
+            "samples": 149,
+            "scale_3d": 1.0
+          },
+          "jade": {
+            "entry_40m": {
+              "current_and_next_ms": [
+                18.02,
+                15.529,
+                16.894
+              ],
+              "previous_ms": [
+                17.735,
+                15.612
+              ]
+            },
+            "fps": 60.5139052019215,
+            "guest_arrivals_on_approach": [
+              {
+                "current_and_next_ms": [
+                  16.467,
+                  14.892,
+                  18.027
+                ],
+                "previous_ms": [
+                  13.516,
+                  21.002
+                ],
+                "visible": 1
+              }
+            ],
+            "location": "(128.9981, 8.201, -68.6167)",
+            "max_ms": 20.96,
+            "over_50ms": 0,
+            "p95_ms": 19.856,
+            "samples": 149,
+            "scale_3d": 1.0
+          },
+          "valley": {
+            "entry_40m": {
+              "current_and_next_ms": [
+                10.572,
+                19.498,
+                28.567
+              ],
+              "previous_ms": [
+                16.852,
+                21.062
+              ]
+            },
+            "fps": 60.4352146666937,
+            "guest_arrivals_on_approach": [
+              {
+                "current_and_next_ms": [
+                  16.915,
+                  15.03,
+                  20.289
+                ],
+                "previous_ms": [
+                  16.459,
+                  20.074
+                ],
+                "visible": 1
+              }
+            ],
+            "location": "(-120.5627, 48.001, -8.001466)",
+            "max_ms": 25.928,
+            "over_50ms": 0,
+            "p95_ms": 22.757,
+            "samples": 149,
+            "scale_3d": 1.0
+          }
+        }
+      },
+      "fully_operating_garden": {
+        "log": ".qa-artifacts/20261203-022226-882819/spa_occupied_performance/run.log",
+        "fps": 60.0432611696728,
+        "frames": 240,
+        "gpu": "Apple M1 Pro (Apple7)",
+        "max_draw_calls": 1427,
+        "max_ms": 25.125,
+        "models": 32,
+        "over_50ms": 0,
+        "p95_ms": 20.569,
+        "resolution": "(1280, 800)",
+        "scale_3d": 1.0,
+        "visible_guests": 1
+      }
+    }
+  }
+}

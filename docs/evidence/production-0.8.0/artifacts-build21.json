@@ -1,0 +1,28 @@
+{
+  "version": "0.8.0",
+  "build": 21,
+  "launcher": 2,
+  "protocol": 5,
+  "artifacts": {
+    "city.pck": {
+      "bytes": 260094372,
+      "sha256": "475389f49e733f8e52a7d218df7bbda5a3c9912777a2653515577aea491dacfb"
+    },
+    "TutuWorld-macOS.zip": {
+      "bytes": 345012482,
+      "sha256": "1f9a85d160b4422d234783fd6dc1f04a6c0bf242ec89facb19f49f1948931999"
+    },
+    "TutuWorld-Windows.zip": {
+      "bytes": 332749011,
+      "sha256": "9c894f2741e447c7f0bc1cce736d9cfda4ff47e6a68f9a788e91f87dbb443ba1"
+    },
+    "server.pck": {
+      "bytes": 223993736,
+      "sha256": "1898cc1a2530f605ff3822dc8280e4d4b2c5641447a20510ebfedb71e6ad5d25"
+    },
+    "manifest.json": {
+      "bytes": 1333,
+      "sha256": "7849fc615ad9b0d49cdff5d1505bc5bcefdf6c848fc3656b0f0e77fc277b3389"
+    }
+  }
+}

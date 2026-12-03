@@ -1,5 +1,11 @@
 shader_type sky;
+#if CURRENT_RENDERER != RENDERER_COMPATIBILITY
 render_mode use_half_res_pass;
+#define FULL_SKY_PASS (!AT_HALF_RES_PASS)
+#else
+// GLES3 renders the same cloud field directly in its full-resolution pass.
+#define FULL_SKY_PASS true
+#endif
 uniform vec4 zenith_color : source_color = vec4(.12,.32,.57,1.);
 uniform vec4 horizon_color : source_color = vec4(.93,.70,.59,1.);
 uniform vec4 cloud_color : source_color = vec4(.95,.83,.74,1.);
@@ -18,7 +24,9 @@ void sky(){
  float sun_dot=max(0.,dot(d,normalize(sun_direction)));
  col+=vec3(1.,.48,.18)*pow(sun_dot,14.)*.25*solar_visibility;
  col+=vec3(1.,.88,.63)*smoothstep(.99994,.99997,sun_dot)*2.8*solar_visibility;
+#if CURRENT_RENDERER != RENDERER_COMPATIBILITY
  if(AT_HALF_RES_PASS || AT_CUBEMAP_PASS){
+#endif
   vec2 p=d.xz/(h+.16)*2.+vec2(drift*.0017,drift*.0006);
   float base=fbm(p*vec2(.55,1.6));
   float wisps=fbm(p*vec2(.43,4.5)+base*.7);
@@ -26,9 +34,11 @@ void sky(){
   vec3 shadow=mix(zenith_color.rgb*.7,cloud_color.rgb,.35);
   vec3 cloud=mix(shadow,cloud_color.rgb,smoothstep(.49,.72,base)+pow(sun_dot,5.)*.3);
   col=mix(col,cloud,clouds*.79);
+#if CURRENT_RENDERER != RENDERER_COMPATIBILITY
   ALPHA=1.;
  }else{col=HALF_RES_COLOR.rgb;}
- if(!AT_CUBEMAP_PASS && !AT_HALF_RES_PASS && night_amount>0.){
+#endif
+ if(!AT_CUBEMAP_PASS && FULL_SKY_PASS && night_amount>0.){
   vec2 uv=vec2(atan(d.z,d.x),asin(clamp(d.y,-1.,1.)));
   float star=starlight(d);
   col+=star*night_amount*smoothstep(.03,.3,h)*vec3(.7,.8,1.);
@@ -45,12 +55,16 @@ void sky(){
  float angle=asin(clamp(d.y,-1.,1.));
  float opening=1.-smoothstep(.45,.84,d.z);
  float mountain_v=1.-(angle+.035)/.30;
- if(!AT_HALF_RES_PASS && mountain_v>=0. && mountain_v<=1.){
-  vec4 mountain=texture(mountain_panorama,vec2(az*6.+.12,mountain_v));
+ if(FULL_SKY_PASS && mountain_v>=0. && mountain_v<=1.){
+  // Longitude repeats. Keep the top sampling footprint inside the transparent
+  // margin so the snowy bottom row cannot wrap into the open sky.
+  float top_margin=16./float(textureSize(mountain_panorama,0).y);
+  vec4 mountain=texture(mountain_panorama,vec2(az*6.+.12,max(mountain_v,top_margin)));
+  float sky_edge=smoothstep(top_margin,2.*top_margin,mountain_v);
   vec3 tint=mix(vec3(.10,.19,.34),vec3(.91,.97,1.),daylight);
   vec3 rock=mountain.rgb*tint;
   rock=mix(rock,horizon_color.rgb,.16+night_amount*.08+(1.-opening)*.42);
-  col=mix(col,rock,smoothstep(.12,.90,mountain.a)*opening*(1.-smoothstep(.82,1.,mountain_v)));
+  col=mix(col,rock,smoothstep(.12,.90,mountain.a)*sky_edge*opening*(1.-smoothstep(.82,1.,mountain_v)));
  }
  COLOR=col;
 }

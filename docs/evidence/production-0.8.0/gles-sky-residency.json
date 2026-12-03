@@ -1,0 +1,1276 @@
+{
+  "engine": "Godot 4.6.3-stable, official 7d41c59c4",
+  "environment": "native macOS 15.6.1 M1 Pro OpenGL 4.1 compatibility, on-screen-equivalent GPU context",
+  "units": "Godot GLES3 RenderingServer RENDERING_INFO_TEXTURE_MEM_USED in bytes, including renderbuffers as reported by the engine",
+  "upstream_radiance_allocator": "https://github.com/godotengine/godot/blob/4.6.3-stable/drivers/gles3/rasterizer_scene_gles3.cpp#L584-L632",
+  "upstream_GLES_statistics": "https://github.com/godotengine/godot/blob/4.6.3-stable/drivers/gles3/storage/utilities.cpp#L434-L440",
+  "official_engine_empty_project": {
+    "script": "tests/fixtures/gles_sky_lifetime_control.gd",
+    "active_and_discarded_sky": {
+      "drawn_then_free": [
+        105419,
+        105419,
+        105419,
+        105419,
+        105419
+      ],
+      "new_free_before_draw": [
+        149107,
+        192795,
+        236483,
+        280171,
+        323859
+      ],
+      "cloned_free_before_draw": [
+        411235,
+        498611,
+        585987,
+        673363,
+        760739
+      ],
+      "resize_then_free": [
+        935499,
+        1110259,
+        1285019,
+        1459779,
+        1634539
+      ]
+    },
+    "empty_viewport_and_static_sky": {
+      "log": ".qa-artifacts/gles-origin/minimal/driver.log",
+      "unloaded": {
+        "empty_viewport": [
+          {
+            "textures": 61731,
+            "buffers": 10665944,
+            "resources": 1,
+            "nodes": 1
+          },
+          {
+            "textures": 61731,
+            "buffers": 12796136,
+            "resources": 1,
+            "nodes": 1
+          },
+          {
+            "textures": 61731,
+            "buffers": 12796136,
+            "resources": 1,
+            "nodes": 1
+          },
+          {
+            "textures": 61731,
+            "buffers": 12796136,
+            "resources": 1,
+            "nodes": 1
+          },
+          {
+            "textures": 61731,
+            "buffers": 12796136,
+            "resources": 1,
+            "nodes": 1
+          },
+          {
+            "textures": 61731,
+            "buffers": 12796136,
+            "resources": 1,
+            "nodes": 1
+          }
+        ],
+        "color_sky": [
+          {
+            "textures": 61731,
+            "buffers": 12796136,
+            "resources": 1,
+            "nodes": 1
+          },
+          {
+            "textures": 61731,
+            "buffers": 12796136,
+            "resources": 1,
+            "nodes": 1
+          },
+          {
+            "textures": 61731,
+            "buffers": 12796136,
+            "resources": 1,
+            "nodes": 1
+          },
+          {
+            "textures": 61731,
+            "buffers": 12796136,
+            "resources": 1,
+            "nodes": 1
+          },
+          {
+            "textures": 61731,
+            "buffers": 12796136,
+            "resources": 1,
+            "nodes": 1
+          },
+          {
+            "textures": 61731,
+            "buffers": 12796136,
+            "resources": 1,
+            "nodes": 1
+          }
+        ],
+        "procedural_sky": [
+          {
+            "textures": 61731,
+            "buffers": 12796136,
+            "resources": 1,
+            "nodes": 1
+          },
+          {
+            "textures": 61731,
+            "buffers": 12796136,
+            "resources": 1,
+            "nodes": 1
+          },
+          {
+            "textures": 61731,
+            "buffers": 12796136,
+            "resources": 1,
+            "nodes": 1
+          },
+          {
+            "textures": 61731,
+            "buffers": 12796136,
+            "resources": 1,
+            "nodes": 1
+          },
+          {
+            "textures": 61731,
+            "buffers": 12796136,
+            "resources": 1,
+            "nodes": 1
+          },
+          {
+            "textures": 61731,
+            "buffers": 12796136,
+            "resources": 1,
+            "nodes": 1
+          }
+        ],
+        "sky_viewport": [
+          {
+            "textures": 61731,
+            "buffers": 12796136,
+            "resources": 1,
+            "nodes": 1
+          },
+          {
+            "textures": 61731,
+            "buffers": 12796136,
+            "resources": 1,
+            "nodes": 1
+          },
+          {
+            "textures": 61731,
+            "buffers": 12796136,
+            "resources": 1,
+            "nodes": 1
+          },
+          {
+            "textures": 61731,
+            "buffers": 12796136,
+            "resources": 1,
+            "nodes": 1
+          },
+          {
+            "textures": 61731,
+            "buffers": 12796136,
+            "resources": 1,
+            "nodes": 1
+          },
+          {
+            "textures": 61731,
+            "buffers": 12796136,
+            "resources": 1,
+            "nodes": 1
+          }
+        ]
+      },
+      "shutdown_texture_diagnostics": 0
+    }
+  },
+  "published_0.7.2": {
+    "log": ".qa-artifacts/20261203-025550-341709/render_residency/run.log",
+    "unloaded": {
+      "city": [
+        {
+          "textures": 71160501,
+          "buffers": 31022314,
+          "resources": 593,
+          "nodes": 7
+        },
+        {
+          "textures": 71160499,
+          "buffers": 31022314,
+          "resources": 593,
+          "nodes": 7
+        },
+        {
+          "textures": 71204187,
+          "buffers": 31022314,
+          "resources": 593,
+          "nodes": 7
+        },
+        {
+          "textures": 71247875,
+          "buffers": 31022314,
+          "resources": 593,
+          "nodes": 7
+        }
+      ],
+      "valley": [
+        {
+          "textures": 71378943,
+          "buffers": 31244362,
+          "resources": 599,
+          "nodes": 7
+        },
+        {
+          "textures": 72607726,
+          "buffers": 31978618,
+          "resources": 601,
+          "nodes": 7
+        },
+        {
+          "textures": 73787369,
+          "buffers": 32404362,
+          "resources": 603,
+          "nodes": 7
+        },
+        {
+          "textures": 73831057,
+          "buffers": 32604594,
+          "resources": 603,
+          "nodes": 7
+        }
+      ],
+      "icefield": [
+        {
+          "textures": 77442393,
+          "buffers": 32645670,
+          "resources": 611,
+          "nodes": 7
+        },
+        {
+          "textures": 78141441,
+          "buffers": 32645670,
+          "resources": 611,
+          "nodes": 7
+        },
+        {
+          "textures": 78840489,
+          "buffers": 32645670,
+          "resources": 611,
+          "nodes": 7
+        },
+        {
+          "textures": 79539537,
+          "buffers": 32645670,
+          "resources": 611,
+          "nodes": 7
+        }
+      ],
+      "jade": [
+        {
+          "textures": 84389196,
+          "buffers": 36112294,
+          "resources": 636,
+          "nodes": 7
+        },
+        {
+          "textures": 84432884,
+          "buffers": 36112294,
+          "resources": 635,
+          "nodes": 7
+        },
+        {
+          "textures": 84476572,
+          "buffers": 36112294,
+          "resources": 636,
+          "nodes": 7
+        },
+        {
+          "textures": 84520260,
+          "buffers": 36112294,
+          "resources": 636,
+          "nodes": 7
+        }
+      ]
+    },
+    "shutdown_texture_diagnostics": 32
+  },
+  "candidate_22b": {
+    "log": ".qa-artifacts/20261203-025506-650659/render_residency/run.log",
+    "unloaded": {
+      "city": [
+        {
+          "textures": 61568473,
+          "buffers": 23596618,
+          "resources": 734,
+          "nodes": 7
+        },
+        {
+          "textures": 61568471,
+          "buffers": 23596618,
+          "resources": 734,
+          "nodes": 7
+        },
+        {
+          "textures": 61612159,
+          "buffers": 23596618,
+          "resources": 734,
+          "nodes": 7
+        },
+        {
+          "textures": 61655847,
+          "buffers": 23596618,
+          "resources": 734,
+          "nodes": 7
+        }
+      ],
+      "valley": [
+        {
+          "textures": 62879180,
+          "buffers": 24109270,
+          "resources": 741,
+          "nodes": 7
+        },
+        {
+          "textures": 63010248,
+          "buffers": 24172366,
+          "resources": 742,
+          "nodes": 7
+        },
+        {
+          "textures": 63053936,
+          "buffers": 24488214,
+          "resources": 742,
+          "nodes": 7
+        },
+        {
+          "textures": 63234144,
+          "buffers": 24541002,
+          "resources": 743,
+          "nodes": 7
+        }
+      ],
+      "icefield": [
+        {
+          "textures": 66845480,
+          "buffers": 24599026,
+          "resources": 751,
+          "nodes": 7
+        },
+        {
+          "textures": 67544528,
+          "buffers": 24599026,
+          "resources": 751,
+          "nodes": 7
+        },
+        {
+          "textures": 68243576,
+          "buffers": 24599026,
+          "resources": 751,
+          "nodes": 7
+        },
+        {
+          "textures": 68942624,
+          "buffers": 24599026,
+          "resources": 751,
+          "nodes": 7
+        }
+      ],
+      "jade": [
+        {
+          "textures": 75411939,
+          "buffers": 28759778,
+          "resources": 780,
+          "nodes": 7
+        },
+        {
+          "textures": 75455627,
+          "buffers": 28759778,
+          "resources": 780,
+          "nodes": 7
+        },
+        {
+          "textures": 75499315,
+          "buffers": 28759778,
+          "resources": 780,
+          "nodes": 7
+        },
+        {
+          "textures": 75543003,
+          "buffers": 28759778,
+          "resources": 780,
+          "nodes": 7
+        }
+      ],
+      "aegean": [
+        {
+          "textures": 76110981,
+          "buffers": 28842306,
+          "resources": 787,
+          "nodes": 7
+        },
+        {
+          "textures": 76110981,
+          "buffers": 28842306,
+          "resources": 787,
+          "nodes": 7
+        },
+        {
+          "textures": 76110981,
+          "buffers": 28842306,
+          "resources": 787,
+          "nodes": 7
+        },
+        {
+          "textures": 76110981,
+          "buffers": 28842306,
+          "resources": 787,
+          "nodes": 7
+        }
+      ]
+    },
+    "shutdown_texture_diagnostics": 32
+  },
+  "fixed_source": {
+    "log": ".qa-artifacts/20261203-030505-329491/render_residency/run.log",
+    "unloaded": {
+      "city": [
+        {
+          "textures": 61524785,
+          "buffers": 23596618,
+          "resources": 732,
+          "nodes": 7
+        },
+        {
+          "textures": 61481095,
+          "buffers": 23596618,
+          "resources": 732,
+          "nodes": 7
+        },
+        {
+          "textures": 61481095,
+          "buffers": 23596618,
+          "resources": 732,
+          "nodes": 7
+        },
+        {
+          "textures": 61481095,
+          "buffers": 23596618,
+          "resources": 732,
+          "nodes": 7
+        }
+      ],
+      "valley": [
+        {
+          "textures": 62748120,
+          "buffers": 24135198,
+          "resources": 740,
+          "nodes": 7
+        },
+        {
+          "textures": 62748120,
+          "buffers": 24472370,
+          "resources": 740,
+          "nodes": 7
+        },
+        {
+          "textures": 62748120,
+          "buffers": 24547178,
+          "resources": 740,
+          "nodes": 7
+        },
+        {
+          "textures": 62748120,
+          "buffers": 25329206,
+          "resources": 740,
+          "nodes": 7
+        }
+      ],
+      "icefield": [
+        {
+          "textures": 65660408,
+          "buffers": 25368654,
+          "resources": 748,
+          "nodes": 7
+        },
+        {
+          "textures": 63612408,
+          "buffers": 25368654,
+          "resources": 748,
+          "nodes": 7
+        },
+        {
+          "textures": 63612408,
+          "buffers": 25368654,
+          "resources": 747,
+          "nodes": 7
+        },
+        {
+          "textures": 65660408,
+          "buffers": 25368654,
+          "resources": 748,
+          "nodes": 7
+        }
+      ],
+      "jade": [
+        {
+          "textures": 71037460,
+          "buffers": 29070090,
+          "resources": 776,
+          "nodes": 7
+        },
+        {
+          "textures": 71037460,
+          "buffers": 29070090,
+          "resources": 776,
+          "nodes": 7
+        },
+        {
+          "textures": 71037460,
+          "buffers": 29070090,
+          "resources": 776,
+          "nodes": 7
+        },
+        {
+          "textures": 71037460,
+          "buffers": 29070090,
+          "resources": 776,
+          "nodes": 7
+        }
+      ],
+      "aegean": [
+        {
+          "textures": 71605438,
+          "buffers": 29150990,
+          "resources": 783,
+          "nodes": 7
+        },
+        {
+          "textures": 71605438,
+          "buffers": 29150990,
+          "resources": 783,
+          "nodes": 7
+        },
+        {
+          "textures": 71605438,
+          "buffers": 29150990,
+          "resources": 783,
+          "nodes": 7
+        },
+        {
+          "textures": 71605438,
+          "buffers": 29150990,
+          "resources": 783,
+          "nodes": 7
+        }
+      ]
+    },
+    "shutdown_texture_diagnostics": 0
+  },
+  "before_48_ferries": {
+    "log": ".qa-artifacts/20261203-025306-274278/spa_gl_crossmap_memory/run.log",
+    "ferries": 48,
+    "observations": [
+      {
+        "circuit": 1,
+        "drawn_objects": 1683,
+        "nodes": 4871,
+        "render_buffer_bytes": 137615650,
+        "resources": 2456,
+        "texture_bytes": 87025702,
+        "unparented_nodes": 0,
+        "video_bytes": 224641352
+      },
+      {
+        "circuit": 2,
+        "drawn_objects": 1683,
+        "nodes": 4871,
+        "render_buffer_bytes": 137620054,
+        "resources": 2455,
+        "texture_bytes": 87069388,
+        "unparented_nodes": 0,
+        "video_bytes": 224689442
+      },
+      {
+        "circuit": 3,
+        "drawn_objects": 1683,
+        "nodes": 4871,
+        "render_buffer_bytes": 137630490,
+        "resources": 2456,
+        "texture_bytes": 87156764,
+        "unparented_nodes": 0,
+        "video_bytes": 224787254
+      },
+      {
+        "circuit": 4,
+        "drawn_objects": 1683,
+        "nodes": 4873,
+        "render_buffer_bytes": 137675798,
+        "resources": 2455,
+        "texture_bytes": 87244140,
+        "unparented_nodes": 0,
+        "video_bytes": 224919938
+      },
+      {
+        "circuit": 5,
+        "drawn_objects": 1683,
+        "nodes": 4873,
+        "render_buffer_bytes": 137675798,
+        "resources": 2456,
+        "texture_bytes": 87331516,
+        "unparented_nodes": 0,
+        "video_bytes": 225007314
+      },
+      {
+        "circuit": 6,
+        "drawn_objects": 1683,
+        "nodes": 4873,
+        "render_buffer_bytes": 137675798,
+        "resources": 2456,
+        "texture_bytes": 87418892,
+        "unparented_nodes": 0,
+        "video_bytes": 225094690
+      }
+    ],
+    "empty_after_each_circuit": [
+      {
+        "circuit": 1,
+        "drawn_objects": 0,
+        "nodes": 7,
+        "render_buffer_bytes": 45864118,
+        "resources": 786,
+        "texture_bytes": 86590910,
+        "unparented_nodes": 0,
+        "video_bytes": 132455028
+      },
+      {
+        "circuit": 2,
+        "drawn_objects": 0,
+        "nodes": 7,
+        "render_buffer_bytes": 45868522,
+        "resources": 786,
+        "texture_bytes": 86634596,
+        "unparented_nodes": 0,
+        "video_bytes": 132503118
+      },
+      {
+        "circuit": 3,
+        "drawn_objects": 0,
+        "nodes": 7,
+        "render_buffer_bytes": 45878958,
+        "resources": 786,
+        "texture_bytes": 86721972,
+        "unparented_nodes": 0,
+        "video_bytes": 132600930
+      },
+      {
+        "circuit": 4,
+        "drawn_objects": 0,
+        "nodes": 7,
+        "render_buffer_bytes": 45924266,
+        "resources": 786,
+        "texture_bytes": 86809348,
+        "unparented_nodes": 0,
+        "video_bytes": 132733614
+      },
+      {
+        "circuit": 5,
+        "drawn_objects": 0,
+        "nodes": 7,
+        "render_buffer_bytes": 45924266,
+        "resources": 786,
+        "texture_bytes": 86896724,
+        "unparented_nodes": 0,
+        "video_bytes": 132820990
+      },
+      {
+        "circuit": 6,
+        "drawn_objects": 0,
+        "nodes": 7,
+        "render_buffer_bytes": 45924266,
+        "resources": 786,
+        "texture_bytes": 86984100,
+        "unparented_nodes": 0,
+        "video_bytes": 132908366
+      }
+    ],
+    "empty_after_final_disposal": {
+      "circuit": 0,
+      "drawn_objects": 0,
+      "nodes": 3,
+      "render_buffer_bytes": 45924266,
+      "resources": 785,
+      "texture_bytes": 86984100,
+      "unparented_nodes": 0,
+      "video_bytes": 132908366
+    },
+    "shutdown_texture_diagnostics": 24,
+    "shutdown_reported_bytes": 524256,
+    "ferry_times_ms": [],
+    "final_scene_disposal_ms": []
+  },
+  "after_48_ferries": {
+    "log": ".qa-artifacts/20261203-030505-329491/spa_gl_crossmap_memory/run.log",
+    "ferries": 48,
+    "observations": [
+      {
+        "circuit": 1,
+        "drawn_objects": 1683,
+        "nodes": 4792,
+        "render_buffer_bytes": 131069606,
+        "resources": 2453,
+        "texture_bytes": 86807254,
+        "unparented_nodes": 0,
+        "video_bytes": 217876860
+      },
+      {
+        "circuit": 2,
+        "drawn_objects": 1683,
+        "nodes": 4871,
+        "render_buffer_bytes": 131551798,
+        "resources": 2454,
+        "texture_bytes": 87031156,
+        "unparented_nodes": 0,
+        "video_bytes": 218582954
+      },
+      {
+        "circuit": 3,
+        "drawn_objects": 1683,
+        "nodes": 4871,
+        "render_buffer_bytes": 131551798,
+        "resources": 2454,
+        "texture_bytes": 87031156,
+        "unparented_nodes": 0,
+        "video_bytes": 218582954
+      },
+      {
+        "circuit": 4,
+        "drawn_objects": 1683,
+        "nodes": 4873,
+        "render_buffer_bytes": 131583894,
+        "resources": 2455,
+        "texture_bytes": 87167676,
+        "unparented_nodes": 0,
+        "video_bytes": 218751570
+      },
+      {
+        "circuit": 5,
+        "drawn_objects": 1683,
+        "nodes": 4873,
+        "render_buffer_bytes": 131583894,
+        "resources": 2455,
+        "texture_bytes": 87167676,
+        "unparented_nodes": 0,
+        "video_bytes": 218751570
+      },
+      {
+        "circuit": 6,
+        "drawn_objects": 1683,
+        "nodes": 4873,
+        "render_buffer_bytes": 132144366,
+        "resources": 2455,
+        "texture_bytes": 87167676,
+        "unparented_nodes": 0,
+        "video_bytes": 219312042
+      }
+    ],
+    "empty_after_each_circuit": [
+      {
+        "circuit": 1,
+        "drawn_objects": 0,
+        "nodes": 7,
+        "render_buffer_bytes": 39405914,
+        "resources": 784,
+        "texture_bytes": 86372462,
+        "unparented_nodes": 0,
+        "video_bytes": 125778376
+      },
+      {
+        "circuit": 2,
+        "drawn_objects": 0,
+        "nodes": 7,
+        "render_buffer_bytes": 39800266,
+        "resources": 785,
+        "texture_bytes": 86596364,
+        "unparented_nodes": 0,
+        "video_bytes": 126396630
+      },
+      {
+        "circuit": 3,
+        "drawn_objects": 0,
+        "nodes": 7,
+        "render_buffer_bytes": 39800266,
+        "resources": 785,
+        "texture_bytes": 86596364,
+        "unparented_nodes": 0,
+        "video_bytes": 126396630
+      },
+      {
+        "circuit": 4,
+        "drawn_objects": 0,
+        "nodes": 7,
+        "render_buffer_bytes": 39832362,
+        "resources": 785,
+        "texture_bytes": 86732884,
+        "unparented_nodes": 0,
+        "video_bytes": 126565246
+      },
+      {
+        "circuit": 5,
+        "drawn_objects": 0,
+        "nodes": 7,
+        "render_buffer_bytes": 39832362,
+        "resources": 786,
+        "texture_bytes": 86732884,
+        "unparented_nodes": 0,
+        "video_bytes": 126565246
+      },
+      {
+        "circuit": 6,
+        "drawn_objects": 0,
+        "nodes": 7,
+        "render_buffer_bytes": 40392834,
+        "resources": 786,
+        "texture_bytes": 86732884,
+        "unparented_nodes": 0,
+        "video_bytes": 127125718
+      }
+    ],
+    "empty_after_final_disposal": {
+      "circuit": 0,
+      "drawn_objects": 0,
+      "nodes": 3,
+      "render_buffer_bytes": 40392834,
+      "resources": 785,
+      "texture_bytes": 86732884,
+      "unparented_nodes": 0,
+      "video_bytes": 127125718
+    },
+    "shutdown_texture_diagnostics": 0,
+    "shutdown_reported_bytes": 0,
+    "ferry_times_ms": [],
+    "final_scene_disposal_ms": []
+  },
+  "before_24_timing": {
+    "log": ".qa-artifacts/20261203-030738-313290/spa_gl_crossmap_memory/run.log",
+    "ferries": 24,
+    "observations": [
+      {
+        "circuit": 1,
+        "drawn_objects": 1683,
+        "nodes": 4871,
+        "render_buffer_bytes": 126945446,
+        "resources": 2455,
+        "texture_bytes": 87025702,
+        "unparented_nodes": 0,
+        "video_bytes": 213971148
+      },
+      {
+        "circuit": 2,
+        "drawn_objects": 1683,
+        "nodes": 4871,
+        "render_buffer_bytes": 129080042,
+        "resources": 2456,
+        "texture_bytes": 87025700,
+        "unparented_nodes": 0,
+        "video_bytes": 216105742
+      },
+      {
+        "circuit": 3,
+        "drawn_objects": 1683,
+        "nodes": 4871,
+        "render_buffer_bytes": 137600810,
+        "resources": 2456,
+        "texture_bytes": 87069388,
+        "unparented_nodes": 0,
+        "video_bytes": 224670198
+      }
+    ],
+    "empty_after_each_circuit": [],
+    "empty_after_final_disposal": {
+      "circuit": 0,
+      "drawn_objects": 0,
+      "nodes": 3,
+      "render_buffer_bytes": 45849278,
+      "resources": 785,
+      "texture_bytes": 86634596,
+      "unparented_nodes": 0,
+      "video_bytes": 132483874
+    },
+    "shutdown_texture_diagnostics": 8,
+    "shutdown_reported_bytes": 174752,
+    "ferry_times_ms": [
+      {
+        "from": "city",
+        "ms": 3060.737,
+        "to": "icefield"
+      },
+      {
+        "from": "icefield",
+        "ms": 5518.326,
+        "to": "city"
+      },
+      {
+        "from": "city",
+        "ms": 3311.612,
+        "to": "valley"
+      },
+      {
+        "from": "valley",
+        "ms": 3135.179,
+        "to": "city"
+      },
+      {
+        "from": "city",
+        "ms": 4962.416,
+        "to": "jade"
+      },
+      {
+        "from": "jade",
+        "ms": 8160.787,
+        "to": "city"
+      },
+      {
+        "from": "city",
+        "ms": 7976.375,
+        "to": "aegean"
+      },
+      {
+        "from": "aegean",
+        "ms": 2551.056,
+        "to": "city"
+      },
+      {
+        "from": "city",
+        "ms": 916.689,
+        "to": "icefield"
+      },
+      {
+        "from": "icefield",
+        "ms": 584.443,
+        "to": "city"
+      },
+      {
+        "from": "city",
+        "ms": 472.518,
+        "to": "valley"
+      },
+      {
+        "from": "valley",
+        "ms": 435.483,
+        "to": "city"
+      },
+      {
+        "from": "city",
+        "ms": 1014.439,
+        "to": "jade"
+      },
+      {
+        "from": "jade",
+        "ms": 714.675,
+        "to": "city"
+      },
+      {
+        "from": "city",
+        "ms": 1622.826,
+        "to": "aegean"
+      },
+      {
+        "from": "aegean",
+        "ms": 752.626,
+        "to": "city"
+      },
+      {
+        "from": "city",
+        "ms": 454.012,
+        "to": "icefield"
+      },
+      {
+        "from": "icefield",
+        "ms": 513.868,
+        "to": "city"
+      },
+      {
+        "from": "city",
+        "ms": 405.555,
+        "to": "valley"
+      },
+      {
+        "from": "valley",
+        "ms": 418.261,
+        "to": "city"
+      },
+      {
+        "from": "city",
+        "ms": 998.514,
+        "to": "jade"
+      },
+      {
+        "from": "jade",
+        "ms": 774.795,
+        "to": "city"
+      },
+      {
+        "from": "city",
+        "ms": 1583.816,
+        "to": "aegean"
+      },
+      {
+        "from": "aegean",
+        "ms": 778.82,
+        "to": "city"
+      }
+    ],
+    "final_scene_disposal_ms": [
+      248.837
+    ]
+  },
+  "final_24_timing": {
+    "log": ".qa-artifacts/20261203-031206-684749/spa_gl_crossmap_memory/run.log",
+    "ferries": 24,
+    "observations": [
+      {
+        "circuit": 1,
+        "drawn_objects": 1683,
+        "nodes": 4792,
+        "render_buffer_bytes": 131074010,
+        "resources": 2457,
+        "texture_bytes": 87855829,
+        "unparented_nodes": 0,
+        "video_bytes": 218929839
+      },
+      {
+        "circuit": 2,
+        "drawn_objects": 1683,
+        "nodes": 4871,
+        "render_buffer_bytes": 131210234,
+        "resources": 2458,
+        "texture_bytes": 88079731,
+        "unparented_nodes": 0,
+        "video_bytes": 219289965
+      },
+      {
+        "circuit": 3,
+        "drawn_objects": 1683,
+        "nodes": 4871,
+        "render_buffer_bytes": 131220670,
+        "resources": 2457,
+        "texture_bytes": 88079731,
+        "unparented_nodes": 0,
+        "video_bytes": 219300401
+      }
+    ],
+    "empty_after_each_circuit": [],
+    "empty_after_final_disposal": {
+      "circuit": 0,
+      "drawn_objects": 0,
+      "nodes": 3,
+      "render_buffer_bytes": 39469138,
+      "resources": 787,
+      "texture_bytes": 87644939,
+      "unparented_nodes": 0,
+      "video_bytes": 127114077
+    },
+    "shutdown_texture_diagnostics": 0,
+    "shutdown_reported_bytes": 0,
+    "ferry_times_ms": [
+      {
+        "from": "city",
+        "ms": 1619.243,
+        "to": "icefield"
+      },
+      {
+        "from": "icefield",
+        "ms": 701.682,
+        "to": "city"
+      },
+      {
+        "from": "city",
+        "ms": 690.784,
+        "to": "valley"
+      },
+      {
+        "from": "valley",
+        "ms": 951.0,
+        "to": "city"
+      },
+      {
+        "from": "city",
+        "ms": 2161.729,
+        "to": "jade"
+      },
+      {
+        "from": "jade",
+        "ms": 865.097,
+        "to": "city"
+      },
+      {
+        "from": "city",
+        "ms": 1785.347,
+        "to": "aegean"
+      },
+      {
+        "from": "aegean",
+        "ms": 806.467,
+        "to": "city"
+      },
+      {
+        "from": "city",
+        "ms": 496.638,
+        "to": "icefield"
+      },
+      {
+        "from": "icefield",
+        "ms": 643.443,
+        "to": "city"
+      },
+      {
+        "from": "city",
+        "ms": 665.12,
+        "to": "valley"
+      },
+      {
+        "from": "valley",
+        "ms": 489.811,
+        "to": "city"
+      },
+      {
+        "from": "city",
+        "ms": 1321.768,
+        "to": "jade"
+      },
+      {
+        "from": "jade",
+        "ms": 789.708,
+        "to": "city"
+      },
+      {
+        "from": "city",
+        "ms": 2148.497,
+        "to": "aegean"
+      },
+      {
+        "from": "aegean",
+        "ms": 1290.04,
+        "to": "city"
+      },
+      {
+        "from": "city",
+        "ms": 1142.626,
+        "to": "icefield"
+      },
+      {
+        "from": "icefield",
+        "ms": 1176.321,
+        "to": "city"
+      },
+      {
+        "from": "city",
+        "ms": 788.448,
+        "to": "valley"
+      },
+      {
+        "from": "valley",
+        "ms": 830.535,
+        "to": "city"
+      },
+      {
+        "from": "city",
+        "ms": 3390.133,
+        "to": "jade"
+      },
+      {
+        "from": "jade",
+        "ms": 1581.317,
+        "to": "city"
+      },
+      {
+        "from": "city",
+        "ms": 2848.33,
+        "to": "aegean"
+      },
+      {
+        "from": "aegean",
+        "ms": 2231.916,
+        "to": "city"
+      }
+    ],
+    "final_scene_disposal_ms": [
+      747.275
+    ]
+  },
+  "before_full_loading_cover": {
+    "log": ".qa-artifacts/20261203-030756-052653/render_residency/run.log",
+    "unloaded": {
+      "icefield": [
+        {
+          "textures": 58873109,
+          "buffers": 18942474,
+          "resources": 688,
+          "nodes": 7
+        },
+        {
+          "textures": 58742039,
+          "buffers": 18942474,
+          "resources": 688,
+          "nodes": 7
+        },
+        {
+          "textures": 58742039,
+          "buffers": 21072666,
+          "resources": 688,
+          "nodes": 7
+        },
+        {
+          "textures": 58742039,
+          "buffers": 27463242,
+          "resources": 688,
+          "nodes": 7
+        }
+      ]
+    },
+    "shutdown_texture_diagnostics": 0
+  },
+  "after_full_loading_cover": {
+    "log": ".qa-artifacts/20261203-030755-993748/render_residency/run.log",
+    "unloaded": {
+      "icefield": [
+        {
+          "textures": 58873109,
+          "buffers": 21072666,
+          "resources": 687,
+          "nodes": 7
+        },
+        {
+          "textures": 58742039,
+          "buffers": 27463242,
+          "resources": 687,
+          "nodes": 7
+        },
+        {
+          "textures": 58742039,
+          "buffers": 27463242,
+          "resources": 687,
+          "nodes": 7
+        },
+        {
+          "textures": 60790039,
+          "buffers": 27463242,
+          "resources": 687,
+          "nodes": 7
+        }
+      ]
+    },
+    "shutdown_texture_diagnostics": 0
+  }
+}

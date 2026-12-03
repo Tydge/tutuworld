@@ -8,10 +8,11 @@ const G=preload("res://scripts/geometry.gd")
 const CREAM:="e7dcc7"
 const CAP:="f2e8d4"
 var oil_lamps:Array[Node]=[]
+var stair_finish:ShaderMaterial
 func warmth(value:float) -> void:
-	var stairs:MeshInstance3D=get_node("CalderaStairs")
-	stairs.set_instance_shader_parameter("landmark_lights",1)
-	stairs.set_instance_shader_parameter("evening_accents",value)
+	if stair_finish==null:
+		stair_finish=M.landmark_material(get_node("CalderaStairs"),1)
+	stair_finish.set_shader_parameter("evening_accents",value)
 	if oil_lamps.is_empty():oil_lamps=find_children("OilLamp*","OmniLight3D",true,false)
 	for light:OmniLight3D in oil_lamps:
 		light.visible=value>.02;light.light_energy=value*2.7

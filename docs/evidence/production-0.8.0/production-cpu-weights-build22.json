@@ -1,0 +1,172 @@
+{
+  "version": "0.8.0",
+  "build": 22,
+  "server_applied_utc": "2026-12-02T19:48:42.989Z",
+  "two_service_processes_and_invocations_unchanged": true,
+  "parent": "system.slice",
+  "before": "Neither service explicitly configured CPUWeight and the parent did not delegate the CPU controller to the units.",
+  "after_kernel_weights": {
+    "tutuworld-world.service": 160,
+    "tutuworld-auth.service": 40
+  },
+  "scope": "runtime and persistent",
+  "samples": [
+    {
+      "end_utc": "2026-12-02T19:50:35.654Z",
+      "fully_after_runtime_change": true,
+      "players_at_end": 1,
+      "input_queue_at_end": 0,
+      "average_main_loop_ms": 33.3,
+      "longest_main_loop_ms": 57.0,
+      "os": {
+        "observations": 29,
+        "mean_world_cpu_pct_single_core": 21.4,
+        "max_world_cpu_pct_single_core": 54.9,
+        "max_main_thread_runnable_wait_per_100ms_ms": 17.85,
+        "host_steal_ticks": 0,
+        "cpu_quota_throttled_ms": 0.0,
+        "file_replacements": 6
+      },
+      "network": {
+        "observations": 29,
+        "host_output_mean_mbps": 0.284,
+        "retransmitted_tcp_segments": 2,
+        "max_local_world_socket_queued_bytes": 0
+      },
+      "fully_within_two_player_bathing": false
+    },
+    {
+      "end_utc": "2026-12-02T19:51:05.692Z",
+      "fully_after_runtime_change": true,
+      "players_at_end": 1,
+      "input_queue_at_end": 0,
+      "average_main_loop_ms": 33.3,
+      "longest_main_loop_ms": 46.3,
+      "os": {
+        "observations": 30,
+        "mean_world_cpu_pct_single_core": 19.1,
+        "max_world_cpu_pct_single_core": 22.0,
+        "max_main_thread_runnable_wait_per_100ms_ms": 2.04,
+        "host_steal_ticks": 0,
+        "cpu_quota_throttled_ms": 0.0,
+        "file_replacements": 3
+      },
+      "network": {
+        "observations": 30,
+        "host_output_mean_mbps": 0.196,
+        "retransmitted_tcp_segments": 1,
+        "max_local_world_socket_queued_bytes": 2
+      },
+      "fully_within_two_player_bathing": false
+    },
+    {
+      "end_utc": "2026-12-02T19:51:35.723Z",
+      "fully_after_runtime_change": true,
+      "players_at_end": 2,
+      "input_queue_at_end": 0,
+      "average_main_loop_ms": 33.3,
+      "longest_main_loop_ms": 48.2,
+      "os": {
+        "observations": 30,
+        "mean_world_cpu_pct_single_core": 22.3,
+        "max_world_cpu_pct_single_core": 44.6,
+        "max_main_thread_runnable_wait_per_100ms_ms": 17.5,
+        "host_steal_ticks": 0,
+        "cpu_quota_throttled_ms": 0.0,
+        "file_replacements": 4
+      },
+      "network": {
+        "observations": 30,
+        "host_output_mean_mbps": 0.281,
+        "retransmitted_tcp_segments": 0,
+        "max_local_world_socket_queued_bytes": 0
+      },
+      "fully_within_two_player_bathing": false
+    },
+    {
+      "end_utc": "2026-12-02T19:52:05.757Z",
+      "fully_after_runtime_change": true,
+      "players_at_end": 2,
+      "input_queue_at_end": 0,
+      "average_main_loop_ms": 33.3,
+      "longest_main_loop_ms": 45.8,
+      "os": {
+        "observations": 30,
+        "mean_world_cpu_pct_single_core": 22.5,
+        "max_world_cpu_pct_single_core": 26.7,
+        "max_main_thread_runnable_wait_per_100ms_ms": 3.31,
+        "host_steal_ticks": 0,
+        "cpu_quota_throttled_ms": 0.0,
+        "file_replacements": 3
+      },
+      "network": {
+        "observations": 30,
+        "host_output_mean_mbps": 0.385,
+        "retransmitted_tcp_segments": 0,
+        "max_local_world_socket_queued_bytes": 0
+      },
+      "fully_within_two_player_bathing": true
+    },
+    {
+      "end_utc": "2026-12-02T19:52:35.801Z",
+      "fully_after_runtime_change": true,
+      "players_at_end": 2,
+      "input_queue_at_end": 0,
+      "average_main_loop_ms": 33.3,
+      "longest_main_loop_ms": 47.0,
+      "os": {
+        "observations": 30,
+        "mean_world_cpu_pct_single_core": 22.8,
+        "max_world_cpu_pct_single_core": 26.4,
+        "max_main_thread_runnable_wait_per_100ms_ms": 5.94,
+        "host_steal_ticks": 0,
+        "cpu_quota_throttled_ms": 0.0,
+        "file_replacements": 4
+      },
+      "network": {
+        "observations": 30,
+        "host_output_mean_mbps": 0.379,
+        "retransmitted_tcp_segments": 0,
+        "max_local_world_socket_queued_bytes": 0
+      },
+      "fully_within_two_player_bathing": true
+    }
+  ],
+  "gate_client_utc": [
+    "2026-12-02T19:51:24Z",
+    "2026-12-02T19:52:57Z"
+  ],
+  "steady_server_utc": [
+    "2026-12-02T19:51:26.359Z",
+    "2026-12-02T19:52:59.359Z"
+  ],
+  "clock_offset_seconds": 2.3592731952667236,
+  "estimated_maximum_clock_alignment_error_seconds": 0.23153889179229736,
+  "classification": "The earliest windows include joining the running post-change production service. Build22 was already running, so these admissions cannot reproduce its first-ever cold actor after a new process; the independent fresh-process CPU-share trials cover that condition.",
+  "persistent_configuration": {
+    "persisted_utc": "2026-12-03T07:53:08.492294+00:00",
+    "units": {
+      "tutuworld-world.service": {
+        "main_pid_before": "220752",
+        "main_pid_after": "220752",
+        "invocation_id_unchanged": true,
+        "monotonic_start_unchanged": true,
+        "active": true,
+        "persistent_dropin_verified": true,
+        "kernel_cpu_weight": 160
+      },
+      "tutuworld-auth.service": {
+        "main_pid_before": "220751",
+        "main_pid_after": "220751",
+        "invocation_id_unchanged": true,
+        "monotonic_start_unchanged": true,
+        "active": true,
+        "persistent_dropin_verified": true,
+        "kernel_cpu_weight": 40
+      }
+    },
+    "backup_of_prior_persistent_configuration": true,
+    "live_build": 22
+  },
+  "rollback": "For each of these two units, clear CPUWeight in both the persistent and runtime property scopes and verify the original service PIDs and kernel defaults."
+}

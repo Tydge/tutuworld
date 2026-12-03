@@ -1,6 +1,7 @@
 extends RefCounted
 const DB=preload("res://scripts/services/game_data.gd")
 const Animals=preload("res://scripts/characters/animal_factory.gd")
+const ResidentDriver=preload("res://scripts/city/npc_driver.gd")
 static func setup(host: Node3D) -> void:
 	host.scenery=load(preload("res://scripts/services/map_routes.gd").scenery(host.map_id)).instantiate()
 	host.add_child(host.scenery)
@@ -25,8 +26,13 @@ static func setup(host: Node3D) -> void:
 	host.spa=preload("res://scripts/spa/world.gd").new()
 	host.spa.install(host,true)
 	host.spawn_npcs()
+	var resident_drivers: Array[Node] = []
 	for npc in host.npcs:
 		npc.server_resident = true
+		for child in npc.get_children():
+			if child is ResidentDriver:
+				resident_drivers.append(child)
+	host.set_meta("resident_drivers", resident_drivers)
 	set_resident_simulation(host, false)
 	preload("res://scripts/kart/registration.gd").attach(host,false)
 	if host.map_id=="city":
@@ -60,12 +66,28 @@ static func update(host: Node3D) -> void:
 	host.bunny = chosen if chosen else host.get_meta("idle_bunny")
 	if not has_players:
 		return
+	var now := Time.get_ticks_msec()
+	if now >= int(host.get_meta("resident_next_distance_check", 0)):
+		host.set_meta("resident_next_distance_check", now + 250)
+		update_resident_distances(host)
 
 	preload("res://scripts/city/production_facilities.gd").refresh(host)
 	for id in host.targets:
 		var target: Dictionary = host.targets[id]
 		if target.get("kind", "") in ["npc", "shop"] and is_instance_valid(target.get("node")):
 			target.position = target.node.position
+
+static func update_resident_distances(host: Node3D) -> void:
+	var visitors: Array = host.online_players()
+	for driver: ResidentDriver in host.get_meta("resident_drivers", []):
+		# 60 Hz physics keeps nearby movement at 20 Hz and further routes at
+		# the 10 Hz position broadcast rate. A short overlap prevents flicker.
+		var radius := 28.0 if driver.server_step_interval == ResidentDriver.SERVER_STEP_INTERVAL else 24.0
+		driver.server_step_interval = ResidentDriver.SERVER_STEP_INTERVAL * 2
+		for visitor: CharacterBody3D in visitors:
+			if driver.bunny.position.distance_squared_to(visitor.position) <= radius * radius:
+				driver.server_step_interval = ResidentDriver.SERVER_STEP_INTERVAL
+				break
 
 static func set_resident_simulation(host: Node3D, enabled: bool) -> void:
 	# The server still keeps buildings, reservations and NPC colliders available

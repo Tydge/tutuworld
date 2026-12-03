@@ -4,6 +4,7 @@ extends SceneTree
 const Session=preload("res://scripts/services/session.gd")
 const Sites=preload("res://scripts/spa/sites.gd")
 const Catalog=preload("res://scripts/spa/catalog.gd")
+const PublicLogin=preload("res://tests/fixtures/public_login.gd")
 const MAP="city"
 var users:Array=[]
 var motion:Array=[{},{}]
@@ -41,6 +42,12 @@ func run() -> void:
 			for spot:Vector2 in [Vector2(1,26),Vector2(x,35),Vector2(x,42)]:
 				if not await walk(i,spot):
 					await finish();return
+		elif start.y>=60. and (start-Vector2(x,63.5)).length()>1.:
+			# A returning bather can be behind a gatepost. Follow the aisle
+			# across the inner landing before walking through the opening.
+			for spot:Vector2 in [Vector2(start.x,63.5),Vector2(x,63.5)]:
+				if not await walk(i,spot):
+					await finish();return
 		if not await walk(i,Vector2(x,58 if i==0 else 64)):
 			await finish();return
 	if await shared_visit():await natural_tips()
@@ -51,8 +58,9 @@ func join_user(i:int,login:Dictionary) -> bool:
 	users.append(player);root.add_child(player)
 	player.online_message.connect(receive.bind(i))
 	var args:={"username":login.username,"password":login.password}
-	var signed:Dictionary=await player.login_online("login",args,endpoint)
-	if not signed.get("ok",false):signed=await player.login_online("register",args,endpoint)
+	var signed:Dictionary=await PublicLogin.sign_in(player,login,endpoint)
+	if not signed.get("ok",false) and player.remote.connected and str(signed.get("message","")).contains("账号或密码不对"):
+		signed=await player.login_online("register",args,endpoint)
 	if not check(signed.get("ok",false),"ordinary account %d connects"%i):return false
 	var entered:Dictionary
 	if signed.get("characters",[]).is_empty():

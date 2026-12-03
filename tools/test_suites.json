@@ -1,8 +1,8 @@
 {
   "suites": {
-    "spa_client": ["spa_material_seams", "aegean_paving", "spa_catalog_review", "spa_guestbook", "spa_playthrough", "spa_cat_wardrobe", "spa_panda_wardrobe", "spa_camera_review", "spa_island_walk", "spa_occupied_performance"],
-    "spa_server": ["spa_authority_rules", "spa_multiplayer_acceptance", "multimap_movement_cadence"],
-    "spa": ["spa_authority_rules", "spa_multiplayer_acceptance", "spa_online_view", "spa_material_seams", "spa_catalog_review", "spa_guestbook", "spa_playthrough", "spa_cat_wardrobe", "spa_panda_wardrobe", "spa_island_walk", "spa_camera_review", "spa_occupied_performance"],
+    "spa_client": ["spa_material_seams", "aegean_paving", "icefield_sky_seam", "spa_catalog_review", "spa_guestbook", "spa_playthrough", "spa_cat_wardrobe", "spa_panda_wardrobe", "spa_camera_review", "spa_island_walk", "spa_occupied_performance", "spa_mature_garden", "spa_full_garden"],
+    "spa_server": ["spa_authority_rules", "server_snapshot_spacing", "spa_multiplayer_acceptance", "multimap_movement_cadence"],
+    "spa": ["spa_authority_rules", "server_snapshot_spacing", "spa_multiplayer_acceptance", "spa_online_view", "spa_material_seams", "aegean_paving", "icefield_sky_seam", "spa_catalog_review", "spa_guestbook", "spa_playthrough", "spa_cat_wardrobe", "spa_panda_wardrobe", "spa_island_walk", "spa_camera_review", "spa_occupied_performance", "spa_mature_garden", "spa_full_garden", "multimap_movement_cadence"],
     "kart": ["kart_aegean_network", "kart_tour_rules", "kart_courses_review_handling", "kart_ai_difficulty", "kart_surface_stability", "kart_courses_review_rules", "kart_courses_review_network"],
     "aegean": ["aegean_paving", "ferry_menu_journey", "aegean_indoor_camera", "aegean_city_rules", "aegean_multiplayer_rules", "kart_tour_rules", "kart_aegean_network"],
     "building": [
@@ -338,6 +338,7 @@
   },
   "tests": {
     "spa_authority_rules": {"headless": true},
+    "server_snapshot_spacing": {"headless": true},
     "spa_release_walk": {"headless": true},
     "spa_release_ferries": {"headless": true},
     "spa_public_view": {"resolution":"1280x800"},
@@ -347,6 +348,11 @@
     "spa_catalog_review": {"resolution":"360x248"},
     "spa_guestbook": {"script":"spa_playthrough","resolution":"1280x800","args":["--ledger-only"]},
     "spa_occupied_performance": {"script":"spa_playthrough","resolution":"1280x800","args":["--benchmark-garden"]},
+    "render_residency": {"resolution":"640x400","engine_args":["--rendering-method","gl_compatibility"]},
+    "spa_gl_crossmap_memory": {"script":"spa_crossmap_memory","resolution":"960x600","engine_args":["--rendering-method","gl_compatibility"]},
+    "icefield_sky_seam": {"resolution":"1152x720","engine_args":["--rendering-method","gl_compatibility"]},
+    "spa_mature_garden": {"script":"spa_playthrough","resolution":"1280x800","args":["--benchmark-mature"]},
+    "spa_full_garden": {"script":"spa_playthrough","resolution":"1280x800","args":["--benchmark-capacity"]},
     "spa_cat_wardrobe": {"script":"spa_playthrough","resolution":"1280x800","args":["--outfit-only","--species=cat_teacher"]},
     "spa_panda_wardrobe": {"script":"spa_playthrough","resolution":"1280x800","args":["--outfit-only","--species=panda"]},
     "spa_playthrough": {"resolution":"1280x800"},

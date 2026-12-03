@@ -2,8 +2,8 @@ shader_type spatial;
 uniform sampler2D lime_grain:source_color,repeat_enable,filter_linear_mipmap_anisotropic;
 varying vec3 wp;
 varying vec3 reflected_light;
-instance uniform float evening_accents=0.;
-instance uniform int landmark_lights=0;
+uniform float evening_accents=0.;
+uniform int landmark_lights=0;
 float pool(vec3 point,vec3 normal,vec3 lamp,float range){
 	vec3 direction=lamp-point;
 	float d=length(direction);

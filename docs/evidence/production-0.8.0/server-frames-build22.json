@@ -1,0 +1,196 @@
+{
+  "version": "0.8.0",
+  "build": 22,
+  "service": "tutuworld-world",
+  "measurement": "The 30-second mean and maximum are wall-clock intervals between iterations of the production headless server. Player count and input queue are sampled at the period end. CPU is expressed as a percentage of one core. Network arrival and client render timings have separate reports.",
+  "cutover_start_utc": "2026-12-02T19:21:01.000Z",
+  "samples": [
+    {
+      "end_utc": "2026-12-02T19:23:04.193Z",
+      "players_at_end": 2,
+      "queued_inputs_at_end": 0,
+      "average_loop_ms": 33.8,
+      "longest_loop_ms": 405.7,
+      "fully_within_two_player_bathing": false,
+      "os_observation": {
+        "one_second_samples": 30,
+        "world_process_mean_cpu_pct_of_one_core": 18.3,
+        "world_process_max_cpu_pct_of_one_core": 58.8,
+        "max_main_thread_runnable_wait_per_100ms_ms": 40.23,
+        "host_steal_ticks": 0,
+        "cgroup_throttled_ms": 0.0,
+        "world_file_replacements_observed": 3
+      }
+    },
+    {
+      "end_utc": "2026-12-02T19:27:04.392Z",
+      "players_at_end": 1,
+      "queued_inputs_at_end": 0,
+      "average_loop_ms": 33.3,
+      "longest_loop_ms": 50.6,
+      "fully_within_two_player_bathing": false,
+      "os_observation": {
+        "one_second_samples": 30,
+        "world_process_mean_cpu_pct_of_one_core": 9.7,
+        "world_process_max_cpu_pct_of_one_core": 31.5,
+        "max_main_thread_runnable_wait_per_100ms_ms": 9.72,
+        "host_steal_ticks": 0,
+        "cgroup_throttled_ms": 0.0,
+        "world_file_replacements_observed": 3
+      },
+      "os_network_observation": {
+        "one_second_samples": 30,
+        "host_mean_outgoing_mbps": 0.073,
+        "host_max_outgoing_mbps": 0.224,
+        "host_tcp_retransmitted_segments": 1,
+        "host_tcp_outgoing_segments": 614,
+        "maximum_observed_https_connections": 1,
+        "max_single_https_socket_queued_bytes": 9085,
+        "max_local_world_backend_queue_bytes": 0
+      }
+    },
+    {
+      "end_utc": "2026-12-02T19:27:34.429Z",
+      "players_at_end": 2,
+      "queued_inputs_at_end": 0,
+      "average_loop_ms": 33.3,
+      "longest_loop_ms": 48.9,
+      "fully_within_two_player_bathing": false,
+      "os_observation": {
+        "one_second_samples": 30,
+        "world_process_mean_cpu_pct_of_one_core": 20.7,
+        "world_process_max_cpu_pct_of_one_core": 52.5,
+        "max_main_thread_runnable_wait_per_100ms_ms": 41.97,
+        "host_steal_ticks": 0,
+        "cgroup_throttled_ms": 0.0,
+        "world_file_replacements_observed": 3
+      },
+      "os_network_observation": {
+        "one_second_samples": 29,
+        "host_mean_outgoing_mbps": 0.332,
+        "host_max_outgoing_mbps": 0.427,
+        "host_tcp_retransmitted_segments": 1,
+        "host_tcp_outgoing_segments": 4133,
+        "maximum_observed_https_connections": 2,
+        "max_single_https_socket_queued_bytes": 16338,
+        "max_local_world_backend_queue_bytes": 0
+      }
+    },
+    {
+      "end_utc": "2026-12-02T19:28:04.459Z",
+      "players_at_end": 2,
+      "queued_inputs_at_end": 0,
+      "average_loop_ms": 33.3,
+      "longest_loop_ms": 46.3,
+      "fully_within_two_player_bathing": true,
+      "os_observation": {
+        "one_second_samples": 30,
+        "world_process_mean_cpu_pct_of_one_core": 19.6,
+        "world_process_max_cpu_pct_of_one_core": 23.2,
+        "max_main_thread_runnable_wait_per_100ms_ms": 2.72,
+        "host_steal_ticks": 0,
+        "cgroup_throttled_ms": 0.0,
+        "world_file_replacements_observed": 4
+      },
+      "os_network_observation": {
+        "one_second_samples": 29,
+        "host_mean_outgoing_mbps": 0.383,
+        "host_max_outgoing_mbps": 0.435,
+        "host_tcp_retransmitted_segments": 0,
+        "host_tcp_outgoing_segments": 4354,
+        "maximum_observed_https_connections": 2,
+        "max_single_https_socket_queued_bytes": 9737,
+        "max_local_world_backend_queue_bytes": 2
+      }
+    },
+    {
+      "end_utc": "2026-12-02T19:28:34.494Z",
+      "players_at_end": 2,
+      "queued_inputs_at_end": 0,
+      "average_loop_ms": 33.3,
+      "longest_loop_ms": 46.0,
+      "fully_within_two_player_bathing": true,
+      "os_observation": {
+        "one_second_samples": 30,
+        "world_process_mean_cpu_pct_of_one_core": 20.0,
+        "world_process_max_cpu_pct_of_one_core": 23.4,
+        "max_main_thread_runnable_wait_per_100ms_ms": 3.95,
+        "host_steal_ticks": 0,
+        "cgroup_throttled_ms": 0.0,
+        "world_file_replacements_observed": 5
+      },
+      "os_network_observation": {
+        "one_second_samples": 30,
+        "host_mean_outgoing_mbps": 0.382,
+        "host_max_outgoing_mbps": 0.445,
+        "host_tcp_retransmitted_segments": 0,
+        "host_tcp_outgoing_segments": 4536,
+        "maximum_observed_https_connections": 2,
+        "max_single_https_socket_queued_bytes": 11094,
+        "max_local_world_backend_queue_bytes": 2
+      }
+    }
+  ],
+  "host_after_staging_shutdown": {
+    "running_game_services": [
+      "tutuworld-world",
+      "tutuworld-auth"
+    ],
+    "hourly_backup_timer_active": true,
+    "mem_available_mib_observed_before_cutover": 1701
+  },
+  "declared_stable_player_window_utc": [
+    "2026-12-02T19:27:14Z",
+    "2026-12-02T19:28:46Z"
+  ],
+  "stable_start_server_utc": "2026-12-02T19:27:16.677Z",
+  "stable_end_server_utc": "2026-12-02T19:28:48.677Z",
+  "alignment": "SSH midpoint correction",
+  "first_join_window": {
+    "first_window_utc": [
+      "2026-12-02T19:22:34.193Z",
+      "2026-12-02T19:23:04.193Z"
+    ],
+    "two_full_public_updates_completed_during_window": [
+      {
+        "completed_utc": "2026-12-02T19:22:39.000Z",
+        "bytes": 260096708
+      },
+      {
+        "completed_utc": "2026-12-02T19:22:53.000Z",
+        "bytes": 260096708
+      }
+    ],
+    "observed_busiest_one_second": {
+      "end_utc": "2026-12-02T19:22:45.591Z",
+      "world_cpu_pct_of_one_core": 58.8,
+      "world_main_thread_executing_ms": 258.5,
+      "world_main_thread_runnable_wait_ms": 130.12,
+      "maximum_runnable_wait_per_100ms": 40.23,
+      "world_bytes_written": 434176,
+      "world_save_count": 1
+    },
+    "attribution": "Two authenticated players entered the world and two full client update transfers completed in the same 30 s. The highest-CPU sampled second included a world save and main-thread scheduling delay. The release reports only the longest loop gap of each complete period; one-second process counters do not assign the entire 405.7 ms to login, disk, authentication or another process. The CPU cgroup throttle and host steal counters were zero. The official services were the only game services running."
+  },
+  "public_nginx_observation": {
+    "worker_connections_per_worker": 768,
+    "worker_processes": "auto",
+    "websocket_read_and_write_timeout_s": 75,
+    "websocket_response_buffering": false,
+    "configured_rate_or_connection_limit_directives": false,
+    "cutover_completed_game_ws_upgrades_through_initial_probe": 12,
+    "response_counts_for_routes_at_initial_probe": {
+      "manifest_200": 14,
+      "health_200": 2,
+      "signed_content_200": 3,
+      "signed_content_206": 2,
+      "installer_200": 2,
+      "installer_206": 4,
+      "download_selector_302": 2,
+      "wss_101": 12
+    },
+    "categorized_errors_in_current_nginx_logs_at_initial_probe": {},
+    "standalone_client": "During simultaneous full-file checks, three independent Godot probes each failed at least one current-build connection assertion. The second also reported an mbedTLS handshake failure on its signed-payload check. Direct HTTPS verification, actual released macOS automatic update, and authenticated player sessions recorded separately succeeded. Handshakes failing before HTTP parsing are absent from access logs; no cause is established from those totals."
+  },
+  "separate_player_evidence": "public-session.json"
+}

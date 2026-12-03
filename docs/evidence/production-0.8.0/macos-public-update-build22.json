@@ -1,0 +1,32 @@
+{
+  "version": "0.8.0",
+  "from_build": 21,
+  "to_build": 22,
+  "launcher": 2,
+  "original_native_archive": "0.8.0/TutuWorld-macOS.zip",
+  "original_saved_signed_content_sha256": "475389f49e733f8e52a7d218df7bbda5a3c9912777a2653515577aea491dacfb",
+  "public_manifest": "https://47.119.37.251/tutuworld/manifest.json",
+  "public_signed_url": "https://47.119.37.251/tutuworld/releases/0.8.0-build22/city.pck",
+  "downloaded_bytes": 260096708,
+  "downloaded_sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b",
+  "checks": {
+    "old_app_codesign_verified": true,
+    "isolated_user_profile_started_with_active_21_only": true,
+    "normal_title_automatic_update_enabled": true,
+    "partial_download_grew_from_the_public_host": true,
+    "actual_macos_process_auto_restarted": true,
+    "previous_marker_matches_original_21_signature_and_filename": true,
+    "active_marker_matches_public_22_envelope_and_filename": true,
+    "pending_removed": true
+  },
+  "separate_local_signed_install_tests": {
+    "original_native_build20": "activated 22",
+    "original_native_build21": "activated 22, retained previous 21",
+    "fresh_native_build22": "started 22"
+  },
+  "startup_evidence": {
+    "old_process": "Headless instance of the original app. TUTU_CLIENT_READY version=0.8.0 build=21",
+    "restarted_process": "Apple M1 Pro, Metal 3.2 Forward+, TUTU_CLIENT_READY version=0.8.0 build=22",
+    "old_process_shutdown": "The old headless build emitted its existing dummy texture/font resource disposal diagnostics at shutdown and returned 0."
+  }
+}

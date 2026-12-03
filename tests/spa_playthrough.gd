@@ -5,12 +5,16 @@ const Sites = preload("res://scripts/spa/sites.gd")
 const Catalog = preload("res://scripts/spa/catalog.gd")
 const Wardrobe = preload("res://tests/kart_wardrobe_fixture.gd")
 const Evidence = preload("res://tests/test_support.gd")
-const MAP := "icefield"
+const Maps = preload("res://scripts/services/map_routes.gd")
+const Rules = preload("res://scripts/spa/rules.gd")
+const Mature = preload("res://tests/fixtures/spa_mature_layout.gd")
+var map_id := "icefield"
 var session: Node
 var game: Node3D
 var failures: Array[String] = []
 var passes := 0
 var out: String
+var arrival_probe:Mature
 
 func _initialize() -> void:
 	run.call_deferred()
@@ -33,15 +37,18 @@ func run() -> void:
 	session.settings.render_quality="balanced"
 	session.settings.sound=false
 	Engine.max_fps=60
+	var at_capacity:=OS.get_cmdline_user_args().has("--benchmark-capacity")
+	var mature:=at_capacity or OS.get_cmdline_user_args().has("--benchmark-mature")
+	if mature:map_id="aegean"
 	var state:Dictionary=session.state()
-	state.map_id=MAP
-	var arrival:=Sites.outside(MAP)
+	state.map_id=map_id
+	var arrival:=Sites.outside(map_id)
 	state.player_position=[arrival.x,arrival.y,arrival.z]
 	# The test character funds a full catalog garden through the same purchase transaction as players.
 	state.coins=10000
 	Wardrobe.wear(state)
 	session.set_testing_time(15,50)
-	change_scene_to_file("res://scenes/icefield.tscn")
+	change_scene_to_file(Maps.scene(map_id))
 	await scene_changed
 	game=current_scene
 	while game.preparing or not is_instance_valid(game.camera) or not game.navigation.ready_for_paths:
@@ -52,27 +59,40 @@ func run() -> void:
 		await long_guestbook()
 		finish();return
 	if OS.get_cmdline_user_args().has("--outfit-only"):
-		for row: Dictionary in session.spa_site(MAP).elements:
+		for row: Dictionary in session.spa_site(map_id).elements:
 			if Catalog.ITEMS[row.kind].group=="pool":
 				await test_pool(row,true)
 				break
 		finish()
 		return
-	var benchmark:=OS.get_cmdline_user_args().has("--benchmark-garden")
+	var benchmark:=mature or OS.get_cmdline_user_args().has("--benchmark-garden")
 	if not benchmark and not await exercise_editor():finish();return
-	var entries:=make_garden()
+	var entries:=Mature.layout(at_capacity) if mature else make_garden()
+	if at_capacity and not check(entries.size()==Rules.MAX_ITEMS and not Rules.validate(map_id,entries+[entries.back()]).ok,"180 件达到摆放上限，第 181 件被拒绝"):finish();return
+	var before_wallet:int=state.coins
+	var price:int=Rules.quote(session.spa_site(map_id),entries).cost
 	await place_player(arrival)
 	var begin: Dictionary=await session.spa_request("spa_begin")
 	if not check(begin.get("ok",false),"公开场地允许通过正常施工事务建立全目录验收庭园"):finish();return
+	if mature:
+		var before_open:=Time.get_ticks_msec()+2500
+		while not game.spa.guests.is_empty() and Time.get_ticks_msec()<before_open:await process_frame
+		if not check(game.spa.guests.is_empty(),"重新营业前，原有访客均已撤离"):finish();return
+		arrival_probe=Mature.new()
+		arrival_probe.watch_arrival(game)
+		for i in 4:await RenderingServer.frame_post_draw
+	var construction_started:=Time.get_ticks_usec()
 	var published: Dictionary=await session.spa_request("spa_finish",{"lease":begin.lease,"revision":begin.revision,"elements":entries})
-	if not check(published.get("ok",false),"实际付款并保存八池、十二设施及十二种装饰 "+str(published.get("message",""))):finish();return
+	if not check(published.get("ok",false),"实际付款保存整座营业庭院 "+str(published.get("message",""))):finish();return
+	if mature and not check(before_wallet-int(state.coins)==price and price>0,"成熟汤园实扣报价 %d 贝"%price):finish();return
 	var models_due:=Time.get_ticks_msec()+12000
 	while game.spa.models.size()<entries.size() and Time.get_ticks_msec()<models_due:await process_frame
-	if not check(game.spa.models.size()==entries.size(),"全部32件已购实体均在游戏世界中建成"):finish();return
+	if not check(game.spa.models.size()==entries.size(),"全部%d件已购实体均在游戏世界中建成"%entries.size()):finish();return
+	var construction_ms:=(Time.get_ticks_usec()-construction_started)/1000.
 	for row:Dictionary in entries:
 		if Catalog.ITEMS[row.kind].group=="decor":check(game.spa.models.has(row.id) and is_instance_valid(game.spa.models[row.id].get_node_or_null("Craftwork")),row.kind+" 可随购买的庭园保存并在世界里生成实体陈设")
 	if benchmark:
-		await benchmark_garden()
+		await benchmark_garden(entries,arrival_probe,price,construction_ms)
 		finish();return
 	for row: Dictionary in entries:
 		if Catalog.ITEMS[row.kind].group=="pool":
@@ -82,8 +102,16 @@ func run() -> void:
 	await observe_guests()
 	finish()
 
-func benchmark_garden() -> void:
-	await place_player(Sites.center(MAP)+Vector3(0,0,1))
+func benchmark_garden(entries:Array,first_guest:Mature,price:int,construction_ms:float) -> void:
+	var viewing_point:=Sites.center(map_id)+Vector3(0,0,1)
+	if first_guest:
+		for row:Dictionary in entries:
+			if row.id=="service_2":
+				viewing_point=Sites.from_row(map_id,row)*(Catalog.approach(row.kind)+Vector3.BACK*.65)
+				break
+	await place_player(viewing_point)
+	if first_guest and not check(game.bunny.is_on_floor() and not wet(),"实际角色在经营庭院的干燥公用小径驻足"):
+		return
 	game.yaw=.65;game.pitch=.49;game.distance_=18.
 	var deadline:=Time.get_ticks_msec()+25000
 	while game.spa.guests.is_empty() and Time.get_ticks_msec()<deadline:await process_frame
@@ -99,14 +127,28 @@ func benchmark_garden() -> void:
 	samples.sort()
 	var sum:=0.;for value:float in samples:sum+=value
 	var row:={"models":game.spa.models.size(),"visible_guests":guests,"frames":samples.size(),"fps":1000.*samples.size()/sum,"p95_ms":samples[ceili(samples.size()*.95)-1],"max_ms":samples[-1],"over_50ms":samples.filter(func(value):return value>50.).size(),"max_draw_calls":gpu_draws,"gpu":RenderingServer.get_video_adapter_name(),"resolution":str(root.size),"scale_3d":root.scaling_3d_scale}
-	var file:=FileAccess.open(out.path_join("operating-performance.json"),FileAccess.WRITE)
+	var name:="operating-performance"
+	row["paid_commit_to_all_models_ms"]=construction_ms
+	if first_guest:
+		first_guest.stop()
+		var summary:=Mature.describe(game,entries)
+		row.merge(summary);row["price_paid"]=price;row["first_guest"]=first_guest.event
+		check(first_guest.event.get("current_and_next_ms",[]).size()==3,"记录成熟汤园首位新访客出现时的实际渲染间隔")
+		check(summary.reachable_pools==30 and summary.pool_water_instances==30,"30 座池入口可走且全部独立水面进入渲染")
+		check(not summary.instance_shaders.has("plaster.gdshader"),"蓝穹普通墙面不占用兼容渲染的每实例变量")
+		name="full-garden" if entries.size()==Rules.MAX_ITEMS else "mature-garden"
+	var file:=FileAccess.open(out.path_join(name+".json"),FileAccess.WRITE)
 	if file:file.store_string(JSON.stringify(row,"  "))
-	print("SPA_OPERATING_PERFORMANCE ",JSON.stringify(row))
-	check(row.p95_ms<=25. and row.max_ms<=50.,"全部八池十二设施十二陈设营业时镜头转动 P95 ≤25 ms，单帧 ≤50 ms")
-	await shot("operating-garden")
+	print("SPA_MATURE_PERFORMANCE " if first_guest else "SPA_OPERATING_PERFORMANCE ",JSON.stringify(row))
+	check(row.p95_ms<=25. and row.max_ms<=50.,"庭院营业转镜 P95 ≤25 ms，单帧 ≤50 ms")
+	if first_guest:
+		game.yaw=1.04
+		game.pitch=.54
+		for i in 20:await RenderingServer.frame_post_draw
+	await shot(name if first_guest else "operating-garden")
 
 func long_guestbook() -> void:
-	await place_player(Sites.outside(MAP))
+	await place_player(Sites.outside(map_id))
 	await key(KEY_E)
 	var start_button:=await menu_button("SpaBegin")
 	if not check(is_instance_valid(start_button),"精简入口提供可点击的建造操作"):return
@@ -121,7 +163,7 @@ func long_guestbook() -> void:
 			rows.append({"id":"bath_%d_%d"%[x,z],"kind":"pool_cedar","x":-15.+7.5*x,"z":-15.+7.5*z,"rot":0,"water":Catalog.WATERS.keys()[(x+z)%8]})
 	var published:Dictionary=await session.spa_request("spa_finish",{"lease":opened.lease,"revision":opened.revision,"elements":rows})
 	if not check(published.get("ok",false),"25座可用池子能够营业并列入入口名录"):return
-	await place_player(Sites.outside(MAP))
+	await place_player(Sites.outside(map_id))
 	await key(KEY_E);start_button=await menu_button("SpaBegin")
 	if not is_instance_valid(start_button):check(false,"25池入口仍能找到建造");return
 	for i in 18:await process_frame
@@ -142,7 +184,7 @@ func long_guestbook() -> void:
 	if game.spa.editor.active:await game.spa.editor.discard()
 
 func exercise_editor() -> bool:
-	await place_player(Sites.outside(MAP))
+	await place_player(Sites.outside(map_id))
 	await key(KEY_E)
 	var build:=await menu_button("SpaBegin")
 	if not check(is_instance_valid(build),"在入口按 E 能打开公共温泉并找到建造按钮"):return false
@@ -167,7 +209,7 @@ func exercise_editor() -> bool:
 	water.select(choice)
 	water.item_selected.emit(choice)
 	await key(KEY_R)
-	var world_at:=Sites.center(MAP)+Vector3(4,0,3)
+	var world_at:=Sites.center(map_id)+Vector3(4,0,3)
 	await click_point(root.get_final_transform()*game.camera.unproject_position(world_at))
 	if not check(editor.draft.size()==existing+1,"通过鼠标实际在可用位置放下桧木池"):return false
 	check(editor.draft[-1].water=="yuzu" and int(editor.draft[-1].rot)==1,"放置保留挑选的泉质和 R 旋转后的方位")
@@ -182,7 +224,7 @@ func exercise_editor() -> bool:
 	while editor.active and Time.get_ticks_msec()<until:await process_frame
 	if not check(not editor.active,"点击确认完成后回到可步行的温泉"):return false
 	if not check(session.state().coins==balance-int(Catalog.ITEMS.pool_cedar.price),"真实编辑器只按实际购买的一个池子扣费"):return false
-	await place_player(Sites.outside(MAP))
+	await place_player(Sites.outside(map_id))
 	if not check(game.hud.build_button.is_visible_in_tree() and not game.hud.build_button.disabled,"门厅底栏的建造按钮可用"):return false
 	await click_control(game.hud.build_button)
 	until=Time.get_ticks_msec()+3000
@@ -211,7 +253,7 @@ func make_garden() -> Array:
 	return entries
 
 func test_pool(row: Dictionary, photograph: bool) -> void:
-	var transform_:=Sites.from_row(MAP,row)
+	var transform_:=Sites.from_row(map_id,row)
 	var approach:=transform_*Catalog.approach(row.kind)
 	await place_player(approach)
 	if not check(Wardrobe.dressed(game.bunny),row.kind+" 池沿干地保持原装"):return
@@ -238,7 +280,7 @@ func test_pool(row: Dictionary, photograph: bool) -> void:
 	check(out_of_water and Wardrobe.dressed(game.bunny) and not game.bunny.head.has_node("SpaTowel"),row.kind+" 从实际水面跑回干地后准确恢复原衣颜色、图案和配饰")
 
 func test_facility(row: Dictionary) -> void:
-	var station:=Sites.from_row(MAP,row)*Catalog.approach(row.kind)
+	var station:=Sites.from_row(map_id,row)*Catalog.approach(row.kind)
 	await place_player(station)
 	var before:int=session.state().coins
 	await key(KEY_E)
@@ -259,13 +301,13 @@ func test_facility(row: Dictionary) -> void:
 	check(await wait_for_free() and not game.bunny.seated,row.kind+" 能主动结束、收走道具并恢复移动")
 
 func observe_guests() -> void:
-	await place_player(Sites.outside(MAP))
+	await place_player(Sites.outside(map_id))
 	var saw_use:=false
 	var saw_travel:=false
 	var photographed:=false
 	var deadline:=Time.get_ticks_msec()+120000
 	while Time.get_ticks_msec()<deadline:
-		var live: Dictionary=session.spa_live(MAP)
+		var live: Dictionary=session.spa_live(map_id)
 		for guest:Dictionary in live.get("guests",[]):
 			if guest.phase=="walk":saw_travel=true
 			if guest.phase=="use":
@@ -278,19 +320,19 @@ func observe_guests() -> void:
 					for i in 5:await RenderingServer.frame_post_draw
 					await shot("05-visiting-resident")
 					lens.queue_free();game.camera.current=true;photographed=true
-		if saw_use and saw_travel and session.spa_site(MAP).tips>0 and session.spa_site(MAP).visits>0:break
+		if saw_use and saw_travel and session.spa_site(map_id).tips>0 and session.spa_site(map_id).visits>0:break
 		await process_frame
 	check(saw_travel and saw_use,"来访居民实际步行至设施并使用")
-	if not check(int(session.spa_site(MAP).tips)>0,"自然来访结算后入口存在随机小费"):return
-	await place_player(Sites.outside(MAP))
+	if not check(int(session.spa_site(map_id).tips)>0,"自然来访结算后入口存在随机小费"):return
+	await place_player(Sites.outside(map_id))
 	await key(KEY_E)
 	var collect:=await menu_button("SpaCollect")
 	if not check(is_instance_valid(collect),"从实际入口界面能收取小费"):return
-	var due:int=session.spa_site(MAP).tips
+	var due:int=session.spa_site(map_id).tips
 	var before:int=session.state().coins
 	await click_control(collect)
 	for i in 12:await physics_frame
-	check(session.spa_site(MAP).tips==0 and session.state().coins==before+due,"自然产生的小费全部进入领取者钱包")
+	check(session.spa_site(map_id).tips==0 and session.state().coins==before+due,"自然产生的小费全部进入领取者钱包")
 
 func place_player(position_: Vector3) -> void:
 	Input.action_release("move_up")
@@ -326,7 +368,7 @@ func wet() -> bool:
 func wait_for_use(row: Dictionary) -> bool:
 	var deadline:=Time.get_ticks_msec()+2000
 	while Time.get_ticks_msec()<deadline:
-		var use: Dictionary=session.spa_live(MAP).get("uses",{}).get(session.active_character_id,{})
+		var use: Dictionary=session.spa_live(map_id).get("uses",{}).get(session.active_character_id,{})
 		if use.get("id","")==row.id and game.bunny.action.begins_with("spa_"):return true
 		await process_frame
 	return false
@@ -334,7 +376,7 @@ func wait_for_use(row: Dictionary) -> bool:
 func wait_for_free() -> bool:
 	var deadline:=Time.get_ticks_msec()+2000
 	while Time.get_ticks_msec()<deadline:
-		if not session.spa_live(MAP).get("uses",{}).has(session.active_character_id) and not game.bunny.seated:return true
+		if not session.spa_live(map_id).get("uses",{}).has(session.active_character_id) and not game.bunny.seated:return true
 		await process_frame
 	return false
 
@@ -388,14 +430,19 @@ func check(ok: bool,message:String) -> bool:
 
 func finish() -> void:
 	Input.action_release("move_up")
+	if arrival_probe:arrival_probe.stop()
 	close_test.call_deferred()
 
 func close_test() -> void:
+	for type_name:String in ["AudioStreamPlayer","AudioStreamPlayer3D"]:
+		for voice in root.find_children("*",type_name,true,false):
+			voice.stop()
 	if is_instance_valid(game):game.queue_free()
 	await process_frame
 	await process_frame
 	if is_instance_valid(session):session.queue_free()
-	await process_frame
-	await process_frame
+	# Give the audio mixer wall-clock time to release voices after a short character run.
+	var drain_until:=Time.get_ticks_msec()+200
+	while Time.get_ticks_msec()<drain_until:await process_frame
 	print("SPA_PLAYTHROUGH_RESULT ","PASS" if failures.is_empty() else "FAIL"," passed=",passes," failures=",failures)
 	quit(0 if failures.is_empty() else 1)

@@ -56,6 +56,7 @@ var nap_active := false
 var ambience: AudioStreamPlayer
 var sun: DirectionalLight3D
 var atmosphere: Environment
+var initial_sky: Sky
 var screenshot_busy := false
 var job_start := Vector3.ZERO
 var occluders: Array=[]
@@ -196,11 +197,16 @@ func _ready() -> void:
 	for node in scenery.get_children():
 		if str(node.name).begins_with("Cloud"):
 			for mesh_ in node.find_children("*","GeometryInstance3D",true,false): cloud_meshes.append(mesh_)
-	atmosphere=scenery.get_node("Atmosphere").environment.duplicate(true)
+	var sky_node:WorldEnvironment=scenery.get_node("Atmosphere")
+	if RenderingServer.get_current_rendering_method()=="gl_compatibility" and DisplayServer.get_name()!="headless":
+		# GLES queues newly loaded skies for radiance allocation. Keep the source
+		# alive until the new island has actually rendered its private copy.
+		initial_sky=sky_node.environment.sky
+	atmosphere=sky_node.environment.duplicate(true)
 	if map_id=="city":
 		sun.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 		sun.directional_shadow_split_1=.34
-	scenery.get_node("Atmosphere").environment=atmosphere
+	sky_node.environment=atmosphere
 	if RenderingServer.get_current_rendering_method()=="gl_compatibility":
 		atmosphere.tonemap_mode=Environment.TONE_MAPPER_FILMIC
 		atmosphere.tonemap_exposure=.9
@@ -306,6 +312,8 @@ func _ready() -> void:
 		bunny.can_move=not sleep_active
 	if not session.test_mode or OS.get_cmdline_user_args().has("--warmup-test"):
 		await preload("res://scripts/city/scene_preparation.gd").run(self)
+	if initial_sky:
+		RenderingServer.frame_post_draw.connect(func():initial_sky=null,CONNECT_ONE_SHOT)
 func prepare_scenery() -> void: pass
 func setup_targets() -> void:
 	if is_instance_valid(home):

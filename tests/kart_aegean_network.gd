@@ -1,9 +1,40 @@
 extends "res://tests/kart_playtest_online.gd"
 ## Two independent clients book four successive Aegean heats on a private WebSocket server.
 var observations:Dictionary={}
+var positions:Dictionary={}
 
 func watch(peer:String, packet:Dictionary) -> void:
 	if packet.get("type")=="kart_state":observations[peer]=packet
+	if packet.get("type","")=="motion":
+		var self_id:String=owner_id if peer=="owner" else ids[0]
+		for actor:Dictionary in packet.get("actors",[]):
+			if actor.get("id","")==self_id:positions[peer]=actor;break
+
+func walk_back_to_marshal(peer:String) -> bool:
+	# Players may dismount just outside the registration radius when the quay is crowded.
+	positions.erase(peer)
+	var end:=Time.get_ticks_msec()+5000
+	var generation:=-1
+	var sequence:=0
+	var station:Vector3=preload("res://scripts/kart/registration.gd").location("aegean")
+	var transport:Node=session.remote if peer=="owner" else clients[0]
+	while Time.get_ticks_msec()<end:
+		if not positions.has(peer):await process_frame;continue
+		var row:Dictionary=positions[peer]
+		var xyz:Array=row.position
+		var here:=Vector3(xyz[0],xyz[1],xyz[2])
+		if here.distance_to(station)<3.0:return true
+		if int(row.generation)!=generation:
+			generation=int(row.generation)
+			sequence=int(row.ack)
+		var direction:=(station-here).slide(Vector3.UP).normalized()
+		var inputs:=[]
+		for step in 3:
+			sequence+=1
+			inputs.append({"seq":sequence,"direction":[direction.x,0.,direction.z],"running":false,"jump":false})
+			await physics_frame
+		transport.send({"type":"motion","generation":generation,"inputs":inputs})
+	return false
 
 func run() -> void:
 	if not OS.get_cmdline_user_args().has("--test"):
@@ -18,9 +49,12 @@ func run() -> void:
 	clients[0].message_received.connect(func(packet:Dictionary):watch("guest",packet))
 	var layouts:={}
 	for draw in 4:
+		if draw>0:
+			if not check(await walk_back_to_marshal("owner") and await walk_back_to_marshal("guest"),"Returning drivers approach the marshal again"):break
 		var owner:Dictionary=await session.request_online("kart_join",{"course":"aegean","kart_layouts":true})
 		var guest:Dictionary=await clients[0].request("kart_join",{"course":"aegean","kart_layouts":true})
-		if not check(owner.get("ok",false) and guest.get("ok",false),"Both local drivers can enter the caldera heat"):break
+		if not check(owner.get("ok",false) and guest.get("ok",false),"Both local drivers can enter the caldera heat"):
+			print("Registration replies ",owner.get("message","OK")," / ",guest.get("message","OK"));break
 		var heat_key:String=owner.heat_id
 		var layout:=int(owner.layout)
 		check(guest.heat_id==heat_key and guest.layout==layout and not layouts.has(layout),"Both entrants receive the same unused route")

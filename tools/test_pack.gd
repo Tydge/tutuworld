@@ -14,7 +14,9 @@ func _initialize() -> void:
 	for resource:String in ["res://scripts/services/session.gd","res://scenes/title.tscn","res://scripts/spa/world.gd","res://scenes/aegean.tscn"]:
 		shipped[resource]=ResourceLoader.exists(resource)
 	print("PACK_GAME_RESOURCES_BEFORE_TEST_MOUNT ",JSON.stringify(shipped)," version=",ProjectSettings.get_setting("application/config/version"))
-	if not shipped["res://scripts/services/session.gd"] or not shipped["res://scenes/title.tscn"] or not ProjectSettings.load_resource_pack(fixture_path,false):
+	var missing_spa:bool=test_path.begins_with("res://tests/spa_") and not shipped["res://scripts/spa/world.gd"]
+	var missing_aegean:bool=test_path.begins_with("res://tests/aegean_") and not shipped["res://scenes/aegean.tscn"]
+	if missing_spa or missing_aegean or not shipped["res://scripts/services/session.gd"] or not shipped["res://scenes/title.tscn"] or not ProjectSettings.load_resource_pack(fixture_path,false):
 		push_error("Failed to mount isolated test fixtures over the release")
 		quit(2);return
 	var script:=ResourceLoader.load(test_path) as Script

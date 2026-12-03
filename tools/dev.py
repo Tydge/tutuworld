@@ -15,6 +15,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SUITES = json.loads((ROOT / 'tools/test_suites.json').read_text(encoding='utf-8'))
+INSTANCE_BUFFER_ERRORS = ('Too many instances using shader instance variables',
+                          'global_shader_uniforms.instance_buffer_pos.has(p_instance)')
 
 
 def godot_path(override=None):
@@ -78,6 +80,8 @@ def guarded(binary, name, arguments, output, timeout, project=ROOT, pack_evidenc
                 content = log.read_text(encoding='utf-8', errors='replace')
                 if time.monotonic() - start > timeout:
                     reason = 'timeout'
+                elif any(message in content for message in INSTANCE_BUFFER_ERRORS):
+                    reason = 'renderer instance parameter buffer exhausted'
                 elif 'SCRIPT ERROR' in content or 'SHADER ERROR' in content:
                     reason = 'script/shader error'
                 if reason:
@@ -99,6 +103,7 @@ def guarded(binary, name, arguments, output, timeout, project=ROOT, pack_evidenc
             raise
     content = log.read_text(encoding='utf-8', errors='replace')
     failed = (process.returncode != 0 or reason or 'SCRIPT ERROR' in content or 'SHADER ERROR' in content
+              or any(message in content for message in INSTANCE_BUFFER_ERRORS)
               or re.search(r'^FAIL\b|_RESULT FAIL', content, re.M))
     print(f'[{"FAIL" if failed else "PASS"}] {name} ({time.monotonic()-start:.1f}s) {reason}')
     print('\n'.join(content.splitlines()[-10:]))

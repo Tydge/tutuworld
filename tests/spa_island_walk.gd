@@ -16,6 +16,7 @@ var island: Node3D
 var failures: Array[String] = []
 var frames: Array[float] = []
 var prior_tick := 0
+var slow_frames:Array[Dictionary]=[]
 var frame_reports := {}
 var guest_windows:Array[Dictionary]=[]
 var recent_deltas:Array[float]=[]
@@ -122,13 +123,16 @@ func benchmark(map_id:String,outward:Vector3) -> void:
 	island.distance_=13.
 	island.pitch=.36
 	island.yaw=atan2(outward.x,outward.z)+.21
+	var detailed:=OS.get_cmdline_user_args().has("--long-pan")
+	if detailed:RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(),true)
 	for i in 36:await RenderingServer.frame_post_draw
 	var file:=Evidence.output_dir().path_join(map_id+".png")
 	check(root.get_texture().get_image().save_png(file)==OK,map_id+" saved in-world entrance screenshot")
 	prior_tick=0
 	frames.clear()
+	slow_frames.clear()
 	RenderingServer.frame_post_draw.connect(measure_frame)
-	for i in 150:
+	for i in (600 if detailed else 150):
 		island.yaw+=.002
 		await RenderingServer.frame_post_draw
 	RenderingServer.frame_post_draw.disconnect(measure_frame)
@@ -136,6 +140,10 @@ func benchmark(map_id:String,outward:Vector3) -> void:
 	var sum:=0.
 	for ms: float in frames:sum+=ms
 	var row:={"samples":frames.size(),"fps":1000.*frames.size()/sum,"p95_ms":frames[ceili(frames.size()*.95)-1],"max_ms":frames[-1],"over_50ms":frames.filter(func(ms):return ms>50.).size(),"scale_3d":root.scaling_3d_scale,"location":str(before_position),"entry_40m":entry_40m,"guest_arrivals_on_approach":guest_windows}
+	if detailed:
+		row["p99_ms"]=frames[ceili(frames.size()*.99)-1]
+		row["slow_frames"]=slow_frames.duplicate(true)
+		RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(),false)
 	frame_reports[map_id]=row
 	print("SPA_WALK_PERFORMANCE ",map_id," ",JSON.stringify(row))
 	check(row.p95_ms<=25. and row.max_ms<=50.,map_id+" playable camera pan P95 ≤25 ms and all frames ≤50 ms")
@@ -280,7 +288,12 @@ func walk_to(goal: Vector3, limit: int) -> bool:
 
 func measure_frame() -> void:
 	var tick:=Time.get_ticks_usec()
-	if prior_tick:frames.append((tick-prior_tick)/1000.)
+	if prior_tick:
+		var elapsed:float=(tick-prior_tick)/1000.
+		frames.append(elapsed)
+		if elapsed>35. and OS.get_cmdline_user_args().has("--long-pan"):
+			var viewport:=root.get_viewport_rid()
+			slow_frames.append({"sample":frames.size(),"unix_seconds":Time.get_unix_time_from_system(),"wall_ms":elapsed,"engine_process_ms":Performance.get_monitor(Performance.TIME_PROCESS)*1000.,"engine_physics_ms":Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)*1000.,"render_cpu_ms":RenderingServer.viewport_get_measured_render_time_cpu(viewport),"render_gpu_ms":RenderingServer.viewport_get_measured_render_time_gpu(viewport),"guests":island.spa.guests.size(),"pending_spa_models":island.spa.pending_models.size()})
 	prior_tick=tick
 
 func check(ok: bool, message: String) -> bool:

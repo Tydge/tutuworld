@@ -3,7 +3,7 @@ render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 
 uniform sampler2D timber : source_color, repeat_enable, filter_linear_mipmap;
 uniform sampler2D stone : source_color, repeat_enable, filter_linear_mipmap;
-instance uniform float float_motion = 0.;
+uniform float float_motion = 0.;
 varying vec3 local_position;
 varying vec3 local_normal;
 varying flat float surface_kind;

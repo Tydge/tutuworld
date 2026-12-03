@@ -1,0 +1,1125 @@
+{
+  "version": "0.8.0",
+  "build": 22,
+  "environment": "Private disposable clone of the old test world, running the final 22 server and underlying Linux Godot on the 2-vCPU production virtual machine. Two synthetic accounts, 336 plots, 134 resources, 5 spas. No production player or stored value was modified. Isolated world and account services ran Nice=8 and CPUWeight=10. Test automatically yields to production game connections and exits if VM free memory is below 400 MiB.",
+  "method": "Independent clients logged in together, joined, disconnected completely and repeated on the same server process. Each condition used a fresh isolated world process. Instrument-only timer additions used Godot monotonic time in the actual join, save and packet encoding code and Linux /proc/thread-self/schedstat. All per-function milliseconds represent inclusive wall time, with scheduler waiting able to overlap phases.",
+  "loopback_public_https_bytes_each": [
+    260096708,
+    260096708
+  ],
+  "conditions": {
+    "no_readers": {
+      "frames": [
+        {
+          "gap_ms": 94.717,
+          "players": 0,
+          "scheduler_wait_ms": 3.765,
+          "thread_cpu_ms": 89.906,
+          "utc": 1796240145.6132
+        },
+        {
+          "async_auth_wall": 367.72,
+          "gap_ms": 38.024,
+          "players": 0,
+          "scheduler_wait_ms": 7.394,
+          "thread_cpu_ms": 5.744,
+          "utc": 1796240147.26877
+        },
+        {
+          "async_auth_wall": 746.284,
+          "first_compressed_bytes": 3011,
+          "first_gzip": 12.579,
+          "first_json": 47.471,
+          "first_raw_bytes": 42956,
+          "first_snapshot_total": 60.619,
+          "gap_ms": 126.76,
+          "join_instantiate": 1.204,
+          "join_normalize": 25.57,
+          "join_rest": 0.052,
+          "join_safe_position": 0.349,
+          "join_total": 27.185,
+          "players": 1,
+          "scheduler_wait_ms": 91.882,
+          "thread_cpu_ms": 35.077,
+          "utc": 1796240147.66288
+        },
+        {
+          "first_compressed_bytes": 3014,
+          "first_gzip": 0.848,
+          "first_json": 3.208,
+          "first_raw_bytes": 42956,
+          "first_snapshot_total": 4.336,
+          "gap_ms": 31.744,
+          "join_instantiate": 1.008,
+          "join_normalize": 2.056,
+          "join_rest": 0.041,
+          "join_safe_position": 0.289,
+          "join_total": 3.404,
+          "players": 2,
+          "scheduler_wait_ms": 0.0,
+          "thread_cpu_ms": 16.39,
+          "utc": 1796240147.94672
+        },
+        {
+          "gap_ms": 29.885,
+          "players": 0,
+          "scheduler_wait_ms": 0.177,
+          "thread_cpu_ms": 29.018,
+          "utc": 1796240149.21245,
+          "world_save": 16.787
+        },
+        {
+          "async_auth_wall": 336.074,
+          "gap_ms": 37.284,
+          "players": 0,
+          "scheduler_wait_ms": 3.068,
+          "thread_cpu_ms": 2.799,
+          "utc": 1796240151.28278
+        },
+        {
+          "async_auth_wall": 599.461,
+          "gap_ms": 34.32,
+          "players": 0,
+          "scheduler_wait_ms": 3.323,
+          "thread_cpu_ms": 3.744,
+          "utc": 1796240151.5467
+        },
+        {
+          "first_compressed_bytes": 3014,
+          "first_gzip": 0.691,
+          "first_json": 3.213,
+          "first_raw_bytes": 42954,
+          "first_snapshot_total": 4.191,
+          "gap_ms": 35.272,
+          "join_instantiate": 1.2,
+          "join_normalize": 2.951,
+          "join_rest": 0.057,
+          "join_safe_position": 0.261,
+          "join_total": 4.481,
+          "players": 1,
+          "scheduler_wait_ms": 0.056,
+          "thread_cpu_ms": 14.443,
+          "utc": 1796240151.58166
+        },
+        {
+          "first_compressed_bytes": 3009,
+          "first_gzip": 0.724,
+          "first_json": 3.273,
+          "first_raw_bytes": 42953,
+          "first_snapshot_total": 4.29,
+          "gap_ms": 31.482,
+          "join_instantiate": 0.649,
+          "join_normalize": 2.064,
+          "join_rest": 0.031,
+          "join_safe_position": 0.264,
+          "join_total": 3.013,
+          "players": 2,
+          "scheduler_wait_ms": 0.253,
+          "thread_cpu_ms": 12.583,
+          "utc": 1796240151.84679
+        },
+        {
+          "gap_ms": 30.293,
+          "players": 0,
+          "scheduler_wait_ms": 0.192,
+          "thread_cpu_ms": 26.232,
+          "utc": 1796240153.14577,
+          "world_save": 15.221
+        },
+        {
+          "gap_ms": 33.404,
+          "players": 0,
+          "scheduler_wait_ms": 0.121,
+          "thread_cpu_ms": 11.016,
+          "utc": 1796240155.3124,
+          "world_save": 7.838
+        }
+      ],
+      "scrypt_ms": [
+        339.343,
+        285.858,
+        312.768,
+        231.255
+      ],
+      "prewarm": []
+    },
+    "two_loopback_https_readers": {
+      "frames": [
+        {
+          "gap_ms": 89.367,
+          "players": 0,
+          "scheduler_wait_ms": 0.331,
+          "thread_cpu_ms": 89.117,
+          "utc": 1796240167.36032
+        },
+        {
+          "async_auth_wall": 401.548,
+          "gap_ms": 14.857,
+          "players": 0,
+          "scheduler_wait_ms": 5.437,
+          "thread_cpu_ms": 8.764,
+          "utc": 1796240168.95476
+        },
+        {
+          "first_compressed_bytes": 3013,
+          "first_gzip": 3.094,
+          "first_json": 16.093,
+          "first_raw_bytes": 42956,
+          "first_snapshot_total": 37.832,
+          "gap_ms": 186.161,
+          "join_instantiate": 22.111,
+          "join_normalize": 18.473,
+          "join_rest": 0.052,
+          "join_safe_position": 0.379,
+          "join_total": 41.028,
+          "players": 1,
+          "scheduler_wait_ms": 134.495,
+          "thread_cpu_ms": 51.123,
+          "utc": 1796240169.41712
+        },
+        {
+          "async_auth_wall": 874.489,
+          "gap_ms": 43.656,
+          "players": 1,
+          "scheduler_wait_ms": 14.69,
+          "thread_cpu_ms": 29.219,
+          "utc": 1796240169.46078
+        },
+        {
+          "first_compressed_bytes": 3008,
+          "first_gzip": 1.061,
+          "first_json": 6.738,
+          "first_raw_bytes": 42953,
+          "first_snapshot_total": 8.212,
+          "gap_ms": 34.918,
+          "join_instantiate": 0.7,
+          "join_normalize": 2.513,
+          "join_rest": 0.029,
+          "join_safe_position": 0.247,
+          "join_total": 3.496,
+          "players": 2,
+          "scheduler_wait_ms": 1.217,
+          "thread_cpu_ms": 23.433,
+          "utc": 1796240169.73462
+        },
+        {
+          "gap_ms": 32.105,
+          "players": 0,
+          "scheduler_wait_ms": 0.188,
+          "thread_cpu_ms": 31.535,
+          "utc": 1796240171.03183,
+          "world_save": 17.031
+        },
+        {
+          "async_auth_wall": 466.788,
+          "gap_ms": 32.872,
+          "players": 0,
+          "scheduler_wait_ms": 5.301,
+          "thread_cpu_ms": 4.075,
+          "utc": 1796240173.202
+        },
+        {
+          "async_auth_wall": 699.312,
+          "gap_ms": 31.01,
+          "players": 0,
+          "scheduler_wait_ms": 3.65,
+          "thread_cpu_ms": 3.92,
+          "utc": 1796240173.43269
+        },
+        {
+          "first_compressed_bytes": 3013,
+          "first_gzip": 0.762,
+          "first_json": 4.275,
+          "first_raw_bytes": 42954,
+          "first_snapshot_total": 5.335,
+          "gap_ms": 34.811,
+          "join_instantiate": 1.237,
+          "join_normalize": 2.391,
+          "join_rest": 0.043,
+          "join_safe_position": 0.304,
+          "join_total": 3.984,
+          "players": 1,
+          "scheduler_wait_ms": 0.736,
+          "thread_cpu_ms": 13.483,
+          "utc": 1796240173.49977
+        },
+        {
+          "first_compressed_bytes": 3010,
+          "first_gzip": 0.889,
+          "first_json": 3.482,
+          "first_raw_bytes": 42954,
+          "first_snapshot_total": 4.755,
+          "gap_ms": 34.66,
+          "join_instantiate": 0.805,
+          "join_normalize": 2.116,
+          "join_rest": 0.038,
+          "join_safe_position": 0.33,
+          "join_total": 3.306,
+          "players": 2,
+          "scheduler_wait_ms": 0.0,
+          "thread_cpu_ms": 14.034,
+          "utc": 1796240173.7344
+        },
+        {
+          "gap_ms": 31.778,
+          "players": 0,
+          "scheduler_wait_ms": 0.164,
+          "thread_cpu_ms": 30.645,
+          "utc": 1796240174.99892,
+          "world_save": 16.2
+        },
+        {
+          "gap_ms": 33.372,
+          "players": 0,
+          "scheduler_wait_ms": 0.0,
+          "thread_cpu_ms": 10.779,
+          "utc": 1796240177.03177,
+          "world_save": 7.923
+        }
+      ],
+      "scrypt_ms": [
+        377.145,
+        408.313,
+        426.785,
+        223.955
+      ],
+      "prewarm": []
+    }
+  },
+  "interleaved_memory_warmup": {
+    "warm_a": {
+      "frames": [
+        {
+          "gap_ms": 83.496,
+          "players": 0,
+          "scheduler_wait_ms": 0.108,
+          "thread_cpu_ms": 83.289,
+          "utc": 1796240271.43217
+        },
+        {
+          "async_auth_wall": 399.967,
+          "gap_ms": 34.108,
+          "players": 0,
+          "scheduler_wait_ms": 4.364,
+          "thread_cpu_ms": 3.373,
+          "utc": 1796240273.25192
+        },
+        {
+          "first_compressed_bytes": 3013,
+          "first_gzip": 1.185,
+          "first_json": 5.443,
+          "first_raw_bytes": 42955,
+          "first_snapshot_total": 7.056,
+          "gap_ms": 30.857,
+          "join_instantiate": 3.814,
+          "join_normalize": 15.015,
+          "join_rest": 0.063,
+          "join_safe_position": 0.436,
+          "join_total": 19.339,
+          "players": 1,
+          "scheduler_wait_ms": 13.596,
+          "thread_cpu_ms": 17.4,
+          "utc": 1796240273.55674
+        },
+        {
+          "async_auth_wall": 769.385,
+          "gap_ms": 36.822,
+          "players": 1,
+          "scheduler_wait_ms": 2.406,
+          "thread_cpu_ms": 8.384,
+          "utc": 1796240273.62503
+        },
+        {
+          "first_compressed_bytes": 3011,
+          "first_gzip": 0.903,
+          "first_json": 3.016,
+          "first_raw_bytes": 42956,
+          "first_snapshot_total": 4.295,
+          "gap_ms": 34.749,
+          "join_instantiate": 1.231,
+          "join_normalize": 2.512,
+          "join_rest": 0.111,
+          "join_safe_position": 0.279,
+          "join_total": 4.142,
+          "players": 2,
+          "scheduler_wait_ms": 0.286,
+          "thread_cpu_ms": 17.024,
+          "utc": 1796240273.92022
+        },
+        {
+          "gap_ms": 32.057,
+          "players": 0,
+          "scheduler_wait_ms": 0.501,
+          "thread_cpu_ms": 28.679,
+          "utc": 1796240275.21764,
+          "world_save": 17.028
+        },
+        {
+          "async_auth_wall": 398.719,
+          "gap_ms": 34.384,
+          "players": 0,
+          "scheduler_wait_ms": 8.036,
+          "thread_cpu_ms": 3.258,
+          "utc": 1796240277.35205
+        },
+        {
+          "first_compressed_bytes": 3013,
+          "first_gzip": 3.154,
+          "first_json": 12.177,
+          "first_raw_bytes": 42954,
+          "first_snapshot_total": 15.685,
+          "gap_ms": 46.614,
+          "join_instantiate": 5.604,
+          "join_normalize": 15.366,
+          "join_rest": 0.054,
+          "join_safe_position": 0.366,
+          "join_total": 21.401,
+          "players": 1,
+          "scheduler_wait_ms": 28.105,
+          "thread_cpu_ms": 17.891,
+          "utc": 1796240277.66515
+        },
+        {
+          "async_auth_wall": 766.192,
+          "gap_ms": 32.005,
+          "players": 1,
+          "scheduler_wait_ms": 4.612,
+          "thread_cpu_ms": 8.039,
+          "utc": 1796240277.72207
+        },
+        {
+          "first_compressed_bytes": 3009,
+          "first_gzip": 0.862,
+          "first_json": 3.274,
+          "first_raw_bytes": 42952,
+          "first_snapshot_total": 4.41,
+          "gap_ms": 34.761,
+          "join_instantiate": 0.797,
+          "join_normalize": 4.053,
+          "join_rest": 0.031,
+          "join_safe_position": 0.219,
+          "join_total": 5.107,
+          "players": 2,
+          "scheduler_wait_ms": 1.764,
+          "thread_cpu_ms": 17.13,
+          "utc": 1796240278.02032
+        },
+        {
+          "gap_ms": 31.941,
+          "players": 0,
+          "scheduler_wait_ms": 0.178,
+          "thread_cpu_ms": 27.259,
+          "utc": 1796240279.31778,
+          "world_save": 16.0
+        },
+        {
+          "gap_ms": 33.326,
+          "players": 0,
+          "scheduler_wait_ms": 1.082,
+          "thread_cpu_ms": 11.594,
+          "utc": 1796240281.11764,
+          "world_save": 9.799
+        }
+      ],
+      "scrypt_ms": [
+        359.151,
+        316.789,
+        377.637,
+        270.793
+      ],
+      "prewarm": [
+        [
+          5.709,
+          2687
+        ]
+      ]
+    },
+    "control_a": {
+      "frames": [
+        {
+          "gap_ms": 91.559,
+          "players": 0,
+          "scheduler_wait_ms": 0.103,
+          "thread_cpu_ms": 92.152,
+          "utc": 1796240293.20981
+        },
+        {
+          "async_auth_wall": 328.063,
+          "gap_ms": 34.702,
+          "players": 0,
+          "scheduler_wait_ms": 4.301,
+          "thread_cpu_ms": 5.535,
+          "utc": 1796240294.63577
+        },
+        {
+          "async_auth_wall": 615.422,
+          "first_compressed_bytes": 3010,
+          "first_gzip": 0.84,
+          "first_json": 3.099,
+          "first_raw_bytes": 42956,
+          "first_snapshot_total": 4.25,
+          "gap_ms": 32.024,
+          "join_instantiate": 2.131,
+          "join_normalize": 8.83,
+          "join_rest": 0.102,
+          "join_safe_position": 0.201,
+          "join_total": 11.273,
+          "players": 1,
+          "scheduler_wait_ms": 5.552,
+          "thread_cpu_ms": 14.64,
+          "utc": 1796240294.93487
+        },
+        {
+          "first_compressed_bytes": 3013,
+          "first_gzip": 0.867,
+          "first_json": 3.223,
+          "first_raw_bytes": 42956,
+          "first_snapshot_total": 4.469,
+          "gap_ms": 32.0,
+          "join_instantiate": 1.141,
+          "join_normalize": 2.288,
+          "join_rest": 0.033,
+          "join_safe_position": 0.244,
+          "join_total": 3.712,
+          "players": 2,
+          "scheduler_wait_ms": 0.096,
+          "thread_cpu_ms": 12.033,
+          "utc": 1796240295.23527
+        },
+        {
+          "gap_ms": 31.366,
+          "players": 0,
+          "scheduler_wait_ms": 0.112,
+          "thread_cpu_ms": 28.813,
+          "utc": 1796240296.53464,
+          "world_save": 15.751
+        },
+        {
+          "async_auth_wall": 466.593,
+          "gap_ms": 33.605,
+          "players": 0,
+          "scheduler_wait_ms": 8.004,
+          "thread_cpu_ms": 4.499,
+          "utc": 1796240298.76888
+        },
+        {
+          "first_compressed_bytes": 3014,
+          "first_gzip": 2.929,
+          "first_json": 11.213,
+          "first_raw_bytes": 42954,
+          "first_snapshot_total": 14.522,
+          "gap_ms": 42.64,
+          "join_instantiate": 3.629,
+          "join_normalize": 5.318,
+          "join_rest": 0.056,
+          "join_safe_position": 0.333,
+          "join_total": 9.346,
+          "players": 1,
+          "scheduler_wait_ms": 21.754,
+          "thread_cpu_ms": 20.561,
+          "utc": 1796240299.07727
+        },
+        {
+          "async_auth_wall": 812.683,
+          "gap_ms": 24.619,
+          "players": 1,
+          "scheduler_wait_ms": 1.151,
+          "thread_cpu_ms": 4.153,
+          "utc": 1796240299.13506
+        },
+        {
+          "first_compressed_bytes": 3011,
+          "first_gzip": 0.761,
+          "first_json": 3.165,
+          "first_raw_bytes": 42954,
+          "first_snapshot_total": 4.228,
+          "gap_ms": 33.471,
+          "join_instantiate": 0.724,
+          "join_normalize": 2.082,
+          "join_rest": 0.028,
+          "join_safe_position": 0.201,
+          "join_total": 3.041,
+          "players": 2,
+          "scheduler_wait_ms": 0.0,
+          "thread_cpu_ms": 11.409,
+          "utc": 1796240299.40316
+        },
+        {
+          "gap_ms": 31.212,
+          "players": 0,
+          "scheduler_wait_ms": 0.0,
+          "thread_cpu_ms": 28.463,
+          "utc": 1796240300.70141,
+          "world_save": 16.418
+        },
+        {
+          "gap_ms": 33.329,
+          "players": 0,
+          "scheduler_wait_ms": 0.163,
+          "thread_cpu_ms": 10.654,
+          "utc": 1796240302.90125,
+          "world_save": 7.904
+        }
+      ],
+      "scrypt_ms": [
+        304.093,
+        259.945,
+        441.234,
+        258.331
+      ],
+      "prewarm": []
+    },
+    "control_b": {
+      "frames": [
+        {
+          "gap_ms": 90.398,
+          "players": 0,
+          "scheduler_wait_ms": 0.136,
+          "thread_cpu_ms": 89.597,
+          "utc": 1796240314.72336
+        },
+        {
+          "async_auth_wall": 336.986,
+          "gap_ms": 32.355,
+          "players": 0,
+          "scheduler_wait_ms": 20.146,
+          "thread_cpu_ms": 6.599,
+          "utc": 1796240316.19106
+        },
+        {
+          "async_auth_wall": 623.6,
+          "first_compressed_bytes": 3014,
+          "first_gzip": 0.904,
+          "first_json": 4.732,
+          "first_raw_bytes": 42956,
+          "first_snapshot_total": 6.03,
+          "gap_ms": 37.549,
+          "join_instantiate": 3.762,
+          "join_normalize": 11.381,
+          "join_rest": 0.11,
+          "join_safe_position": 0.406,
+          "join_total": 15.674,
+          "players": 1,
+          "scheduler_wait_ms": 9.677,
+          "thread_cpu_ms": 21.808,
+          "utc": 1796240316.48685
+        },
+        {
+          "first_compressed_bytes": 3010,
+          "first_gzip": 1.06,
+          "first_json": 3.807,
+          "first_raw_bytes": 42956,
+          "first_snapshot_total": 5.17,
+          "gap_ms": 35.247,
+          "join_instantiate": 0.697,
+          "join_normalize": 2.213,
+          "join_rest": 0.028,
+          "join_safe_position": 0.218,
+          "join_total": 3.206,
+          "players": 2,
+          "scheduler_wait_ms": 0.052,
+          "thread_cpu_ms": 13.454,
+          "utc": 1796240316.78423
+        },
+        {
+          "gap_ms": 32.521,
+          "players": 0,
+          "scheduler_wait_ms": 0.444,
+          "thread_cpu_ms": 29.01,
+          "utc": 1796240318.08173,
+          "world_save": 16.134
+        },
+        {
+          "async_auth_wall": 433.219,
+          "gap_ms": 34.536,
+          "players": 0,
+          "scheduler_wait_ms": 3.526,
+          "thread_cpu_ms": 4.396,
+          "utc": 1796240320.24957
+        },
+        {
+          "async_auth_wall": 747.783,
+          "first_compressed_bytes": 3013,
+          "first_gzip": 4.496,
+          "first_json": 17.122,
+          "first_raw_bytes": 42954,
+          "first_snapshot_total": 22.814,
+          "gap_ms": 50.045,
+          "join_instantiate": 4.13,
+          "join_normalize": 13.479,
+          "join_rest": 0.421,
+          "join_safe_position": 3.28,
+          "join_total": 21.353,
+          "players": 1,
+          "scheduler_wait_ms": 25.426,
+          "thread_cpu_ms": 24.379,
+          "utc": 1796240320.56592
+        },
+        {
+          "first_compressed_bytes": 3011,
+          "first_gzip": 1.054,
+          "first_json": 3.983,
+          "first_raw_bytes": 42954,
+          "first_snapshot_total": 5.697,
+          "gap_ms": 32.326,
+          "join_instantiate": 0.684,
+          "join_normalize": 2.141,
+          "join_rest": 0.061,
+          "join_safe_position": 0.222,
+          "join_total": 3.115,
+          "players": 2,
+          "scheduler_wait_ms": 0.348,
+          "thread_cpu_ms": 12.034,
+          "utc": 1796240320.84944
+        },
+        {
+          "gap_ms": 31.344,
+          "players": 0,
+          "scheduler_wait_ms": 0.148,
+          "thread_cpu_ms": 27.715,
+          "utc": 1796240322.11527,
+          "world_save": 16.073
+        },
+        {
+          "gap_ms": 33.359,
+          "players": 0,
+          "scheduler_wait_ms": 1.051,
+          "thread_cpu_ms": 11.214,
+          "utc": 1796240324.41512,
+          "world_save": 9.006
+        }
+      ],
+      "scrypt_ms": [
+        323.459,
+        263.711,
+        390.45,
+        289.254
+      ],
+      "prewarm": []
+    },
+    "warm_b": {
+      "frames": [
+        {
+          "gap_ms": 90.468,
+          "players": 0,
+          "scheduler_wait_ms": 0.914,
+          "thread_cpu_ms": 89.188,
+          "utc": 1796240336.22895
+        },
+        {
+          "async_auth_wall": 328.64,
+          "gap_ms": 32.668,
+          "players": 0,
+          "scheduler_wait_ms": 8.064,
+          "thread_cpu_ms": 5.016,
+          "utc": 1796240337.71487
+        },
+        {
+          "async_auth_wall": 619.162,
+          "first_compressed_bytes": 3011,
+          "first_gzip": 0.924,
+          "first_json": 4.74,
+          "first_raw_bytes": 42954,
+          "first_snapshot_total": 6.007,
+          "gap_ms": 37.627,
+          "join_instantiate": 2.159,
+          "join_normalize": 7.619,
+          "join_rest": 0.312,
+          "join_safe_position": 0.382,
+          "join_total": 10.485,
+          "players": 1,
+          "scheduler_wait_ms": 6.894,
+          "thread_cpu_ms": 22.444,
+          "utc": 1796240338.01914
+        },
+        {
+          "first_compressed_bytes": 3009,
+          "first_gzip": 1.046,
+          "first_json": 3.214,
+          "first_raw_bytes": 42955,
+          "first_snapshot_total": 4.599,
+          "gap_ms": 34.852,
+          "join_instantiate": 0.801,
+          "join_normalize": 2.294,
+          "join_rest": 0.027,
+          "join_safe_position": 0.201,
+          "join_total": 3.33,
+          "players": 2,
+          "scheduler_wait_ms": 0.049,
+          "thread_cpu_ms": 13.455,
+          "utc": 1796240338.31668
+        },
+        {
+          "gap_ms": 31.753,
+          "players": 0,
+          "scheduler_wait_ms": 0.0,
+          "thread_cpu_ms": 27.854,
+          "utc": 1796240339.58059,
+          "world_save": 14.882
+        },
+        {
+          "async_auth_wall": 408.857,
+          "gap_ms": 31.544,
+          "players": 0,
+          "scheduler_wait_ms": 5.346,
+          "thread_cpu_ms": 3.013,
+          "utc": 1796240341.71409
+        },
+        {
+          "async_auth_wall": 739.185,
+          "first_compressed_bytes": 3014,
+          "first_gzip": 0.768,
+          "first_json": 9.417,
+          "first_raw_bytes": 42954,
+          "first_snapshot_total": 10.728,
+          "gap_ms": 44.716,
+          "join_instantiate": 9.385,
+          "join_normalize": 14.219,
+          "join_rest": 0.151,
+          "join_safe_position": 0.372,
+          "join_total": 24.142,
+          "players": 1,
+          "scheduler_wait_ms": 21.202,
+          "thread_cpu_ms": 22.738,
+          "utc": 1796240342.02546
+        },
+        {
+          "first_compressed_bytes": 3010,
+          "first_gzip": 0.766,
+          "first_json": 3.233,
+          "first_raw_bytes": 42954,
+          "first_snapshot_total": 4.306,
+          "gap_ms": 34.901,
+          "join_instantiate": 0.725,
+          "join_normalize": 2.183,
+          "join_rest": 0.032,
+          "join_safe_position": 0.319,
+          "join_total": 3.297,
+          "players": 2,
+          "scheduler_wait_ms": 0.104,
+          "thread_cpu_ms": 13.219,
+          "utc": 1796240342.31671
+        },
+        {
+          "gap_ms": 31.942,
+          "players": 0,
+          "scheduler_wait_ms": 0.246,
+          "thread_cpu_ms": 27.944,
+          "utc": 1796240343.61415,
+          "world_save": 15.879
+        },
+        {
+          "gap_ms": 33.493,
+          "players": 0,
+          "scheduler_wait_ms": 0.112,
+          "thread_cpu_ms": 11.173,
+          "utc": 1796240345.91463,
+          "world_save": 7.713
+        }
+      ],
+      "scrypt_ms": [
+        299.696,
+        261.022,
+        372.917,
+        268.645
+      ],
+      "prewarm": [
+        [
+          6.347,
+          2687
+        ]
+      ]
+    },
+    "two_control": {
+      "frames": [
+        {
+          "gap_ms": 96.277,
+          "players": 0,
+          "scheduler_wait_ms": 4.119,
+          "thread_cpu_ms": 92.016,
+          "utc": 1796240356.83293
+        },
+        {
+          "gap_ms": 82.289,
+          "players": 0,
+          "scheduler_wait_ms": 34.913,
+          "thread_cpu_ms": 24.589,
+          "utc": 1796240357.55033
+        },
+        {
+          "async_auth_wall": 414.016,
+          "gap_ms": 22.823,
+          "players": 0,
+          "scheduler_wait_ms": 1.813,
+          "thread_cpu_ms": 8.373,
+          "utc": 1796240358.49808
+        },
+        {
+          "first_compressed_bytes": 3014,
+          "first_gzip": 6.653,
+          "first_json": 22.884,
+          "first_raw_bytes": 42956,
+          "first_snapshot_total": 29.857,
+          "gap_ms": 94.843,
+          "join_instantiate": 8.748,
+          "join_normalize": 11.545,
+          "join_rest": 0.103,
+          "join_safe_position": 0.375,
+          "join_total": 20.783,
+          "players": 1,
+          "scheduler_wait_ms": 66.271,
+          "thread_cpu_ms": 28.62,
+          "utc": 1796240358.85481
+        },
+        {
+          "async_auth_wall": 835.944,
+          "gap_ms": 51.261,
+          "players": 1,
+          "scheduler_wait_ms": 35.287,
+          "thread_cpu_ms": 16.193,
+          "utc": 1796240358.9061
+        },
+        {
+          "first_compressed_bytes": 3010,
+          "first_gzip": 0.89,
+          "first_json": 3.481,
+          "first_raw_bytes": 42956,
+          "first_snapshot_total": 4.713,
+          "gap_ms": 32.682,
+          "join_instantiate": 0.801,
+          "join_normalize": 2.328,
+          "join_rest": 0.085,
+          "join_safe_position": 0.2,
+          "join_total": 3.421,
+          "players": 2,
+          "scheduler_wait_ms": 0.178,
+          "thread_cpu_ms": 20.722,
+          "utc": 1796240359.2141
+        },
+        {
+          "gap_ms": 31.51,
+          "players": 0,
+          "scheduler_wait_ms": 2.061,
+          "thread_cpu_ms": 29.308,
+          "utc": 1796240360.51273,
+          "world_save": 16.608
+        },
+        {
+          "async_auth_wall": 467.435,
+          "gap_ms": 34.692,
+          "players": 0,
+          "scheduler_wait_ms": 6.424,
+          "thread_cpu_ms": 4.775,
+          "utc": 1796240362.71579
+        },
+        {
+          "async_auth_wall": 750.484,
+          "first_compressed_bytes": 3011,
+          "first_gzip": 0.74,
+          "first_json": 3.731,
+          "first_raw_bytes": 42954,
+          "first_snapshot_total": 4.728,
+          "gap_ms": 33.931,
+          "join_instantiate": 0.807,
+          "join_normalize": 5.115,
+          "join_rest": 0.041,
+          "join_safe_position": 0.343,
+          "join_total": 6.313,
+          "players": 1,
+          "scheduler_wait_ms": 2.069,
+          "thread_cpu_ms": 17.731,
+          "utc": 1796240363.01377
+        },
+        {
+          "first_compressed_bytes": 3015,
+          "first_gzip": 0.801,
+          "first_json": 3.443,
+          "first_raw_bytes": 42954,
+          "first_snapshot_total": 4.636,
+          "gap_ms": 33.75,
+          "join_instantiate": 0.908,
+          "join_normalize": 2.633,
+          "join_rest": 0.142,
+          "join_safe_position": 0.352,
+          "join_total": 4.074,
+          "players": 2,
+          "scheduler_wait_ms": 0.095,
+          "thread_cpu_ms": 14.753,
+          "utc": 1796240363.31402
+        },
+        {
+          "gap_ms": 30.707,
+          "players": 0,
+          "scheduler_wait_ms": 1.038,
+          "thread_cpu_ms": 29.96,
+          "utc": 1796240364.6115,
+          "world_save": 16.86
+        },
+        {
+          "gap_ms": 33.552,
+          "players": 0,
+          "scheduler_wait_ms": 0.093,
+          "thread_cpu_ms": 12.215,
+          "utc": 1796240366.51164,
+          "world_save": 8.443
+        }
+      ],
+      "scrypt_ms": [
+        392.758,
+        370.629,
+        424.427,
+        282.276
+      ],
+      "prewarm": []
+    },
+    "two_warm": {
+      "frames": [
+        {
+          "gap_ms": 96.588,
+          "players": 0,
+          "scheduler_wait_ms": 2.018,
+          "thread_cpu_ms": 94.698,
+          "utc": 1796240379.44243
+        },
+        {
+          "gap_ms": 68.744,
+          "players": 0,
+          "scheduler_wait_ms": 0.825,
+          "thread_cpu_ms": 67.583,
+          "utc": 1796240379.51105
+        },
+        {
+          "async_auth_wall": 375.616,
+          "gap_ms": 25.265,
+          "players": 0,
+          "scheduler_wait_ms": 17.427,
+          "thread_cpu_ms": 8.835,
+          "utc": 1796240381.03179
+        },
+        {
+          "first_compressed_bytes": 3011,
+          "first_gzip": 1.375,
+          "first_json": 11.445,
+          "first_raw_bytes": 42956,
+          "first_snapshot_total": 13.355,
+          "gap_ms": 65.768,
+          "join_instantiate": 2.224,
+          "join_normalize": 9.21,
+          "join_rest": 0.091,
+          "join_safe_position": 0.306,
+          "join_total": 11.842,
+          "players": 1,
+          "scheduler_wait_ms": 30.543,
+          "thread_cpu_ms": 35.541,
+          "utc": 1796240381.37002
+        },
+        {
+          "async_auth_wall": 978.051,
+          "gap_ms": 119.339,
+          "players": 1,
+          "scheduler_wait_ms": 89.063,
+          "thread_cpu_ms": 28.613,
+          "utc": 1796240381.63496
+        },
+        {
+          "first_compressed_bytes": 3015,
+          "first_gzip": 0.942,
+          "first_json": 4.09,
+          "first_raw_bytes": 42956,
+          "first_snapshot_total": 5.364,
+          "gap_ms": 29.068,
+          "join_instantiate": 1.758,
+          "join_normalize": 2.861,
+          "join_rest": 0.061,
+          "join_safe_position": 0.356,
+          "join_total": 5.048,
+          "players": 2,
+          "scheduler_wait_ms": 0.33,
+          "thread_cpu_ms": 23.008,
+          "utc": 1796240381.91338
+        },
+        {
+          "gap_ms": 38.23,
+          "players": 0,
+          "scheduler_wait_ms": 2.115,
+          "thread_cpu_ms": 36.14,
+          "utc": 1796240383.21717,
+          "world_save": 20.356
+        },
+        {
+          "async_auth_wall": 558.446,
+          "gap_ms": 31.705,
+          "players": 0,
+          "scheduler_wait_ms": 22.958,
+          "thread_cpu_ms": 4.655,
+          "utc": 1796240385.51001
+        },
+        {
+          "async_auth_wall": 858.853,
+          "first_compressed_bytes": 3010,
+          "first_gzip": 1.099,
+          "first_json": 7.293,
+          "first_raw_bytes": 42953,
+          "first_snapshot_total": 8.766,
+          "gap_ms": 36.035,
+          "join_instantiate": 1.151,
+          "join_normalize": 10.47,
+          "join_rest": 0.065,
+          "join_safe_position": 0.577,
+          "join_total": 12.273,
+          "players": 1,
+          "scheduler_wait_ms": 11.116,
+          "thread_cpu_ms": 19.133,
+          "utc": 1796240385.81376
+        },
+        {
+          "first_compressed_bytes": 3011,
+          "first_gzip": 1.233,
+          "first_json": 3.711,
+          "first_raw_bytes": 42954,
+          "first_snapshot_total": 5.731,
+          "gap_ms": 35.443,
+          "join_instantiate": 1.444,
+          "join_normalize": 2.621,
+          "join_rest": 0.146,
+          "join_safe_position": 0.384,
+          "join_total": 4.61,
+          "players": 2,
+          "scheduler_wait_ms": 1.646,
+          "thread_cpu_ms": 16.602,
+          "utc": 1796240386.1135
+        },
+        {
+          "gap_ms": 58.539,
+          "players": 0,
+          "scheduler_wait_ms": 18.456,
+          "thread_cpu_ms": 39.574,
+          "utc": 1796240387.44173,
+          "world_save": 32.082
+        },
+        {
+          "gap_ms": 33.265,
+          "players": 0,
+          "scheduler_wait_ms": 1.793,
+          "thread_cpu_ms": 14.134,
+          "utc": 1796240389.10993,
+          "world_save": 10.649
+        }
+      ],
+      "scrypt_ms": [
+        348.006,
+        502.583,
+        536.038,
+        276.051
+      ],
+      "prewarm": [
+        [
+          7.825,
+          2687
+        ]
+      ]
+    }
+  },
+  "warmup_method": "In the same process before listener.listen, construct a temporary LocalAuthority, normalize its synthetic state, attach the old test world’s public farms, resources, building layout, parcels and SPA snapshot to a disposable dictionary and run shipping JSON/gzip encoding. Only test objects are used, with no account, simulated player, temporary socket, or game-state write. The warmup output was 2687 gzip bytes; the actual first packets were about 3011 bytes. The experiment alternated warm/control/control/warm without readers, then control/warm with two overlapping loopback HTTPS reads of the signed package. Independent Linux service invocation IDs separate all recorded attempts.",
+  "conclusion": "Two paired no-reader trials had first-player frame gaps 32.0/37.5 ms without and 30.9/37.6 ms with prewarming. Under concurrent reads the exact first-player gap decreased from 94.8 to 65.8 ms, but a subsequent frame before the other entrant joined still lasted 119.3 ms, including 89.1 ms runnable wait. This sample does not justify adding startup warmup to the production game. The recorded 405.7 ms production maximum was not reproduced in isolation."
+}

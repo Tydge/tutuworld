@@ -33,6 +33,7 @@ var serial:=0
 var ready_for_players:=false
 var movement_timer:=0.0
 var snapshot_timer:=0.0
+var snapshot_cursor:=0
 var save_timer:=0.0
 var last_wall:=0.0
 var save_path: String
@@ -204,11 +205,7 @@ func _process(delta: float) -> void:
 	building.expire()
 	movement_timer+=delta;snapshot_timer+=delta;save_timer+=delta
 	if movement_timer>=.10:movement_timer=0;broadcast_motion()
-	if snapshot_timer>=.75:
-		snapshot_timer=0
-		for peer_id in peers:
-			var id: String = peers[peer_id].character
-			if id!="" and not kart.membership.has(id) and building.owned_site(id)=="":send_snapshot(peer_id)
+	send_periodic_snapshots()
 	if save_timer>=10:save_timer=0;save_world()
 	admin_timer+=delta
 	if admin_timer>=1:
@@ -216,6 +213,30 @@ func _process(delta: float) -> void:
 		var request:=save_path.get_base_dir().path_join("align-hour.request")
 		if FileAccess.file_exists(request):
 			if not clock_alignment.is_empty() or align_clock_to_hours():DirAccess.remove_absolute(request)
+func send_periodic_snapshots() -> void:
+	const PERIOD := .75
+	const SERVER_FRAMES_PER_SECOND := 30.0
+	var eligible: Array[int] = []
+	for peer_id: int in peers:
+		var character: String = peers[peer_id].character
+		if not character.is_empty() and not kart.membership.has(character) and building.owned_site(character).is_empty():
+			eligible.append(peer_id)
+	if eligible.is_empty():
+		snapshot_timer = 0.0
+		snapshot_cursor = 0
+		return
+	# Spread full-state compression over the cycle. Each player keeps the same
+	# refresh rate, including when more clients are online than frames per cycle.
+	var spacing := PERIOD / eligible.size()
+	snapshot_timer = minf(snapshot_timer, PERIOD)
+	var max_per_frame := ceili(eligible.size() / (PERIOD * SERVER_FRAMES_PER_SECOND))
+	var due := mini(floori(snapshot_timer / spacing), max_per_frame)
+	snapshot_timer -= due * spacing
+	for index in due:
+		snapshot_cursor %= eligible.size()
+		send_snapshot(eligible[snapshot_cursor])
+		snapshot_cursor += 1
+
 func align_clock_to_hours() -> bool:
 	if not clock_alignment.is_empty():return false
 	var old_time: float=world.state.time

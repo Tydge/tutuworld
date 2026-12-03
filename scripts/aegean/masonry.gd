@@ -7,6 +7,13 @@ var indices:=PackedInt32Array()
 var flowering_stems: Array[Transform3D] = []
 static var finish: ShaderMaterial
 static var inks: Dictionary={}
+## Only the caldera stair and the chapel receive a custom evening wash. The
+## other masonry draws can all use the same unlit plaster material.
+static func landmark_material(node:MeshInstance3D, lights:int) -> ShaderMaterial:
+	var material:=node.get_active_material(0).duplicate() as ShaderMaterial
+	material.set_shader_parameter("landmark_lights",lights)
+	node.material_override=material
+	return material
 static func ink(hex: String) -> Color:
 	if not inks.has(hex):inks[hex]=Color(hex).srgb_to_linear()
 	return inks[hex]
