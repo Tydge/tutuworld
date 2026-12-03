@@ -14,7 +14,7 @@ static func flat(v:Vector3) -> Vector2:
 
 ## The head clearance also holds when a second player steps into a lane which was
 ## clear at planning time. Moving away from an already close player remains possible.
-static func can_advance(actor:CharacterBody3D, from:Vector3, to:Vector3, players:Array) -> bool:
+static func blocking_body(actor:CharacterBody3D, from:Vector3, to:Vector3, players:Array) -> CharacterBody3D:
 	for player:CharacterBody3D in players:
 		if not is_instance_valid(player) or player==actor or player.seated or player.sleeping or player.collision_layer==0:continue
 		var gap:=to-player.position
@@ -22,8 +22,11 @@ static func can_advance(actor:CharacterBody3D, from:Vector3, to:Vector3, players
 		var limit:=clearance(actor,player)-.06
 		var previous:=flat(from-player.position).length_squared()
 		var next:=flat(gap).length_squared()
-		if next<limit*limit and next<previous-.00001:return false
-	return true
+		if next<limit*limit and next<previous-.00001:return player
+	return null
+
+static func can_advance(actor:CharacterBody3D, from:Vector3, to:Vector3, players:Array) -> bool:
+	return blocking_body(actor,from,to,players)==null
 
 static func floor_at(city:Node3D, expected:Vector3, space:PhysicsDirectSpaceState3D) -> Variant:
 	if not city.can_walk(expected):return null
@@ -114,6 +117,30 @@ static func lane(city:Node3D, g:Dictionary, street:PackedVector3Array, side:Vect
 		path.append(grounded)
 		previous=grounded
 	return path
+
+## Two residents may approach the same merge point from opposite shoulders.
+## Keep one on its own side for a few more metres, then rejoin its original route.
+static func staggered_merge(city:Node3D, g:Dictionary, other:CharacterBody3D, obstacles:Array) -> Dictionary:
+	var actor:CharacterBody3D=g.actor
+	var away:=flat(actor.position-other.position)
+	var cursor:int=g.cursor
+	var track:PackedVector3Array=g.track
+	# At the bend the common waypoint can already be alongside both heads.
+	# The new lane checks the ground from this actual position to the outgoing segment.
+	if cursor+1<track.size() and flat(track[cursor]-actor.position).length()<2.1:
+		cursor+=1
+	var outgoing:={"actor":actor,"cursor":cursor,"track":track}
+	for reach:float in [3.7,2.5,5.5,8.]:
+		var street:=sample_street(outgoing,reach)
+		var points:PackedVector3Array=street.points
+		if points.size()<2:continue
+		var heading:=flat(points[-1]-actor.position).normalized()
+		var side:=Vector2(-heading.y,heading.x)
+		if side.dot(away)<0.:side=-side
+		for width:float in [.45,.95,1.65]:
+			var path:=lane(city,g,points,side,width,obstacles)
+			if not path.is_empty():return {"points":path,"cursor":0,"resume":street.resume}
+	return {}
 
 ## The porch opens out from a narrow bridge. A straight shoulder may hit the
 ## bridge rail or the gatepost even though a curved path around the desk is free.

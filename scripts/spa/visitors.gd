@@ -241,7 +241,8 @@ func advance(g: Dictionary, delta: float, city:Node3D, players:Array, obstacles:
 		p = to
 		remaining = maxf(0.,remaining-distance)
 		cursor += 1
-	if not Passing.can_advance(actor,before,p,obstacles):
+	var blocker:=Passing.blocking_body(actor,before,p,obstacles)
+	if blocker!=null:
 		actor.velocity=Vector3.ZERO
 		actor.walking=false
 		if not passage.is_empty():
@@ -249,7 +250,22 @@ func advance(g: Dictionary, delta: float, city:Node3D, players:Array, obstacles:
 			if passage.blocked_for>=Passing.RETRY:
 				g.erase("passing")
 				g.next_passing_check=elapsed
+		if blocker.has_meta("spa_visit") and g.phase in ["approach","return"] and Passing.flat(blocker.velocity).length_squared()<.12:
+			# Stable IDs break ties. If the first side is obstructed by scenery,
+			# the other resident can take a safe shoulder one retry later.
+			if g.get("merge_peer","")!=blocker.name:
+				g.merge_peer=blocker.name
+				g.merge_wait=0.
+			g.merge_wait=float(g.get("merge_wait",0.))+delta
+			var wait:=Passing.RETRY if str(actor.name)<str(blocker.name) else Passing.RETRY*2.
+			if g.merge_wait>=wait and elapsed>=float(g.get("next_merge",0.)):
+				g.next_merge=elapsed+Passing.RETRY
+				var merge:=Passing.staggered_merge(city,g,blocker,obstacles)
+				if not merge.is_empty():g.passing=merge
+		else:
+			g.erase("merge_peer")
 		return false
+	g.erase("merge_peer")
 	if not passage.is_empty():passage.erase("blocked_for")
 	if passage.is_empty():
 		g.cursor=cursor
