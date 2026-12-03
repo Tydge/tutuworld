@@ -11,8 +11,9 @@ const OUTPUT := "res://scenes/aegean_spring_walk.res"
 const DIRS:=[Vector2i(1,0),Vector2i(1,1),Vector2i(0,1),Vector2i(-1,1),Vector2i(-1,0),Vector2i(-1,-1),Vector2i(0,-1),Vector2i(1,-1)]
 var cast:=PhysicsRayQueryParameters3D.new()
 var clearance:=PhysicsShapeQueryParameters3D.new()
-var feet:=CylinderShape3D.new()
-var head:=SphereShape3D.new()
+const Factory=preload("res://scripts/characters/animal_factory.gd")
+var shapes:Array[CollisionShape3D]=[]
+var walkers:Array[CharacterBody3D]=[]
 
 func _initialize() -> void:run.call_deferred()
 
@@ -23,15 +24,33 @@ func run() -> void:
 	change_scene_to_file(Maps.scene("aegean"));await scene_changed
 	var city:=current_scene
 	while city.preparing or not is_instance_valid(city.navigation) or not city.navigation.ready_for_paths:await physics_frame
+	for species:String in Factory.SCENES:
+		var actor:=Factory.create(species)
+		walkers.append(actor)
+		for child in actor.get_children():
+			if child is CollisionShape3D and not child.disabled:shapes.append(child)
+	clearance.collision_mask=5
+	clearance.margin=.035
 	var coarse:=survey(city,.65)
 	var fine:=survey(city,.40)
 	var lanes:=link_stairs(city,coarse,fine)
 	coarse.set_meta("lanes",lanes)
 	var error:=ResourceSaver.save(coarse,OUTPUT,ResourceSaver.FLAG_COMPRESS)
 	print("SPA_STREET_FIELD shared_lanes=",lanes.size()," result=",error)
+	for actor in walkers:actor.free()
 	current_scene.queue_free();session.queue_free()
 	await process_frame;await process_frame
 	quit(0 if error==OK else 1)
+
+func free_passage(space:PhysicsDirectSpaceState3D,at:Vector3,motion:=Vector3.ZERO)->bool:
+	for solid in shapes:
+		clearance.shape=solid.shape
+		clearance.transform=Transform3D(Basis.IDENTITY,at)*solid.transform
+		clearance.motion=motion
+		if motion==Vector3.ZERO:
+			if not space.intersect_shape(clearance,1).is_empty():return false
+		elif space.cast_motion(clearance)[0]<.999:return false
+	return true
 
 func survey(city: Node3D, spacing:float) -> Resource:
 	var rect:=Rect2(-117.,-130.,225.,241.)
@@ -40,9 +59,6 @@ func survey(city: Node3D, spacing:float) -> Resource:
 	var floor_y:=PackedFloat32Array()
 	floor_y.resize(cols*rows);floor_y.fill(INF)
 	cast.collision_mask=8
-	clearance.collision_mask=5
-	feet.radius=.355;feet.height=.96
-	head.radius=.80
 	var reserved:Array[Rect2]=[]
 	for id in Land.ids_for("aegean"):reserved.append(Land.bounds(id).grow(.85))
 	var space:PhysicsDirectSpaceState3D=city.get_world_3d().direct_space_state
@@ -57,12 +73,8 @@ func survey(city: Node3D, spacing:float) -> Resource:
 			cast.from=point+Vector3.UP*1.60;cast.to=point-Vector3.UP*1.35
 			var hit:=space.intersect_ray(cast)
 			if hit.is_empty() or hit.normal.y<.69:continue
-			point.y=hit.position.y
-			clearance.shape=feet;clearance.transform=Transform3D(Basis.IDENTITY,point+Vector3.UP*.66)
-			if not space.intersect_shape(clearance,1).is_empty():continue
-			clearance.shape=head;clearance.transform=Transform3D(Basis.IDENTITY,point+Vector3.UP*1.78)
-			if not space.intersect_shape(clearance,1).is_empty():continue
-			floor_y[z*cols+x]=point.y
+			point.y=hit.position.y+.025
+			if free_passage(space,point):floor_y[z*cols+x]=hit.position.y
 	var start:=Vector2i(((Vector2(gate.x,gate.z)-rect.position)/spacing).round())
 	var directions:=PackedByteArray();directions.resize(cols*rows)
 	var index:=start.y*cols+start.x
@@ -72,6 +84,7 @@ func survey(city: Node3D, spacing:float) -> Resource:
 	while cursor<queue.size():
 		var at:=queue[cursor];cursor+=1
 		var cell:=Vector2i(at%cols,at/cols)
+		var from:=Vector3(rect.position.x+cell.x*spacing,floor_y[at]+.025,rect.position.y+cell.y*spacing)
 		for k in DIRS.size():
 			var step:Vector2i=DIRS[k];var next:=cell+step
 			if next.x<0 or next.x>=cols or next.y<0 or next.y>=rows:continue
@@ -79,6 +92,8 @@ func survey(city: Node3D, spacing:float) -> Resource:
 			var stride:=spacing*(1. if k%2==0 else sqrt(2.))
 			if directions[target]!=0 or absf(floor_y[at]-floor_y[target])>stride*.80+.04:continue
 			if k%2==1 and (not is_finite(floor_y[at+step.x]) or not is_finite(floor_y[at+step.y*cols])):continue
+			var movement:=Vector3(step.x*spacing,floor_y[target]-floor_y[at],step.y*spacing)
+			if not free_passage(space,from,movement):continue
 			directions[target]=1+posmod(k+4,8)
 			queue.append(target)
 	for i in floor_y.size():
@@ -106,7 +121,7 @@ func link_stairs(city:Node3D, coarse:Resource, fine:Resource) -> Array[PackedVec
 		var group:int=city.navigation.component_of.get(cell,-1)
 		if group<0 or seen.has(group):continue
 		var nearest:=Vector3(cell.x,city.navigation.floor_heights[cell],cell.y)
-		if not Routes.connected(city,nearest,p):continue
+		if not Routes.stair_passage(city,nearest,p):continue
 		if not Routes.hill_streets(city,nearest).is_empty():
 			extras.append(PackedVector3Array([nearest]))
 			seen[group]=true

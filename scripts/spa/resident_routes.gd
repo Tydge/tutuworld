@@ -9,10 +9,12 @@ static func street(city: Node3D, origin: Vector3) -> PackedVector3Array:
 	var map_id: String = city.map_id
 	var shore := Sites.approach(map_id)
 	var junction := shore
+	var ice_lane := PackedVector3Array()
 	if map_id == "valley":
 		junction = Vector3(-34., 0., Valley.ascent_path_z(-34.))
 	elif map_id == "icefield":
-		junction = Vector3(-50., Ice.walk_height(-50.,-12.), -12.)
+		ice_lane = icefield_shop_street()
+		junction = ice_lane[0]
 	var front := frontage(city,origin)
 	var street_start: Vector3 = front[-1] if not front.is_empty() else origin
 	var route: PackedVector3Array = city.navigation.path_between(street_start, junction)
@@ -27,6 +29,9 @@ static func street(city: Node3D, origin: Vector3) -> PackedVector3Array:
 		for x in range(-38,-83,-4):
 			var z := Valley.ascent_path_z(x)
 			route.append(Vector3(x,Valley.walk_height(x,z),z))
+	elif map_id == "icefield":
+		if not connected(city,route[-1],junction):return PackedVector3Array()
+		route.append_array(ice_lane)
 	if not connected(city, route[-1], shore, map_id == "icefield"):
 		return PackedVector3Array()
 	front.insert(0, origin)
@@ -37,6 +42,15 @@ static func street(city: Node3D, origin: Vector3) -> PackedVector3Array:
 	route.append(Sites.center(map_id) + Sites.shore_direction(map_id)*Sites.PORCH_END)
 	route.append(Sites.entrance(map_id))
 	return route
+
+## Walk down the centre of the shop street, then bend towards the lake. The
+## snowman's outstretched arms at (-44,-13) extend into the old straight line.
+static func icefield_shop_street() -> PackedVector3Array:
+	var lane := PackedVector3Array()
+	for p: Vector2 in [Vector2(-53.,-9.5),Vector2(-40.,-9.5),Vector2(-36.5,-10.55)]:
+		lane.append(Vector3(p.x,Ice.walk_height(p.x,p.y)+.025,p.y))
+	lane.append(Sites.approach("icefield"))
+	return lane
 
 static func connected(city: Node3D, a: Vector3, b: Vector3, surveyed_trail := false) -> bool:
 	if a.distance_squared_to(b) < .12:
@@ -52,6 +66,33 @@ static func connected(city: Node3D, a: Vector3, b: Vector3, surveyed_trail := fa
 const FIELD_PATH := "res://scenes/aegean_spring_walk.res"
 const STEPS := [Vector2i(1,0),Vector2i(1,1),Vector2i(0,1),Vector2i(-1,1),Vector2i(-1,0),Vector2i(-1,-1),Vector2i(0,-1),Vector2i(1,-1)]
 static var street_field: Resource
+
+## A short transfer between two surveyed stair grids can still clip the curve
+## of a stone parapet. Reuse local residents' actual collision resources.
+static func stair_passage(city:Node3D,a:Vector3,b:Vector3)->bool:
+	if not connected(city,a,b):return false
+	if not city.has_meta("spa_stair_shapes"):
+		var by_species:={}
+		var parts:=[]
+		for actor:CharacterBody3D in city.npcs:
+			var species:String=actor.rig_profile.species_id
+			if by_species.has(species):continue
+			by_species[species]=true
+			for child in actor.get_children():
+				if child is CollisionShape3D and not child.disabled:parts.append([child.shape,child.transform])
+		city.set_meta("spa_stair_shapes",parts)
+	var query:=PhysicsShapeQueryParameters3D.new()
+	query.collision_mask=5
+	query.margin=.035
+	var space:=city.get_world_3d().direct_space_state
+	for part:Array in city.get_meta("spa_stair_shapes"):
+		query.shape=part[0]
+		query.transform=Transform3D(Basis.IDENTITY,a)*part[1]
+		query.motion=Vector3.ZERO
+		if not space.intersect_shape(query,1).is_empty():return false
+		query.motion=b-a
+		if space.cast_motion(query)[0]<.999:return false
+	return true
 
 static func hill_streets(city: Node3D, origin: Vector3) -> PackedVector3Array:
 	var route := PackedVector3Array()
@@ -75,9 +116,9 @@ static func hill_streets(city: Node3D, origin: Vector3) -> PackedVector3Array:
 				if c.x<0 or c.x>=cols or c.y<0 or c.y>=rows:continue
 				var index := c.y*cols+c.x
 				if not directions[index]:continue
-				var point := Vector3(start.x+c.x*step,floor_y[index],start.y+c.y*step)
+				var point := Vector3(start.x+c.x*step,floor_y[index]+.025,start.y+c.y*step)
 				var d := origin.distance_squared_to(point)
-				if d<nearest and connected(city,origin,point):
+				if d<nearest and stair_passage(city,origin,point):
 					best=index; nearest=d
 		if best>=0:break
 	if best<0:return route
@@ -155,7 +196,7 @@ static func stair_link(city: Node3D, origin: Vector3) -> PackedVector3Array:
 		var join: Vector3=branch[0]
 		if component<0 or city.navigation.component_of.get(city.navigation.closest_free(join),-2)!=component:continue
 		var first:PackedVector3Array=city.navigation.path_between(origin,join)
-		if first.is_empty() or not connected(city,first[-1],join):continue
+		if first.is_empty() or not stair_passage(city,first[-1],join):continue
 		var last:=hill_streets(city,branch[-1])
 		if last.is_empty():continue
 		first.append_array(branch)
