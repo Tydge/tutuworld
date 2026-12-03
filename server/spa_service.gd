@@ -2,7 +2,9 @@ extends "res://scripts/spa/baths.gd"
 ## The game thread serializes commands and atomically saves the tip jar, purchases and claimant's wallet together.
 var manager: Node
 var elapsed := 0.0
-var cached_motion := {}
+
+func motion(map_id:String) -> Array:
+	return visits[map_id].packed() if visits.has(map_id) else []
 
 func apply(peer_id: int, request: Dictionary, verb: String, args: Dictionary) -> Dictionary:
 	var id: String = manager.peers[peer_id].character
@@ -67,7 +69,7 @@ func apply(peer_id: int, request: Dictionary, verb: String, args: Dictionary) ->
 			pawn.can_move=true; pawn.reset_network_motion()
 		"spa_use":
 			var anchor := Transform3D(Basis(Vector3.UP,result.yaw),point(result.position))
-			if result.kind in ["sauna","massage","footbath","lounger","scrub","bench"]:pawn.sit_on_surface(anchor)
+			if result.kind in Catalog.SURFACE_SEATS:pawn.sit_on_surface(anchor)
 			else:pawn.sit_on(anchor)
 			a.state.net_pose={"kind":"spa","target":result.id,"facility":result.kind,"slot":result.slot,"action":result.action,"exit":uses[map_id][id].exit}
 			a.state.player_position=arr(pawn.position); pawn.reset_network_motion()
@@ -133,22 +135,21 @@ func plan_evacuation(map_id: String) -> Dictionary:
 	return {"ok":true,"players":players,"residents":residents}
 
 func refresh(map_id: String, except_peer := -1) -> void:
-	cached_motion.erase(map_id)
 	for peer_id in manager.peers:
 		var id: String = manager.peers[peer_id].character
 		if peer_id != except_peer and manager.actors.has(id) and manager.actors[id].state.map_id == map_id:manager.send_snapshot(peer_id)
 
 func update(delta: float) -> void:
 	elapsed += delta
-	if elapsed < .1:return
-	delta = minf(elapsed,.35); elapsed = 0.
-	for map_id in leases.keys():
-		if Time.get_ticks_msec() <= int(leases[map_id].expires):continue
-		var id: String = leases[map_id].owner
-		release(id)
-		sync_grounds(map_id)
-		if manager.pawns.has(id):manager.pawns[id].can_move=true; manager.pawns[id].reset_network_motion()
-		refresh(map_id)
+	if elapsed >= .1:
+		elapsed = 0.
+		for map_id in leases.keys():
+			if Time.get_ticks_msec() <= int(leases[map_id].expires):continue
+			var id: String = leases[map_id].owner
+			release(id)
+			sync_grounds(map_id)
+			if manager.pawns.has(id):manager.pawns[id].can_move=true; manager.pawns[id].reset_network_motion()
+			refresh(map_id)
 	var occupied := {}
 	for id in manager.actors:
 		if not manager.kart.membership.has(id):
@@ -156,8 +157,7 @@ func update(delta: float) -> void:
 	# Empty maps retain the trip and the original NPC. Both resume in the same
 	# positions when someone returns, as ordinary street life already does.
 	for map_id: String in occupied:
-		if step(map_id,manager.spa_site(map_id),delta):manager.save_timer = 10.
-		cached_motion[map_id] = visits[map_id].packed()
+		if step(map_id,manager.spa_site(map_id),minf(delta,.10)):manager.save_timer = 10.
 
 func snapshot(map_id: String, peer: Dictionary) -> Dictionary:
 	var layout: Dictionary = manager.spa_site(map_id)

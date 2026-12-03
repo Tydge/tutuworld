@@ -42,7 +42,7 @@ static func start(actor: CharacterBody3D, row: Dictionary, slot: int, transform_
 		var water_y := (transform_ * (Vector3.UP * Catalog.surface_height(kind))).y
 		actor.sit_in_bath(seat,water_y)
 		show_ripples(actor, seat.origin, water_y)
-	elif kind in ["sauna","massage","footbath","lounger","scrub","bench"]:
+	elif kind in Catalog.SURFACE_SEATS:
 		actor.sit_on_surface(seat)
 	else:
 		actor.sit_on(seat)
@@ -51,6 +51,7 @@ static func start(actor: CharacterBody3D, row: Dictionary, slot: int, transform_
 # Navigation and motion snapshots own resident transforms. Only the pose, towel
 # and handheld props belong to this presentation layer.
 static func present_resident(actor:CharacterBody3D, row:Dictionary, slot:int, transform_:Transform3D) -> void:
+	actor.seated = row.kind in Catalog.SURFACE_SEATS or Catalog.ITEMS[row.kind].group=="pool"
 	if Catalog.ITEMS[row.kind].group=="pool":
 		var seats:=Catalog.slots(row.kind)
 		if slot>=0 and slot<seats.size():
@@ -79,6 +80,7 @@ static func show_activity(actor:CharacterBody3D, kind:String) -> void:
 
 static func end_resident_use(actor:CharacterBody3D) -> void:
 	remove_props(actor)
+	actor.seated=false
 	actor.bath_pose_offset=0.
 	if actor.action.begins_with("spa_"):
 		actor.action=""

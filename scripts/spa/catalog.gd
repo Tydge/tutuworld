@@ -2,6 +2,7 @@ extends RefCounted
 ## Metres, centred on the model; +Z is the public approach and display front.
 ## Facilities give a seat surface for sitting poses and a floor mark for standing ones.
 
+const SURFACE_SEATS := ["sauna","massage","footbath","lounger","scrub","bench"]
 const POOLS := [
 	["pool_cedar", "桧木桶汤", 4.8, 5.0, 86, 2, "铜箍束住一圈桧木板，竹引水口下留有两席。"],
 	["pool_rock", "抱石野汤", 7.4, 6.6, 128, 4, "苔石环抱的温池，岸边有四处可以依靠的石座。"],

@@ -189,7 +189,13 @@ func apply_local(row: Dictionary,delta: float) -> void:
 	actor.sync_emote(row)
 
 func apply_actor(actor: CharacterBody3D,row: Dictionary,delta: float) -> void:
-	if not row.get("npc",false) and row.get("pose",{}).get("kind","")=="spa" and actor.action.begins_with("spa_"):return
+	# Facility snapshots choose the seat, animation and props. Movement buffers deliberately
+	# trail them, so a walking sample from before entry must not undo the current seat.
+	var has_spa:=is_instance_valid(city.spa)
+	var npc:bool=row.get("npc",false)
+	var id:String=row.get("id","")
+	if not npc and (row.get("pose",{}).get("kind","")=="spa" or (has_spa and city.spa.remote_uses.has(id))):return
+	var guest_use:bool=npc and has_spa and city.spa.guests.get(id,{}).get("use","")!=""
 	var target:=from_array(row.position)
 	actor.position=target
 	actor.velocity=from_array(row.get("velocity",[0,0,0]));actor.walking=row.get("walking",false);actor.network_grounded=row.get("grounded",true)
@@ -209,19 +215,20 @@ func apply_actor(actor: CharacterBody3D,row: Dictionary,delta: float) -> void:
 		actor.stand_up(target)
 		if is_instance_valid(city.home) and city.home.bed_occupant==actor:city.home.bed_occupant=null
 	var seated: bool=row.get("pose",{}).get("kind","") in ["sit","eat","waiting_exit"]
-	actor.seated=seated or sleeping or bool(row.get("spa_seated",false))
+	if not guest_use:
+		actor.seated=seated or sleeping or (not has_spa and bool(row.get("spa_seated",false)))
 	if row.get("id","")=="JadeEmperor":
 		var court=preload("res://scripts/jade/imperial_court.gd")
 		var throne: Node3D=city.targets[court.THRONE].node
 		if seated:throne.set_meta("resident_occupant",court.EMPEROR)
 		elif throne.has_meta("resident_occupant"):throne.remove_meta("resident_occupant")
 		court.show_request(city,row.get("court_request",""),int(row.get("court_stage",0)),int(row.get("court_seq",0)))
-	var action: String=row.get("spa_action",row.get("action",""))
+	var action: String=row.get("action","") if has_spa else row.get("spa_action",row.get("action",""))
 	var meal_job: Dictionary=row.get("job",{})
 	if action=="eat":
 		actor.meal_item=str(meal_job.get("item",""));actor.meal_elapsed=float(meal_job.get("elapsed",0.));actor.meal_duration=float(meal_job.get("duration",6.));actor.meal_origin=meal_origin(row.get("pose",{}))
 	else:actor.meal_item="";actor.meal_elapsed=-1.;actor.meal_origin=Vector3.INF
-	if actor.action!=action:
+	if not guest_use and actor.action!=action:
 		if action!="":actor.play_action(action,INF)
 		else:actor.action="";actor.action_time=0
 	if action in ["snack","tea"] and meal_job.has("elapsed") and absf(actor.action_time-float(meal_job.elapsed))>.20:

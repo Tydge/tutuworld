@@ -1,0 +1,158 @@
+extends RefCounted
+## Build a short passing lane on the real walkable surface. The original street and
+## the player's input stay intact, even when two people meet on the island ramp.
+const LOOK_AHEAD := 8.5
+const SPACING := 1.55
+const RETRY := .55
+
+static func clearance(actor:CharacterBody3D, player:CharacterBody3D) -> float:
+	return actor.rig_profile.head_radii.x+player.rig_profile.head_radii.x+.13
+
+static func flat(v:Vector3) -> Vector2:
+	return Vector2(v.x,v.z)
+
+## The head clearance also holds when a second player steps into a lane which was
+## clear at planning time. Moving away from an already close player remains possible.
+static func can_advance(actor:CharacterBody3D, from:Vector3, to:Vector3, players:Array) -> bool:
+	for player:CharacterBody3D in players:
+		if not is_instance_valid(player) or player.seated or player.sleeping or player.collision_layer==0:continue
+		var gap:=to-player.position
+		if absf(gap.y)>1.95 or gap.length_squared()>7.:continue
+		var limit:=clearance(actor,player)-.06
+		var previous:=flat(from-player.position).length_squared()
+		var next:=flat(gap).length_squared()
+		if next<limit*limit and next<previous-.00001:return false
+	return true
+
+static func floor_at(city:Node3D, expected:Vector3, space:PhysicsDirectSpaceState3D) -> Variant:
+	if not city.can_walk(expected):return null
+	var ray:=PhysicsRayQueryParameters3D.create(expected+Vector3.UP*.83,expected-Vector3.UP*1.02,8)
+	var surface:=space.intersect_ray(ray)
+	if surface.is_empty() or surface.normal.y<.66:return null
+	return Vector3(expected.x,surface.position.y+.026,expected.z)
+
+static func supported_between(city:Node3D, space:PhysicsDirectSpaceState3D, from:Vector3, to:Vector3) -> bool:
+	var pieces:=ceili(flat(to-from).length()/.68)
+	for i in range(1,pieces):
+		var point:=from.lerp(to,float(i)/pieces)
+		var ground:Variant=floor_at(city,point,space)
+		if ground==null or absf(ground.y-point.y)>.16:return false
+	return true
+
+static func clear_segment(actor:CharacterBody3D, space:PhysicsDirectSpaceState3D, from:Vector3, to:Vector3) -> bool:
+	var shapes:Array=actor.get_meta("spa_passing_shapes",[])
+	if shapes.is_empty():
+		for part in actor.get_children():
+			if part is CollisionShape3D and not part.disabled:shapes.append(part)
+		actor.set_meta("spa_passing_shapes",shapes)
+	var cast:=PhysicsShapeQueryParameters3D.new()
+	cast.margin=.024
+	cast.collision_mask=5
+	for part:CollisionShape3D in shapes:
+		cast.shape=part.shape
+		cast.transform=Transform3D(Basis.IDENTITY,from)*part.transform
+		cast.motion=to-from
+		if space.cast_motion(cast)[0]<.999:return false
+		cast.transform.origin+=cast.motion
+		cast.motion=Vector3.ZERO
+		if not space.intersect_shape(cast,1).is_empty():return false
+	return true
+
+## Sample the actual path, including bends and elevation; never cut a corner to
+## resume farther along a street than the points that have been checked.
+static func sample_street(g:Dictionary, length_:float) -> Dictionary:
+	var p:Vector3=g.actor.position
+	var track:PackedVector3Array=g.track
+	var index:int=g.cursor
+	var distance:=0.
+	var points:=PackedVector3Array([p])
+	while index<track.size() and distance<length_-.01:
+		var target:=track[index]
+		var left:=p.distance_to(target)
+		if left<=.015:
+			index+=1
+			continue
+		var step:=minf(minf(SPACING,left),length_-distance)
+		p=p.move_toward(target,step)
+		points.append(p)
+		distance+=step
+		if step>=left-.001:index+=1
+	return {"points":points,"resume":index}
+
+static func clear_of_players(actor:CharacterBody3D, from:Vector3, to:Vector3, players:Array) -> bool:
+	var segment:=flat(to-from)
+	var length_squared:=segment.length_squared()
+	for player:CharacterBody3D in players:
+		if not is_instance_valid(player) or player.seated or player.sleeping or player.collision_layer==0:continue
+		var t:=clampf(flat(player.position-from).dot(segment)/maxf(.00001,length_squared),0.,1.)
+		var closest:=from.lerp(to,t)
+		if absf(closest.y-player.position.y)>1.95:continue
+		var closest_sq:=flat(closest-player.position).length_squared()
+		var radius:=clearance(actor,player)-.06
+		# A body which has already approached too closely may step away.
+		if closest_sq<radius*radius and closest_sq<flat(from-player.position).length_squared()-.00001:return false
+	return true
+
+static func lane(city:Node3D, g:Dictionary, street:PackedVector3Array, side:Vector2, width:float, players:Array) -> PackedVector3Array:
+	var path:=PackedVector3Array()
+	var space:=city.get_world_3d().direct_space_state
+	var previous:Vector3=g.actor.position
+	for i in street.size()+1:
+		var base:=street[mini(i,street.size()-1)]
+		var offset:=Vector3(side.x,0.,side.y)*width if i<street.size() else Vector3.ZERO
+		var grounded:Variant=floor_at(city,base+offset,space)
+		if grounded==null or not clear_of_players(g.actor,previous,grounded,players):return PackedVector3Array()
+		if not supported_between(city,space,previous,grounded) or not clear_segment(g.actor,space,previous,grounded):return PackedVector3Array()
+		path.append(grounded)
+		previous=grounded
+	return path
+
+static func plan(city:Node3D, g:Dictionary, players:Array) -> Dictionary:
+	var actor:CharacterBody3D=g.actor
+	var track:PackedVector3Array=g.track
+	var index:int=g.cursor
+	while index<track.size() and actor.position.distance_squared_to(track[index])<.16:index+=1
+	if index>=track.size():return {}
+	var step:=track[index]-actor.position
+	var direction:=flat(step).normalized()
+	if direction.length_squared()<.9:return {}
+	var side:=Vector2(-direction.y,direction.x)
+	var furthest:=-INF
+	var left:=0.
+	var right:=0.
+	var oncoming:=false
+	var slope:=step.y/maxf(.05,flat(step).length())
+	for player:CharacterBody3D in players:
+		if not is_instance_valid(player) or player.seated or player.sleeping or player.collision_layer==0:continue
+		var delta:=player.position-actor.position
+		var gap:=flat(delta)
+		var ahead:=gap.dot(direction)
+		if ahead<-.45 or ahead>LOOK_AHEAD or absf(delta.y-clampf(slope,-.8,.8)*ahead)>2.05:continue
+		var separation:=clearance(actor,player)
+		var across:=gap.dot(side)
+		if absf(across)>separation+.25:continue
+		furthest=maxf(furthest,ahead)
+		left=maxf(left,across+separation)
+		right=maxf(right,separation-across)
+		if ahead<5. and (flat(player.velocity).dot(direction)<-.6 or player.walking_intent.dot(direction)<-.2):oncoming=true
+	if furthest==-INF:return {}
+	var street:=sample_street(g,clampf(furthest+2.65,3.4,LOOK_AHEAD+2.65))
+	if street.points.size()<2:return {}
+	# Pick the shoulder farther from the group. Try the other if a railing,
+	# furniture or the edge of a cliff makes the first shoulder impassable.
+	var options:=[left,-right] if left<=right else [-right,left]
+	for width:float in options:
+		var path:=lane(city,g,street.points,side,width,players)
+		if not path.is_empty():return {"points":path,"cursor":0,"resume":street.resume}
+	# If players fill the width of a bridge, step back towards the last wider
+	# patch. A stationary group can wait here without being moved by the NPC.
+	if oncoming:
+		var back_index:=index-1
+		while back_index>0 and actor.position.distance_to(track[back_index])<.5:back_index-=1
+		var previous:=track[back_index] if back_index>=0 and actor.position.distance_to(track[back_index])>.5 else actor.position-step.normalized()*2.7
+		var back:=actor.position.move_toward(previous,2.7)
+		var space:=city.get_world_3d().direct_space_state
+		var support:Variant=floor_at(city,back,space)
+		if support!=null and actor.position.distance_to(support)>.35 and supported_between(city,space,actor.position,support) and clear_segment(actor,space,actor.position,support):
+			return {"points":PackedVector3Array([support]),"cursor":0,"resume":maxi(0,back_index+1),"retreat":true}
+	return {}

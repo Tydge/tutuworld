@@ -308,13 +308,14 @@ func sync_remote(uses:Dictionary) -> void:
 	for id:String in city.online_view.replicas:
 		var actor:CharacterBody3D=city.online_view.replicas[id].actor
 		var use_:Dictionary=uses.get(id,{})
+		var previous:Dictionary=remote_uses.get(id,{})
 		if use_.is_empty():
 			if remote_uses.erase(id):
 				Bathers.finish(actor,actor.position)
-		elif rows.has(use_.id) and remote_uses.get(id,"")!=use_.id:
-			if remote_uses.has(id):Bathers.finish(actor,actor.position)
+		elif rows.has(use_.id) and (previous.get("id","")!=use_.id or previous.get("slot",-1)!=use_.slot):
+			if not previous.is_empty():Bathers.finish(actor,actor.position)
 			Bathers.start(actor,rows[use_.id],int(use_.slot),nodes[use_.id].global_transform)
-			remote_uses[id]=use_.id
+			remote_uses[id]={"id":use_.id,"slot":use_.slot}
 	for id:String in remote_uses.keys():
 		if not city.online_view.replicas.has(id):remote_uses.erase(id)
 
@@ -322,7 +323,7 @@ func update_remote_towels() -> void:
 	if not is_instance_valid(city.online_view):return
 	for id:String in city.online_view.replicas:
 		var actor:CharacterBody3D=city.online_view.replicas[id].actor
-		update_towel(actor,pool_at(actor.position,actor.head.has_node("SpaTowel")),remote_uses.get(id,""))
+		update_towel(actor,pool_at(actor.position,actor.head.has_node("SpaTowel")),remote_uses.get(id,{}).get("id",""))
 
 func update_use_effects(uses:Dictionary) -> void:
 	var active:Dictionary={}

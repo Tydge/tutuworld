@@ -5,6 +5,7 @@ const Animals=preload("res://scripts/characters/animal_factory.gd")
 const Catalog=preload("res://scripts/characters/animal_catalog.gd")
 const Release=preload("res://scripts/services/release.gd")
 const Codec=preload("res://scripts/services/packet_codec.gd")
+const MapRoutes=preload("res://scripts/services/map_routes.gd")
 const FurnitureAccess=preload("res://scripts/city/furniture_access.gd")
 const Storeys=preload("res://scripts/building/storeys.gd")
 const EmoteMotion=preload("res://scripts/characters/emote_motion.gd")
@@ -32,6 +33,8 @@ var listener:=TCPServer.new()
 var serial:=0
 var ready_for_players:=false
 var movement_timer:=0.0
+var motion_slot := 0
+var sent_join_snapshot := false
 var snapshot_timer:=0.0
 var snapshot_cursor:=0
 var save_timer:=0.0
@@ -203,8 +206,8 @@ func _process(delta: float) -> void:
 	for id in actors.keys():tick_actor(id,elapsed)
 	refresh_occupancy(delta)
 	building.expire()
-	movement_timer+=delta;snapshot_timer+=delta;save_timer+=delta
-	if movement_timer>=.10:movement_timer=0;broadcast_motion()
+	snapshot_timer+=delta;save_timer+=delta
+	send_due_motion(delta)
 	send_periodic_snapshots()
 	if save_timer>=10:save_timer=0;save_world()
 	admin_timer+=delta
@@ -213,7 +216,26 @@ func _process(delta: float) -> void:
 		var request:=save_path.get_base_dir().path_join("align-hour.request")
 		if FileAccess.file_exists(request):
 			if not clock_alignment.is_empty() or align_clock_to_hours():DirAccess.remove_absolute(request)
+func send_due_motion(delta: float) -> void:
+	# Each of the three 30 Hz server frames carries its own islands. A slow
+	# frame sends their most recent poses once, without replaying a backlog.
+	const SLOT_SECONDS := 1.0 / 30.0
+	const SLOT_COUNT := 3
+	movement_timer = minf(movement_timer + delta, SLOT_SECONDS * 2.0)
+	if movement_timer < SLOT_SECONDS - .000001:return
+	movement_timer = maxf(0.0, movement_timer - SLOT_SECONDS)
+	var islands: Array[String] = []
+	for index in range(motion_slot, MapRoutes.IDS.size(), SLOT_COUNT):
+		islands.append(MapRoutes.IDS[index])
+	motion_slot = (motion_slot + 1) % SLOT_COUNT
+	broadcast_motion(islands)
+
 func send_periodic_snapshots() -> void:
+	# Joining already sends a full, immediate snapshot. Keep the periodic
+	# timer and cursor due for the next frame instead of encoding two now.
+	if sent_join_snapshot:
+		sent_join_snapshot = false
+		return
 	const PERIOD := .75
 	const SERVER_FRAMES_PER_SECOND := 30.0
 	var eligible: Array[int] = []
@@ -276,7 +298,9 @@ func send(peer_id: int,data: Dictionary) -> void:
 	if peers.has(peer_id) and peers[peer_id].socket.get_ready_state()==WebSocketPeer.STATE_OPEN:
 		peers[peer_id].socket.put_packet(Codec.encode(data))
 func answer(peer_id: int,request: Dictionary,result: Dictionary) -> void:
-	if peers.has(peer_id) and peers[peer_id].character!="" and (request.get("verb","") not in ["build_ping","spa_ping"] or not result.get("ok",false)):send_snapshot(peer_id)
+	if peers.has(peer_id) and peers[peer_id].character!="" and (request.get("verb","") not in ["build_ping","spa_ping"] or not result.get("ok",false)):
+		send_snapshot(peer_id)
+		if request.get("verb","") == "join" and result.get("ok",false):sent_join_snapshot = true
 	send(peer_id,{"type":"result","id":str(request.get("id","")),"result":result})
 func receive(peer_id: int,data: Dictionary) -> void:
 	var peer: Dictionary=peers[peer_id]
@@ -922,23 +946,26 @@ func safe_position(map_id: String,desired: Vector3,ignore: String,pawn: Characte
 func actor_packet(id: String) -> Dictionary:
 	var a=actors[id];var pawn=pawns[id]
 	return {"generation":pawn.network_generation,"ack":pawn.network_ack,"id":id,"name":a.actor_name(),"species":a.state.species,"map":a.state.map_id,"position":vector_array(pawn.position),"velocity":vector_array(pawn.velocity),"yaw":pawn.visual.rotation.y,"equipment":a.state.equipment,"clothing_designs":preload("res://scripts/appearance/clothing_designs.gd").worn(a.state.equipment,a.state.clothing_designs),"watering_can":a.watering_can_id(),"action":pawn.action,"walking":pawn.walking,"animation_speed":pawn.animation_speed,"ice_inertia":pawn.ice_inertia,"grounded":pawn.is_on_floor(),"pose":a.state.get("net_pose",{}),"job":a.job,"emote":pawn.emote,"emote_revision":pawn.emote_revision,"emote_age":pawn.emote_age}
-func broadcast_motion() -> void:
+func broadcast_motion(islands: Array[String] = []) -> void:
 	var batches: Dictionary={}
 	for id in actors:
 		if kart.membership.has(id):continue
 		var map_id: String = actors[id].state.map_id
+		if not islands.is_empty() and map_id not in islands:continue
 		if not batches.has(map_id):
 			batches[map_id] = []
 		batches[map_id].append(actor_packet(id))
 	# Builders see other players in the street. Their editor has paused resident rigs.
 	var player_packets: Dictionary = {}
 	var street_packets: Dictionary = {}
+	var guests_by_map: Dictionary = {}
 	var tick := Engine.get_physics_frames()
 	for peer in peers.values():
 		var id: String = peer.character
 		var socket: WebSocketPeer = peer.socket
 		if not actors.has(id) or kart.membership.has(id) or socket.get_ready_state()!=WebSocketPeer.STATE_OPEN:continue
 		var map_id: String = actors[id].state.map_id
+		if not batches.has(map_id):continue
 		var editing: bool = building.owned_site(id)!=""
 		var packets := player_packets if editing else street_packets
 		if not packets.has(map_id):
@@ -960,7 +987,9 @@ func broadcast_motion() -> void:
 						resident.court_request=npc.get_meta("court_request","")
 						if npc.seated and not npc.has_meta("spa_visit"):resident.pose={"kind":"sit","target":preload("res://scripts/jade/imperial_court.gd").THRONE}
 					rows.append(resident)
-			packets[map_id] = Codec.encode({"type":"motion","tick":tick,"actors":rows,"spa_map":map_id,"spa_guests":spa.cached_motion.get(map_id,[])})
+			if not guests_by_map.has(map_id):
+				guests_by_map[map_id] = spa.motion(map_id)
+			packets[map_id] = Codec.encode({"type":"motion","tick":tick,"actors":rows,"spa_map":map_id,"spa_guests":guests_by_map[map_id]})
 		socket.put_packet(packets[map_id])
 func send_snapshot(peer_id: int) -> void:
 	if not peers.has(peer_id):return

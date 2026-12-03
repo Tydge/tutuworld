@@ -1,13 +1,13 @@
 extends RefCounted
-## A visit temporarily borrows one of this map's existing ambulatory or off-duty
-## residents. The original body, identity and wardrobe stay on the island throughout.
+## A visit temporarily borrows an ordinary neighbor from the map's existing cast.
+## The original body, identity and wardrobe stay on the island throughout.
 const Catalog = preload("res://scripts/spa/catalog.gd")
 const Paths = preload("res://scripts/spa/paths.gd")
 const Rules = preload("res://scripts/spa/rules.gd")
 const Sites = preload("res://scripts/spa/sites.gd")
 const Routes = preload("res://scripts/spa/resident_routes.gd")
+const Passing = preload("res://scripts/spa/resident_passing.gd")
 const Driver = preload("res://scripts/city/npc_driver.gd")
-const SURFACE_SEATS := ["sauna","massage","footbath","lounger","scrub","bench"]
 const MAX_GUESTS := 3
 var rng := RandomNumberGenerator.new()
 var guests: Array[Dictionary] = []
@@ -140,6 +140,7 @@ func close_gate() -> void:
 		head_home(g,last)
 
 func head_home(g: Dictionary, last: int) -> void:
+	g.erase("passing")
 	var reverse: PackedVector3Array = g.street.slice(0,maxi(1,last+1))
 	reverse.reverse()
 	g.track = reverse
@@ -161,7 +162,9 @@ func step(map_id: String, site: Dictionary, uses: Dictionary, delta: float, open
 		next_guest -= delta
 		if next_guest <= 0.:
 			next_guest = rng.randf_range(11.,19.) if launch(city,map_id) else 1.7
+	if guests.is_empty():return false
 	var settled := false
+	var players:Array=city.online_players() if city.has_method("online_players") else [city.bunny]
 	for i in range(guests.size()-1,-1,-1):
 		var g := guests[i]
 		var actor: CharacterBody3D = g.actor
@@ -179,14 +182,14 @@ func step(map_id: String, site: Dictionary, uses: Dictionary, delta: float, open
 			if g.visited.size() < 2 and choose(g,site,uses,map_id):continue
 			leave(g,map_id)
 			continue
-		if not advance(g,delta):continue
+		if not advance(g,delta,city,players):continue
 		match g.phase:
 			"approach":
 				if not open or not choose(g,site,uses,map_id):head_home(g,g.street.size()-1)
 			"walk":
 				g.phase = "use"
 				actor.set_meta("spa_action","spa_"+str(g.action))
-				actor.seated = g.kind in SURFACE_SEATS or Catalog.ITEMS[g.kind].group == "pool"
+				actor.seated = g.kind in Catalog.SURFACE_SEATS or Catalog.ITEMS[g.kind].group == "pool"
 				actor.set_visual_heading(g.seat_yaw)
 				g.stay = rng.randf_range(6.5,11.)
 			"exit":
@@ -202,31 +205,56 @@ func step(map_id: String, site: Dictionary, uses: Dictionary, delta: float, open
 				guests.remove_at(i)
 	return settled
 
-func advance(g: Dictionary, delta: float) -> bool:
+func advance(g: Dictionary, delta: float, city:Node3D, players:Array) -> bool:
 	var actor: CharacterBody3D = g.actor
 	var before: Vector3 = actor.position
+	var passage:Dictionary=g.get("passing",{})
+	if passage.is_empty() and elapsed>=float(g.get("next_passing_check",0.)):
+		g.next_passing_check=elapsed+Passing.RETRY
+		passage=Passing.plan(city,g,players)
+		if not passage.is_empty():g.passing=passage
 	var p := before
-	var remaining: float = g.speed*delta
-	var track: PackedVector3Array = g.track
-	while g.cursor < track.size():
-		var to := track[g.cursor]
+	var speed:float=g.speed
+	if not passage.is_empty() and passage.cursor==0:speed=5.7 if passage.get("retreat",false) else maxf(speed,3.7)
+	var remaining:float=speed*delta
+	var track:PackedVector3Array=g.track if passage.is_empty() else passage.points
+	var cursor:int=g.cursor if passage.is_empty() else passage.cursor
+	while cursor < track.size():
+		var to := track[cursor]
 		var distance := p.distance_to(to)
 		if distance > remaining and distance > .0001:
 			p = p.move_toward(to,remaining)
 			break
 		p = to
 		remaining = maxf(0.,remaining-distance)
-		g.cursor += 1
+		cursor += 1
+	if not Passing.can_advance(actor,before,p,players):
+		actor.velocity=Vector3.ZERO
+		actor.walking=false
+		if not passage.is_empty():
+			passage.blocked_for=float(passage.get("blocked_for",0.))+delta
+			if passage.blocked_for>=Passing.RETRY:
+				g.erase("passing")
+				g.next_passing_check=elapsed
+		return false
+	if not passage.is_empty():passage.erase("blocked_for")
+	if passage.is_empty():
+		g.cursor=cursor
+	elif cursor>=track.size():
+		g.cursor=passage.resume
+		g.erase("passing")
+	else:
+		passage.cursor=cursor
 	actor.position = p
 	var motion := p-before
 	var horizontal := Vector2(motion.x,motion.z)
-	actor.walking = horizontal.length_squared() > .000001 and g.cursor < track.size()
+	actor.walking = horizontal.length_squared() > .000001 and g.cursor < g.track.size()
 	actor.velocity = motion/maxf(.0001,delta) if actor.walking else Vector3.ZERO
 	if horizontal.length_squared() > .000001:
 		actor.set_visual_heading(lerp_angle(actor.visual_heading(),atan2(motion.x,motion.z),1.-exp(-delta*14.)))
 		if not actor.server_resident:actor.step_phase += delta*7.
 	g.pos = Vector2(p.x-g.center.x,p.z-g.center.z)
-	return g.cursor >= track.size()
+	return g.cursor >= g.track.size()
 
 func garden_path(g: Dictionary, from: Vector2, to: Vector2) -> PackedVector3Array:
 	var route := PackedVector3Array()
@@ -274,10 +302,11 @@ func choose(g: Dictionary, site: Dictionary, uses: Dictionary, map_id: String) -
 		entry.append(place*Vector3(0.,crest+.025,front+.04))
 		entry.append(place*Vector3(0.,crest+.025,front-.15))
 		entry.append(place*Vector3(0.,.025,front-1.48))
-	elif row.kind in SURFACE_SEATS:
+	elif row.kind in Catalog.SURFACE_SEATS:
 		seat.y -= g.actor.rig_profile.body_center.y-g.actor.rig_profile.body_radii.y-.018
 	entry.append(seat)
 	route.append_array(entry)
+	g.erase("passing")
 	g.track = route; g.cursor = 0; g.entry = entry; g.phase = "walk"; g.door = door
 	g.id = row.id; g.kind = row.kind; g.slot = selected.slot; g.water = row.get("water","")
 	g.action = Catalog.ITEMS[row.kind].action
@@ -286,6 +315,7 @@ func choose(g: Dictionary, site: Dictionary, uses: Dictionary, map_id: String) -
 	return true
 
 func leave(g: Dictionary, map_id: String) -> void:
+	g.erase("passing")
 	var route := leave_seat(g)
 	route.append_array(garden_path(g,g.door,Rules.gate(map_id)))
 	g.track = route; g.cursor = 0; g.phase = "exit"
