@@ -9,7 +9,7 @@ func choose_line(id: String,listener: Dictionary,memory: Dictionary) -> String:
 	if not line.is_empty() and not memory.has("after/"+id) and line[0] in listener.jade_visits.marks:
 		memory["after/"+id]=true
 		return line[1]
-	var district:String={"JadeCitizen_0":"0","JadeVendor_farm":"1","JadeCitizen_8":"2"}.get(id,"")
+	var district:String=Residents.DECREE_CONTACTS.get(id,"")
 	var book:Dictionary=listener.jade_visits
 	if book.decree.has(district):
 		var key:="%s/court/%s"%[id,book.rounds.get("audience",0)]
@@ -269,14 +269,15 @@ func spawn_npcs() -> void:
 	var emperor_outfit:={"head":"imperial_mian","body":"imperial_dragon_robe","neck":""}
 	var emperor:=spawn_npc("JadeEmperor",Residents.EMPEROR[0],emperor_pos,emperor_outfit,"bunny")
 	emperor.set_meta("court_post",emperor_pos)
-	targets["JadeEmperor"]={"kind":"npc","position":emperor_pos,"radius":2.8,"node":emperor,"name":Residents.EMPEROR[0]}
+	targets["JadeEmperor"]={"kind":"npc","resident_role":"emperor","position":emperor_pos,"radius":2.8,"node":emperor,"name":Residents.EMPEROR[0]}
 	for i in range(Residents.PEOPLE.size()):
 		var r: Array=Residents.PEOPLE[i];var p:=J.point(r[2],r[3])+Vector3.UP*.06
 		var id: String="JadeCitizen_"+str(i);var npc:=spawn_npc(id,r[0],p,attire(i,r[3] < -82 and absf(r[2]) < 80),["bunny","cat_teacher","bunny","panda"][i%4])
 		npc.distant_pose_elapsed=(i%8)*.016
 		if i in [0,3]:
 			preload("res://scripts/jade/handwork.gd").carry(npc,i==0)
-		targets[id]={"kind":"npc","position":p,"radius":2.8,"node":npc,"name":r[0],"profile":i}
+		targets[id]={"kind":"npc","resident_role":preload("res://scripts/jade/street_life.gd").resident_role(i),
+			"position":p,"radius":2.8,"node":npc,"name":r[0],"profile":i}
 		var driver:=Driver.new();driver.name="NeighbourWalk";driver.city=self;driver.bunny=npc
 		driver.route=preload("res://scripts/jade/street_life.gd").walk_stops(i,p)
 		npc.add_child(driver)

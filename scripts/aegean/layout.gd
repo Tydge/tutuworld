@@ -202,7 +202,7 @@ static func shops() -> Dictionary:
 	for i in HOUSES.size():
 		var h:Array=HOUSES[i]
 		if h[5] in ["clothes","bread","fish","oil","honey","tea"]:
-			result[h[5]]=center(h)+Vector2(-.9,(SIZES[h[4]] as Vector2).y*.5-1.65)
+			result[h[5]]=center(h)+Vector2(-2.,-1.4)
 	return result
 # NPCs roam the connected inhabited rim. Explorers can range over the whole island.
 const NAVIGATION:=Rect2i(-124,-129,234,238)

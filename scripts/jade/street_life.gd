@@ -46,6 +46,17 @@ const CUSTOMERS=[1,2,8]
 const DELIVERIES=[0,3]
 # During the two busiest stretches, neighbours have common destinations along the same frontage.
 const MARKET_CALLS=[Vector2(-6.5,-3.3),Vector2(-3.8,-.6),Vector2(-4.4,2.3),Vector2(-6.1,5.3),Vector2(-4.0,8.6)]
+## These people own scheduled ceremonies, market scenes or player follow-ups.
+## Derive assignments from the same tables that run those activities.
+static func resident_role(index:int)->String:
+	var id:="JadeCitizen_"+str(index)
+	if MORNING_COURT.has(index):return "imperial_court"
+	var residents=preload("res://scripts/jade/residents.gd")
+	if residents.AFTER_WORK.has(id) or residents.DECREE_CONTACTS.has(id):return "errand_contact"
+	if index in DELIVERIES:return "market_delivery"
+	if index in CUSTOMERS:return "market_scene"
+	return "neighbor"
+
 static func walk_stops(index: int,origin: Vector3) -> Array[Vector3]:
 	var result: Array[Vector3]=[]
 	if DISTRICT_ROUTES.has(index):

@@ -5,7 +5,7 @@ var footprints: Node3D
 var sun_target:=Quaternion.IDENTITY
 var sun_ready:=false
 const RESIDENTS=[
-	{"id":"SnowBunny0","name":"雪芽","species":"bunny","p":Vector2(-75,39),"head":"pompom_cap_frost","neck":"kerchief_pine","body":"duffle_frost"},
+	{"id":"SnowBunny0","role":"race_host","name":"雪芽","species":"bunny","p":Vector2(-75,39),"head":"pompom_cap_frost","neck":"kerchief_pine","body":"duffle_frost"},
 	{"id":"SnowBunny1","name":"霜铃","species":"bunny","p":Vector2(-48,15),"head":"winter_rosette_berry","neck":"loop_cowl_frost","body":"capelet_berry"},
 	{"id":"SnowBunny2","name":"松露","species":"bunny","p":Vector2(-87,-45),"head":"pompom_cap_pine","neck":"loop_cowl_berry","body":"duffle_pine"},
 	{"id":"SnowBunny3","name":"小絮","species":"bunny","p":Vector2(16,21),"head":"winter_rosette_frost","neck":"kerchief_berry","body":"capelet_pine"},
@@ -89,7 +89,7 @@ func spawn_npcs() -> void:
 	var candidates:=RESIDENTS.map(func(resident): return resident.id)
 	default_atelier=preload("res://scripts/appearance/resident_atelier.gd").sample(candidates,RESIDENTS.size()+4,"icefield")
 	for d in [["farm","冬葵","beret_sage","apron_sage"],["tools","岩叔","beret_plaid_honey","vest_sage"],["clothes","绒绒","pompom_cap_berry","capelet_berry"]]:
-		var p: Vector3=preload("res://scripts/city/conversation_access.gd").counter_position(scenery.get_node("Shop_"+d[0]))
+		var p: Vector3=scenery.get_node("Shop_"+d[0]+"/MerchantAnchor").global_position
 		var n:=spawn_npc("FrostMerchant_"+d[0],d[1],p,{"head":d[2],"body":d[3],"neck":"scarf_red"})
 		targets[str(n.name)]={"kind":"shop","position":p,"radius":3.3,"shop":d[0],"node":n,"name":d[1]}
 	var tour: Array[Vector2]=[Vector2(-79,90),Vector2(-79,47),Vector2(-40,16),Vector2(-16,16),Vector2(16,21),Vector2(48,-3),Vector2(48,42),Vector2(-79,-12),Vector2(-79,-49),Vector2(-102,-86),Vector2(-110,64)]
@@ -100,10 +100,10 @@ func spawn_npcs() -> void:
 		for point:Vector2 in tour:
 			driver.route.append(Vector3(point.x,IceLayout.walk_height(point.x,point.y)+.03,point.y))
 		n.add_child(driver)
-		targets[d.id]={"kind":"npc","position":p,"radius":2.8,"node":n,"name":d.name,"profile":9+i}
+		targets[d.id]={"kind":"npc","resident_role":d.get("role","neighbor"),"position":p,"radius":2.8,"node":n,"name":d.name,"profile":9+i}
 	var bakery:=scenery.get_node("Room_bakery") as Node3D
-	var baker:=spawn_npc("SnowBaker","麦穗",bakery.to_global(Vector3(-1.1,.14,1.35)),{"head":"pompom_cap_pine","neck":"kerchief_berry","body":"apron_honey"})
-	targets["SnowBaker"]={"kind":"npc","position":baker.position,"radius":3.,"node":baker,"name":"麦穗","profile":15}
+	var baker:=spawn_npc("SnowBaker","麦穗",bakery.to_global(Vector3(-1.45,.14,-2.15)),{"head":"pompom_cap_pine","neck":"kerchief_berry","body":"apron_honey"})
+	targets["SnowBaker"]={"kind":"npc","resident_role":"bakery","position":baker.position,"radius":3.,"node":baker,"name":"麦穗","profile":15}
 	for npc in npcs:npc.set_meta("winter_default",npc.get_meta("equipment").duplicate())
 	apply_resident_outfits(session.state().get("winter_outfits",{}))
 

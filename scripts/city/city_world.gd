@@ -355,7 +355,7 @@ func spawn_npcs() -> void:
 	default_atelier=preload("res://scripts/appearance/resident_atelier.gd").sample(candidates,9,"city")
 	var definitions := [["Merchant_farm","春芽","farm","beret_sage","apron_sage"],["Merchant_tools","木木","tools","beret_plaid_honey","vest_sage"],["Merchant_clothes","云朵","clothes","bow_rose","vest_rose"]]
 	for d in definitions:
-		var position_: Vector3=preload("res://scripts/city/conversation_access.gd").counter_position(scenery.get_node("Shop_"+d[2]))
+		var position_: Vector3=scenery.get_node("Shop_"+d[2]+"/MerchantAnchor").global_position
 		var n:=spawn_npc(d[0],d[1],position_,{"head":d[3],"body":d[4]})
 		targets[d[0]]={"kind":"shop","position":position_,"radius":3.3,"shop":d[2],"node":n,"name":d[1]}
 	var random:=RandomNumberGenerator.new()
@@ -370,17 +370,17 @@ func spawn_npcs() -> void:
 		driver.city=self
 		driver.speed=random.randf_range(1.15,1.7)
 		n.add_child(driver)
-		targets[str(n.name)]={"kind":"npc","position":n.position,"radius":2.6,"node":n,"name":person.name,"profile":i}
+		targets[str(n.name)]={"kind":"npc","resident_role":"neighbor","position":n.position,"radius":2.6,"node":n,"name":person.name,"profile":i}
 	var teacher:=spawn_npc("CatTeacher","猫咪老师",Vector3(-10,.1,17.7),{"neck":"bell_red"},"cat_teacher")
 	var teacher_driver:=Driver.new()
 	teacher_driver.bunny=teacher
 	teacher_driver.city=self
 	teacher_driver.speed=.9
 	teacher.add_child(teacher_driver)
-	targets["CatTeacher"]={"kind":"npc","position":teacher.position,"radius":3.0,"node":teacher,"name":"猫咪老师","profile":4}
+	targets["CatTeacher"]={"kind":"npc","resident_role":"mentor","position":teacher.position,"radius":3.0,"node":teacher,"name":"猫咪老师","profile":4}
 	var panda:=spawn_npc("Youmu","又木",Vector3(16,.1,19.5),{"head":"beret_plaid_sage","neck":"scarf_red"},"panda")
 	var panda_driver:=Driver.new();panda_driver.bunny=panda;panda_driver.city=self;panda.add_child(panda_driver)
-	targets["Youmu"]={"kind":"npc","position":panda.position,"radius":3.0,"node":panda,"name":"又木","profile":5}
+	targets["Youmu"]={"kind":"npc","resident_role":"neighbor","position":panda.position,"radius":3.0,"node":panda,"name":"又木","profile":5}
 func spawn_npc(id: String,label_: String,p: Vector3,equipment: Dictionary,species: String="bunny") -> CharacterBody3D:
 	var n: CharacterBody3D=Animals.create(species)
 	n.name=id

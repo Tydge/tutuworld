@@ -409,7 +409,7 @@ func refresh_menu(site:Dictionary) -> void:
 		var facility:Dictionary=Catalog.ITEMS.get(visitor.get("service",""),{})
 		var preference:="" if wish.is_empty() or facility.is_empty() else "，喜欢%s和%s"%[wish.name,facility.name]
 		notes.append("%s%s%s"%[visitor.name,activity,preference])
-	guest_book.text="\n".join(notes) if not notes.is_empty() else "门前还很安静，镇上的居民会在空闲时来访。"
+	guest_book.text="\n".join(notes) if not notes.is_empty() else "门前还很安静，岛上的普通居民会在空闲时来访。"
 
 func _exit_tree() -> void:
 	if not host_only and is_instance_valid(city) and is_instance_valid(city.session) and not city.session.is_online():

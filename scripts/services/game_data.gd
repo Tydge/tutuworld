@@ -83,8 +83,7 @@ static func shops(map_id: String="city") -> Dictionary:
 	if map_id=="aegean":return preload("res://scripts/aegean/layout.gd").shops()
 	if map_id=="jade":return preload("res://scripts/jade/layout.gd").shops()
 	if map_id=="icefield":return preload("res://scripts/icefield/icefield_layout.gd").shop_positions()
-	var counter := preload("res://scripts/city/conversation_access.gd").COUNTER_OFFSET
-	return {"farm":Vector2(-18,-26)+counter,"tools":Vector2(-5,-26)+counter,"clothes":Vector2(8,-26)+counter}
+	return {"farm":Vector2(-18,-28.72),"tools":Vector2(-5,-28.72),"clothes":Vector2(8,-28.72)}
 
 static func category(id: String,clothing_slots: bool=false) -> String:
 	var definition:=item(id)

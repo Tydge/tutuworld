@@ -27,14 +27,14 @@ func spawn_npcs() -> void:
 	var rng:=RandomNumberGenerator.new();rng.randomize()
 	var panda:=spawn_npc("Panda","潘达",Vector3(24,Layout.height_at(24,-65.5)+.2,-65.5),random_clothes(rng),"panda")
 	var driver:=preload("res://scripts/valley/panda_routine.gd").new();driver.name="PandaRoutine";driver.bunny=panda;driver.city=self;panda.add_child(driver)
-	targets.Panda={"kind":"npc","position":panda.position,"radius":2.8,"node":panda,"name":"潘达","profile":6}
+	targets.Panda={"kind":"npc","resident_role":"valley_home","position":panda.position,"radius":2.8,"node":panda,"name":"潘达","profile":6}
 	for i in range(2):
 		var id: String="ValleyVisitor%d"%i
 		var point: Vector3=Vector3(-36,Layout.height_at(-36,40)+.2,40) if i==0 else Vector3(44,Layout.height_at(44,-32)+.2,-32)
 		var name_: String="叶芽" if i==0 else "溪豆"
 		var visitor:=spawn_npc(id,name_,point,random_clothes(rng),"bunny")
 		var routine:=preload("res://scripts/valley/visitor_routine.gd").new();routine.name="VisitorRoutine";routine.city=self;routine.bunny=visitor;visitor.add_child(routine)
-		targets[id]={"kind":"npc","position":point,"radius":2.8,"node":visitor,"name":name_,"profile":7+i}
+		targets[id]={"kind":"npc","resident_role":"neighbor","position":point,"radius":2.8,"node":visitor,"name":name_,"profile":7+i}
 func random_clothes(rng: RandomNumberGenerator) -> Dictionary:
 	var worn: Dictionary={}
 	for slot in ["head","body","neck"]:

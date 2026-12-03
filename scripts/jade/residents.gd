@@ -55,6 +55,7 @@ const SHOPS := {
 	"furniture":["木樨","木作掌柜，温和讲究",["试着推这圈椅的背。顺着圈儿过去，手底下不该摸到一道棱。","木头也认脾气，急了它就裂。我这儿的货都慢慢阴干过。","刚掸过架上的灰，衣袖放心搁。","你挑中的大件我记账送进仓里，不用你顶着它摸黑回家。"]],
 	"tools":["锻青","铁匠，话少耳背",["你说要斧？哦，要镐。等我把耳朵里这点锤声倒出来。","握这里。手离斧头近些，先试掂，不急着挥。","炉子刚红，头一锤听着最脆。","火收小了，工具照卖。别碰案上那块黑铁，它还烫。"]]}
 # A neighbour mentions a finished errand once when next met in town.
+const DECREE_CONTACTS := {"JadeCitizen_0":"0","JadeVendor_farm":"1","JadeCitizen_8":"2"}
 const AFTER_WORK := {
 	"JadeCitizen_0":["stitch","瞧！燕尾补上啦。我娘一看针脚就问是谁的手艺。反正她一眼认出不是我。"],
 	"JadeCitizen_2":["weave","你织的回纹我看过啦。数到第六梭差点跟丢，算你赢一回！"],

@@ -65,18 +65,17 @@ func packed() -> Array:
 			"slot":g.slot,"action":g.action,"favorite":g.favorite,"service":g.service})
 	return out
 
+## New targets stay at their posts unless their actual map registers them as
+## a free resident. Both solo and the dedicated server use this same contract.
+static func is_ordinary(target:Dictionary)->bool:
+	return target.get("kind","")=="npc" and target.get("resident_role","")=="neighbor"
+
 func can_depart(city: Node3D, npc: CharacterBody3D) -> bool:
 	if npc.has_meta("spa_visit") or npc.seated or npc.sleeping or not npc.action.is_empty() or not npc.emote.is_empty():return false
 	if npc.get_meta("presence",1.) < .999 or not npc.get_meta("interaction_available",true):return false
-	var id := str(npc.name)
-	if retry_after.get(id,0.)>elapsed or talking(city,id) or not city.targets.has(id):return false
-	var target:Dictionary=city.targets[id]
-	if target.get("kind","")=="shop":
-		var customers:Array=city.online_players() if city.has_method("online_players") else [city.bunny]
-		for customer in customers:
-			if is_instance_valid(customer) and customer.position.distance_squared_to(npc.position)<15. and preload("res://scripts/city/conversation_access.gd").can_talk(city,customer,target):
-				return false
-	return true
+	var id:=str(npc.name)
+	var target:Dictionary=city.targets.get(id,{})
+	return is_ordinary(target) and target.get("node")==npc and retry_after.get(id,0.)<=elapsed and not talking(city,id)
 
 static func talking(city: Node3D, id: String) -> bool:
 	if city.talking_npc == id:return true

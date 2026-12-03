@@ -110,7 +110,7 @@ static func valid_position(p: Vector3) -> bool:return p.is_finite() and p.y>SEA_
 static func shop_positions() -> Dictionary:
 	var out: Dictionary={}
 	for b in BUILDINGS:
-		if b.kind=="shop":out[b.id]=Vector2(b.x,b.z)+preload("res://scripts/city/conversation_access.gd").COUNTER_OFFSET
+		if b.kind=="shop":out[b.id]=Vector2(b.x,b.z-2.72)
 	return out
 static func path_distance(x: float,z: float) -> float:
 	var north_south:=Vector2(x+79.,maxf(absf(z-6.)-98.,0.)).length()

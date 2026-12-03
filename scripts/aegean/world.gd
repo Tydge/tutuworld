@@ -52,7 +52,7 @@ func spawn_npcs() -> void:
 		var actor:=spawn_npc(id,profile[0],walk[0]+Vector3.UP*.11,Neighbours.outfit(i),["bunny","cat_teacher","panda"][i%3])
 		var driver:=Driver.new();driver.name="NeighbourWalk";driver.city=self;driver.bunny=actor;driver.speed=1.10+(i%5)*.10
 		driver.route.assign(walk);actor.add_child(driver)
-		targets[id]={"kind":"npc","name":profile[0],"profile":i,"position":actor.position,"node":actor,"radius":2.7}
+		targets[id]={"kind":"npc","resident_role":"neighbor","name":profile[0],"profile":i,"position":actor.position,"node":actor,"radius":2.7}
 	var shops:=L.shops()
 	for id:String in shops:
 		if staging_residents:await get_tree().process_frame
