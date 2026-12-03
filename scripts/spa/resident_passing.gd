@@ -16,7 +16,7 @@ static func flat(v:Vector3) -> Vector2:
 ## clear at planning time. Moving away from an already close player remains possible.
 static func can_advance(actor:CharacterBody3D, from:Vector3, to:Vector3, players:Array) -> bool:
 	for player:CharacterBody3D in players:
-		if not is_instance_valid(player) or player.seated or player.sleeping or player.collision_layer==0:continue
+		if not is_instance_valid(player) or player==actor or player.seated or player.sleeping or player.collision_layer==0:continue
 		var gap:=to-player.position
 		if absf(gap.y)>1.95 or gap.length_squared()>7.:continue
 		var limit:=clearance(actor,player)-.06
@@ -91,7 +91,7 @@ static func clear_of_players(actor:CharacterBody3D, from:Vector3, to:Vector3, pl
 	var segment:=flat(to-from)
 	var length_squared:=segment.length_squared()
 	for player:CharacterBody3D in players:
-		if not is_instance_valid(player) or player.seated or player.sleeping or player.collision_layer==0:continue
+		if not is_instance_valid(player) or player==actor or player.seated or player.sleeping or player.collision_layer==0:continue
 		var t:=clampf(flat(player.position-from).dot(segment)/maxf(.00001,length_squared),0.,1.)
 		var closest:=from.lerp(to,t)
 		if absf(closest.y-player.position.y)>1.95:continue
@@ -168,7 +168,41 @@ static func porch_passage(city:Node3D, g:Dictionary, players:Array, reach:float)
 		return {"points":path,"cursor":0,"resume":street.resume}
 	return {}
 
-static func plan(city:Node3D, g:Dictionary, players:Array) -> Dictionary:
+## At a corner, a player can approach across the resident's short current leg.
+## Follow the actual street around the player's line of travel, then rejoin at
+## the surveyed cursor. The straight shoulder checks still cover every bend.
+static func crossing_lane(city:Node3D, g:Dictionary, players:Array, obstacles:Array) -> Dictionary:
+	if g.phase not in ["approach","return"]:return {}
+	var actor:CharacterBody3D=g.actor
+	for player:CharacterBody3D in players:
+		if not is_instance_valid(player) or player==actor or player.seated or player.sleeping or player.collision_layer==0:continue
+		var intent:Vector2=player.walking_intent
+		var relative:=actor.position-player.position
+		if intent.length_squared()<.09 or absf(relative.y)>1.95:continue
+		var forward:=intent.normalized()
+		var distance:=flat(relative).dot(forward)
+		var normal:=Vector2(-forward.y,forward.x)
+		var spacing:=clearance(actor,player)+.18
+		if distance<-.15 or distance>6. or absf(flat(relative).dot(normal))>spacing+.25:continue
+		# Include the bend and enough of the outgoing street for the resident
+		# to come back behind the traveler, even when the next waypoint is close.
+		var street:=sample_street(g,maxf(6.5,distance+2.6))
+		if street.points.size()<2:continue
+		var left:=.35
+		var right:=.35
+		for point:Vector3 in street.points:
+			var across:=flat(point-player.position).dot(normal)
+			left=maxf(left,spacing-across)
+			right=maxf(right,spacing+across)
+		var options:=[left,-right] if left<=right else [-right,left]
+		for width:float in options:
+			if absf(width)>4.5:continue
+			var path:=lane(city,g,street.points,normal,width,obstacles)
+			if not path.is_empty():return {"points":path,"cursor":0,"resume":street.resume}
+	return {}
+
+static func plan(city:Node3D, g:Dictionary, players:Array, street_bodies:Array=[]) -> Dictionary:
+	var obstacles:=players if street_bodies.is_empty() else street_bodies
 	var actor:CharacterBody3D=g.actor
 	var track:PackedVector3Array=g.track
 	var index:int=g.cursor
@@ -184,7 +218,7 @@ static func plan(city:Node3D, g:Dictionary, players:Array) -> Dictionary:
 	var oncoming:=false
 	var slope:=step.y/maxf(.05,flat(step).length())
 	for player:CharacterBody3D in players:
-		if not is_instance_valid(player) or player.seated or player.sleeping or player.collision_layer==0:continue
+		if not is_instance_valid(player) or player==actor or player.seated or player.sleeping or player.collision_layer==0:continue
 		var delta:=player.position-actor.position
 		var gap:=flat(delta)
 		var ahead:=gap.dot(direction)
@@ -196,8 +230,8 @@ static func plan(city:Node3D, g:Dictionary, players:Array) -> Dictionary:
 		left=maxf(left,across+separation)
 		right=maxf(right,separation-across)
 		if ahead<5. and (flat(player.velocity).dot(direction)<-.6 or player.walking_intent.dot(direction)<-.2):oncoming=true
-	if furthest==-INF:return {}
-	var porch:=porch_passage(city,g,players,furthest)
+	if furthest==-INF:return crossing_lane(city,g,players,obstacles)
+	var porch:=porch_passage(city,g,obstacles,furthest)
 	if not porch.is_empty():return porch
 	var street:=sample_street(g,clampf(furthest+2.65,3.4,LOOK_AHEAD+2.65))
 	if street.points.size()<2:return {}
@@ -205,8 +239,10 @@ static func plan(city:Node3D, g:Dictionary, players:Array) -> Dictionary:
 	# furniture or the edge of a cliff makes the first shoulder impassable.
 	var options:=[left,-right] if left<=right else [-right,left]
 	for width:float in options:
-		var path:=lane(city,g,street.points,side,width,players)
+		var path:=lane(city,g,street.points,side,width,obstacles)
 		if not path.is_empty():return {"points":path,"cursor":0,"resume":street.resume}
+	var crossing:=crossing_lane(city,g,players,obstacles)
+	if not crossing.is_empty():return crossing
 	# If players fill the width of a bridge, step back towards the last wider
 	# patch. A stationary group can wait here without being moved by the NPC.
 	if oncoming:
@@ -216,6 +252,6 @@ static func plan(city:Node3D, g:Dictionary, players:Array) -> Dictionary:
 		var back:=actor.position.move_toward(previous,2.7)
 		var space:=city.get_world_3d().direct_space_state
 		var support:Variant=floor_at(city,back,space)
-		if support!=null and actor.position.distance_to(support)>.35 and supported_between(city,space,actor.position,support) and clear_segment(actor,space,actor.position,support):
+		if support!=null and actor.position.distance_to(support)>.35 and clear_of_players(actor,actor.position,support,obstacles) and supported_between(city,space,actor.position,support) and clear_segment(actor,space,actor.position,support):
 			return {"points":PackedVector3Array([support]),"cursor":0,"resume":maxi(0,back_index+1),"retreat":true}
 	return {}

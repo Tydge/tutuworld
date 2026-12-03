@@ -166,6 +166,10 @@ func step(map_id: String, site: Dictionary, uses: Dictionary, delta: float, open
 	if guests.is_empty():return false
 	var settled := false
 	var players:Array=city.online_players() if city.has_method("online_players") else [city.bunny]
+	var street_bodies:=players.duplicate()
+	for visit:Dictionary in guests:
+		if visit.phase in ["approach","return"] and is_instance_valid(visit.actor):
+			street_bodies.append(visit.actor)
 	for i in range(guests.size()-1,-1,-1):
 		var g := guests[i]
 		var actor: CharacterBody3D = g.actor
@@ -183,7 +187,15 @@ func step(map_id: String, site: Dictionary, uses: Dictionary, delta: float, open
 			if g.visited.size() < 2 and choose(g,site,uses,map_id):continue
 			leave(g,map_id)
 			continue
-		if not advance(g,delta,city,players):continue
+		var obstacles:=players
+		if guests.size()>1 and g.phase in ["approach","return"]:
+			# Other residents constrain a player's passing lane. On an unwatched
+			# stretch they keep their own street schedules and routes.
+			for player:CharacterBody3D in players:
+				if is_instance_valid(player) and actor.position.distance_squared_to(player.position)<144.:
+					obstacles=street_bodies
+					break
+		if not advance(g,delta,city,players,obstacles):continue
 		match g.phase:
 			"approach":
 				if not open or not choose(g,site,uses,map_id):head_home(g,g.street.size()-1)
@@ -206,13 +218,13 @@ func step(map_id: String, site: Dictionary, uses: Dictionary, delta: float, open
 				guests.remove_at(i)
 	return settled
 
-func advance(g: Dictionary, delta: float, city:Node3D, players:Array) -> bool:
+func advance(g: Dictionary, delta: float, city:Node3D, players:Array, obstacles:Array) -> bool:
 	var actor: CharacterBody3D = g.actor
 	var before: Vector3 = actor.position
 	var passage:Dictionary=g.get("passing",{})
 	if passage.is_empty() and elapsed>=float(g.get("next_passing_check",0.)):
 		g.next_passing_check=elapsed+Passing.RETRY
-		passage=Passing.plan(city,g,players)
+		passage=Passing.plan(city,g,players,obstacles)
 		if not passage.is_empty():g.passing=passage
 	var p := before
 	var speed:float=g.speed
@@ -229,7 +241,7 @@ func advance(g: Dictionary, delta: float, city:Node3D, players:Array) -> bool:
 		p = to
 		remaining = maxf(0.,remaining-distance)
 		cursor += 1
-	if not Passing.can_advance(actor,before,p,players):
+	if not Passing.can_advance(actor,before,p,obstacles):
 		actor.velocity=Vector3.ZERO
 		actor.walking=false
 		if not passage.is_empty():
