@@ -41,6 +41,7 @@ static func street(city: Node3D, origin: Vector3) -> PackedVector3Array:
 		route.append(shore)
 	route.append(Sites.center(map_id) + Sites.shore_direction(map_id)*Sites.PORCH_END)
 	route.append(Sites.entrance(map_id))
+	route.append(Sites.garden_entry(map_id))
 	return route
 
 ## Walk down the centre of the shop street, then bend towards the lake. The

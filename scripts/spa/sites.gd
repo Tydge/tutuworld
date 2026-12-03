@@ -27,6 +27,11 @@ static func shore_direction(map_id: String) -> Vector3:
 static func entrance(map_id: String) -> Vector3:
 	return center(map_id) + shore_direction(map_id) * 22.0
 
+## The garden grid begins just inside the timber gate. The reception desk and
+## its tip box remain on the wider public porch where visitors can pass them.
+static func garden_entry(map_id: String) -> Vector3:
+	return center(map_id) + shore_direction(map_id) * (HALF - 1.)
+
 static func outside(map_id: String, slot: int = 0) -> Vector3:
 	var forward := shore_direction(map_id)
 	var right := forward.cross(Vector3.UP)

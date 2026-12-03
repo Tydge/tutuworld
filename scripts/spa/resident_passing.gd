@@ -1,6 +1,7 @@
 extends RefCounted
 ## Build a short passing lane on the real walkable surface. The original street and
 ## the player's input stay intact, even when two people meet on the island ramp.
+const Sites = preload("res://scripts/spa/sites.gd")
 const LOOK_AHEAD := 8.5
 const SPACING := 1.55
 const RETRY := .55
@@ -60,7 +61,7 @@ static func clear_segment(actor:CharacterBody3D, space:PhysicsDirectSpaceState3D
 
 ## Sample the actual path, including bends and elevation; never cut a corner to
 ## resume farther along a street than the points that have been checked.
-static func sample_street(g:Dictionary, length_:float) -> Dictionary:
+static func sample_street(g:Dictionary, length_:float, stop:=Plane()) -> Dictionary:
 	var p:Vector3=g.actor.position
 	var track:PackedVector3Array=g.track
 	var index:int=g.cursor
@@ -73,10 +74,17 @@ static func sample_street(g:Dictionary, length_:float) -> Dictionary:
 			index+=1
 			continue
 		var step:=minf(minf(SPACING,left),length_-distance)
-		p=p.move_toward(target,step)
+		var next:=p.move_toward(target,step)
+		var crossed:=stop.is_point_over(next) and not stop.is_point_over(p)
+		if crossed:
+			var fraction:float=clampf(-stop.distance_to(p)/stop.normal.dot(next-p),0.,1.)
+			step*=fraction
+			next=p.lerp(next,fraction)
+		p=next
 		points.append(p)
 		distance+=step
 		if step>=left-.001:index+=1
+		if crossed:break
 	return {"points":points,"resume":index}
 
 static func clear_of_players(actor:CharacterBody3D, from:Vector3, to:Vector3, players:Array) -> bool:
@@ -107,6 +115,59 @@ static func lane(city:Node3D, g:Dictionary, street:PackedVector3Array, side:Vect
 		previous=grounded
 	return path
 
+## The porch opens out from a narrow bridge. A straight shoulder may hit the
+## bridge rail or the gatepost even though a curved path around the desk is free.
+static func porch_passage(city:Node3D, g:Dictionary, players:Array, reach:float) -> Dictionary:
+	var center:=Sites.center(city.map_id)
+	var outward:=Sites.shore_direction(city.map_id)
+	var crossway:=outward.cross(Vector3.UP)
+	var start:Vector3=g.actor.position
+	var along:float=(start-center).dot(outward)
+	if along<14. or along>36. or absf((start-center).dot(crossway))>6.:return {}
+	# Resume the surveyed street on the first part of the bridge. In Jade
+	# the landing leads directly onto a steep ramp with a timber joint.
+	var rejoin:=Sites.PORCH_END+1.25
+	var end_plane:=Plane(outward,center+outward*rejoin) if along<rejoin-.02 else Plane()
+	var street:=sample_street(g,maxf(reach+4.,13.),end_plane)
+	var goal:Vector3=street.points[-1]
+	var goal_along:float=(goal-center).dot(outward)
+	if absf(goal_along-along)<2. or minf(along,goal_along)>25.5 or maxf(along,goal_along)<20.:return {}
+	var space:=city.get_world_3d().direct_space_state
+	# Each shoulder curves inside the bridge railing, outside the gatepost,
+	# then back through the garden. A placed object or a body can close either.
+	var shoulder:=[Vector2(.65,25.55),Vector2(1.55,24.63),Vector2(2.75,24.12),
+		Vector2(3.65,23.65),Vector2(3.65,20.25),Vector2(3.4,18.86),Vector2(1.65,18.20),Vector2(0.,18.9)]
+	if goal_along>along:shoulder.reverse()
+	for side:float in [-1.,1.]:
+		var points:=PackedVector3Array([start])
+		for bend:Vector2 in shoulder:
+			if bend.y<minf(along,goal_along)-4. or bend.y>maxf(along,goal_along)+4.:continue
+			var sample:=center+outward*bend.y+crossway*bend.x*side
+			sample.y=Sites.floor_height(city.map_id,sample)
+			var ground:Variant=floor_at(city,sample,space)
+			if ground!=null:points.append(ground)
+		points.append(goal)
+		# Work backwards so a dead end by the tip box never wins just because
+		# it was the first bend reachable from the bridge.
+		var next:=PackedInt32Array()
+		next.resize(points.size());next.fill(-1)
+		var end:=points.size()-1
+		next[end]=end
+		for i in range(end-1,-1,-1):
+			for j in range(end,i,-1):
+				if next[j]<0 or not clear_of_players(g.actor,points[i],points[j],players):continue
+				if supported_between(city,space,points[i],points[j]) and clear_segment(g.actor,space,points[i],points[j]):
+					next[i]=j
+					break
+		if next[0]<0:continue
+		var path:=PackedVector3Array()
+		var index:=0
+		while index!=end:
+			index=next[index]
+			path.append(points[index])
+		return {"points":path,"cursor":0,"resume":street.resume}
+	return {}
+
 static func plan(city:Node3D, g:Dictionary, players:Array) -> Dictionary:
 	var actor:CharacterBody3D=g.actor
 	var track:PackedVector3Array=g.track
@@ -136,6 +197,8 @@ static func plan(city:Node3D, g:Dictionary, players:Array) -> Dictionary:
 		right=maxf(right,separation-across)
 		if ahead<5. and (flat(player.velocity).dot(direction)<-.6 or player.walking_intent.dot(direction)<-.2):oncoming=true
 	if furthest==-INF:return {}
+	var porch:=porch_passage(city,g,players,furthest)
+	if not porch.is_empty():return porch
 	var street:=sample_street(g,clampf(furthest+2.65,3.4,LOOK_AHEAD+2.65))
 	if street.points.size()<2:return {}
 	# Pick the shoulder farther from the group. Try the other if a railing,

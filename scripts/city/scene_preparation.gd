@@ -97,10 +97,17 @@ static func run(city: Node3D) -> void:
 			for building in city.interiors: building._process(.5)
 	# Warm the portrait's independent render world behind the loading cover;
 	# the HUD retains it while other menus are shown.
+	# Draw the shared ripples on the world camera before the first neighbor
+	# sits down. The loading cover is already up for these four frames.
+	var ripples:=preload("res://scripts/spa/models.gd").bather_ripples()
+	city.camera.add_child(ripples)
+	ripples.position=Vector3(0,0,-2.)
+	ripples.rotation.x=PI*.5
 	city.hud.open_panel("profile")
 	for frame in range(4):
 		await city.get_tree().process_frame
 		await RenderingServer.frame_post_draw
+	ripples.queue_free()
 	city.hud.close_panel()
 	city.paused=true
 	city.update_lighting()

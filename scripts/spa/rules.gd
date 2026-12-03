@@ -77,7 +77,7 @@ static func fail(message: String) -> Dictionary:
 	return {"ok":false, "message":message}
 
 static func gate(map_id: String) -> Vector2:
-	var p := Sites.entrance(map_id) - Sites.center(map_id)
+	var p := Sites.garden_entry(map_id) - Sites.center(map_id)
 	return Vector2(p.x,p.z)
 
 static func validate(map_id: String, elements: Variant, check_paths := true) -> Dictionary:

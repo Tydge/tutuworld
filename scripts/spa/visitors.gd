@@ -141,6 +141,7 @@ func close_gate() -> void:
 
 func head_home(g: Dictionary, last: int) -> void:
 	g.erase("passing")
+	g.next_passing_check=elapsed
 	var reverse: PackedVector3Array = g.street.slice(0,maxi(1,last+1))
 	reverse.reverse()
 	g.track = reverse
@@ -307,6 +308,7 @@ func choose(g: Dictionary, site: Dictionary, uses: Dictionary, map_id: String) -
 	entry.append(seat)
 	route.append_array(entry)
 	g.erase("passing")
+	g.next_passing_check=elapsed
 	g.track = route; g.cursor = 0; g.entry = entry; g.phase = "walk"; g.door = door
 	g.id = row.id; g.kind = row.kind; g.slot = selected.slot; g.water = row.get("water","")
 	g.action = Catalog.ITEMS[row.kind].action
@@ -316,6 +318,7 @@ func choose(g: Dictionary, site: Dictionary, uses: Dictionary, map_id: String) -
 
 func leave(g: Dictionary, map_id: String) -> void:
 	g.erase("passing")
+	g.next_passing_check=elapsed
 	var route := leave_seat(g)
 	route.append_array(garden_path(g,g.door,Rules.gate(map_id)))
 	g.track = route; g.cursor = 0; g.phase = "exit"
