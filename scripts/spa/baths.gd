@@ -24,6 +24,15 @@ func clock(map_id: String) -> Visitors:
 	if not visits.has(map_id):visits[map_id] = Visitors.new()
 	return visits[map_id]
 
+func bind_residents(city: Node3D) -> void:
+	clock(city.map_id).bind(city)
+
+func unbind_residents(city: Node3D) -> void:
+	var visit: Visitors = visits.get(city.map_id)
+	if visit and visit.host and visit.host.get_ref() == city:
+		visit.reset()
+		visits.erase(city.map_id)
+
 func active_uses(map_id: String) -> Dictionary:
 	if not uses.has(map_id):uses[map_id] = {}
 	return uses[map_id]
@@ -42,14 +51,13 @@ func release(actor_id: String) -> void:
 	for map_uses: Dictionary in uses.values():map_uses.erase(actor_id)
 
 func step(map_id: String, site: Dictionary, delta: float) -> bool:
-	if builder(map_id) != "":return false
 	var map_uses := active_uses(map_id)
 	for use: Dictionary in map_uses.values():use.seconds += delta
-	return clock(map_id).step(map_id, site, map_uses, delta)
+	return clock(map_id).step(map_id, site, map_uses, delta, builder(map_id).is_empty())
 
 func close_grounds(map_id: String) -> void:
 	active_uses(map_id).clear()
-	if visits.has(map_id):visits[map_id].reset()
+	if visits.has(map_id):visits[map_id].close_gate()
 
 func begin(map_id: String, site: Dictionary, id: String, at: Vector3) -> Dictionary:
 	if not Sites.saved_position(map_id,at) or not (Sites.within(map_id,at) or at.distance_to(Sites.entrance(map_id)) <= 5.5):
@@ -124,7 +132,16 @@ func command(sites: Dictionary, actor: RefCounted, at: Vector3, verb: String, ar
 	if row.kind == "vending":
 		if int(actor.state.coins) < DRINK_PRICE:return Rules.fail("一瓶冰牛奶需要 %d 贝壳币。" % DRINK_PRICE)
 		actor.state.coins -= DRINK_PRICE
-	var use := {"id":row.id,"kind":row.kind,"action":Catalog.ITEMS[row.kind].action,"slot":slot,"seconds":0.,"exit":arr(transform*approach+Vector3.UP*.04)}
-	map_uses[id] = use
 	var seat: Vector3 = transform*Catalog.slots(row.kind)[slot]
+	var exit_at := Vector3(seat.x,transform.origin.y+.035,seat.z) if Catalog.ITEMS[row.kind].group == "pool" else transform*approach+Vector3.UP*.04
+	var use := {"id":row.id,"kind":row.kind,"action":Catalog.ITEMS[row.kind].action,"slot":slot,"seconds":0.,"exit":arr(exit_at)}
+	map_uses[id] = use
 	return {"ok":true,"message":"已取出一瓶冰牛奶（3 贝壳币）。" if row.kind == "vending" else "", "id":row.id,"kind":row.kind,"action":use.action,"slot":slot,"position":arr(seat),"yaw":int(row.rot)*PI/2.+Catalog.slot_yaw(row.kind,slot)}
+
+static func exit_allowed(map_id: String, site: Dictionary, use: Dictionary, p: Vector3) -> bool:
+	if not Sites.within(map_id,p):return false
+	if Catalog.ITEMS[use.kind].group != "pool":return true
+	var row := Rules.find(site,use.id)
+	if row.is_empty():return false
+	var local := Sites.from_row(map_id,row).affine_inverse()*p
+	return Catalog.pool_contains(row.kind,Vector2(local.x,local.z))

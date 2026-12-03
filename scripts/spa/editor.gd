@@ -20,6 +20,7 @@ var brush:=""
 var selected:=""
 var moving:=""
 var water:="clear"
+var temperature:=""
 var rotation_step:=0
 var heading:=.3
 var pitch:=.82
@@ -65,7 +66,7 @@ func begin() -> void:
 	base_site=city.session.spa_site(city.map_id).duplicate(true)
 	base_site.revision=int(result.revision)
 	draft=base_site.elements.duplicate(true);history.clear();future.clear()
-	brush="";selected="";moving="";rotation_step=0;water="clear"
+	brush="";selected="";moving="";rotation_step=0;water="clear";temperature=""
 	focus=Sites.center(city.map_id);heading=.36;pitch=.85;distance_=61.;top_down=false
 	display=Node3D.new();display.name="SpaDraft";add_child(display)
 	spa.objects.hide()
@@ -93,18 +94,18 @@ func selected_row() -> Dictionary:
 func help_text() -> String:
 	if moving!="":return "点击空地移动「%s」 · R 旋转 · Esc 取消"%Catalog.ITEMS[brush].name
 	if brush!="":return "%s · 点击空地摆放 · R 旋转 · Esc 取消"%Catalog.ITEMS[brush].description
-	if selected!="":return "已选「%s」 · 可移动、旋转、收回，选中汤池可直接换泉质。"%Catalog.ITEMS[selected_row().kind].name
+	if selected!="":return "已选「%s」 · 可移动、旋转、收回，选中汤池可换泉质、调水温。"%Catalog.ITEMS[selected_row().kind].name
 	return "点击物件选取，或从下方目录选购。右键环顾 · 中键 / WASD 平移 · 滚轮缩放"
 
 func redraw() -> void:
 	var alive:Dictionary={}
 	for row:Dictionary in draft:
 		alive[row.id]=true
-		var key:=str(row.kind)+"/"+str(row.get("water",""))
+		var key:="%s/%s/%s"%[row.kind,row.get("water",""),row.get("temperature","")]
 		var obj:Node3D=placed.get(row.id)
 		if not is_instance_valid(obj) or obj.get_meta("appearance_key")!=key:
 			if is_instance_valid(obj):obj.free()
-			obj=Models.make(row.kind,row.get("water","clear"))
+			obj=Models.make(row.kind,row.get("water","clear"),row.get("temperature",""))
 			obj.set_meta("appearance_key",key);display.add_child(obj);placed[row.id]=obj
 		obj.transform=Sites.from_row(city.map_id,row)
 		obj.visible=row.id!=moving
@@ -133,6 +134,21 @@ func choose_water(id:String) -> void:
 	var row:=selected_row()
 	if not row.is_empty() and Catalog.ITEMS[row.kind].group=="pool" and moving=="":
 		var changed:=row.duplicate();changed.water=water
+		changed.temperature=Catalog.temperature_for(row)
+		change(with_row(changed))
+	else:ui.refresh()
+
+func chosen_temperature() -> String:
+	return Catalog.default_temperature(water) if temperature=="" else temperature
+
+func choose_temperature(value:String) -> void:
+	if pending or value not in ["hot","cold"]:return
+	temperature=value
+	clear_preview()
+	var row:=selected_row()
+	if moving=="" and not row.is_empty() and Catalog.ITEMS[row.kind].group=="pool" and Catalog.temperature_for(row)!=value:
+		var changed:=row.duplicate()
+		changed.temperature=value
 		change(with_row(changed))
 	else:ui.refresh()
 
@@ -140,6 +156,7 @@ func begin_move() -> void:
 	var row:=selected_row()
 	if pending or row.is_empty():return
 	moving=selected;brush=row.kind;rotation_step=int(row.rot);water=row.get("water",water)
+	if row.has("water"):temperature=Catalog.temperature_for(row)
 	clear_preview();redraw()
 
 func turn() -> void:
@@ -195,7 +212,9 @@ func row_at(point:Vector2) -> Dictionary:
 
 func candidate(point:Vector2,id:String) -> Dictionary:
 	var row:={"id":id,"kind":brush,"x":point.x,"z":point.y,"rot":rotation_step}
-	if Catalog.ITEMS[brush].group=="pool":row.water=water
+	if Catalog.ITEMS[brush].group=="pool":
+		row.water=water
+		row.temperature=chosen_temperature()
 	return row
 
 func paint_footprint(row:Dictionary,color:Color) -> void:
@@ -220,10 +239,10 @@ func hover(point:Vector2) -> void:
 		return
 	var obj:=candidate(point,moving if moving!="" else "__preview")
 	var checked:=Rules.validate(city.map_id,with_row(obj),false)
-	var next_stamp:=brush+"/"+water
+	var next_stamp:=brush+"/"+water+"/"+chosen_temperature()
 	if not is_instance_valid(preview) or stamp!=next_stamp:
 		if is_instance_valid(preview):preview.free()
-		preview=Models.make(brush,water);display.add_child(preview);stamp=next_stamp
+		preview=Models.make(brush,water,chosen_temperature());display.add_child(preview);stamp=next_stamp
 	preview.transform=Sites.from_row(city.map_id,obj);preview.show()
 	paint_footprint(obj,Color(.18,.82,.57,.42) if checked.ok else Color(.94,.23,.14,.66))
 	ui.message(help_text() if checked.ok else checked.message,not checked.ok)
@@ -232,6 +251,7 @@ func click_at(point:Vector2) -> void:
 	if pending or point==Vector2.INF:return
 	if brush=="":
 		var row:=row_at(point);selected=row.get("id","");water=row.get("water",water)
+		if row.has("water"):temperature=Catalog.temperature_for(row)
 		last_point=Vector2.INF;ui.refresh();hover(point);return
 	serial+=1
 	var id:=moving if moving!="" else "spa_%x_%x"%[Time.get_ticks_usec(),serial]

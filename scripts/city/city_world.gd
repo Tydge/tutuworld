@@ -273,6 +273,7 @@ func _ready() -> void:
 	add_child(navigation)
 	if staging_residents:await get_tree().process_frame
 	await spawn_npcs()
+	if is_instance_valid(spa) and not session.is_online():session.bind_spa_residents(self)
 	if session.is_online():
 		online_view=preload("res://scripts/city/online_world.gd").new();online_view.city=self;add_child(online_view)
 	life=AmbientLife.new()
@@ -354,7 +355,7 @@ func spawn_npcs() -> void:
 	default_atelier=preload("res://scripts/appearance/resident_atelier.gd").sample(candidates,9,"city")
 	var definitions := [["Merchant_farm","春芽","farm","beret_sage","apron_sage"],["Merchant_tools","木木","tools","beret_plaid_honey","vest_sage"],["Merchant_clothes","云朵","clothes","bow_rose","vest_rose"]]
 	for d in definitions:
-		var position_: Vector3=scenery.get_node("Shop_"+d[2]+"/MerchantAnchor").global_position
+		var position_: Vector3=preload("res://scripts/city/conversation_access.gd").counter_position(scenery.get_node("Shop_"+d[2]))
 		var n:=spawn_npc(d[0],d[1],position_,{"head":d[3],"body":d[4]})
 		targets[d[0]]={"kind":"shop","position":position_,"radius":3.3,"shop":d[2],"node":n,"name":d[1]}
 	var random:=RandomNumberGenerator.new()

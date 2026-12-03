@@ -884,7 +884,7 @@ func body_clear(map_id: String,point: Vector3,ignore: String) -> bool:
 		var other: Vector3=npc.position
 		if absf(other.y-point.y)<2.6 and Vector2(other.x-point.x,other.z-point.z).length()<1.85:return false
 	return true
-func safe_position(map_id: String,desired: Vector3,ignore: String,pawn: CharacterBody3D,accept: Callable=Callable(),max_rings: int=10) -> Dictionary:
+func safe_position(map_id: String,desired: Vector3,ignore: String,pawn: CharacterBody3D,accept: Callable=Callable(),max_rings: int=10,clearance: Callable=Callable()) -> Dictionary:
 	if not desired.is_finite():return {}
 	var host=maps[map_id];var space: PhysicsDirectSpaceState3D=host.get_world_3d().direct_space_state
 	var floor_query:=PhysicsRayQueryParameters3D.new();floor_query.collision_mask=8
@@ -910,7 +910,9 @@ func safe_position(map_id: String,desired: Vector3,ignore: String,pawn: Characte
 			p.y=float(floor_hit.position.y)+.025
 			if map_id=="jade" and not preload("res://scripts/spa/sites.gd").on_deck(map_id,p) and not preload("res://scripts/jade/layout.gd").dry_footing(p):continue
 			if absf(p.y-desired.y)>1.2 or (filtered and not accept.call(p)):continue
-			if not body_clear(map_id,p,ignore):continue
+			if clearance.is_valid():
+				if not clearance.call(p):continue
+			elif not body_clear(map_id,p,ignore):continue
 			query.shape=capsule;query.transform=Transform3D(Basis.IDENTITY,p+Vector3(0,.65,0))
 			if not space.intersect_shape(query,1).is_empty():continue
 			query.shape=sphere;query.transform=Transform3D(Basis.IDENTITY,p+pawn.rig_profile.head_center)
@@ -944,6 +946,10 @@ func broadcast_motion() -> void:
 			if not editing:
 				for npc in maps[map_id].npcs:
 					var resident: Dictionary={"id":str(npc.name),"npc":true,"position":vector_array(npc.position),"velocity":vector_array(npc.velocity),"yaw":npc.visual.rotation.y,"walking":npc.walking,"grounded":npc.is_on_floor(),"action":npc.action,"sleeping":npc.sleeping,"presence":npc.get_meta("presence",1.0),"equipment":npc.get_meta("equipment",{})}
+					if npc.has_meta("spa_visit"):
+						resident.spa_seated = npc.seated
+						resident.grounded = true
+						resident.spa_action = npc.get_meta("spa_action","")
 					if npc.emote_revision>0:
 						resident.emote=npc.emote
 						resident.emote_revision=npc.emote_revision
@@ -952,7 +958,7 @@ func broadcast_motion() -> void:
 						resident.court_stage=npc.get_meta("court_stage",0)
 						resident.court_seq=npc.get_meta("court_seq",0)
 						resident.court_request=npc.get_meta("court_request","")
-						if npc.seated:resident.pose={"kind":"sit","target":preload("res://scripts/jade/imperial_court.gd").THRONE}
+						if npc.seated and not npc.has_meta("spa_visit"):resident.pose={"kind":"sit","target":preload("res://scripts/jade/imperial_court.gd").THRONE}
 					rows.append(resident)
 			packets[map_id] = Codec.encode({"type":"motion","tick":tick,"actors":rows,"spa_map":map_id,"spa_guests":spa.cached_motion.get(map_id,[])})
 		socket.put_packet(packets[map_id])

@@ -22,8 +22,15 @@ func apply(peer_id: int, request: Dictionary, verb: String, args: Dictionary) ->
 	# Resolve an exit before releasing its seat. A second guest may have walked in front of the facility.
 	var landing := {}
 	if verb == "spa_leave" and old_uses.has(id):
-		landing = manager.safe_position(map_id,point(old_uses[id].exit),id,pawn,func(p: Vector3):return Sites.within(map_id,p))
-		if landing.is_empty():return Rules.fail("出口有人，请稍等一下再起身。")
+		var use:Dictionary=old_uses[id]
+		var valid_spot:=func(p:Vector3):return exit_allowed(map_id,old_site,use,p)
+		if Catalog.ITEMS[use.kind].group=="pool":
+			# A bather stands where their feet already are. Another reserved seat
+			# beside them is valid, even inside the general-purpose spawn margin.
+			landing=manager.safe_position(map_id,point(use.exit),id,pawn,valid_spot,1,pool_standing_room.bind(map_id,id,use.id))
+		else:
+			landing=manager.safe_position(map_id,point(use.exit),id,pawn,valid_spot)
+		if landing.is_empty():return Rules.fail("身旁有些挤，请等一等再起身。")
 	var result := command(manager.state().spa_sites,a,pawn.position,verb,args)
 	if not result.ok:return result
 	var evacuations := {}
@@ -72,6 +79,20 @@ func apply(peer_id: int, request: Dictionary, verb: String, args: Dictionary) ->
 	# Public results and capacities are visible before a second player acts.
 	refresh(map_id,peer_id)
 	return result
+
+func pool_standing_room(at:Vector3,map_id:String,id:String,pool:String) -> bool:
+	var pawn:CharacterBody3D=manager.pawns[id]
+	var neighbors:Array=manager.maps[map_id].npcs.duplicate()
+	for other_id:String in manager.pawns:
+		if other_id==id or manager.kart.membership.has(other_id) or manager.actors[other_id].state.map_id!=map_id:continue
+		if active_uses(map_id).get(other_id,{}).get("id","")==pool:continue
+		neighbors.append(manager.pawns[other_id])
+	for neighbor:CharacterBody3D in neighbors:
+		if not neighbor.visible or neighbor.sleeping or absf(at.y-neighbor.position.y)>2.6:continue
+		if neighbor.has_meta("spa_visit") and neighbor.seated and clock(map_id).guests.any(func(g:Dictionary):return g.actor==neighbor and g.id==pool and g.phase=="use"):continue
+		var width:float=pawn.rig_profile.head_radii.x+neighbor.rig_profile.head_radii.x+.035
+		if Vector2(at.x-neighbor.position.x,at.z-neighbor.position.z).length_squared()<width*width:return false
+	return true
 
 func sync_grounds(map_id: String) -> void:
 	var grounds: Node3D = manager.maps[map_id].spa
@@ -128,16 +149,15 @@ func update(delta: float) -> void:
 		sync_grounds(map_id)
 		if manager.pawns.has(id):manager.pawns[id].can_move=true; manager.pawns[id].reset_network_motion()
 		refresh(map_id)
-	var observed := {}
+	var occupied := {}
 	for id in manager.actors:
-		if manager.kart.membership.has(id):continue
-		var map_id: String = manager.actors[id].state.map_id
-		if manager.pawns[id].position.distance_squared_to(Sites.center(map_id)) < 62.*62.:observed[map_id] = true
-	for map_id in visits:
-		if not observed.has(map_id) and not visits[map_id].guests.is_empty():visits[map_id].reset(); cached_motion.erase(map_id)
-	for map_id in observed:
+		if not manager.kart.membership.has(id):
+			occupied[manager.actors[id].state.map_id] = true
+	# Empty maps retain the trip and the original NPC. Both resume in the same
+	# positions when someone returns, as ordinary street life already does.
+	for map_id: String in occupied:
 		if step(map_id,manager.spa_site(map_id),delta):manager.save_timer = 10.
-		cached_motion[map_id] = visits[map_id].packed() if visits.has(map_id) else []
+		cached_motion[map_id] = visits[map_id].packed()
 
 func snapshot(map_id: String, peer: Dictionary) -> Dictionary:
 	var layout: Dictionary = manager.spa_site(map_id)

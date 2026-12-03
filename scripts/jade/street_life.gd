@@ -108,6 +108,7 @@ func receive_court() -> void:
 		if paid_respects.has(index):continue
 		var id:="JadeCitizen_"+str(index)
 		var actor: CharacterBody3D=city.targets[id].node
+		if actor.has_meta("spa_visit"):continue
 		if actor.position.z> -159. or actor.position.z< -168. or absf(actor.position.x)>6. or absf(actor.position.x)<2. or not actor.action.is_empty() or not actor.emote.is_empty():continue
 		if city.talking_npc==id or (city.has_method("chatting_with") and is_instance_valid(city.chatting_with(id))):continue
 		var driver: Node=actor.get_node("NeighbourWalk")
@@ -133,7 +134,7 @@ func _physics_process(delta: float) -> void:
 	receive_court()
 	for actor in city.npcs:
 		var id:=str(actor.name)
-		if not actor.emote.is_empty() or (id==imperial_court.EMPEROR and imperial_court.stage in [1,2]):continue
+		if actor.has_meta("spa_visit") or not actor.emote.is_empty() or (id==imperial_court.EMPEROR and imperial_court.stage in [1,2]):continue
 		if elapsed<next_turn.get(id,INF) or actor.walking or not actor.action.is_empty():continue
 		if city.talking_npc==id or (city.has_method("chatting_with") and is_instance_valid(city.chatting_with(id))):continue
 		var driver: Node=actor.get_node_or_null("NeighbourWalk")

@@ -189,7 +189,7 @@ func apply_local(row: Dictionary,delta: float) -> void:
 	actor.sync_emote(row)
 
 func apply_actor(actor: CharacterBody3D,row: Dictionary,delta: float) -> void:
-	if row.get("pose",{}).get("kind","")=="spa" and actor.action.begins_with("spa_"):return
+	if not row.get("npc",false) and row.get("pose",{}).get("kind","")=="spa" and actor.action.begins_with("spa_"):return
 	var target:=from_array(row.position)
 	actor.position=target
 	actor.velocity=from_array(row.get("velocity",[0,0,0]));actor.walking=row.get("walking",false);actor.network_grounded=row.get("grounded",true)
@@ -209,14 +209,14 @@ func apply_actor(actor: CharacterBody3D,row: Dictionary,delta: float) -> void:
 		actor.stand_up(target)
 		if is_instance_valid(city.home) and city.home.bed_occupant==actor:city.home.bed_occupant=null
 	var seated: bool=row.get("pose",{}).get("kind","") in ["sit","eat","waiting_exit"]
-	actor.seated=seated or sleeping
+	actor.seated=seated or sleeping or bool(row.get("spa_seated",false))
 	if row.get("id","")=="JadeEmperor":
 		var court=preload("res://scripts/jade/imperial_court.gd")
 		var throne: Node3D=city.targets[court.THRONE].node
 		if seated:throne.set_meta("resident_occupant",court.EMPEROR)
 		elif throne.has_meta("resident_occupant"):throne.remove_meta("resident_occupant")
 		court.show_request(city,row.get("court_request",""),int(row.get("court_stage",0)),int(row.get("court_seq",0)))
-	var action: String=row.get("action","")
+	var action: String=row.get("spa_action",row.get("action",""))
 	var meal_job: Dictionary=row.get("job",{})
 	if action=="eat":
 		actor.meal_item=str(meal_job.get("item",""));actor.meal_elapsed=float(meal_job.get("elapsed",0.));actor.meal_duration=float(meal_job.get("duration",6.));actor.meal_origin=meal_origin(row.get("pose",{}))

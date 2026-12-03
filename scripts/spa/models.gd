@@ -8,6 +8,8 @@ const G = preload("res://scripts/geometry.gd")
 static var meshes := {}
 static var water_materials := {}
 static var vapor_materials: Dictionary = {}
+static var pool_vapor: ShaderMaterial
+static var bathing_rings: PlaneMesh
 static var floating_finish: ShaderMaterial
 static var stream_material: ShaderMaterial
 
@@ -40,6 +42,7 @@ static func water_material(water: String) -> ShaderMaterial:
 		mat.set_shader_parameter("shore",Color(C.WATERS[water].edge))
 		mat.set_shader_parameter("spring_kind",C.WATERS.keys().find(water))
 		mat.set_shader_parameter("opacity",{"clear":.62,"milk":.91,"soda":.66}.get(water,.76))
+		mat.set_shader_parameter("absorption",{"clear":.25,"milk":3.3,"soda":.86}.get(water,2.2))
 		water_materials[water]=mat
 	return water_materials[water]
 
@@ -103,7 +106,7 @@ static func garnish(id: String, water: String) -> ArrayMesh:
 	meshes[key]=shape
 	return shape
 
-static func make(id: String, water: String="clear") -> Node3D:
+static func make(id: String, water: String="clear", temperature: String="") -> Node3D:
 	var model:=Node3D.new()
 	model.name="Spa_"+id
 	model.set_meta("spa_kind",id)
@@ -111,7 +114,10 @@ static func make(id: String, water: String="clear") -> Node3D:
 	part(model,"Craftwork",body_mesh(id))
 	if C.ITEMS[id].group=="pool":
 		if not C.WATERS.has(water):water="clear"
+		if temperature not in ["hot", "cold"]:
+			temperature = C.default_temperature(water)
 		model.set_meta("water",water)
+		model.set_meta("temperature",temperature)
 		var water_key:=id+"_water_mesh"
 		if not meshes.has(water_key):meshes[water_key]=Pools.water_mesh(id)
 		var surface:=part(model,"Water",meshes[water_key])
@@ -121,8 +127,16 @@ static func make(id: String, water: String="clear") -> Node3D:
 			var source_key:=id+"_inlet"
 			if not meshes.has(source_key):meshes[source_key]=Pools.source_stream(id)
 			add_flow(model,"SpringInlet",meshes[source_key])
-		add_steam(model,Vector3(-.49,C.surface_height(id),-.47),Vector2(1.24,1.10),1.2)
-		add_steam(model,Vector3(.64,C.surface_height(id),.37),Vector2(1.04,.92),3.75)
+		if temperature == "hot":
+			var steam_key := id + "_steam"
+			if not meshes.has(steam_key): meshes[steam_key] = Pools.steam_mesh(id)
+			if pool_vapor == null:
+				pool_vapor = ShaderMaterial.new()
+				pool_vapor.shader = preload("res://assets/shaders/spa/pool_steam.gdshader")
+			var steam := part(model, "ThermalMist", meshes[steam_key])
+			steam.material_override = pool_vapor
+			steam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			steam.visibility_range_end = 42.0
 		if water in ["yuzu","sakura","herbal","lavender"]:
 			var floating:=part(model,"Floating",garnish(id,water))
 			if floating_finish==null:
@@ -228,6 +242,21 @@ static func splash(model: Node3D,local_point: Vector2,running:bool=true) -> void
 	var wave:=surface.create_tween()
 	surface.set_meta("surface_tween",wave)
 	wave.tween_method(func(age:float):surface.set_instance_shader_parameter("splash_phase",age),0.,1.,.84)
+
+static func bather_ripples() -> MeshInstance3D:
+	if bathing_rings == null:
+		var finish := ShaderMaterial.new()
+		finish.shader = preload("res://assets/shaders/spa/bathing_ripples.gdshader")
+		finish.render_priority = 1
+		bathing_rings = PlaneMesh.new()
+		bathing_rings.size = Vector2(1.74, 1.74)
+		bathing_rings.material = finish
+	var ring := MeshInstance3D.new()
+	ring.name = "BathRipples"
+	ring.mesh = bathing_rings
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ring.visibility_range_end = 26.0
+	return ring
 
 static func towel(species: String="bunny") -> Node3D:
 	var n:=Node3D.new();n.name="SpaTowel"

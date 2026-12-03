@@ -14,6 +14,7 @@ var items:HBoxContainer
 var tabs:HBoxContainer
 var command_bar:HBoxContainer
 var water:OptionButton
+var temperature_buttons:Dictionary={}
 var finish_button:Button
 var group:="pool"
 var cards:Dictionary={}
@@ -80,6 +81,17 @@ func _ready() -> void:
 		water.set_item_metadata(water.item_count-1,w)
 	water.item_selected.connect(func(i:int):editor.choose_water(water.get_item_metadata(i)))
 	tabs.add_child(water)
+	var temperatures:=ButtonGroup.new()
+	for choice:String in ["hot","cold"]:
+		var hot:=choice=="hot"
+		var button:=small("热汤" if hot else "冷泉",editor.choose_temperature.bind(choice))
+		button.name="TemperatureHot" if hot else "TemperatureCold"
+		button.tooltip_text="热水，水面升起蒸汽" if hot else "冷水，水面清透无蒸汽"
+		button.toggle_mode=true
+		button.button_group=temperatures
+		button.add_theme_stylebox_override("pressed",UI.box(Color("f1cf98") if hot else Color("a6d8e3"),9,6))
+		tabs.add_child(button)
+		temperature_buttons[choice]=button
 	status=UI.label("",15,TEAL)
 	status.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 	layout.add_child(status)
@@ -158,6 +170,10 @@ func refresh() -> void:
 		tabs.get_node("SpaTab_"+g).modulate=Color("a9d3c2") if g==group else Color.WHITE
 	water.visible=group=="pool" or (has_selection and Catalog.ITEMS[selected.kind].group=="pool")
 	water.select(maxi(0,Catalog.WATERS.keys().find(editor.water)))
+	for key:String in temperature_buttons:
+		var button:Button=temperature_buttons[key]
+		button.visible=water.visible
+		button.set_pressed_no_signal(key==editor.chosen_temperature())
 	message(editor.help_text())
 
 func message(value:String, bad:=false) -> void:

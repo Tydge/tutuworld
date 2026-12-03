@@ -33,6 +33,43 @@ static func tile_panel(m, a: Vector2, b: Vector2, from: float, to: float, hex: S
 static func coping(m, a: Vector2, b: Vector2, inner_width: float, outer_width: float, h: float, hex: String) -> void:
 	m.face(at(outer(a,inner_width),h),at(outer(b,inner_width),h),at(outer(b,outer_width),h),at(outer(a,outer_width),h),Vector3.UP,hex)
 
+static func steam_mesh(id: String) -> ArrayMesh:
+	var vertices := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var sizes := PackedVector2Array()
+	var colors := PackedColorArray()
+	var indices := PackedInt32Array()
+	var shore := C.pool_polygon(id)
+	var bounds := AABB()
+	var anchors := [40, 52, 22, 5]
+	for i in anchors.size():
+		var p := SHIFT.lerp(shore[anchors[i]], .80)
+		var anchor := at(p, C.surface_height(id) + .018)
+		var width := minf(2.46, C.ITEMS[id]["size"].x * .347)
+		var scale_: float = [1.0, .88, .62, .73][i]
+		var size := Vector2(width, 1.94) * scale_
+		var phase := Color(float(i) * .238, 0, 0)
+		for uv: Vector2 in [Vector2(0,1), Vector2(1,1), Vector2(1,0), Vector2(0,0)]:
+			vertices.append(anchor)
+			uvs.append(uv)
+			sizes.append(size)
+			colors.append(phase)
+		for index: int in [0,1,2,0,2,3]: indices.append(i * 4 + index)
+		var half_width := Vector3(size.x * .5, 0, size.x * .5)
+		var plume_bounds := AABB(anchor - half_width, half_width * 2.0 + Vector3.UP * size.y)
+		bounds = plume_bounds if i == 0 else bounds.merge(plume_bounds)
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_TEX_UV2] = sizes
+	arrays[Mesh.ARRAY_COLOR] = colors
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	mesh.custom_aabb = bounds
+	return mesh
+
 static func shell(id: String) -> ArrayMesh:
 	var m := A.new()
 	var points := C.pool_polygon(id)
@@ -104,22 +141,24 @@ static func shell(id: String) -> ArrayMesh:
 
 static func entry_steps(m, front: float, water_h: float, id: String, palette: Array) -> void:
 	m.use(A.Finish.WOOD if id=="pool_cedar" else A.Finish.STONE)
-	for i in 4:
-		var step := (water_h+.045)*(i+1)/4.
-		var z := front+.71-i*.24
-		m.bevel(Vector3(0,step*.5,z),Vector3(2.22-i*.05,step,.37),.055,palette[1] if i%2==0 else palette[0])
+	for i in 5:
+		var step := (water_h+.045)*(i+1)/5.
+		var z := front+.98-i*.235
+		m.bevel(Vector3(0,step*.5,z),Vector3(2.22-i*.04,step,.30),.045,palette[1] if i%2==0 else palette[0])
 		m.use(A.Finish.GLAZE)
 		m.box(Vector3(0,step+.005,z+.105),Vector3(1.86,.012,.028),palette[2])
 		m.use(A.Finish.WOOD if id=="pool_cedar" else A.Finish.STONE)
-	for i in 2:
-		var step := (water_h+.035)*(.62-i*.27)
-		m.bevel(Vector3(0,step*.5,front-.35-i*.34),Vector3(1.94,step,.40),.035,palette[0])
+	for i in 4:
+		var step := (water_h+.035)*(.82-i*.225)
+		m.bevel(Vector3(0,step*.5,front-.34-i*.31),Vector3(1.94,step,.37),.035,palette[0])
 	for side in [-1.,1.]:
 		var x: float = side*1.05
 		m.use(A.Finish.METAL)
-		m.rod(Vector3(x,.21,front+.68),Vector3(x,1.13,front+.48),.038,"967648")
-		m.rod(Vector3(x,1.13,front+.48),Vector3(x,1.51,front-.30),.043,"bea779")
-		m.rod(Vector3(x,1.51,front-.30),Vector3(x,.59,front-.56),.038,"967648")
+		var low := Vector3(x,water_h+.33,front+.55)
+		var high := Vector3(x,water_h+.78,front-.26)
+		m.rod(Vector3(x,.24,front+.78),low,.038,"967648")
+		m.rod(low,high,.043,"bea779")
+		m.rod(high,Vector3(x,water_h*.63,front-.62),.038,"967648")
 
 static func pool_detail(m, id: String, polygon: PackedVector2Array, palette: Array, water_h: float) -> void:
 	var back := polygon[48]

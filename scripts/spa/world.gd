@@ -4,10 +4,7 @@ const Catalog=preload("res://scripts/spa/catalog.gd")
 const Models=preload("res://scripts/spa/models.gd")
 const Grounds=preload("res://scripts/spa/grounds.gd")
 const Paths=preload("res://scripts/spa/paths.gd")
-const Visitors=preload("res://scripts/spa/visitors.gd")
 const Bathers=preload("res://scripts/spa/bathers.gd")
-const Animals=preload("res://scripts/characters/animal_factory.gd")
-const Outfit=preload("res://scripts/city/outfit.gd")
 const UI=preload("res://scripts/ui/ui_kit.gd")
 const G=preload("res://scripts/geometry.gd")
 var city:Node3D
@@ -98,7 +95,7 @@ func refresh_layout() -> void:
 					if not pool_cells.has(key):pool_cells[key]=[]
 					pool_cells[key].append(row.id)
 	for id:String in nodes.keys():
-		if next.has(id) and next[id].kind==rows[id].kind and next[id].get("water","")==rows[id].get("water",""):continue
+		if next.has(id) and next[id].kind==rows[id].kind and next[id].get("water","")==rows[id].get("water","") and next[id].get("temperature","")==rows[id].get("temperature",""):continue
 		nodes[id].free();nodes.erase(id);models.erase(id);active_models.erase(id);pending_models.erase(id)
 	for id:String in next:
 		var row:Dictionary=next[id]
@@ -113,7 +110,7 @@ func next_model() -> void:
 	if pending_models.is_empty():return
 	var id:String=pending_models.pop_front()
 	var row:Dictionary=rows[id]
-	var model:=Models.make(row.kind,row.get("water","clear"))
+	var model:=Models.make(row.kind,row.get("water","clear"),row.get("temperature",""))
 	nodes[id].add_child(model);models[id]=model
 	if active_models.get(id,false):Models.set_active(model,true)
 
@@ -149,28 +146,28 @@ func _process(delta:float) -> void:
 		if is_instance_valid(tips_label) and city.hud.mode=="spa" and city.hud.overlay.visible:refresh_menu(site)
 		if editor.active and city.session.is_online() and not editor.pending and city.session.spa_lease=="":
 			editor.close_editor();city.hud.notify("施工连接已结束，地块已重新开放。")
-		if near or not guests.is_empty() or not remote_uses.is_empty():
-			var live:Dictionary=city.session.spa_live(city.map_id)
-			guest_rows=live.get("guests",[]) if near and builder=="" else []
-			sync_guests()
-			update_use_effects(live.get("uses",{}))
-			if city.session.is_online():
-				sync_remote(live.get("uses",{}))
-				if not local_use.is_empty() and not pending_action and not live.get("uses",{}).has(city.session.active_character_id):
-					# A construction notice may arrive ahead of the next motion sample.
-					if builder!="":end_personal_use({"position":position_array(Sites.outside(city.map_id))})
+		var live:Dictionary=city.session.spa_live(city.map_id)
+		guest_rows=live.get("guests",[]) if builder=="" else []
+		sync_guests()
+		update_use_effects(live.get("uses",{}))
+		if city.session.is_online():
+			sync_remote(live.get("uses",{}))
+			if builder!="" and not local_use.is_empty() and not pending_action and not live.get("uses",{}).has(city.session.active_character_id):
+				end_personal_use({"position":position_array(Sites.outside(city.map_id))})
 		if near or is_instance_valid(spring_audio):update_spring_sound(near)
-	if near and not editor.active and not city.preparing:
-		walk_guests(delta)
 	var soaked:=pool_at(city.bunny.position,current_wet!="") if near and builder=="" else ""
 	if soaked!=current_wet:
 		current_wet=soaked
-		Bathers.set_wet(city.bunny,soaked!="")
 		if soaked!="" and models.has(soaked):
 			var p:Vector3=nodes[soaked].to_local(city.bunny.global_position)
 			Models.splash(models[soaked],Vector2(p.x,p.z),city.bunny.is_running)
-	if not remote_uses.is_empty() or (near and city.session.is_online()):
-		update_remote_towels()
+	update_towel(city.bunny,current_wet,local_use.get("id",""))
+	if city.session.is_online():update_remote_towels()
+
+func update_towel(actor:CharacterBody3D, pool:String, use_id:String) -> void:
+	var wet:bool=builder=="" and (pool!="" or (rows.has(use_id) and Catalog.uses_towel(rows[use_id].kind)))
+	if actor.head.has_node("SpaTowel")!=wet:
+		Bathers.set_wet(actor,wet)
 
 static func position_array(p:Vector3) -> Array:return [p.x,p.y,p.z]
 
@@ -234,13 +231,13 @@ func show_prompt() -> bool:
 	if key=="":return false
 	var caption:=""
 	match key:
-		"leave":caption="E   结束使用，起身离开"
+		"leave":caption="E   起身"
 		"tips":caption="E   领取公共小费 · %d 贝"%maxi(last_tips,0)
 		"entrance":caption="E   "+Sites.MAPS[city.map_id].name+(" · 正在施工" if builder!="" else " · 入园与公共建造")
 		_:
 			var row:Dictionary=rows[key]
 			if Catalog.ITEMS[row.kind].group=="pool":
-				caption="E   坐下泡汤 · "+str(Catalog.WATERS[row.get("water","clear")].name)
+				caption="E   坐下泡汤 · "+str(Catalog.WATERS[row.get("water","clear")].name)+(" · 热汤" if Catalog.temperature_for(row)=="hot" else " · 冷泉")
 			else:caption="E   使用"+str(Catalog.ITEMS[row.kind].name)+(" · 3 贝 / 瓶" if row.kind=="vending" else "")
 	city.current_target="";city.quick_action.clear();city.hud.set_prompt(caption)
 	return true
@@ -283,6 +280,7 @@ func start_personal_use(use_:Dictionary) -> void:
 	local_use=use_.duplicate()
 	if not local_use.has("exit"):local_use.exit=position_array(nodes[use_.id].to_global(Catalog.approach(rows[use_.id].kind))+Vector3.UP*.05)
 	Bathers.start(city.bunny,rows[use_.id],int(use_.slot),nodes[use_.id].global_transform)
+	update_towel(city.bunny,pool_at(city.bunny.position,true),use_.id)
 
 func leave() -> void:
 	if pending_action or local_use.is_empty():return
@@ -301,6 +299,8 @@ func end_personal_use(result:Dictionary={}) -> void:
 	var pos:Array=result.get("position",local_use.get("exit",position_array(Sites.outside(city.map_id))))
 	Bathers.finish(city.bunny,Vector3(pos[0],pos[1],pos[2]))
 	local_use.clear()
+	current_wet=pool_at(city.bunny.position,true) if builder=="" else ""
+	update_towel(city.bunny,current_wet,"")
 	city.session.set_player_position(city.bunny.position)
 
 func sync_remote(uses:Dictionary) -> void:
@@ -320,9 +320,9 @@ func sync_remote(uses:Dictionary) -> void:
 
 func update_remote_towels() -> void:
 	if not is_instance_valid(city.online_view):return
-	for replica:Dictionary in city.online_view.replicas.values():
-		var actor:CharacterBody3D=replica.actor
-		Bathers.set_wet(actor,builder=="" and pool_at(actor.position,actor.head.has_node("SpaTowel"))!="")
+	for id:String in city.online_view.replicas:
+		var actor:CharacterBody3D=city.online_view.replicas[id].actor
+		update_towel(actor,pool_at(actor.position,actor.head.has_node("SpaTowel")),remote_uses.get(id,""))
 
 func update_use_effects(uses:Dictionary) -> void:
 	var active:Dictionary={}
@@ -337,44 +337,28 @@ func update_use_effects(uses:Dictionary) -> void:
 func sync_guests() -> void:
 	var alive:Dictionary={}
 	for guest:Dictionary in guest_rows:
-		var key:String=guest.key
+		var key:String=guest.get("resident_id","")
+		var actor:CharacterBody3D=city.targets.get(key,{}).get("node")
+		if not is_instance_valid(actor):continue
 		alive[key]=true
-		if not guests.has(key):
-			var actor:=Animals.create(guest.species)
-			actor.name="SpaGuest_"+key.validate_node_name();actor.network_replica=true;actor.network_grounded=true
-			actor.collision_layer=0;actor.collision_mask=0
-			add_child(actor)
-			actor.position=Sites.center(city.map_id)+Vector3(guest.x,.035,guest.z)
-			actor.sleep_collision_layer=0;actor.reset_physics_interpolation()
-			var clothes:Dictionary=[{"body":"overalls_sage","head":"beret_honey"},{"body":"oxford_shirt_tide","neck":"kerchief_pine"},{"body":"duffle_berry","head":"pompom_cap_frost"}][absi(key.hash())%3]
-			Outfit.apply(actor,clothes)
-			var tag:=G.text3d(actor,guest.name,Vector3.UP*(actor.rig_profile.mood_height+.36),20,Color("ffffe4"))
-			tag.billboard=BaseMaterial3D.BILLBOARD_ENABLED;tag.outline_size=4;tag.visibility_range_end=10.
-			guests[key]={"actor":actor,"use":"","row":guest}
-		var state:Dictionary=guests[key];state.row=guest
+		if not guests.has(key):guests[key]={"actor":actor,"use":"","slot":-1}
+		var state:Dictionary=guests[key]
+		state.row=guest
 		var desired:String=guest.id if guest.phase=="use" and rows.has(guest.id) else ""
-		if state.use!=desired:
-			if state.use!="":Bathers.finish(state.actor,state.actor.position)
+		var slot:=int(guest.get("slot",-1))
+		if state.use!=desired or state.slot!=slot:
+			if state.use!="":Bathers.end_resident_use(actor)
 			state.use=desired
-			if desired!="":Bathers.start(state.actor,rows[desired],guest.slot,nodes[desired].global_transform)
+			state.slot=slot
+			if desired!="":Bathers.present_resident(actor,rows[desired],slot,nodes[desired].global_transform)
+		update_towel(actor,pool_at(actor.position,actor.head.has_node("SpaTowel")),desired)
 	for key:String in guests.keys():
-		if not alive.has(key):guests[key].actor.queue_free();guests.erase(key)
-
-func walk_guests(delta:float) -> void:
-	var c:=Sites.center(city.map_id)
-	for state:Dictionary in guests.values():
-		var g:Dictionary=state.row
-		var actor:CharacterBody3D=state.actor
-		if state.use=="":
-			var destination:=c+Vector3(g.x,.035,g.z)
-			var separation:=actor.position.distance_to(destination)
-			actor.walking=separation>.025
-			actor.animation_speed=2.55
-			if actor.walking:
-				actor.step_phase+=delta*6.2
-				actor.position=actor.position.move_toward(destination,delta*3.2)
-			actor.set_visual_heading(lerp_angle(actor.visual_heading(),float(g.yaw),1.-exp(-delta*14.)))
-		Bathers.set_wet(actor,pool_at(actor.position)!="")
+		if alive.has(key):continue
+		var state:Dictionary=guests[key]
+		if is_instance_valid(state.actor):
+			if state.use!="":Bathers.end_resident_use(state.actor)
+			update_towel(state.actor,pool_at(state.actor.position),"")
+		guests.erase(key)
 
 func menu(hud:CanvasLayer) -> void:
 	var site:Dictionary=city.session.spa_site(city.map_id)
@@ -391,7 +375,7 @@ func menu(hud:CanvasLayer) -> void:
 	menu_revision=-1
 	bath_list=UI.label("",20)
 	bath_list.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;list.add_child(bath_list)
-	var note:=UI.label("沿池边台阶入水，按 E 坐下。SPA 设施在正面使用，头巾和原穿搭随出入水自动切换。",17,UI.INK)
+	var note:=UI.label("沿池边台阶入水，按 E 坐下。热汤有蒸汽，冷泉保留水纹。淋浴、桑拿和其他湿区会自动换上头巾。",17,UI.INK)
 	note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;list.add_child(note)
 	tips_label=UI.label("",18,UI.GREEN);list.add_child(tips_label)
 	guest_book=UI.label("",16,UI.MUTED)
@@ -408,19 +392,26 @@ func refresh_menu(site:Dictionary) -> void:
 		var titles:=PackedStringArray()
 		for row:Dictionary in site.get("elements",[]):
 			if Catalog.ITEMS[row.kind].group=="pool":
-				titles.append("%s · %s"%[Catalog.ITEMS[row.kind].name,Catalog.WATERS[row.get("water","clear")].name])
+				titles.append("%s · %s · %s"%[Catalog.ITEMS[row.kind].name,Catalog.WATERS[row.get("water","clear")].name,"热汤" if Catalog.temperature_for(row)=="hot" else "冷泉"])
 		bath_list.text="　/　".join(titles) if not titles.is_empty() else "等待布置第一座汤池"
 	tips_label.text="%s   ·   到访 %d 人次   ·   入口小费 %d 贝"%["施工中" if builder!="" else "营业中",int(site.get("visits",0)),int(site.get("tips",0))]
 	begin_button.disabled=builder!=""
 	collect_button.disabled=builder!="" or int(site.get("tips",0))==0
 	var notes:=PackedStringArray()
 	for visitor:Dictionary in guest_rows:
-		for profile:Array in Visitors.VISITORS:
-			if profile[0]==visitor.name:
-				notes.append("%s喜欢%s和%s"%[profile[0],Catalog.WATERS[profile[2]].name,Catalog.ITEMS[profile[3]].name])
-				break
-	guest_book.visible=not notes.is_empty()
-	guest_book.text="今日汤客　"+"　/　".join(notes)
+		var destination:Dictionary=Catalog.ITEMS.get(visitor.get("kind",""),{})
+		var activity: String
+		match str(visitor.get("phase","")):
+			"use":activity="正在使用"+str(destination.get("name","温泉设施"))
+			"exit","return":activity="正在回镇上"
+			_:activity="正走向"+str(destination.get("name","温泉"))
+		var wish:Dictionary=Catalog.WATERS.get(visitor.get("favorite",""),{})
+		var facility:Dictionary=Catalog.ITEMS.get(visitor.get("service",""),{})
+		var preference:="" if wish.is_empty() or facility.is_empty() else "，喜欢%s和%s"%[wish.name,facility.name]
+		notes.append("%s%s%s"%[visitor.name,activity,preference])
+	guest_book.text="\n".join(notes) if not notes.is_empty() else "门前还很安静，镇上的居民会在空闲时来访。"
 
 func _exit_tree() -> void:
+	if not host_only and is_instance_valid(city) and is_instance_valid(city.session) and not city.session.is_online():
+		city.session.unbind_spa_residents(city)
 	if is_instance_valid(spring_audio):spring_audio.stop();spring_audio.stream=null

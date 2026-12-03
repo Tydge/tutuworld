@@ -1,9 +1,11 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 uniform sampler2D ripple_normals : hint_normal, repeat_enable, filter_linear_mipmap;
+uniform sampler2D scene_depth : hint_depth_texture, repeat_disable, filter_nearest;
 uniform vec4 deep : source_color = vec4(.36,.67,.65,1.);
 uniform vec4 shore : source_color = vec4(.77,.87,.74,1.);
 uniform float opacity : hint_range(.3,1.) = .71;
+uniform float absorption = 2.2;
 uniform int spring_kind = 0;
 instance uniform vec2 splash_center = vec2(0.);
 instance uniform float splash_phase : hint_range(0.,1.) = 1.;
@@ -53,5 +55,16 @@ void fragment() {
 	ROUGHNESS = .24;
 	SPECULAR = .61;
 	METALLIC = .08;
-	ALPHA = clamp(opacity+view_glaze*.13+boundary*.08+max(wake,0.)*.2,0.,.98);
+	float depth = textureLod(scene_depth, SCREEN_UV, 0.0).r;
+	#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+		vec3 ndc = vec3(SCREEN_UV, depth) * 2.0 - 1.0;
+	#else
+		vec3 ndc = vec3(SCREEN_UV * 2.0 - 1.0, depth);
+	#endif
+	vec4 behind = INV_PROJECTION_MATRIX * vec4(ndc, 1.0);
+	float path = clamp(VERTEX.z - behind.z / max(behind.w, .00001), 0.0, 5.0);
+	float transmitted = exp(-absorption * path);
+	float surface_alpha = clamp(opacity + view_glaze*.13 + boundary*.08 + max(wake,0.)*.2, 0.0, .98);
+	ALBEDO *= mix(.92, 1.0, transmitted);
+	ALPHA = min(.995, 1.0 - (1.0 - surface_alpha) * transmitted);
 }

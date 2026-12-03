@@ -26,6 +26,7 @@ static func setup(host: Node3D) -> void:
 	host.spa=preload("res://scripts/spa/world.gd").new()
 	host.spa.install(host,true)
 	host.spawn_npcs()
+	host.manager.spa.bind_residents(host)
 	var resident_drivers: Array[Node] = []
 	for npc in host.npcs:
 		npc.server_resident = true

@@ -57,6 +57,15 @@ const WATERS := {
 static var ITEMS: Dictionary = _items()
 static var _contours: Dictionary = {}
 
+static func default_temperature(water: String) -> String:
+	return "cold" if water == "soda" else "hot"
+
+static func temperature_for(row: Dictionary) -> String:
+	return row.get("temperature", default_temperature(row.get("water", "clear")))
+
+static func uses_towel(kind: String) -> bool:
+	return kind.begins_with("pool_") or kind in ["sauna", "shower", "footbath", "waterfall", "steam", "bucket", "scrub"]
+
 static func _items() -> Dictionary:
 	var result := {}
 	for row: Array in POOLS:
@@ -80,7 +89,7 @@ static func approach(id: String) -> Vector3:
 	return Vector3(0,0,size.y*.5+.55)
 
 static func surface_height(id: String) -> float:
-	return 0.73 if id == "pool_cedar" else 0.77
+	return .98 if id == "pool_cedar" else 1.01
 
 static func slots(id: String) -> Array[Vector3]:
 	var points: Array[Vector3] = []
@@ -90,10 +99,12 @@ static func slots(id: String) -> Array[Vector3]:
 	if ITEMS[id].group == "pool":
 		var offsets: Array = {
 			2:[Vector2(-.44,-.14),Vector2(.44,-.14)],
-			3:[Vector2(-.44,-.21),Vector2(.10,-.47),Vector2(.42,.29)],
-			4:[Vector2(-.48,-.21),Vector2(.37,-.29),Vector2(-.31,.32),Vector2(.42,.23)]}[count]
+			3:[Vector2(-.44,-.21),Vector2(.10,-.49),Vector2(.54,.14)],
+			4:[Vector2(-.44,-.30),Vector2(.37,-.36),Vector2(-.50,.28),Vector2(.48,.26)]}[count]
 		if id == "pool_moon":
-			offsets = [Vector2(-.47,-.21),Vector2(.0,-.48),Vector2(.16,.42)]
+			offsets = [Vector2(-.49,-.29),Vector2(.16,-.35),Vector2(-.49,.37)]
+		elif id == "pool_lotus":
+			offsets[2] = Vector2(.47,.09)
 		var size: Vector2 = ITEMS[id]["size"]
 		for offset: Vector2 in offsets:
 			points.append(Vector3(offset.x*size.x*.5,.055,offset.y*size.y*.5-.23))

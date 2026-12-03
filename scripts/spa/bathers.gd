@@ -38,21 +38,58 @@ static func start(actor: CharacterBody3D, row: Dictionary, slot: int, transform_
 	var points := Catalog.slots(kind)
 	if slot<0 or slot>=points.size():return
 	var seat := transform_*Transform3D(Basis(Vector3.UP,Catalog.slot_yaw(kind,slot)),points[slot])
-	if kind in ["sauna","massage","footbath","lounger","scrub","bench"]:
+	if Catalog.ITEMS[kind].group == "pool":
+		var water_y := (transform_ * (Vector3.UP * Catalog.surface_height(kind))).y
+		actor.sit_in_bath(seat,water_y)
+		show_ripples(actor, seat.origin, water_y)
+	elif kind in ["sauna","massage","footbath","lounger","scrub","bench"]:
 		actor.sit_on_surface(seat)
 	else:
 		actor.sit_on(seat)
+	show_activity(actor,kind)
+
+# Navigation and motion snapshots own resident transforms. Only the pose, towel
+# and handheld props belong to this presentation layer.
+static func present_resident(actor:CharacterBody3D, row:Dictionary, slot:int, transform_:Transform3D) -> void:
+	if Catalog.ITEMS[row.kind].group=="pool":
+		var seats:=Catalog.slots(row.kind)
+		if slot>=0 and slot<seats.size():
+			var anchor := transform_ * seats[slot]
+			var water_y := (transform_ * (Vector3.UP * Catalog.surface_height(row.kind))).y
+			actor.update_bath_depth(anchor.y, water_y)
+			show_ripples(actor, anchor, water_y)
+	show_activity(actor,row.kind)
+
+static func show_ripples(actor:CharacterBody3D, anchor:Vector3, water_y:float) -> void:
+	var ring := actor.get_node_or_null("BathRipples") as MeshInstance3D
+	if ring == null:
+		ring = Models.bather_ripples()
+		actor.add_child(ring)
+		ring.top_level = true
+	ring.global_position = Vector3(anchor.x, water_y + .009, anchor.z)
+
+static func show_activity(actor:CharacterBody3D, kind:String) -> void:
 	var action: String=Catalog.ITEMS[kind].action
-	actor.play_action("spa_"+action,INF)
-	if action in ["drink","tea"]:
+	if actor.action!="spa_"+action:actor.play_action("spa_"+action,INF)
+	if action in ["drink","tea"] and not actor.right_arm.has_node("SpaDrink"):
 		var cup := Models.drink("milk" if action=="drink" else "tea")
 		cup.name="SpaDrink"
 		actor.right_arm.add_child(cup)
 		cup.position=actor.rig_profile.grip_offset
 
+static func end_resident_use(actor:CharacterBody3D) -> void:
+	remove_props(actor)
+	actor.bath_pose_offset=0.
+	if actor.action.begins_with("spa_"):
+		actor.action=""
+		actor.action_time=0.
+
+static func remove_props(actor:CharacterBody3D) -> void:
+	for prop: Node3D in [actor.right_arm.get_node_or_null("SpaDrink"), actor.get_node_or_null("BathRipples")]:
+		if prop:
+			prop.get_parent().remove_child(prop)
+			prop.queue_free()
+
 static func finish(actor: CharacterBody3D, destination:Vector3) -> void:
-	var cup:Node3D=actor.right_arm.get_node_or_null("SpaDrink")
-	if cup:
-		cup.get_parent().remove_child(cup)
-		cup.queue_free()
+	remove_props(actor)
 	actor.stand_up(destination)

@@ -36,7 +36,9 @@ static func starter(map_id: String) -> Dictionary:
 		point = point.rotated(-turns*PI*.5).snapped(Vector2(.5,.5))
 		var kind: String = scheme[0] if i == 0 else scheme[i+1]
 		var row := {"id":place[0],"kind":kind,"x":point.x,"z":point.y,"rot":posmod(rot+turns,4)}
-		if i == 0:row.water = scheme[1]
+		if i == 0:
+			row.water = scheme[1]
+			row.temperature = Catalog.default_temperature(row.water)
 		rows.append(row)
 	return {"elements":rows,"revision":0,"tips":0,"visits":0,"stock":{}}
 
@@ -102,6 +104,9 @@ static func validate(map_id: String, elements: Variant, check_paths := true) -> 
 			if not item.get("water", "clear") is String or not Catalog.WATERS.has(item.get("water", "clear")):
 				return fail("请选择目录中已有的泉质。")
 			row.water = item.get("water", "clear")
+			if item.has("temperature") and item.temperature not in ["hot","cold"]:
+				return fail("请选择热汤或冷泉。")
+			row.temperature = Catalog.temperature_for(item)
 		var area := Paths.footprint(row)
 		if not SQUARE.encloses(area):return fail("请将整个物件放在 40 米温泉区域内。")
 		for other in areas:

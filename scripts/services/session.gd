@@ -66,7 +66,6 @@ var public_spa_sites := {}
 var public_spa_live := {}
 var spa_lease := ""
 var spa_ping_after := 0.0
-var spa_elapsed := 0.0
 var background_music: Node
 func _ready() -> void:
 	preload("res://scripts/services/client_runtime_settings.gd").apply()
@@ -180,15 +179,6 @@ func _process(delta: float) -> void:
 		return
 	var previous_stamina: float=state().stamina
 	if active:
-		spa_elapsed += delta
-		if spa_elapsed >= .10:
-			var map_id := str(state().map_id)
-			var p := SpaBaths.point(state().player_position)
-			if p.distance_squared_to(SpaSites.center(map_id)) < 62.*62.:
-				if local_baths.step(map_id,spa_site(map_id),minf(spa_elapsed,.35)):save_game()
-			elif local_baths.visits.has(map_id) and not local_baths.visits[map_id].guests.is_empty():
-				local_baths.visits[map_id].reset()
-			spa_elapsed = 0.
 		var backup: Dictionary={}
 		if not job().is_empty() and float(job().elapsed)+delta>=float(job().duration):
 			backup={"state":snapshot(),"job":job().duplicate(true),"revision":authority.revision,"random":authority.reward_random.state,"world":world.duplicate(true),"characters":characters.duplicate(true)}
@@ -738,6 +728,21 @@ func reconnect_online() -> void:
 			return
 	reconnecting=false
 
+func bind_spa_residents(city: Node3D) -> void:
+	if not is_online():local_baths.bind_residents(city)
+
+func unbind_spa_residents(city: Node3D) -> void:
+	local_baths.unbind_residents(city)
+
+func _physics_process(delta: float) -> void:
+	if not active or is_online():return
+	var map_id := str(state().map_id)
+	if not local_baths.visits.has(map_id):return
+	var clock_: SpaBaths.Visitors = local_baths.visits[map_id]
+	var city: Node3D = clock_.host.get_ref() if clock_.host else null
+	if not is_instance_valid(city) or city.preparing:return
+	if local_baths.step(map_id,spa_site(map_id),delta):save_game()
+
 func spa_builder(map_id: String) -> String:
 	return str(public_spa_live.get(map_id,{}).get("builder","")) if is_online() else local_baths.builder(map_id)
 
@@ -775,8 +780,17 @@ func spa_request(verb: String, args: Dictionary = {}) -> Dictionary:
 	var old_uses := local_baths.active_uses(map_id).duplicate(true)
 	var old_leases := local_baths.leases.duplicate(true)
 	var at := SpaBaths.point(state().player_position)
+	var landing := {}
+	if verb == "spa_leave" and old_uses.has(active_character_id):
+		var old: Dictionary = old_uses[active_character_id]
+		var clock_ := local_baths.clock(map_id)
+		var city: Node3D = clock_.host.get_ref() if clock_.host else null
+		if is_instance_valid(city):
+			landing = preload("res://scripts/city/local_landing.gd").find(city,SpaBaths.point(old.exit),city.bunny,true,func(p: Vector3):return SpaBaths.exit_allowed(map_id,spa_site(map_id),old,p))
+			if landing.is_empty():return SpaRules.fail("身边暂时没有站稳的空间，请稍候再起身。")
 	var result := local_baths.command(state().spa_sites,authority,at,verb,args)
 	if not result.ok:return result
+	if not landing.is_empty():result.position = SpaBaths.arr(landing.position)
 	if verb == "spa_begin":
 		local_baths.close_grounds(map_id)
 		if SpaSites.within(map_id,at,.5):result.position = SpaBaths.arr(SpaSites.outside(map_id))

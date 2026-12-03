@@ -40,6 +40,7 @@ func announce(emperor: CharacterBody3D, owner: String, step: int) -> void:
 
 func update(city: Node3D, morning: bool, delta: float = .4) -> void:
 	var emperor: CharacterBody3D = city.targets[EMPEROR].node
+	if emperor.has_meta("spa_visit"):return
 	var throne: Node3D = city.targets[THRONE].node
 	var host := city.has_method("online_players")
 	var state: Dictionary = city.manager.world.state if host else city.session.state()
@@ -108,6 +109,7 @@ func seat_is_clear(city: Node3D, throne: Node3D, emperor: CharacterBody3D) -> bo
 
 func walk(city: Node3D, delta: float) -> void:
 	var emperor: CharacterBody3D = city.targets[EMPEROR].node
+	if emperor.has_meta("spa_visit"):return
 	emperor.walking = false
 	emperor.velocity.x=0.
 	emperor.velocity.z=0.

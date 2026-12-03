@@ -1,5 +1,13 @@
 extends RefCounted
 ## Shared physical checks for prompts, conversations and authoritative trades.
+const COUNTER_OFFSET := Vector2(.92,.84)
+
+static func counter_position(room: Node3D) -> Vector3:
+	# The two shelves and the wall enclose the old display-side anchor. Stand
+	# beside the counter so the merchant can serve a customer and walk off shift.
+	var anchor: Node3D = room.get_node("MerchantAnchor")
+	return room.to_global(Vector3(COUNTER_OFFSET.x,anchor.position.y,COUNTER_OFFSET.y))
+
 static func can_talk(host: Node3D,actor: CharacterBody3D,target: Dictionary) -> bool:
 	var other: Node3D=target.get("node")
 	if not is_instance_valid(other):return false

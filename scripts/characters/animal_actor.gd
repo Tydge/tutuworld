@@ -58,6 +58,7 @@ var meal_origin:=Vector3.INF
 var meal_elapsed:=-1.0
 var meal_duration:=6.0
 var seated := false
+var bath_pose_offset := 0.0
 var was_on_floor := true
 var facing := 0.0
 var walking_intent:=Vector2.ZERO
@@ -238,6 +239,18 @@ func sit_on(seat: Transform3D) -> void:
 func sit_on_surface(seat: Transform3D) -> void:
 	seat.origin.y-=rig_profile.body_center.y-rig_profile.body_radii.y-.018
 	sit_on(seat)
+
+func sit_in_bath(seat: Transform3D, water_y: float) -> void:
+	update_bath_depth(seat.origin.y, water_y)
+	sit_on(seat)
+
+func update_bath_depth(anchor_y: float, water_y: float) -> void:
+	# The feet anchor remains the same for physics and network snapshots. Short
+	# necks and rounded chins need different resting heights at the actual water.
+	var chin_y: float = rig_profile.head_center.y - rig_profile.head_radii.y
+	var collar_y := minf(rig_profile.neck_center.y, chin_y)
+	bath_pose_offset = water_y + .012 - anchor_y - collar_y
+
 func stand_up(exit_position: Vector3) -> void:
 	stop_emote()
 	ice_inertia=false;animation_speed=-1.
@@ -407,8 +420,14 @@ func animate_pose(delta: float) -> void:
 			blink_in = randf_range(4.5,8.0)
 		if blink_time>=0:
 			blink_time += delta
-			eyes.scale.y = clampf(absf(blink_time-.09)/.09,.06,1)
-			if blink_time>=.18:
+			var blink_end := .18
+			if action == "spa_bathe":
+				blink_end = .55
+				var openness := 1.0 - smoothstep(.0, .18, blink_time) + smoothstep(.25, blink_end, blink_time)
+				eyes.scale.y = maxf(.06, openness)
+			else:
+				eyes.scale.y = clampf(absf(blink_time-.09)/.09,.06,1)
+			if blink_time >= blink_end:
 				blink_time = -1
 				eyes.scale.y = 1
 	if not network_controlled and EmoteMotion.Score.DURATIONS.has(emote):
@@ -574,6 +593,8 @@ func animate_pose(delta: float) -> void:
 			held_cup.visible = false
 			mouth.scale = Vector3.ONE
 	bob*=rig_profile.bob_scale
+	if action == "spa_bathe":
+		bob += bath_pose_offset
 	lean*=rig_profile.tilt_scale
 	if sleeping: lean=SleepPose.BODY_ANGLE
 	roll*=rig_profile.tilt_scale
