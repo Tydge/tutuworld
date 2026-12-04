@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITES = json.loads((ROOT / 'tools/test_suites.json').read_text(encoding='utf-8'))
 INSTANCE_BUFFER_ERRORS = ('Too many instances using shader instance variables',
                           'global_shader_uniforms.instance_buffer_pos.has(p_instance)')
+MISSING_PACK_FILE = "Can't open pack-referenced file"
 
 
 def godot_path(override=None):
@@ -65,6 +66,7 @@ def guarded(binary, name, arguments, output, timeout, project=ROOT, pack_evidenc
     log = folder / 'run.log'
     env = os.environ.copy()
     env['TUTU_QA_OUTPUT'] = str(folder / 'screenshots')
+    env['TUTU_QA_DISPLAY'] = 'headless' if '--headless' in arguments else ('embedded' if '--embedded' in arguments else 'native_window')
     start = time.monotonic()
     reason = ''
     with log.open('w', encoding='utf-8') as handle:
@@ -82,6 +84,8 @@ def guarded(binary, name, arguments, output, timeout, project=ROOT, pack_evidenc
                     reason = 'timeout'
                 elif any(message in content for message in INSTANCE_BUFFER_ERRORS):
                     reason = 'renderer instance parameter buffer exhausted'
+                elif MISSING_PACK_FILE in content:
+                    reason = 'mounted resource package became unreadable'
                 elif 'SCRIPT ERROR' in content or 'SHADER ERROR' in content:
                     reason = 'script/shader error'
                 if reason:
@@ -103,6 +107,7 @@ def guarded(binary, name, arguments, output, timeout, project=ROOT, pack_evidenc
             raise
     content = log.read_text(encoding='utf-8', errors='replace')
     failed = (process.returncode != 0 or reason or 'SCRIPT ERROR' in content or 'SHADER ERROR' in content
+              or MISSING_PACK_FILE in content
               or any(message in content for message in INSTANCE_BUFFER_ERRORS)
               or re.search(r'^FAIL\b|_RESULT FAIL', content, re.M))
     print(f'[{"FAIL" if failed else "PASS"}] {name} ({time.monotonic()-start:.1f}s) {reason}')
@@ -111,16 +116,24 @@ def guarded(binary, name, arguments, output, timeout, project=ROOT, pack_evidenc
     return 1 if failed else 0
 
 
-def pack_harness(output, pack):
-    project = output / 'pack-harness'
-    project.mkdir(parents=True)
-    # Release builders replace the output path between candidates. Keep every
-    # check in this run attached to the same exported bytes and fingerprint.
-    snapshot = project / 'under-test.pck'
+def pin_test_pack(pack, snapshot):
+    # Release builders replace output between candidates. Keep each test pinned to its bytes.
     try:
         os.link(pack, snapshot)
     except OSError:
         shutil.copyfile(pack, snapshot)
+    digest = hashlib.sha256()
+    with snapshot.open('rb') as source:
+        for block in iter(lambda: source.read(1024 * 1024), b''):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def pack_harness(output, pack, server_pack=None):
+    project = output / 'pack-harness'
+    project.mkdir(parents=True)
+    snapshot = project / 'under-test.pck'
+    identity = pin_test_pack(pack, snapshot)
     scripts = project / 'test-fixtures.zip'
     with zipfile.ZipFile(scripts, 'w', compression=zipfile.ZIP_DEFLATED) as fixture:
         for path in sorted((ROOT / 'tests').rglob('*')):
@@ -128,13 +141,14 @@ def pack_harness(output, pack):
                 fixture.write(path, path.relative_to(ROOT))
     boot = project / 'test_pack.gd'
     shutil.copyfile(ROOT / 'tools/test_pack.gd', boot)
-    digest = hashlib.sha256()
-    with snapshot.open('rb') as source:
-        for block in iter(lambda: source.read(1024 * 1024), b''):
-            digest.update(block)
-    evidence = f'PACK_UNDER_TEST {pack} sha256={digest.hexdigest()} unpacked_game_files=0'
+    evidence = f'PACK_UNDER_TEST {pack} sha256={identity} unpacked_game_files=0'
+    companion = None
+    if server_pack:
+        companion = project / 'server-under-test.pck'
+        server_hash = pin_test_pack(server_pack, companion)
+        evidence += f'\nSERVER_PACK_UNDER_TEST {server_pack} sha256={server_hash} replaces_client_resources=false'
     print(evidence)
-    return project, boot, scripts, snapshot, evidence
+    return project, boot, scripts, snapshot, evidence, companion
 
 
 def main():
@@ -146,6 +160,7 @@ def main():
     test = commands.add_parser('test')
     test.add_argument('names', nargs='*', help='tests/<name>.gd, or a named entry in test_suites.json')
     test.add_argument('--pack', type=Path, help='Run against this exported client PCK in an isolated folder with test-only fixtures')
+    test.add_argument('--server-pack', type=Path, help='Add the matching dedicated server PCK to a client pack for isolated multiplayer checks')
     test.add_argument('--suite', choices=SUITES['suites'], help='Run sequentially; default smoke')
     test.add_argument('--timeout', type=int, default=180)
     test.add_argument('--windowed', action='store_true', help='Use windowed test framing (macOS renders in the background by default)')
@@ -185,11 +200,17 @@ def main():
     if args.names and args.suite:
         parser.error('Choose explicit test names or --suite, not both.')
     harness = None
+    if args.server_pack and not args.pack:
+        parser.error('--server-pack requires a client --pack')
+    if args.server_pack:
+        args.server_pack = args.server_pack.expanduser().resolve()
+        if not args.server_pack.is_file():
+            parser.error('The exported server pack does not exist: ' + str(args.server_pack))
     if args.pack:
         args.pack = args.pack.resolve()
         if not args.pack.is_file():
             parser.error('The exported pack does not exist: ' + str(args.pack))
-        harness = pack_harness(output, args.pack)
+        harness = pack_harness(output, args.pack, args.server_pack)
     names = args.names or SUITES['suites'][args.suite or 'smoke']
     for name in names:
         name = name.removesuffix('.gd')
@@ -207,9 +228,11 @@ def main():
         flags += entry.get('engine_args', [])
         test_path = f'res://tests/{script}.gd'
         if harness:
-            project, boot, fixtures, snapshot, evidence = harness
+            project, boot, fixtures, snapshot, evidence, companion = harness
             flags += ['--main-pack', str(snapshot), '--script', str(boot), '--', '--test',
                       '--qa-script=' + test_path, '--qa-fixtures=' + str(fixtures)]
+            if companion:
+                flags.append('--qa-server-pack=' + str(companion))
         else:
             project, evidence = ROOT, ''
             flags += ['--script', test_path, '--', '--test']

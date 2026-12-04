@@ -10,6 +10,8 @@ const Jade=preload("res://scripts/jade/layout.gd")
 const Aegean=preload("res://scripts/aegean/layout.gd")
 const SpaPaths=preload("res://scripts/spa/paths.gd")
 const Session = preload("res://scripts/services/session.gd")
+const FrameTrace=preload("res://tests/fixtures/spa_frame_trace.gd")
+const BathCheck=preload("res://tests/fixtures/spa_bathing_evidence.gd")
 const Evidence = preload("res://tests/test_support.gd")
 var session: Node
 var island: Node3D
@@ -17,6 +19,7 @@ var failures: Array[String] = []
 var frames: Array[float] = []
 var prior_tick := 0
 var slow_frames:Array[Dictionary]=[]
+var trace:FrameTrace
 var frame_reports := {}
 var guest_windows:Array[Dictionary]=[]
 var recent_deltas:Array[float]=[]
@@ -26,6 +29,14 @@ var guest_time:=0
 var entry_40m:Dictionary={}
 var entry_frames:=0
 var last_distance:=INF
+var ice_snowman_clearance:=INF
+var ice_street_encounters:Dictionary={}
+var native_key_dir := ""
+var key_request := 0
+var key_messages: Array[Dictionary] = []
+var native_window_w_down := 0
+var native_window_w_up := 0
+var native_other_key_count := 0
 
 
 func _initialize() -> void:
@@ -45,15 +56,35 @@ func run() -> void:
 	session.settings.render_quality="balanced"
 	session.settings.sound=false
 	session.set_testing_time(16,10)
+	for arg:String in OS.get_cmdline_user_args():
+		if arg.begins_with("--native-key-dir="):native_key_dir=arg.trim_prefix("--native-key-dir=")
+		if arg.begins_with("--tour-clock="):
+			var clock_text:=arg.trim_prefix("--tour-clock=").split(":")
+			if clock_text.size()==2:session.set_testing_time(int(clock_text[0]),int(clock_text[1]))
 	Engine.max_fps=60
+	if not native_key_dir.is_empty():
+		root.window_input.connect(func(event:InputEvent):
+			if not event is InputEventKey or key_request==0:return
+			if event.keycode!=KEY_W and event.physical_keycode!=KEY_W:
+				native_other_key_count+=1
+			elif event.pressed:native_window_w_down+=1
+			else:native_window_w_up+=1)
+	if OS.get_cmdline_user_args().has("--verify-key-delivery"):
+		await verify_key_delivery()
+		return
 	for map_id: String in Routes.IDS:
 		if not OS.get_cmdline_user_args().has("--map-only") or OS.get_cmdline_user_args().has("--map="+map_id):await tour(map_id)
+	for voice_class:String in ["AudioStreamPlayer","AudioStreamPlayer3D"]:
+		for voice:Node in root.find_children("*",voice_class,true,false):voice.stop()
 	if is_instance_valid(current_scene):
 		current_scene.queue_free()
 		await process_frame
 	if is_instance_valid(session):session.queue_free()
 	await process_frame
 	await process_frame
+	# The audio mixer runs on wall time even in an accelerated physics-only pass.
+	var drain_until:=Time.get_ticks_msec()+210
+	while Time.get_ticks_msec()<drain_until:await process_frame
 	var report := {"gpu":RenderingServer.get_video_adapter_name(), "viewport":str(root.size),"views":frame_reports,"failures":failures}
 	var file:=FileAccess.open(Evidence.output_dir().path_join("promenades.json"),FileAccess.WRITE)
 	if file:file.store_string(JSON.stringify(report,"  "))
@@ -76,6 +107,8 @@ func tour(map_id: String) -> void:
 		await physics_frame
 	if not check(is_instance_valid(island.get("spa")),map_id+" map loads its actual public bath"):
 		return
+	for arg:String in OS.get_cmdline_user_args():
+		if arg.begins_with("--resident-seed="):session.local_baths.clock(map_id).rng.seed=int(arg.trim_prefix("--resident-seed="))
 	check(Sites.bounds(map_id).size==Vector2(40,40),map_id+" editable area is 40 by 40 metres")
 	check_clearing(map_id)
 	var surface:=island.get_world_3d().direct_space_state
@@ -95,9 +128,11 @@ func tour(map_id: String) -> void:
 	if not check(settled.distance_to(start)<2. and island.bunny.is_on_floor(),"%s shore joins the original walkable land, spawned=%s settled=%s"%[map_id,start,settled]):
 		return
 	# Use ordinary movement, not a teleport onto the platform, and stay off the gate furniture.
+	ice_snowman_clearance=INF
+	ice_street_encounters.clear()
 	var route:=public_route(map_id,start,shore)
 	if not check(route.size()>1,map_id+" original landmark connects to the public gate"):return
-	guest_windows=[];recent_deltas=[];guest_time=0;remaining_guest_frames=0;previous_guests=island.spa.guests.size()
+	guest_windows=[];recent_deltas=[];guest_time=0;remaining_guest_frames=0;previous_guests=BathCheck.garden_visitors(island)
 	entry_40m={};entry_frames=0;last_distance=island.bunny.position.distance_to(center)
 	if not OS.get_cmdline_user_args().has("--route-only"):RenderingServer.frame_post_draw.connect(guest_frame)
 	island.bunny.run_enabled=true
@@ -107,23 +142,62 @@ func tour(map_id: String) -> void:
 			return
 	var through:=gate-outward*7.
 	var reachable:=await walk_to(through,900)
+	if reachable and OS.get_cmdline_user_args().has("--headless-resident-traffic"):
+		for tick in 9000:
+			if BathCheck.garden_visitors(island)>0:break
+			await physics_frame
+		check(BathCheck.garden_visitors(island)>0,map_id+" 原居民实际到场后再做街道会车检查")
+		for tick in 635:await physics_frame
+	if reachable and not OS.get_cmdline_user_args().has("--route-only"):
+		var until:=Time.get_ticks_msec()+150000
+		var next_report:=Time.get_ticks_msec()+30000
+		while (guest_windows.is_empty() or remaining_guest_frames>0) and Time.get_ticks_msec()<until:
+			await physics_frame
+			if Time.get_ticks_msec()>=next_report:
+				next_report+=30000
+				print("SPA_ISLAND_RESIDENT_APPROACH ",map_id," ",JSON.stringify(session.spa_live(map_id).get("guests",[])))
+		check(not guest_windows.is_empty(),map_id+" 采到真实地图居民走进40米庭院当帧")
 	if RenderingServer.frame_post_draw.is_connected(guest_frame):RenderingServer.frame_post_draw.disconnect(guest_frame)
 	if not check(reachable,map_id+" can walk from original shore through the gate on to dry spa pavement"):return
 	var standing := Sites.within(map_id,island.bunny.position) and absf(island.bunny.position.y-center.y)<.25
 	check(standing,map_id+" remains on platform after running onto it")
-	if not OS.get_cmdline_user_args().has("--route-only"):await benchmark(map_id,outward)
+	if OS.get_cmdline_user_args().has("--first-seat"):
+		frame_reports[map_id]=await preload("res://tests/fixtures/spa_first_seat.gd").new().watch(self,island,outward)
+	elif not OS.get_cmdline_user_args().has("--route-only"):await benchmark(map_id,outward)
 	if not check(await walk_to(shore,900),map_id+" can return to the original approach on foot"):return
 	route.reverse()
 	for waypoint:Vector3 in route:
 		if not check(await walk_to(waypoint,480),map_id+" return path reaches "+str(waypoint)):return
 	check(await walk_to(start,500),map_id+" returns on foot to the starting public landmark")
+	if map_id=="icefield":
+		var radius:=.68+float(island.bunny.rig_profile.head_radii.x)
+		check(ice_snowman_clearance>radius+.20,"冰原商街实走与原雪人中心最近 %.3f 米，给头部及雪人实体留足通道"%ice_snowman_clearance)
+		print("SPA_STREET_ENCOUNTERS ",JSON.stringify(ice_street_encounters))
+		if frame_reports.has(map_id):
+			frame_reports[map_id].snowman_center_min_distance_m=ice_snowman_clearance
+			frame_reports[map_id].street_encounters=ice_street_encounters.duplicate(true)
+
 
 func benchmark(map_id:String,outward:Vector3) -> void:
 	var before_position: Vector3=island.bunny.position
+	for arg:String in OS.get_cmdline_user_args():
+		if arg.begins_with("--pan-clock="):
+			var parts:=arg.trim_prefix("--pan-clock=").split(":")
+			var target:=float(parts[0])+float(parts[1])/60.
+			var deadline:=Time.get_ticks_msec()+230000
+			while fposmod(float(session.state().time)/150.,24.)<target and Time.get_ticks_msec()<deadline:
+				await physics_frame
+	if not native_key_dir.is_empty():
+		root.mode=Window.MODE_WINDOWED
+		for frame in 15:await process_frame
+		root.size=Vector2i(1280,800)
+		root.grab_focus()
+		for frame in 4:await process_frame
 	island.distance_=13.
 	island.pitch=.36
 	island.yaw=atan2(outward.x,outward.z)+.21
 	var detailed:=OS.get_cmdline_user_args().has("--long-pan")
+	var game_hour_at_start:=fposmod(float(session.state().time)/150.,24.)
 	if detailed:RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(),true)
 	for i in 36:await RenderingServer.frame_post_draw
 	var file:=Evidence.output_dir().path_join(map_id+".png")
@@ -131,6 +205,8 @@ func benchmark(map_id:String,outward:Vector3) -> void:
 	prior_tick=0
 	frames.clear()
 	slow_frames.clear()
+	if detailed:
+		trace=FrameTrace.new();trace.begin(island)
 	RenderingServer.frame_post_draw.connect(measure_frame)
 	for i in (600 if detailed else 150):
 		island.yaw+=.002
@@ -140,13 +216,107 @@ func benchmark(map_id:String,outward:Vector3) -> void:
 	var sum:=0.
 	for ms: float in frames:sum+=ms
 	var row:={"samples":frames.size(),"fps":1000.*frames.size()/sum,"p95_ms":frames[ceili(frames.size()*.95)-1],"max_ms":frames[-1],"over_50ms":frames.filter(func(ms):return ms>50.).size(),"scale_3d":root.scaling_3d_scale,"location":str(before_position),"entry_40m":entry_40m,"guest_arrivals_on_approach":guest_windows}
+	row.game_hour_at_pan_start=game_hour_at_start
+	row.visible_residents=island.npcs.filter(func(a:CharacterBody3D):return a.is_visible_in_tree()).size()
 	if detailed:
 		row["p99_ms"]=frames[ceili(frames.size()*.99)-1]
 		row["slow_frames"]=slow_frames.duplicate(true)
+		if OS.get_cmdline_user_args().has("--trace-street-bodies"):
+			row.stationary_displayed_positions=trace.body_summary()
+			row.window={"display":OS.get_environment("TUTU_QA_DISPLAY"),"mode":root.mode,"focus_at_end_of_pan":root.has_focus(),
+				"viewport_size":str(root.size),"os_window_pixels":str(DisplayServer.window_get_size())}
+		trace.finish();row["slow_frame_context"]=trace.windows.duplicate(true);trace=null
 		RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(),false)
+	if OS.get_cmdline_user_args().has("--trace-street-bodies"):
+		row.real_input_walk=await garden_input_sample(map_id,before_position)
 	frame_reports[map_id]=row
 	print("SPA_WALK_PERFORMANCE ",map_id," ",JSON.stringify(row))
 	check(row.p95_ms<=25. and row.max_ms<=50.,map_id+" playable camera pan P95 ≤25 ms and all frames ≤50 ms")
+
+func garden_input_sample(map_id:String,origin:Vector3) -> Dictionary:
+	var heading:Vector3=Sites.center(map_id)-origin
+	heading.y=0.
+	heading=heading.normalized()
+	var probe:=FrameTrace.new()
+	root.get_texture().get_image().save_png(Evidence.output_dir().path_join(map_id+"-keyboard-before.png"))
+	probe.begin(island)
+	var counter:={"tick":0,"last":Time.get_ticks_usec(),"frames":[]}
+	var record:=func():
+		var now:=Time.get_ticks_usec()
+		counter.tick+=1
+		probe.frame(counter.last,now,counter.tick)
+		counter.frames.append((now-int(counter.last))/1000.)
+		counter.last=now
+	RenderingServer.frame_post_draw.connect(record)
+	probe.command_direction=heading
+	island.yaw=atan2(-heading.x,-heading.z)
+	var outward_ok:=await walk_to(origin+heading*8.,380,true)
+	probe.command_direction=-heading
+	island.yaw=atan2(heading.x,heading.z)
+	var back_ok:=await walk_to(origin,380,true)
+	RenderingServer.frame_post_draw.disconnect(record)
+	probe.finish()
+	var result:=probe.body_summary()
+	counter.frames.sort()
+	result.display_intervals=counter.frames.size()
+	result.farthest_stretch_m=8.
+	result.outward_and_back=outward_ok and back_ok
+	result.position_after_return=str(island.bunny.position)
+	result.slow_frames=probe.windows
+	result.input_backend="macOS keyboard event verified against this frontmost game PID and window" if not native_key_dir.is_empty() else "Godot physical W InputEventKey"
+	result.key_messages=key_messages.duplicate(true)
+	result.native_window_event_counts={"w_down":native_window_w_down,"w_up":native_window_w_up,"other_keys_without_recording_codes":native_other_key_count}
+	if not counter.frames.is_empty():
+		result.max_ms=counter.frames[-1]
+		result.p95_ms=counter.frames[ceili(counter.frames.size()*.95)-1]
+	check(result.outward_and_back and result.rendered_intervals_with_input>25,map_id+" 原生前进按键从门边实走八米再折返")
+	if not native_key_dir.is_empty():
+		check(result.physical_w_frames>25 and result.focused_intervals>=result.display_intervals*.9,map_id+" 普通 macOS 游戏窗口拥有焦点，连续读到投递给本进程的原生 W 键")
+	root.get_texture().get_image().save_png(Evidence.output_dir().path_join(map_id+"-keyboard-return.png"))
+	return result
+
+func verify_key_delivery() -> void:
+	root.mode=Window.MODE_WINDOWED
+	for i in 15:await process_frame
+	root.size=Vector2i(640,400)
+	root.grab_focus()
+	for i in 25:await process_frame
+	var down:=await test_walk_key(true)
+	var while_down:=0
+	for i in 15:
+		await physics_frame
+		if Input.is_physical_key_pressed(KEY_W):while_down+=1
+	var up:=await test_walk_key(false)
+	for i in 6:await physics_frame
+	var result:={"accepted_down":down,"accepted_up":up,"physical_w_frames":while_down,"window_key_down_events":native_window_w_down,"window_key_up_events":native_window_w_up,"other_window_keys":native_other_key_count,"keys":key_messages}
+	print("SPA_NATIVE_KEY_DELIVERY ",JSON.stringify(result))
+	var ok:=down and up and while_down>10 and not Input.is_physical_key_pressed(KEY_W)
+	quit(0 if check(ok,"普通游戏窗口持续收到系统W并收到松开") else 1)
+
+func test_walk_key(down:bool) -> bool:
+	key_request+=1
+	if native_key_dir.is_empty():
+		var event:=InputEventKey.new()
+		event.keycode=KEY_W;event.physical_keycode=KEY_W;event.pressed=down
+		Input.parse_input_event(event)
+	else:
+		var path:=native_key_dir.path_join("request.json")
+		var file:=FileAccess.open(path+".tmp",FileAccess.WRITE)
+		if not file:return false
+		file.store_string(JSON.stringify({"seq":key_request,"down":down,"pid":OS.get_process_id()}))
+		file.close()
+		if DirAccess.rename_absolute(path+".tmp",path)!=OK:return false
+	var until:=Time.get_ticks_msec()+4000
+	while Input.is_action_pressed("move_up")!=down and Time.get_ticks_msec()<until:await physics_frame
+	var accepted:=Input.is_action_pressed("move_up")==down
+	if not native_key_dir.is_empty():
+		var ack:=FileAccess.open(native_key_dir.path_join("ack.json.tmp"),FileAccess.WRITE)
+		if ack:
+			ack.store_string(JSON.stringify({"seq":key_request,"accepted":accepted}))
+			ack.close()
+			DirAccess.rename_absolute(native_key_dir.path_join("ack.json.tmp"),native_key_dir.path_join("ack.json"))
+	key_messages.append({"sequence":key_request,"pressed":down,"accepted":accepted,"physical_w":Input.is_physical_key_pressed(KEY_W),"focused":root.has_focus()})
+	return accepted
 
 func landmark(map_id:String) -> Vector3:
 	match map_id:
@@ -161,7 +331,14 @@ func landmark(map_id:String) -> Vector3:
 
 func public_route(map_id:String,start:Vector3,approach:Vector3) -> PackedVector3Array:
 	var points:=PackedVector3Array()
-	if map_id=="icefield":points.append(Vector3(-50.,Ice.walk_height(-50.,-12.),-12.))
+	if map_id=="icefield":
+		# Exercise the exact shopping street used by the residents and keep the former straight route
+		# reproducible when the same fixture is mounted on a package that predates the detour.
+		var street_path:="res://scripts/spa/resident_routes.gd"
+		var street:Script=load(street_path) if ResourceLoader.exists(street_path) else null
+		if street and street.has_method("icefield_shop_street"):
+			points.append_array(street.call("icefield_shop_street"))
+		else:points.append(Vector3(-50.,Ice.walk_height(-50.,-12.),-12.))
 	elif map_id=="valley":
 		var trail:=Vector3(-34.,0.,Valley.ascent_path_z(-34.))
 		points=island.navigation.path_between(start,trail)
@@ -257,7 +434,7 @@ func intruding_vertex(mesh:Mesh, transform_:Transform3D, area:Rect2, top:float, 
 	return hit
 
 func guest_frame() -> void:
-	var now:=Time.get_ticks_usec();var count:int=island.spa.guests.size()
+	var now:=Time.get_ticks_usec();var count:=BathCheck.garden_visitors(island)
 	var distance_:float=island.bunny.position.distance_to(Sites.center(island.map_id))
 	if guest_time>0:
 		var ms:=(now-guest_time)/1000.
@@ -271,19 +448,56 @@ func guest_frame() -> void:
 		if recent_deltas.size()>2:recent_deltas.pop_front()
 	previous_guests=count;guest_time=now;last_distance=distance_
 
-func walk_to(goal: Vector3, limit: int) -> bool:
-	Input.action_press("move_up")
+func walk_to(goal: Vector3, limit: int, actual_key:=false) -> bool:
+	var recent:Array[Dictionary]=[]
+	if actual_key:
+		if not await test_walk_key(true):
+			await test_walk_key(false)
+			return false
+	else:Input.action_press("move_up")
 	for i in limit:
 		var here: Vector3=island.bunny.position
+		if island.map_id=="icefield":
+			ice_snowman_clearance=minf(ice_snowman_clearance,Vector2(here.x,here.z).distance_to(Vector2(-44.,-13.)))
+			if here.x< -33. and absf(here.z+11.)<6.:
+				for other:CharacterBody3D in island.npcs:
+					var distance:=BathCheck.horizontal(other.position,here)
+					if distance>3.5 or not other.is_visible_in_tree():continue
+					var id:=str(other.name)
+					var encounter:Dictionary=ice_street_encounters.get(id,{"min_distance_m":INF,"opposite_directions":false,"spa_guest":false})
+					encounter.min_distance_m=minf(encounter.min_distance_m,distance)
+					encounter.spa_guest=encounter.spa_guest or other.has_meta("spa_visit")
+					var my_velocity:=Vector2(island.bunny.velocity.x,island.bunny.velocity.z)
+					var their_velocity:=Vector2(other.velocity.x,other.velocity.z)
+					if my_velocity.length()>.5 and their_velocity.length()>.35 and my_velocity.normalized().dot(their_velocity.normalized())< -.55:encounter.opposite_directions=true
+					ice_street_encounters[id]=encounter
 		var offset:=Vector2(goal.x-here.x,goal.z-here.z)
 		if offset.length()<.48:
-			Input.action_release("move_up")
+			if actual_key:
+				if not await test_walk_key(false):return false
+			else:Input.action_release("move_up")
 			return true
 		island.yaw=atan2(-offset.x,-offset.y)
+		if i%45==0 and i>=90:
+			var actor:CharacterBody3D=island.bunny
+			var nearby:Array=[]
+			for other:CharacterBody3D in island.npcs:
+				if BathCheck.horizontal(other.position,here)<3.5:nearby.append([str(other.name),str(other.position),other.action])
+			var contacts:Array=[]
+			for j in actor.get_slide_collision_count():
+				var collider:Node3D=actor.get_slide_collision(j).get_collider() as Node3D
+				if collider:contacts.append(str(collider.get_path()))
+			recent.append({"tick":i,"position":str(here),"velocity":str(actor.velocity),"input_held":Input.is_action_pressed("move_up"),"intent":str(actor.walking_intent),"can_move":actor.can_move,"action":actor.action,"seated":actor.seated,"paused":island.paused,"text_focus":island.is_text_entry_active(),"ice_inertia":actor.ice_inertia,"next_land_allowed":island.can_walk(here+Vector3(offset.x,0,offset.y).normalized()*.1),"nearby_residents":nearby,"contacts":contacts})
+			if recent.size()>7:recent.pop_front()
 		await physics_frame
-	Input.action_release("move_up")
+	print("SPA_WALK_STALLED ",JSON.stringify({"map":island.map_id,"goal":str(goal),"last_seconds":recent}))
+	if actual_key:await test_walk_key(false)
+	else:Input.action_release("move_up")
 	print("SPA_WALK_BLOCKED ",island.bunny.position," goal=",goal)
-	for i in island.bunny.get_slide_collision_count():print("  blocker=",island.bunny.get_slide_collision(i).get_collider())
+	for i in island.bunny.get_slide_collision_count():
+		var contact:KinematicCollision3D=island.bunny.get_slide_collision(i)
+		var obstacle:=contact.get_collider() as Node3D
+		if obstacle:print("  blocker=",obstacle.get_path()," at=",obstacle.global_position," normal=",contact.get_normal())
 	return false
 
 func measure_frame() -> void:
@@ -291,6 +505,7 @@ func measure_frame() -> void:
 	if prior_tick:
 		var elapsed:float=(tick-prior_tick)/1000.
 		frames.append(elapsed)
+		if trace:trace.frame(prior_tick,tick,frames.size())
 		if elapsed>35. and OS.get_cmdline_user_args().has("--long-pan"):
 			var viewport:=root.get_viewport_rid()
 			slow_frames.append({"sample":frames.size(),"unix_seconds":Time.get_unix_time_from_system(),"wall_ms":elapsed,"engine_process_ms":Performance.get_monitor(Performance.TIME_PROCESS)*1000.,"engine_physics_ms":Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)*1000.,"render_cpu_ms":RenderingServer.viewport_get_measured_render_time_cpu(viewport),"render_gpu_ms":RenderingServer.viewport_get_measured_render_time_gpu(viewport),"guests":island.spa.guests.size(),"pending_spa_models":island.spa.pending_models.size()})

@@ -60,8 +60,8 @@ func frame() -> void:
 	var now:=Time.get_ticks_usec()
 	if last_tick:
 		var elapsed:float=(now-last_tick)/1000.
-		if event.is_empty() and not scene.spa.guests.is_empty():
-			event={"previous_ms":previous.duplicate(),"current_and_next_ms":[]}
+		if event.is_empty() and preload("res://tests/fixtures/spa_bathing_evidence.gd").garden_visitors(scene)>0:
+			event={"trigger":"visible_resident_enters_40m_garden","previous_ms":previous.duplicate(),"current_and_next_ms":[]}
 		if not event.is_empty():
 			event.current_and_next_ms.append(elapsed)
 			if event.current_and_next_ms.size()==3:stop()

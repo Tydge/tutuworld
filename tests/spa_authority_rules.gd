@@ -6,6 +6,36 @@ const Sites = preload("res://scripts/spa/sites.gd")
 const Maps = preload("res://scripts/services/map_routes.gd")
 const Authority = preload("res://scripts/services/local_authority.gd")
 const Session = preload("res://scripts/services/session.gd")
+# Deliberately supply actual CharacterBody3D inhabitants; an unbound bath must
+# never manufacture anonymous townspeople when its map has not entered the tree.
+class Survey extends Node:
+	var ready_for_paths := true
+	func path_between(from: Vector3, to: Vector3) -> PackedVector3Array:
+		return PackedVector3Array([from,to])
+
+class Island extends Node3D:
+	var map_id := "city"
+	var navigation := Survey.new()
+	var npcs: Array[CharacterBody3D] = []
+	var targets := {}
+	var talking_npc := ""
+	func online_players() -> Array:return []
+	func _ready() -> void:
+		add_child(navigation)
+		for i in 8:
+			var actor: CharacterBody3D = preload("res://scripts/characters/animal_factory.gd").create()
+			actor.name = "Islander%d" % i
+			add_child(actor)
+			actor.position = Sites.approach(map_id)+Vector3(i+2,0.,-6.)
+			npcs.append(actor)
+			var target:={"kind":"npc","name":"居民%d"%i,"node":actor}
+			if i<4:target.resident_role="neighbor"
+			elif i==4:target.resident_role="errand_contact"
+			elif i==5:target.resident_role="imperial_court"
+			elif i==6:target.kind="shop";target.resident_role="neighbor"
+			# The eighth target intentionally has no declared role.
+			targets[str(actor.name)] = target
+
 var failures: Array[String] = []
 var checked := 0
 
@@ -37,6 +67,7 @@ func run() -> void:
 				var item := {"id":"fixture","kind":kind,"x":.5,"z":.5,"rot":rot}
 				var result := Rules.validate(map_id,[item])
 				check(result.ok,kind+" reachable at rotation "+str(rot)+" from "+map_id+" "+str(result.message))
+	verify_temperatures(sites.city)
 	var start: Dictionary = sites.city
 	var at := Sites.entrance("city")
 	var original_coins := int(actor.state.coins)
@@ -75,16 +106,32 @@ func run() -> void:
 	sim.active_uses("city")[actor.state.player_id].seconds=5.
 	check(sim.command(sites,actor,front,"spa_leave",{}).ok and actor.state.stamina>=43. and sim.live("city").uses.is_empty(),"Leaving releases seat, pays rest benefit and returns a landing")
 	var moves := 0; var bathing := false; var using := false; var tip_amount := 0
+	for i in 80:sim.step("city",start,.1)
+	check(sim.live("city").guests.is_empty(),"A venue without real residents never creates substitute visitors")
+	var island := Island.new()
+	root.add_child(island)
+	sim.bind_residents(island)
+	var arrivals := {}
+	var returned := {}
 	sim.clock("city").rng.seed = 3197
-	for i in 2800:
+	for i in 4800:
 		if sim.step("city",start,.1):tip_amount = int(start.tips)
 		var guest_data := sim.clock("city").guests
+		for g: Dictionary in guest_data:
+			arrivals[g.key] = g.actor
+			if g.phase=="return":returned[g.key]=true
 		for guest: Dictionary in guest_data:
 			if guest.phase == "use":
 				if guest.action == "bathe":bathing=true
 				else:using=true
 			elif float(guest.pos.distance_to(Rules.gate("city")))>2.:moves+=1
 	check(bathing and using and moves>20 and start.visits>1 and tip_amount>0,"Random guests enter, navigate, use bath and services, exit, and leave tips")
+	check(arrivals.size()==4 and returned.size()==4,"Each of the island's four original bodies visits and walks back home")
+	check(island.npcs.slice(4).all(func(n):return not arrivals.has(str(n.name))),"The shop, story contact, courtier and unclassified target never enter the lottery")
+	check(arrivals.values().all(func(n):return n in island.npcs),"All touring actors are the island's original nodes")
+	sim.unbind_residents(island)
+	check(island.npcs.all(func(n):return not n.has_meta("spa_visit")),"Detaching a map releases original resident routines")
+	island.free()
 	balance=actor.state.coins
 	check(not sim.command(sites,actor,Vector3.ZERO,"spa_collect",{}).ok,"Tip box cannot be claimed across the map")
 	check(sim.command(sites,actor,at,"spa_collect",{}).ok and start.tips==0 and actor.state.coins==balance+tip_amount,"Public jar moves its entire balance into the claimant wallet")
@@ -93,6 +140,27 @@ func run() -> void:
 	await local_transactions()
 	print("SPA_AUTHORITY_RULES_RESULT checks=",checked," failures=",failures.size())
 	quit(0 if failures.is_empty() else 1)
+
+func verify_temperatures(site:Dictionary) -> void:
+	var default_pool:Dictionary=Rules.find(site,"spring")
+	for water:String in Catalog.WATERS:
+		var old_row:=default_pool.duplicate()
+		old_row.water=water
+		old_row.erase("temperature")
+		var migrated:Dictionary=Rules.normalize({"city":{"elements":[old_row],"tips":17,"revision":8}}).city
+		var expected:="cold" if water=="soda" else "hot"
+		check(migrated.elements[0].temperature==expected and migrated.tips==17 and migrated.revision==8,"Legacy "+water+" keeps its garden and takes its natural temperature")
+		for temperature:String in ["cold","hot"]:
+			var row:=old_row.duplicate()
+			row.temperature=temperature
+			var accepted:=Rules.validate("city",[row])
+			var reloaded:Dictionary=Rules.normalize(JSON.parse_string(JSON.stringify({"city":{"elements":[row]}}))).city
+			check(accepted.ok and accepted.elements[0].temperature==temperature and reloaded.elements[0].temperature==temperature,water+" can be saved and reloaded "+temperature)
+			var edited:=Rules.quote(migrated,accepted.elements)
+			check(edited.cost==0 and edited.stock.is_empty(),"Changing only "+water+" temperature preserves the wallet and stock")
+	var invalid:=default_pool.duplicate()
+	invalid.temperature="warmish"
+	check(not Rules.validate("city",[invalid]).ok,"Invalid temperature cannot be published")
 
 func local_transactions() -> void:
 	var s := Session.new()

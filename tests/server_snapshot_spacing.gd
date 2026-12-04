@@ -5,6 +5,20 @@ class ObservedServer extends "res://server/world_server.gd":
 	var frame_number := 0
 	var visits: Dictionary = {}
 	var in_frame := 0
+	var motion_frames: Dictionary = {}
+	var results := 0
+	var active_islands: Array[String] = []
+
+	func send(_peer: int, _data: Dictionary) -> void:
+		results += 1
+
+	func broadcast_motion(islands: Array[String] = []) -> void:
+		for island: String in islands:
+			if island not in active_islands:
+				continue
+			if not motion_frames.has(island):
+				motion_frames[island] = []
+			motion_frames[island].append(frame_number)
 
 	func send_snapshot(peer_id: int) -> void:
 		in_frame += 1
@@ -15,6 +29,9 @@ func _initialize() -> void:
 	var ok := true
 	for active: int in [1, 6, 32]:
 		if not verify(active): ok = false
+	if not verify_motion(["city"]): ok = false
+	if not verify_motion(["city", "valley", "icefield", "jade", "aegean"]): ok = false
+	if not verify_join(): ok = false
 	print("SERVER_SNAPSHOT_SPACING_RESULT ", "PASS" if ok else "FAIL")
 	quit(0 if ok else 1)
 
@@ -43,5 +60,52 @@ func verify(active: int) -> bool:
 			var gap: int = visits[i] - visits[i - 1]
 			if gap < 21 or gap > 24: ok = false
 	print("SNAPSHOT_SPACING players=", active, " max_in_one_frame=", peak, " passed=", ok)
+	server.free()
+	return ok
+
+func verify_join() -> bool:
+	var server := ObservedServer.new()
+	server.peers[1] = {"character":"a"}
+	server.peers[2] = {"character":"b"}
+	server.snapshot_timer = .75
+	server.answer(1,{"id":"join","verb":"join"},{"ok":true})
+	server.send_periodic_snapshots()
+	var ok := server.in_frame == 1 and server.results == 1
+	server.send_periodic_snapshots()
+	ok = ok and server.in_frame == 2
+	server.answer(2,{"id":"tip","verb":"spa_collect"},{"ok":true})
+	ok = ok and server.in_frame == 3 and server.results == 2
+	print("IMMEDIATE_JOIN_AND_ECONOMY_SNAPSHOT passed=",ok)
+	server.free()
+	return ok
+
+func verify_motion(islands: Array[String]) -> bool:
+	var server := ObservedServer.new()
+	server.active_islands = islands
+	var delivered := {}
+	var peak := 0
+	var ok := true
+	for frame in 180:
+		server.frame_number = frame
+		server.send_due_motion(1.0 / 30.0)
+		var count := 0
+		for island in islands:
+			var history: Array = server.motion_frames.get(island, [])
+			if not history.is_empty() and history.back() == frame:
+				count += 1
+		peak = maxi(peak, count)
+	for island in islands:
+		var history: Array = server.motion_frames.get(island, [])
+		if history.size() != 60: ok = false
+		for i in range(1, history.size()):
+			if history[i] - history[i-1] != 3: ok = false
+		delivered[island] = history.size()
+	server.frame_number = 181
+	server.send_due_motion(.26)
+	var after_stall := 0
+	for island in islands:
+		if server.motion_frames[island].back() == 181: after_stall += 1
+	ok = ok and peak <= 2 and after_stall <= 2
+	print("MOTION_SPACING islands=",islands.size()," packets_per_island=",delivered," peak=",peak," passed=",ok)
 	server.free()
 	return ok

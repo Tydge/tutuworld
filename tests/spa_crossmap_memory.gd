@@ -58,7 +58,11 @@ func run() -> void:
 				change_scene_to_file(Routes.scene("city"))
 				await scene_changed
 				await settle_map()
-	if checkpoints.size()!=circuits:failed=true
+	if checkpoints.size()!=circuits or ferry_times.size()!=circuits*8:failed=true
+	for sample:Dictionary in checkpoints:
+		if sample.unparented_nodes!=0:
+			print("FAIL unattached nodes after returning by ferry ",JSON.stringify(sample))
+			failed=true
 	if inspect_disposal and empty_views.size()>=3:
 		var sustained:=true
 		for i in range(empty_views.size()-2,empty_views.size()):
@@ -103,14 +107,26 @@ func cross(destination:String) -> bool:
 	city.bunny.velocity=Vector3.ZERO
 	city.bunny.reset_physics_interpolation()
 	session.set_player_position(city.bunny.position)
+	var previous_world:WeakRef=weakref(city)
+	var previous_bunny:WeakRef=weakref(city.bunny)
+	var previous_neighbor:WeakRef=weakref(city.npcs[0]) if not city.npcs.is_empty() else null
+	var wallet_before:int=session.state().coins
 	var departure_tick:=Time.get_ticks_usec()
 	await Ferry.go(city,destination)
 	if not is_instance_valid(current_scene) or current_scene.map_id!=destination:
 		print("FAIL paid ferry did not reach ",destination," from ",origin," at ",departure)
 		return false
-	print("SPA_FERRY_TRANSITION ",origin," -> ",destination)
-	ferry_times.append({"from":origin,"to":destination,"ms":(Time.get_ticks_usec()-departure_tick)/1000.})
+	var elapsed_ms:=(Time.get_ticks_usec()-departure_tick)/1000.
 	await settle_map()
+	var wallet_after:int=session.state().coins
+	var fare:=10 if origin=="city" else 0
+	var old_cleared:bool=previous_world.get_ref()==null and previous_bunny.get_ref()==null and (previous_neighbor==null or previous_neighbor.get_ref()==null)
+	var arrival:={"from":origin,"to":destination,"ms":elapsed_ms,"fare_paid":wallet_before-wallet_after,"wallet_after":wallet_after,"old_map_player_and_original_resident_released":old_cleared}
+	ferry_times.append(arrival)
+	print("SPA_FERRY_TRANSITION ",origin," -> ",destination," ",JSON.stringify(arrival))
+	if not old_cleared or wallet_before-wallet_after!=fare:
+		print("FAIL old island, avatar or resident remains, or sailing charged a wrong fare ",JSON.stringify(arrival))
+		return false
 	return true
 
 func measure(circuit:int) -> Dictionary:

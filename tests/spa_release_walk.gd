@@ -37,6 +37,8 @@ func run() -> void:
 	initial_tips=int(users[0].spa_site(MAP).get("tips",-1))
 	for i in 2:
 		var x:float=-18.+(-1. if i==0 else 1.)
+		if not await leave_pool_by_steps(i):
+			await finish();return
 		var start:=point(i)
 		if not Sites.on_deck(MAP,Vector3(start.x,0,start.y)):
 			for spot:Vector2 in [Vector2(1,26),Vector2(x,35),Vector2(x,42)]:
@@ -95,19 +97,46 @@ func point(i:int) -> Vector2:
 	var mark:Array=motion[i].position
 	return Vector2(mark[0],mark[2])
 
-func walk(i:int,to:Vector2) -> bool:
-	var until_ms:=Time.get_ticks_msec()+20000
+func leave_pool_by_steps(i:int) -> bool:
+	var here:=point(i)
+	var site:Dictionary=users[i].spa_site(MAP)
+	for row:Dictionary in site.get("elements",[]):
+		if Catalog.ITEMS[row.kind].group!="pool":continue
+		var place:=Sites.from_row(MAP,row)
+		var local:=place.affine_inverse()*Vector3(here.x,place.origin.y,here.y)
+		if not Catalog.pool_contains(row.kind,Vector2(local.x,local.z)):continue
+		# A bather stands at the seat. Reach the middle before turning toward the steps.
+		for target:Vector3 in [place.origin,place*Catalog.approach(row.kind)]:
+			if not await walk(i,Vector2(target.x,target.z),.36):return false
+			print("PUBLIC_POOL_STEPS ",i," ",row.kind," reached ",point(i))
+		break
+	return true
+
+func walk(i:int,to:Vector2,tolerance:float=.64) -> bool:
+	var until_ms:=Time.get_ticks_msec()+40000
 	while Time.get_ticks_msec()<until_ms:
 		await physics_frame
 		var delta:=to-point(i)
 		var radius:=delta.length()
-		if radius<.64:
-			for j in 6:
-				steer(i,Vector2.ZERO,false)
-				await physics_frame
-			return true
-		steer(i,delta.normalized(),radius>3.0)
+		if radius<tolerance:
+			await hold_input(i,Vector2.ZERO,18)
+			if point(i).distance_to(to)<tolerance+.15:return true
+			continue
+		if radius<3.0:
+			# At a narrow step, tap the direction and wait for the server to
+			# acknowledge the stop before correcting the next half metre.
+			var frames:=clampi(roundi((radius-tolerance*.5)*12.),4,14)
+			await hold_input(i,delta.normalized(),frames)
+			var settle:=clampi(ceili(users[i].remote.round_trip_ms*.06),18,48)
+			await hold_input(i,Vector2.ZERO,settle)
+		else:
+			steer(i,delta.normalized(),radius>5.0)
 	return check(false,"walk %d to %s, last authoritative X/Z %s"%[i,to,point(i)])
+
+func hold_input(i:int,direction:Vector2,frames:int) -> void:
+	for frame in frames:
+		steer(i,direction,false)
+		await physics_frame
 
 func steer(i:int,direction:Vector2,running:bool) -> void:
 	sequence[i]+=1
@@ -153,7 +182,15 @@ func shared_visit() -> bool:
 	if not check(used.get("ok",false),"actual pool grants a bathing seat"):return false
 	check(await until(func():return users[1].spa_live(MAP).get("uses",{}).has(users[0].active_character_id),3500),"bathing seat and action reach other client")
 	var released:Dictionary=await users[0].spa_request("spa_leave")
-	return check(released.get("ok",false),"bather stands and regains movement")
+	if not check(released.get("ok",false),"bather stands and regains movement"):return false
+	var landing:Array=released.position
+	var landed:=Vector2(landing[0],landing[2])
+	if not check(await until(func():return point(0).distance_to(landed)<.40,4000),"standing position reaches the bather before departure"):return false
+	print("PUBLIC_POOL_LANDING ",point(0)," at ",landed)
+	if not await leave_pool_by_steps(0):return false
+	for target:Vector2 in [aisle,Vector2(front.x,63.5),Vector2(-18.8,63.5)]:
+		if not await walk(0,target):return false
+	return check(true,"bather walks out through the pool steps and garden aisle")
 
 func natural_tips() -> void:
 	if not await walk(0,Vector2(-19.4,58)):return
@@ -161,8 +198,18 @@ func natural_tips() -> void:
 	if not check(await until(func():return guests_seen.keys().any(func(id):return id.ends_with(":use")),100000),"an independently moving visitor uses a facility"):return
 	# Only claim tips generated during this visit in an initially empty, quiet box.
 	if initial_tips!=0:
-		check(int(users[0].spa_site(MAP).tips)==int(users[1].spa_site(MAP).tips),"both clients see the pre-existing public balance")
+		if not check(int(users[0].spa_site(MAP).tips)==int(users[1].spa_site(MAP).tips),"both clients see the pre-existing public balance"):return
 		print("PUBLIC_BOX_ALREADY_FUNDED balance=",initial_tips," left in place")
+		var opened:Dictionary=users[0].spa_site(MAP)
+		var balance_before:=int(opened.tips)
+		var visits_before:=int(opened.visits)
+		var new_tip:=func():
+			var current:Dictionary=users[0].spa_site(MAP)
+			var peer:Dictionary=users[1].spa_site(MAP)
+			return int(current.visits)>visits_before and int(current.tips)>balance_before and current.tips==peer.tips and current.visits==peer.visits
+		if not check(await until(new_tip,210000),"a finished ordinary visit increases the real shared balance on both clients"):return
+		var after:Dictionary=users[0].spa_site(MAP)
+		print("PUBLIC_NATURAL_TIP ",JSON.stringify({"opening_balance":balance_before,"closing_balance":int(after.tips),"opening_visits":visits_before,"closing_visits":int(after.visits),"claimed":false}))
 		return
 	if not check(await until(func():return int(users[0].spa_site(MAP).tips)>0 and int(users[0].spa_site(MAP).tips)==int(users[1].spa_site(MAP).tips),210000),"completed visits generate the same natural tip balance on both clients"):return
 	var amount:int=users[0].spa_site(MAP).tips

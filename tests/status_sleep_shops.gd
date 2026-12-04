@@ -58,11 +58,17 @@ func run() -> void:
 			game.update_target()
 			check(game.current_target=="Merchant_"+kind,"Seller is reached inside: "+kind+" actual="+game.current_target)
 			game.interact();await create_timer(.2).timeout
+			check(game.talking_npc=="Merchant_"+kind,"An indoor seller greets the visitor before trading")
+			game.interact();await create_timer(.2).timeout
 			check(game.hud.mode=="shop" and game.hud.shop==kind,"Indoor seller opens the right shop")
 			game.hud.close_panel()
 			if species=="bunny": await capture("开放小店-"+kind)
 			Input.action_press("move_down");await create_timer(2.8).timeout;Input.action_release("move_down");await create_timer(.2).timeout
 			check(not shop.inside,"Can leave the shop through its actual doorway")
 		game.queue_free();await process_frame;await process_frame
+	game=null
+	session.queue_free();session=null
+	await process_frame
+	await create_timer(.18).timeout
 	print("STATUS_SLEEP_SHOPS_RESULT ","PASS" if failures.is_empty() else "FAIL"," checks=",checks," failures=",failures)
 	quit(0 if failures.is_empty() else 1)
