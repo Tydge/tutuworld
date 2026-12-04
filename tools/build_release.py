@@ -10,6 +10,25 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def checked_release_version(root: Path) -> str:
+    release = (root / 'scripts/services/release.gd').read_text()
+    version = re.search(r'^const VERSION := "([^"]+)"$', release, re.MULTILINE).group(1)
+    build = re.search(r'^const BUILD := (\d+)$', release, re.MULTILINE).group(1)
+    project = (root / 'project.godot').read_text().splitlines()
+    presets = (root / 'export_presets.cfg').read_text().splitlines()
+    for entries, key, expected in [
+        (project, 'config/version', f'"{version}"'),
+        (project, 'config/bundled_build', build),
+        (presets, 'application/short_version', f'"{version}"'),
+        (presets, 'application/version', f'"{build}"'),
+        (presets, 'application/file_version', f'"{version}.{build}"'),
+    ]:
+        values = [line.split('=', 1)[1] for line in entries if line.startswith(key + '=')]
+        if values != [expected]:
+            raise SystemExit(f'{key} must equal {expected} for native and updated clients. Found {values}.')
+    return version
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--godot', required=True, type=Path)
@@ -19,7 +38,7 @@ def main():
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
-    version = re.search(r'const VERSION := "([^"]+)"', (ROOT / 'scripts/services/release.gd').read_text()).group(1)
+    version = checked_release_version(ROOT)
 
     def export(part, preset, destination, pack=False):
         destination.parent.mkdir(parents=True, exist_ok=True)

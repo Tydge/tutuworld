@@ -1,6 +1,6 @@
 extends RefCounted
 const VERSION := "0.8.0"
-const BUILD := 29
+const BUILD := 30
 const PROTOCOL := 5
 const LAUNCHER := 2
 const BASE_URL := "https://47.119.37.251/tutuworld/"
