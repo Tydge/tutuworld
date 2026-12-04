@@ -104,13 +104,14 @@ static func clear_of_players(actor:CharacterBody3D, from:Vector3, to:Vector3, pl
 		if closest_sq<radius*radius and closest_sq<flat(from-player.position).length_squared()-.00001:return false
 	return true
 
-static func lane(city:Node3D, g:Dictionary, street:PackedVector3Array, side:Vector2, width:float, players:Array) -> PackedVector3Array:
+static func lane(city:Node3D, g:Dictionary, street:PackedVector3Array, side:Vector2, width:float, players:Array, first_bend:=Vector2.ZERO) -> PackedVector3Array:
 	var path:=PackedVector3Array()
 	var space:=city.get_world_3d().direct_space_state
 	var previous:Vector3=g.actor.position
 	for i in street.size()+1:
 		var base:=street[mini(i,street.size()-1)]
 		var offset:=Vector3(side.x,0.,side.y)*width if i<street.size() else Vector3.ZERO
+		if i==0:offset+=Vector3(first_bend.x,0.,first_bend.y)
 		var grounded:Variant=floor_at(city,base+offset,space)
 		if grounded==null or not clear_of_players(g.actor,previous,grounded,players):return PackedVector3Array()
 		if not supported_between(city,space,previous,grounded) or not clear_segment(g.actor,space,previous,grounded):return PackedVector3Array()
@@ -222,10 +223,14 @@ static func crossing_lane(city:Node3D, g:Dictionary, players:Array, obstacles:Ar
 			left=maxf(left,spacing-across)
 			right=maxf(right,spacing+across)
 		var options:=[left,-right] if left<=right else [-right,left]
-		for width:float in options:
-			if absf(width)>4.5:continue
-			var path:=lane(city,g,street.points,normal,width,obstacles)
-			if not path.is_empty():return {"points":path,"cursor":0,"resume":street.resume}
+		# If a neighbor occupies one shoulder, stepping straight across to the
+		# other can catch the approaching player's head. Bend the first step
+		# away from that player before joining the clear side of the street.
+		for first_bend:Vector2 in [Vector2.ZERO,forward*spacing*.66]:
+			for width:float in options:
+				if absf(width)>4.5:continue
+				var path:=lane(city,g,street.points,normal,width,obstacles,first_bend)
+				if not path.is_empty():return {"points":path,"cursor":0,"resume":street.resume}
 	return {}
 
 static func plan(city:Node3D, g:Dictionary, players:Array, street_bodies:Array=[]) -> Dictionary:
