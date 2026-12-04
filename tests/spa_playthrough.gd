@@ -62,6 +62,9 @@ func run() -> void:
 	if OS.get_cmdline_user_args().has("--ledger-only"):
 		await long_guestbook()
 		finish();return
+	if OS.get_cmdline_user_args().has("--tip-race-only"):
+		await observe_guests(true)
+		finish();return
 	if OS.get_cmdline_user_args().has("--outfit-only"):
 		await all_pool_wardrobes()
 		finish();return
@@ -273,9 +276,18 @@ func exercise_editor() -> bool:
 	await click_control(editor.ui.find_child("SpaRedo",true,false))
 	check(editor.draft.size()==existing+1,"重做恢复原位置、泉质和旋转")
 	await shot("02-public-spa-editor")
+	var reopening:Array[Dictionary]=[]
+	var observe_prompt:=func():
+		if editor.active or session.spa_builder(map_id)!="" or not game.hud.toast_label.text.contains("重新开放"):return
+		reopening.append({"usec":Time.get_ticks_usec(),"rendered_frame":Engine.get_frames_drawn(),"prompt":game.hud.prompt.text,"toast":game.hud.toast_label.text,"cached_builder":game.spa.builder})
+	RenderingServer.frame_post_draw.connect(observe_prompt)
 	await click_control(editor.ui.find_child("SpaPublish",true,false))
 	until=Time.get_ticks_msec()+5000
 	while editor.active and Time.get_ticks_msec()<until:await process_frame
+	var wait_limit:=Time.get_ticks_msec()+850
+	while (reopening.is_empty() or not str(reopening[-1].prompt).contains("入园与公共建造")) and Time.get_ticks_msec()<wait_limit:await RenderingServer.frame_post_draw
+	RenderingServer.frame_post_draw.disconnect(observe_prompt)
+	print("SPA_REOPENED_PROMPT ",JSON.stringify(reopening))
 	if not check(not editor.active,"点击确认完成后回到可步行的温泉"):return false
 	if not check(session.state().coins==balance-int(Catalog.ITEMS.pool_cedar.price),"真实编辑器只按实际购买的一个池子扣费"):return false
 	await place_player(Sites.outside(map_id))
@@ -370,7 +382,7 @@ func test_facility(row: Dictionary) -> void:
 	for i in 10:await physics_frame
 	check(Wardrobe.dressed(game.bunny) and not game.bunny.head.has_node("SpaTowel"),row.kind+" 结束后原帽、围巾与自定义双色印花完整恢复")
 
-func observe_guests() -> void:
+func observe_guests(hold_for_another_tip:=false) -> void:
 	await place_player(Sites.outside(map_id))
 	var saw_use:=false
 	var saw_travel:=false
@@ -400,23 +412,64 @@ func observe_guests() -> void:
 	if not check(is_instance_valid(collect),"从实际入口界面能收取小费"):return
 	# The opening animation moves the card. Press only once its actual rendered hit target settles.
 	for i in 15:await RenderingServer.frame_post_draw
-	var before:int=session.state().coins
-	var observed:={"due":int(session.spa_site(map_id).tips),"settled":false,"after_wallet":before,"after_box":-1,"pressed":false}
-	var pressed:=func():observed.pressed=true
-	var settlement:=func():
-		var wallet:int=session.state().coins
-		if observed.settled:return
-		if wallet==before:
-			observed.due=int(session.spa_site(map_id).tips)
-		else:
-			observed.settled=true;observed.after_wallet=wallet;observed.after_box=int(session.spa_site(map_id).tips)
-	collect.pressed.connect(pressed);session.changed.connect(settlement)
-	await click_control(collect)
+	await verify_collection(collect,hold_for_another_tip)
+
+func local_guest_phases() -> Dictionary:
+	var originals:Dictionary={}
+	for guest:Dictionary in session.local_baths.clock(map_id).guests:
+		if game.targets.get(str(guest.key),{}).get("node")==guest.actor:originals[str(guest.key)]=str(guest.phase)
+	return originals
+
+func tip_state() -> Dictionary:
+	var site:Dictionary=session.spa_site(map_id)
+	var originals:=local_guest_phases()
+	return {"wallet":int(session.state().coins),"box":int(site.tips),"visits":int(site.visits),
+		"originals":originals,"physics_frame":Engine.get_physics_frames(),
+		"displayed_tip_label":game.spa.tips_label.text,"notice":game.hud.toast_label.text}
+
+func verify_collection(collect:Button,hold_for_another_tip:bool) -> void:
+	var opening:=tip_state()
+	var observed:={"held_for_next_visitor":hold_for_another_tip,"at_open":opening,"input_edges":{},"pressed_count":0,"wallet_events":[],"deposits":[]}
+	var previous:={"wallet":opening.wallet,"box":opening.box,"visits":opening.visits,"originals":opening.originals}
+	var watch:=func():
+		var site:Dictionary=session.spa_site(map_id)
+		var coins:int=session.state().coins
+		var originals:=local_guest_phases()
+		if site.tips>previous.box and coins==previous.wallet:
+			var deposit:=tip_state()
+			deposit["added"]=int(site.tips)-int(previous.box)
+			deposit["visits_added"]=int(site.visits)-int(previous.visits)
+			deposit["originals_finishing_facilities"]=originals.keys().filter(func(id:String):return originals[id]=="return" and previous.originals.get(id)=="exit")
+			observed.deposits.append(deposit)
+		if coins!=previous.wallet:observed.wallet_events.append(tip_state())
+		previous.box=site.tips;previous.visits=site.visits;previous.wallet=coins;previous.originals=originals
+	var pressed:=func():observed.pressed_count+=1
+	var edge:=func(stage:String):
+		observed.input_edges[stage]=tip_state()
+		watch.call()
+	var wait_for_deposit:=func():
+		var deadline:=Time.get_ticks_msec()+150000
+		var down:Dictionary=observed.input_edges.before_down
+		while int(session.spa_site(map_id).tips)<=int(down.box) and Time.get_ticks_msec()<deadline:await physics_frame
+	collect.pressed.connect(pressed)
+	physics_frame.connect(watch);session.changed.connect(watch)
+	await click_control(collect,edge,wait_for_deposit if hold_for_another_tip else Callable())
 	for i in 12:await physics_frame
 	if is_instance_valid(collect) and collect.pressed.is_connected(pressed):collect.pressed.disconnect(pressed)
-	session.changed.disconnect(settlement)
-	print("SPA_PLAYER_NATURAL_TIPS ",JSON.stringify({"before_wallet":before,"wallet_now":session.state().coins,"box_now":session.spa_site(map_id).tips,"observed":observed}))
-	check(observed.pressed and observed.settled and observed.after_box==0 and observed.after_wallet==before+observed.due,"自然产生的小费点击后当次全数进入领取者钱包并清空")
+	physics_frame.disconnect(watch);session.changed.disconnect(watch)
+	var due:Dictionary=observed.input_edges.before_up
+	var paid:Dictionary=observed.input_edges.after_up
+	var mouse_down:Dictionary=observed.input_edges.before_down
+	var still_held:Dictionary=observed.input_edges.after_down
+	var receipt:="已收取 %d 贝壳币，小费箱已清空。"%int(due.box)
+	observed["actual_receipt"]=paid.notice
+	print("SPA_PLAYER_NATURAL_TIPS ",JSON.stringify({"before_wallet":due.wallet,"wallet_now":session.state().coins,"box_now":session.spa_site(map_id).tips,"observed":observed}))
+	if hold_for_another_tip:
+		var first:Dictionary=observed.input_edges.before_down
+		var witnessed:bool=observed.deposits.any(func(deposit:Dictionary):return not deposit.originals_finishing_facilities.is_empty())
+		check(due.box>first.box and due.visits>first.visits and due.wallet==first.wallet and witnessed,"鼠标按住收款时，同一营业窗口记录到下一位真实居民新增小费和到访，玩家钱包直到松开仍保持原值")
+	var once_on_release:bool=mouse_down.wallet==still_held.wallet and due.physics_frame==paid.physics_frame and due.visits==paid.visits and observed.pressed_count==1 and observed.wallet_events.size()==1
+	check(due.box>0 and paid.box==0 and paid.wallet==due.wallet+due.box and paid.notice==receipt and once_on_release,"自然产生的小费点击后当次全数进入领取者钱包并清空")
 
 func place_player(position_: Vector3) -> void:
 	Input.action_release("move_up")
@@ -478,23 +531,27 @@ func menu_button(node_name: String) -> Button:
 		await process_frame
 	return null
 
-func click_control(control: Control) -> void:
+func click_control(control: Control, edge:=Callable(), wait_before_release:=Callable()) -> void:
 	var point:Vector2=root.get_final_transform() * (control.get_global_transform_with_canvas()*(control.size*.5))
-	await click_point(point)
+	await click_point(point,edge,wait_before_release)
 
-func click_point(point: Vector2) -> void:
+func click_point(point: Vector2, edge:=Callable(), wait_before_release:=Callable()) -> void:
 	var motion:=InputEventMouseMotion.new()
 	motion.position=point
 	Input.parse_input_event(motion)
 	await process_frame
 	for down in [true,false]:
+		if not down and wait_before_release.is_valid():await wait_before_release.call()
 		var event:=InputEventMouseButton.new()
 		event.position=point
 		event.global_position=point
 		event.button_index=MOUSE_BUTTON_LEFT
 		event.pressed=down
+		var name_:="down" if down else "up"
+		if edge.is_valid():edge.call("before_"+name_)
 		Input.parse_input_event(event)
 		Input.flush_buffered_events()
+		if edge.is_valid():edge.call("after_"+name_)
 		await process_frame
 
 func shot(label: String) -> void:

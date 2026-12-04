@@ -1,0 +1,2451 @@
+{
+  "version": "0.8.0",
+  "build": 26,
+  "city_sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6",
+  "machine": "MacBook Pro M1 Pro, 16 GiB unified memory, macOS 15.6.1, Godot 4.6.3 Metal Forward+, 60 Hz",
+  "precision": "Sampling the main thread externally uses read-only Darwin thread counters. Bounds bracket actual callbacks. Metal reported zero for every per-viewport GPU duration, which is unavailable on this path. Rendered timestamps include scheduler and display delay.",
+  "regular_five_island_camera_all_attempts": {
+    "aegean": {
+      "samples": 599,
+      "fps": 60.0673355834685,
+      "p95_ms": 20.36,
+      "max_ms": 44.095,
+      "over_50ms": 0,
+      "scale_3d": 1.0
+    },
+    "city": {
+      "samples": 599,
+      "fps": 60.0953097567093,
+      "p95_ms": 22.65,
+      "max_ms": 44.585,
+      "over_50ms": 0,
+      "scale_3d": 1.0
+    },
+    "icefield": {
+      "samples": 599,
+      "fps": 60.1090774039341,
+      "p95_ms": 20.53,
+      "max_ms": 28.673,
+      "over_50ms": 0,
+      "scale_3d": 1.0
+    },
+    "jade": {
+      "samples": 599,
+      "fps": 58.328109932615,
+      "p95_ms": 19.913,
+      "max_ms": 135.243,
+      "over_50ms": 5,
+      "scale_3d": 1.0
+    },
+    "valley": {
+      "samples": 599,
+      "fps": 60.0171715239662,
+      "p95_ms": 22.341,
+      "max_ms": 45.643,
+      "over_50ms": 0,
+      "scale_3d": 1.0
+    }
+  },
+  "jade_evening": [
+    {
+      "label": "five-island initial",
+      "samples": 599,
+      "fps": 58.328109932615,
+      "p95_ms": 19.913,
+      "max_ms": 135.243,
+      "over_50ms": 5,
+      "scale_3d": 1.0,
+      "source": ".qa-artifacts/20261204-010435-514673/spa_island_walk/run.log",
+      "clock_at_pan_start": 18.2885784222206,
+      "position": "(128.9981, 8.201, -69.30501)",
+      "window": {
+        "launch": "macOS embedded Metal layer",
+        "output_os_pixels": [
+          1280,
+          800
+        ]
+      },
+      "native_thread_segments": {
+        "map": "jade",
+        "actual_pan_game_hour": 18.2885784222206,
+        "state_key": {
+          "1": "runnable",
+          "2": "stopped",
+          "3": "waiting",
+          "4": "uninterruptible",
+          "5": "halted"
+        },
+        "note": "Upper/lower thread CPU bound uses consecutive OS observations bracketing each game callback. Viewport GPU timestamp is unavailable when the engine reports zero for every frame.",
+        "events": [
+          {
+            "frame": 92,
+            "input_walk": false,
+            "unix_end": 1796317816.8896,
+            "all_wall_ms": 61.84,
+            "segments": {
+              "idle_to_first_physics_ms": {
+                "wall_ms": 8.46,
+                "upper_main_cpu_ms": 8.417,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  4.121,
+                  7.014
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2,
+                  "3": 2
+                }
+              },
+              "physics_to_process_signal_ms": {
+                "wall_ms": 4.937,
+                "upper_main_cpu_ms": 4.439,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  0.746,
+                  2.077
+                ],
+                "darwin_main_state_samples": {
+                  "1": 1,
+                  "3": 1
+                }
+              },
+              "process_to_render_signal_ms": {
+                "wall_ms": 43.403,
+                "upper_main_cpu_ms": 9.049,
+                "lower_main_cpu_ms": 0.832,
+                "bracket_uncertainty_ms": [
+                  5.683,
+                  3.833
+                ],
+                "darwin_main_state_samples": {
+                  "1": 5,
+                  "3": 1
+                }
+              },
+              "render_signal_to_present_ms": {
+                "wall_ms": 5.04,
+                "upper_main_cpu_ms": 6.262,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  0.9,
+                  8.528
+                ],
+                "darwin_main_state_samples": {
+                  "1": 3
+                }
+              }
+            },
+            "player_and_resident_display": null,
+            "native_viewport_reported_render_cpu_ms": 1.54999995231628,
+            "native_viewport_reported_render_gpu_ms": 0.0,
+            "guest_state": {
+              "JadeCitizen_20": "approach/",
+              "JadeCitizen_22": "approach/",
+              "JadeCitizen_37": "walk/spring"
+            },
+            "physics_steps": 1,
+            "routine_repaths": 0
+          },
+          {
+            "frame": 166,
+            "input_walk": false,
+            "unix_end": 1796317818.23096,
+            "all_wall_ms": 135.243,
+            "segments": {
+              "idle_to_first_physics_ms": {
+                "wall_ms": 5.961,
+                "upper_main_cpu_ms": 2.912,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  1.867,
+                  5.665
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2,
+                  "3": 1
+                }
+              },
+              "physics_to_process_signal_ms": {
+                "wall_ms": 118.861,
+                "upper_main_cpu_ms": 8.777,
+                "lower_main_cpu_ms": 8.064,
+                "bracket_uncertainty_ms": [
+                  1.664,
+                  0.138
+                ],
+                "darwin_main_state_samples": {
+                  "1": 12,
+                  "3": 1
+                }
+              },
+              "process_to_render_signal_ms": {
+                "wall_ms": 4.836,
+                "upper_main_cpu_ms": 3.408,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  5.644,
+                  0.179
+                ],
+                "darwin_main_state_samples": {
+                  "1": 3
+                }
+              },
+              "render_signal_to_present_ms": {
+                "wall_ms": 5.585,
+                "upper_main_cpu_ms": 10.781,
+                "lower_main_cpu_ms": 3.675,
+                "bracket_uncertainty_ms": [
+                  4.698,
+                  3.71
+                ],
+                "darwin_main_state_samples": {
+                  "1": 4
+                }
+              }
+            },
+            "player_and_resident_display": null,
+            "native_viewport_reported_render_cpu_ms": 1.73500001430511,
+            "native_viewport_reported_render_gpu_ms": 0.0,
+            "guest_state": {
+              "JadeCitizen_20": "approach/",
+              "JadeCitizen_22": "approach/",
+              "JadeCitizen_37": "walk/spring"
+            },
+            "physics_steps": 1,
+            "routine_repaths": 0
+          },
+          {
+            "frame": 167,
+            "input_walk": false,
+            "unix_end": 1796317818.29646,
+            "all_wall_ms": 65.5,
+            "segments": {
+              "idle_to_first_physics_ms": {
+                "wall_ms": 0.183,
+                "upper_main_cpu_ms": 3.948,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  1.046,
+                  3.527
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2
+                }
+              },
+              "physics_to_process_signal_ms": {
+                "wall_ms": 58.983,
+                "upper_main_cpu_ms": 32.535,
+                "lower_main_cpu_ms": 24.834,
+                "bracket_uncertainty_ms": [
+                  1.229,
+                  0.531
+                ],
+                "darwin_main_state_samples": {
+                  "1": 11
+                }
+              },
+              "process_to_render_signal_ms": {
+                "wall_ms": 1.123,
+                "upper_main_cpu_ms": 8.627,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  3.397,
+                  4.694
+                ],
+                "darwin_main_state_samples": {
+                  "1": 3
+                }
+              },
+              "render_signal_to_present_ms": {
+                "wall_ms": 5.211,
+                "upper_main_cpu_ms": 9.165,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  0.592,
+                  4.821
+                ],
+                "darwin_main_state_samples": {
+                  "1": 3
+                }
+              }
+            },
+            "player_and_resident_display": null,
+            "native_viewport_reported_render_cpu_ms": 1.94200003147125,
+            "native_viewport_reported_render_gpu_ms": 0.0,
+            "guest_state": {
+              "JadeCitizen_20": "approach/",
+              "JadeCitizen_22": "approach/",
+              "JadeCitizen_37": "walk/spring"
+            },
+            "physics_steps": 7,
+            "routine_repaths": 2
+          },
+          {
+            "frame": 578,
+            "input_walk": false,
+            "unix_end": 1796317825.16872,
+            "all_wall_ms": 46.339,
+            "segments": {
+              "idle_to_first_physics_ms": {
+                "wall_ms": 0.91,
+                "upper_main_cpu_ms": 3.297,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  1.001,
+                  2.235
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2
+                }
+              },
+              "physics_to_process_signal_ms": {
+                "wall_ms": 16.689,
+                "upper_main_cpu_ms": 7.483,
+                "lower_main_cpu_ms": 3.112,
+                "bracket_uncertainty_ms": [
+                  1.911,
+                  5.47
+                ],
+                "darwin_main_state_samples": {
+                  "1": 5
+                }
+              },
+              "process_to_render_signal_ms": {
+                "wall_ms": 14.446,
+                "upper_main_cpu_ms": 2.675,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  1.378,
+                  1.945
+                ],
+                "darwin_main_state_samples": {
+                  "1": 3
+                }
+              },
+              "render_signal_to_present_ms": {
+                "wall_ms": 14.294,
+                "upper_main_cpu_ms": 10.426,
+                "lower_main_cpu_ms": 5.956,
+                "bracket_uncertainty_ms": [
+                  8.976,
+                  5.954
+                ],
+                "darwin_main_state_samples": {
+                  "1": 5
+                }
+              }
+            },
+            "player_and_resident_display": null,
+            "native_viewport_reported_render_cpu_ms": 3.09800004959106,
+            "native_viewport_reported_render_gpu_ms": 0.0,
+            "guest_state": {
+              "JadeCitizen_20": "walk/spring",
+              "JadeCitizen_22": "walk/spring",
+              "JadeCitizen_37": "use/spring"
+            },
+            "physics_steps": 1,
+            "routine_repaths": 0
+          },
+          {
+            "frame": 579,
+            "input_walk": false,
+            "unix_end": 1796317825.22581,
+            "all_wall_ms": 57.085,
+            "segments": {
+              "idle_to_first_physics_ms": {
+                "wall_ms": 0.202,
+                "upper_main_cpu_ms": 2.869,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  2.055,
+                  5.747
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2
+                }
+              },
+              "physics_to_process_signal_ms": {
+                "wall_ms": 31.29,
+                "upper_main_cpu_ms": 14.713,
+                "lower_main_cpu_ms": 7.262,
+                "bracket_uncertainty_ms": [
+                  2.257,
+                  3.742
+                ],
+                "darwin_main_state_samples": {
+                  "1": 6
+                }
+              },
+              "process_to_render_signal_ms": {
+                "wall_ms": 6.428,
+                "upper_main_cpu_ms": 5.635,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  4.841,
+                  6.205
+                ],
+                "darwin_main_state_samples": {
+                  "1": 3
+                }
+              },
+              "render_signal_to_present_ms": {
+                "wall_ms": 19.165,
+                "upper_main_cpu_ms": 10.086,
+                "lower_main_cpu_ms": 5.678,
+                "bracket_uncertainty_ms": [
+                  2.686,
+                  2.958
+                ],
+                "darwin_main_state_samples": {
+                  "1": 5
+                }
+              }
+            },
+            "player_and_resident_display": null,
+            "native_viewport_reported_render_cpu_ms": 5.05299997329712,
+            "native_viewport_reported_render_gpu_ms": 0.0,
+            "guest_state": {
+              "JadeCitizen_20": "walk/spring",
+              "JadeCitizen_22": "walk/spring",
+              "JadeCitizen_37": "use/spring"
+            },
+            "physics_steps": 2,
+            "routine_repaths": 1
+          },
+          {
+            "frame": 580,
+            "input_walk": false,
+            "unix_end": 1796317825.28493,
+            "all_wall_ms": 59.115,
+            "segments": {
+              "idle_to_first_physics_ms": {
+                "wall_ms": 0.204,
+                "upper_main_cpu_ms": 3.355,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  2.652,
+                  2.749
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2
+                }
+              },
+              "physics_to_process_signal_ms": {
+                "wall_ms": 45.57,
+                "upper_main_cpu_ms": 29.544,
+                "lower_main_cpu_ms": 21.961,
+                "bracket_uncertainty_ms": [
+                  2.856,
+                  5.561
+                ],
+                "darwin_main_state_samples": {
+                  "1": 9
+                }
+              },
+              "process_to_render_signal_ms": {
+                "wall_ms": 2.568,
+                "upper_main_cpu_ms": 4.228,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  0.717,
+                  2.993
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2
+                }
+              },
+              "render_signal_to_present_ms": {
+                "wall_ms": 10.773,
+                "upper_main_cpu_ms": 13.822,
+                "lower_main_cpu_ms": 4.947,
+                "bracket_uncertainty_ms": [
+                  3.285,
+                  3.637
+                ],
+                "darwin_main_state_samples": {
+                  "1": 4
+                }
+              }
+            },
+            "player_and_resident_display": null,
+            "native_viewport_reported_render_cpu_ms": 5.59200000762939,
+            "native_viewport_reported_render_gpu_ms": 0.0,
+            "guest_state": {
+              "JadeCitizen_20": "walk/spring",
+              "JadeCitizen_22": "walk/spring",
+              "JadeCitizen_37": "use/spring"
+            },
+            "physics_steps": 4,
+            "routine_repaths": 0
+          },
+          {
+            "frame": 581,
+            "input_walk": false,
+            "unix_end": 1796317825.32026,
+            "all_wall_ms": 35.295,
+            "segments": {
+              "idle_to_first_physics_ms": {
+                "wall_ms": 0.185,
+                "upper_main_cpu_ms": 4.647,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  2.645,
+                  3.417
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2
+                }
+              },
+              "physics_to_process_signal_ms": {
+                "wall_ms": 17.718,
+                "upper_main_cpu_ms": 17.219,
+                "lower_main_cpu_ms": 7.961,
+                "bracket_uncertainty_ms": [
+                  2.83,
+                  2.428
+                ],
+                "darwin_main_state_samples": {
+                  "1": 5
+                }
+              },
+              "process_to_render_signal_ms": {
+                "wall_ms": 1.424,
+                "upper_main_cpu_ms": 4.611,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  2.907,
+                  1.004
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2
+                }
+              },
+              "render_signal_to_present_ms": {
+                "wall_ms": 15.968,
+                "upper_main_cpu_ms": 17.614,
+                "lower_main_cpu_ms": 8.321,
+                "bracket_uncertainty_ms": [
+                  4.331,
+                  4.193
+                ],
+                "darwin_main_state_samples": {
+                  "1": 5
+                }
+              }
+            },
+            "player_and_resident_display": null,
+            "native_viewport_reported_render_cpu_ms": 13.3199996948242,
+            "native_viewport_reported_render_gpu_ms": 0.0,
+            "guest_state": {
+              "JadeCitizen_20": "walk/spring",
+              "JadeCitizen_22": "walk/spring",
+              "JadeCitizen_37": "use/spring"
+            },
+            "physics_steps": 3,
+            "routine_repaths": 0
+          }
+        ]
+      }
+    },
+    {
+      "label": "same dusk embedded physical W",
+      "samples": 599,
+      "fps": 60.1194299072184,
+      "p95_ms": 19.109,
+      "max_ms": 21.909,
+      "over_50ms": 0,
+      "scale_3d": 1.0,
+      "source": ".qa-artifacts/20261204-012939-823644/spa_island_walk/run.log",
+      "clock_at_pan_start": 18.2834241733326,
+      "position": "(128.9981, 8.201, -69.30501)",
+      "window": {
+        "actual_os_pixels": "(1280, 800)",
+        "focused_at_end": true,
+        "process": 91680,
+        "embedded": true
+      },
+      "displayed_actors": {
+        "display_intervals": 599,
+        "focused_intervals": 599,
+        "max_displayed_backwards_while_pressing_m": 0.0,
+        "max_displayed_player_step_m": 0.0,
+        "max_same_phase_guest_step_m": 0.0521216057240963,
+        "max_same_phase_visible_guest_step_m": 0.0,
+        "physical_w_frames": 0,
+        "rendered_intervals_with_input": 0
+      },
+      "native_thread_segments": {
+        "events": []
+      },
+      "physical_input": {
+        "display_intervals": 187,
+        "farthest_stretch_m": 8.0,
+        "focused_intervals": 187,
+        "input_backend": "Godot physical W InputEventKey",
+        "key_messages": [
+          {
+            "accepted": true,
+            "focused": true,
+            "physical_w": true,
+            "pressed": true,
+            "sequence": 1
+          },
+          {
+            "accepted": true,
+            "focused": true,
+            "physical_w": false,
+            "pressed": false,
+            "sequence": 2
+          },
+          {
+            "accepted": true,
+            "focused": true,
+            "physical_w": true,
+            "pressed": true,
+            "sequence": 3
+          },
+          {
+            "accepted": true,
+            "focused": true,
+            "physical_w": false,
+            "pressed": false,
+            "sequence": 4
+          }
+        ],
+        "max_displayed_backwards_while_pressing_m": 0.0954742357134819,
+        "max_displayed_player_step_m": 0.116950988769531,
+        "max_ms": 32.079,
+        "max_same_phase_guest_step_m": 0.0845069363713264,
+        "max_same_phase_visible_guest_step_m": 0.0453777313232422,
+        "outward_and_back": true,
+        "p95_ms": 19.467,
+        "physical_w_frames": 186,
+        "position_after_return": "(128.9981, 8.201, -69.59111)",
+        "rendered_intervals_with_input": 186
+      }
+    },
+    {
+      "label": "native Retina window, first PID-only keyboard delivery attempt",
+      "samples": 599,
+      "fps": 59.9136363436318,
+      "p95_ms": 17.105,
+      "max_ms": 42.261,
+      "over_50ms": 0,
+      "scale_3d": 0.591552376747131,
+      "source": ".qa-artifacts/20261204-013248-446351/spa_island_walk/run.log",
+      "clock_at_pan_start": 18.2837402333325,
+      "position": "(128.9981, 8.201, -69.30501)",
+      "window": {
+        "actual_os_pixels": "(3024, 1890)",
+        "focused_at_end": true,
+        "process": 92358,
+        "embedded": false
+      },
+      "displayed_actors": {
+        "display_intervals": 599,
+        "focused_intervals": 599,
+        "max_displayed_backwards_while_pressing_m": 0.0,
+        "max_displayed_player_step_m": 0.0,
+        "max_same_phase_guest_step_m": 0.0896138399839401,
+        "max_same_phase_visible_guest_step_m": 0.0761489868164062,
+        "physical_w_frames": 0,
+        "rendered_intervals_with_input": 0
+      },
+      "native_thread_segments": {
+        "map": "jade",
+        "actual_pan_game_hour": 18.2837402333325,
+        "state_key": {
+          "1": "runnable",
+          "2": "stopped",
+          "3": "waiting",
+          "4": "uninterruptible",
+          "5": "halted"
+        },
+        "note": "Upper/lower thread CPU bound uses consecutive OS observations bracketing each game callback. Viewport GPU timestamp is unavailable when the engine reports zero for every frame.",
+        "events": [
+          {
+            "frame": 1,
+            "input_walk": false,
+            "unix_end": 1796319330.41816,
+            "all_wall_ms": 42.261,
+            "segments": {
+              "idle_to_first_physics_ms": {
+                "wall_ms": 0.0,
+                "upper_main_cpu_ms": 5.252,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  4.124,
+                  1.165
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2
+                }
+              },
+              "physics_to_process_signal_ms": {
+                "wall_ms": 12.133,
+                "upper_main_cpu_ms": 18.641,
+                "lower_main_cpu_ms": 9.034,
+                "bracket_uncertainty_ms": [
+                  4.124,
+                  3.279
+                ],
+                "darwin_main_state_samples": {
+                  "1": 5
+                }
+              },
+              "process_to_render_signal_ms": {
+                "wall_ms": 1.004,
+                "upper_main_cpu_ms": 4.355,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  1.19,
+                  2.275
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2
+                }
+              },
+              "render_signal_to_present_ms": {
+                "wall_ms": 29.124,
+                "upper_main_cpu_ms": 7.162,
+                "lower_main_cpu_ms": 0.758,
+                "bracket_uncertainty_ms": [
+                  2.194,
+                  1.983
+                ],
+                "darwin_main_state_samples": {
+                  "1": 3,
+                  "3": 5
+                }
+              }
+            },
+            "player_and_resident_display": {
+              "forward_input": false,
+              "local": "(128.9981, 8.201, -69.30501)",
+              "local_step_m": 0.0,
+              "residents": {
+                "JadeCitizen_18": {
+                  "cursor": 116,
+                  "in_camera": false,
+                  "position": "(129.0, 7.167376, -55.39976)",
+                  "route_points": 119,
+                  "same_phase": false,
+                  "step_m": 0.0
+                },
+                "JadeCitizen_27": {
+                  "cursor": 36,
+                  "in_camera": false,
+                  "position": "(114.3941, 6.000001, -33.39408)",
+                  "route_points": 142,
+                  "same_phase": false,
+                  "step_m": 0.0
+                },
+                "JadeCitizen_37": {
+                  "cursor": 8,
+                  "in_camera": true,
+                  "position": "(124.2319, 8.226, -71.0)",
+                  "route_points": 20,
+                  "same_phase": false,
+                  "step_m": 0.0
+                }
+              },
+              "signed_m_along_input": 0.0
+            },
+            "native_viewport_reported_render_cpu_ms": 0.843999981880188,
+            "native_viewport_reported_render_gpu_ms": 0.0,
+            "guest_state": {
+              "JadeCitizen_18": "approach/",
+              "JadeCitizen_27": "return/",
+              "JadeCitizen_37": "walk/rest"
+            },
+            "physics_steps": 11,
+            "routine_repaths": 0
+          },
+          {
+            "frame": 1,
+            "input_walk": true,
+            "unix_end": 1796319341.93704,
+            "all_wall_ms": 37.702,
+            "segments": {
+              "idle_to_first_physics_ms": {
+                "wall_ms": 2.583,
+                "upper_main_cpu_ms": 6.302,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  4.12,
+                  2.98
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2,
+                  "3": 1
+                }
+              },
+              "physics_to_process_signal_ms": {
+                "wall_ms": 29.232,
+                "upper_main_cpu_ms": 32.056,
+                "lower_main_cpu_ms": 25.454,
+                "bracket_uncertainty_ms": [
+                  2.306,
+                  3.202
+                ],
+                "darwin_main_state_samples": {
+                  "1": 6,
+                  "3": 2
+                }
+              },
+              "process_to_render_signal_ms": {
+                "wall_ms": 2.176,
+                "upper_main_cpu_ms": 3.922,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  1.002,
+                  1.026
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2
+                }
+              },
+              "render_signal_to_present_ms": {
+                "wall_ms": 3.711,
+                "upper_main_cpu_ms": 7.537,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  3.178,
+                  1.712
+                ],
+                "darwin_main_state_samples": {
+                  "1": 3
+                }
+              }
+            },
+            "player_and_resident_display": {
+              "forward_input": false,
+              "local": "(128.9981, 8.201, -69.30501)",
+              "local_step_m": 0.0,
+              "residents": {
+                "JadeCitizen_18": {
+                  "cursor": 16,
+                  "in_camera": true,
+                  "position": "(119.57, 8.255, -75.9125)",
+                  "route_points": 16,
+                  "same_phase": false,
+                  "step_m": 0.0
+                },
+                "JadeCitizen_27": {
+                  "cursor": 57,
+                  "in_camera": false,
+                  "position": "(106.0, 6.0, -12.54603)",
+                  "route_points": 142,
+                  "same_phase": false,
+                  "step_m": 0.0
+                },
+                "JadeCitizen_37": {
+                  "cursor": 20,
+                  "in_camera": true,
+                  "position": "(127.0, 8.348, -76.82)",
+                  "route_points": 20,
+                  "same_phase": false,
+                  "step_m": 0.0
+                }
+              },
+              "signed_m_along_input": 0.0
+            },
+            "native_viewport_reported_render_cpu_ms": 0.843999981880188,
+            "native_viewport_reported_render_gpu_ms": 0.0,
+            "guest_state": {
+              "JadeCitizen_18": "use/spring",
+              "JadeCitizen_27": "return/",
+              "JadeCitizen_37": "use/rest"
+            },
+            "physics_steps": 8,
+            "routine_repaths": 0
+          },
+          {
+            "frame": 2,
+            "input_walk": true,
+            "unix_end": 1796319341.97621,
+            "all_wall_ms": 39.124,
+            "segments": {
+              "idle_to_first_physics_ms": {
+                "wall_ms": 0.141,
+                "upper_main_cpu_ms": 3.615,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  2.731,
+                  1.525
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2
+                }
+              },
+              "physics_to_process_signal_ms": {
+                "wall_ms": 7.147,
+                "upper_main_cpu_ms": 13.965,
+                "lower_main_cpu_ms": 5.965,
+                "bracket_uncertainty_ms": [
+                  2.872,
+                  4.932
+                ],
+                "darwin_main_state_samples": {
+                  "1": 3,
+                  "3": 1
+                }
+              },
+              "process_to_render_signal_ms": {
+                "wall_ms": 0.986,
+                "upper_main_cpu_ms": 4.385,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  0.356,
+                  3.946
+                ],
+                "darwin_main_state_samples": {
+                  "1": 1,
+                  "3": 1
+                }
+              },
+              "render_signal_to_present_ms": {
+                "wall_ms": 30.85,
+                "upper_main_cpu_ms": 6.922,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  1.342,
+                  2.393
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2,
+                  "3": 6
+                }
+              }
+            },
+            "player_and_resident_display": {
+              "forward_input": false,
+              "local": "(128.9981, 8.201, -69.30501)",
+              "local_step_m": 0.0,
+              "residents": {
+                "JadeCitizen_18": {
+                  "cursor": 16,
+                  "in_camera": true,
+                  "position": "(119.57, 8.255, -75.9125)",
+                  "route_points": 16,
+                  "same_phase": true,
+                  "step_m": 0.0
+                },
+                "JadeCitizen_27": {
+                  "cursor": 57,
+                  "in_camera": false,
+                  "position": "(106.0, 6.0, -12.46585)",
+                  "route_points": 142,
+                  "same_phase": true,
+                  "step_m": 0.0801792144775391
+                },
+                "JadeCitizen_37": {
+                  "cursor": 20,
+                  "in_camera": true,
+                  "position": "(127.0, 8.348, -76.82)",
+                  "route_points": 20,
+                  "same_phase": true,
+                  "step_m": 0.0
+                }
+              },
+              "signed_m_along_input": 0.0
+            },
+            "native_viewport_reported_render_cpu_ms": null,
+            "native_viewport_reported_render_gpu_ms": null,
+            "guest_state": {
+              "JadeCitizen_18": "use/spring",
+              "JadeCitizen_27": "return/",
+              "JadeCitizen_37": "use/rest"
+            },
+            "physics_steps": 2,
+            "routine_repaths": 0
+          }
+        ]
+      },
+      "physical_input": {
+        "display_intervals": 479,
+        "farthest_stretch_m": 8.0,
+        "focused_intervals": 479,
+        "input_backend": "Darwin CGEvent posted to this game PID",
+        "key_messages": [
+          {
+            "accepted": false,
+            "focused": true,
+            "physical_w": false,
+            "pressed": true,
+            "sequence": 1
+          },
+          {
+            "accepted": false,
+            "focused": true,
+            "physical_w": false,
+            "pressed": true,
+            "sequence": 2
+          }
+        ],
+        "max_displayed_backwards_while_pressing_m": 0.0,
+        "max_displayed_player_step_m": 0.0,
+        "max_ms": 39.124,
+        "max_same_phase_guest_step_m": 0.0801801681518555,
+        "max_same_phase_visible_guest_step_m": 0.0616607703268528,
+        "outward_and_back": false,
+        "p95_ms": 17.044,
+        "physical_w_frames": 0,
+        "position_after_return": "(128.9981, 8.201, -69.30501)",
+        "rendered_intervals_with_input": 0
+      }
+    },
+    {
+      "label": "ordinary 1280x800 macOS window, foreground keyboard",
+      "samples": 599,
+      "fps": 59.6642129966585,
+      "p95_ms": 17.358,
+      "max_ms": 41.822,
+      "over_50ms": 0,
+      "scale_3d": 1.0,
+      "source": ".qa-artifacts/20261204-013812-673787/spa_island_walk/run.log",
+      "clock_at_pan_start": 18.2887598066659,
+      "position": "(128.9981, 8.201, -69.30501)",
+      "window": {
+        "display": "native_window",
+        "focus_at_end_of_pan": true,
+        "mode": 0,
+        "os_window_pixels": "(1280, 800)",
+        "viewport_size": "(1280, 800)"
+      },
+      "displayed_actors": {
+        "display_intervals": 599,
+        "focused_intervals": 599,
+        "max_displayed_backwards_while_pressing_m": 0.0,
+        "max_displayed_player_step_m": 0.0,
+        "max_same_phase_guest_step_m": 0.0842971801757812,
+        "max_same_phase_visible_guest_step_m": 0.0842971801757812,
+        "physical_w_frames": 0,
+        "rendered_intervals_with_input": 0
+      },
+      "native_thread_segments": {
+        "map": "jade",
+        "actual_pan_game_hour": 18.2887598066659,
+        "state_key": {
+          "1": "runnable",
+          "2": "stopped",
+          "3": "waiting",
+          "4": "uninterruptible",
+          "5": "halted"
+        },
+        "note": "Upper/lower thread CPU bound uses consecutive OS observations bracketing each game callback. Viewport GPU timestamp is unavailable when the engine reports zero for every frame.",
+        "events": [
+          {
+            "frame": 74,
+            "input_walk": false,
+            "unix_end": 1796319654.0432,
+            "all_wall_ms": 41.822,
+            "segments": {
+              "idle_to_first_physics_ms": {
+                "wall_ms": 0.211,
+                "upper_main_cpu_ms": 5.404,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  1.297,
+                  3.873
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2
+                }
+              },
+              "physics_to_process_signal_ms": {
+                "wall_ms": 7.949,
+                "upper_main_cpu_ms": 12.002,
+                "lower_main_cpu_ms": 3.61,
+                "bracket_uncertainty_ms": [
+                  1.508,
+                  3.427
+                ],
+                "darwin_main_state_samples": {
+                  "1": 3,
+                  "3": 1
+                }
+              },
+              "process_to_render_signal_ms": {
+                "wall_ms": 1.084,
+                "upper_main_cpu_ms": 2.988,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  0.283,
+                  2.343
+                ],
+                "darwin_main_state_samples": {
+                  "1": 1,
+                  "3": 1
+                }
+              },
+              "render_signal_to_present_ms": {
+                "wall_ms": 32.578,
+                "upper_main_cpu_ms": 5.982,
+                "lower_main_cpu_ms": 0.291,
+                "bracket_uncertainty_ms": [
+                  1.367,
+                  1.25
+                ],
+                "darwin_main_state_samples": {
+                  "1": 3,
+                  "3": 6
+                }
+              }
+            },
+            "player_and_resident_display": {
+              "forward_input": false,
+              "local": "(128.9981, 8.201, -69.30501)",
+              "local_step_m": 0.0,
+              "residents": {
+                "JadeCitizen_10": {
+                  "cursor": 16,
+                  "in_camera": false,
+                  "position": "(115.75, 8.2, -69.0)",
+                  "route_points": 16,
+                  "same_phase": true,
+                  "step_m": 0.0
+                },
+                "JadeCitizen_31": {
+                  "cursor": 16,
+                  "in_camera": true,
+                  "position": "(122.5275, 8.255, -74.9375)",
+                  "route_points": 16,
+                  "same_phase": true,
+                  "step_m": 0.0
+                },
+                "JadeCitizen_37": {
+                  "cursor": 16,
+                  "in_camera": true,
+                  "position": "(121.325, 8.255, -76.8225)",
+                  "route_points": 16,
+                  "same_phase": true,
+                  "step_m": 0.0
+                }
+              },
+              "signed_m_along_input": 0.0
+            },
+            "native_viewport_reported_render_cpu_ms": 1.54100000858307,
+            "native_viewport_reported_render_gpu_ms": 0.0,
+            "guest_state": {
+              "JadeCitizen_10": "use/service",
+              "JadeCitizen_31": "use/spring",
+              "JadeCitizen_37": "use/spring"
+            },
+            "physics_steps": 2,
+            "routine_repaths": 0
+          },
+          {
+            "frame": 1,
+            "input_walk": true,
+            "unix_end": 1796319663.17277,
+            "all_wall_ms": 53.458,
+            "segments": {
+              "idle_to_first_physics_ms": {
+                "wall_ms": 1.762,
+                "upper_main_cpu_ms": 2.845,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  1.014,
+                  0.923
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2
+                }
+              },
+              "physics_to_process_signal_ms": {
+                "wall_ms": 42.691,
+                "upper_main_cpu_ms": 43.516,
+                "lower_main_cpu_ms": 34.558,
+                "bracket_uncertainty_ms": [
+                  2.776,
+                  3.451
+                ],
+                "darwin_main_state_samples": {
+                  "1": 12
+                }
+              },
+              "process_to_render_signal_ms": {
+                "wall_ms": 3.937,
+                "upper_main_cpu_ms": 12.292,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  1.186,
+                  6.101
+                ],
+                "darwin_main_state_samples": {
+                  "1": 3
+                }
+              },
+              "render_signal_to_present_ms": {
+                "wall_ms": 5.068,
+                "upper_main_cpu_ms": 6.179,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  0.486,
+                  1.033
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2
+                }
+              }
+            },
+            "player_and_resident_display": {
+              "forward_input": false,
+              "local": "(128.9981, 8.201, -69.30501)",
+              "local_step_m": 0.0,
+              "residents": {
+                "JadeCitizen_10": {
+                  "cursor": 11,
+                  "in_camera": true,
+                  "position": "(124.8531, 8.224999, -65.0)",
+                  "route_points": 16,
+                  "same_phase": false,
+                  "step_m": 0.0
+                },
+                "JadeCitizen_31": {
+                  "cursor": 0,
+                  "in_camera": true,
+                  "position": "(129.0, 8.222026, -64.64326)",
+                  "route_points": 247,
+                  "same_phase": false,
+                  "step_m": 0.0
+                },
+                "JadeCitizen_37": {
+                  "cursor": 8,
+                  "in_camera": true,
+                  "position": "(127.0, 8.226, -74.84337)",
+                  "route_points": 20,
+                  "same_phase": false,
+                  "step_m": 0.0
+                }
+              },
+              "signed_m_along_input": 0.0
+            },
+            "native_viewport_reported_render_cpu_ms": null,
+            "native_viewport_reported_render_gpu_ms": null,
+            "guest_state": {
+              "JadeCitizen_10": "exit/",
+              "JadeCitizen_31": "return/",
+              "JadeCitizen_37": "walk/rest"
+            },
+            "physics_steps": 8,
+            "routine_repaths": 0
+          },
+          {
+            "frame": 27,
+            "input_walk": true,
+            "unix_end": 1796319663.63706,
+            "all_wall_ms": 45.679,
+            "segments": {
+              "idle_to_first_physics_ms": {
+                "wall_ms": 0.16,
+                "upper_main_cpu_ms": 2.788,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  1.763,
+                  2.279
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2
+                }
+              },
+              "physics_to_process_signal_ms": {
+                "wall_ms": 4.31,
+                "upper_main_cpu_ms": 8.182,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  1.923,
+                  2.302
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2,
+                  "3": 1
+                }
+              },
+              "process_to_render_signal_ms": {
+                "wall_ms": 1.009,
+                "upper_main_cpu_ms": 5.394,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  2.031,
+                  1.293
+                ],
+                "darwin_main_state_samples": {
+                  "1": 1,
+                  "3": 1
+                }
+              },
+              "render_signal_to_present_ms": {
+                "wall_ms": 40.2,
+                "upper_main_cpu_ms": 8.994,
+                "lower_main_cpu_ms": 0.259,
+                "bracket_uncertainty_ms": [
+                  3.04,
+                  3.267
+                ],
+                "darwin_main_state_samples": {
+                  "1": 3,
+                  "3": 9
+                }
+              }
+            },
+            "player_and_resident_display": {
+              "forward_input": false,
+              "local": "(128.9981, 8.201, -69.30501)",
+              "local_step_m": 0.0,
+              "residents": {
+                "JadeCitizen_10": {
+                  "cursor": 13,
+                  "in_camera": true,
+                  "position": "(126.0755, 8.224999, -65.0)",
+                  "route_points": 16,
+                  "same_phase": true,
+                  "step_m": 0.042144775390625
+                },
+                "JadeCitizen_31": {
+                  "cursor": 0,
+                  "in_camera": true,
+                  "position": "(129.0, 8.211876, -63.4257)",
+                  "route_points": 247,
+                  "same_phase": true,
+                  "step_m": 0.0419860146939754
+                },
+                "JadeCitizen_37": {
+                  "cursor": 8,
+                  "in_camera": true,
+                  "position": "(127.0, 8.226, -75.8695)",
+                  "route_points": 20,
+                  "same_phase": true,
+                  "step_m": 0.0353851318359375
+                }
+              },
+              "signed_m_along_input": 0.0
+            },
+            "native_viewport_reported_render_cpu_ms": null,
+            "native_viewport_reported_render_gpu_ms": null,
+            "guest_state": {
+              "JadeCitizen_10": "exit/",
+              "JadeCitizen_31": "return/",
+              "JadeCitizen_37": "walk/rest"
+            },
+            "physics_steps": 1,
+            "routine_repaths": 0
+          },
+          {
+            "frame": 91,
+            "input_walk": true,
+            "unix_end": 1796319664.74721,
+            "all_wall_ms": 37.721,
+            "segments": {
+              "idle_to_first_physics_ms": {
+                "wall_ms": 0.214,
+                "upper_main_cpu_ms": 3.81,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  0.517,
+                  3.554
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2
+                }
+              },
+              "physics_to_process_signal_ms": {
+                "wall_ms": 6.228,
+                "upper_main_cpu_ms": 8.477,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  0.731,
+                  1.76
+                ],
+                "darwin_main_state_samples": {
+                  "1": 3
+                }
+              },
+              "process_to_render_signal_ms": {
+                "wall_ms": 1.067,
+                "upper_main_cpu_ms": 4.667,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  2.674,
+                  0.693
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2
+                }
+              },
+              "render_signal_to_present_ms": {
+                "wall_ms": 30.212,
+                "upper_main_cpu_ms": 8.576,
+                "lower_main_cpu_ms": 3.488,
+                "bracket_uncertainty_ms": [
+                  3.741,
+                  3.488
+                ],
+                "darwin_main_state_samples": {
+                  "1": 4,
+                  "3": 6
+                }
+              }
+            },
+            "player_and_resident_display": {
+              "forward_input": false,
+              "local": "(128.9981, 8.201, -69.30501)",
+              "local_step_m": 0.0,
+              "residents": {
+                "JadeCitizen_10": {
+                  "cursor": 15,
+                  "in_camera": true,
+                  "position": "(128.882, 8.224999, -65.0)",
+                  "route_points": 16,
+                  "same_phase": true,
+                  "step_m": 0.0420684814453125
+                },
+                "JadeCitizen_31": {
+                  "cursor": 1,
+                  "in_camera": false,
+                  "position": "(129.0, 8.2, -60.63021)",
+                  "route_points": 247,
+                  "same_phase": true,
+                  "step_m": 0.0418930053710938
+                },
+                "JadeCitizen_37": {
+                  "cursor": 20,
+                  "in_camera": true,
+                  "position": "(127.0, 8.348, -76.82)",
+                  "route_points": 20,
+                  "same_phase": true,
+                  "step_m": 0.0
+                }
+              },
+              "signed_m_along_input": 0.0
+            },
+            "native_viewport_reported_render_cpu_ms": null,
+            "native_viewport_reported_render_gpu_ms": null,
+            "guest_state": {
+              "JadeCitizen_10": "exit/",
+              "JadeCitizen_31": "return/",
+              "JadeCitizen_37": "use/rest"
+            },
+            "physics_steps": 1,
+            "routine_repaths": 0
+          },
+          {
+            "frame": 92,
+            "input_walk": true,
+            "unix_end": 1796319664.78486,
+            "all_wall_ms": 37.744,
+            "segments": {
+              "idle_to_first_physics_ms": {
+                "wall_ms": 15.286,
+                "upper_main_cpu_ms": 2.466,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  0.195,
+                  1.643
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2,
+                  "3": 3
+                }
+              },
+              "physics_to_process_signal_ms": {
+                "wall_ms": 14.927,
+                "upper_main_cpu_ms": 18.436,
+                "lower_main_cpu_ms": 12.657,
+                "bracket_uncertainty_ms": [
+                  3.306,
+                  3.784
+                ],
+                "darwin_main_state_samples": {
+                  "1": 4,
+                  "3": 2
+                }
+              },
+              "process_to_render_signal_ms": {
+                "wall_ms": 3.069,
+                "upper_main_cpu_ms": 3.734,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  0.295,
+                  0.715
+                ],
+                "darwin_main_state_samples": {
+                  "1": 1,
+                  "3": 1
+                }
+              },
+              "render_signal_to_present_ms": {
+                "wall_ms": 4.462,
+                "upper_main_cpu_ms": 7.74,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  3.364,
+                  0.567
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2,
+                  "3": 1
+                }
+              }
+            },
+            "player_and_resident_display": {
+              "forward_input": false,
+              "local": "(128.9981, 8.201, -69.30501)",
+              "local_step_m": 0.0,
+              "residents": {
+                "JadeCitizen_10": {
+                  "cursor": 0,
+                  "in_camera": true,
+                  "position": "(129.0, 8.224919, -64.99036)",
+                  "route_points": 50,
+                  "same_phase": false,
+                  "step_m": 0.118344038724899
+                },
+                "JadeCitizen_31": {
+                  "cursor": 1,
+                  "in_camera": false,
+                  "position": "(129.0, 8.2, -60.49772)",
+                  "route_points": 247,
+                  "same_phase": true,
+                  "step_m": 0.132492065429688
+                },
+                "JadeCitizen_37": {
+                  "cursor": 20,
+                  "in_camera": true,
+                  "position": "(127.0, 8.348, -76.82)",
+                  "route_points": 20,
+                  "same_phase": true,
+                  "step_m": 0.0
+                }
+              },
+              "signed_m_along_input": 0.0
+            },
+            "native_viewport_reported_render_cpu_ms": null,
+            "native_viewport_reported_render_gpu_ms": null,
+            "guest_state": {
+              "JadeCitizen_10": "return/",
+              "JadeCitizen_31": "return/",
+              "JadeCitizen_37": "use/rest"
+            },
+            "physics_steps": 3,
+            "routine_repaths": 0
+          },
+          {
+            "frame": 259,
+            "input_walk": true,
+            "unix_end": 1796319667.64051,
+            "all_wall_ms": 43.283,
+            "segments": {
+              "idle_to_first_physics_ms": {
+                "wall_ms": 0.165,
+                "upper_main_cpu_ms": 3.306,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  3.882,
+                  0.258
+                ],
+                "darwin_main_state_samples": {
+                  "1": 1,
+                  "3": 1
+                }
+              },
+              "physics_to_process_signal_ms": {
+                "wall_ms": 4.33,
+                "upper_main_cpu_ms": 7.992,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  4.047,
+                  0.365
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2,
+                  "3": 1
+                }
+              },
+              "process_to_render_signal_ms": {
+                "wall_ms": 2.217,
+                "upper_main_cpu_ms": 8.393,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  4.072,
+                  2.56
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2,
+                  "3": 1
+                }
+              },
+              "render_signal_to_present_ms": {
+                "wall_ms": 36.571,
+                "upper_main_cpu_ms": 7.99,
+                "lower_main_cpu_ms": 2.163,
+                "bracket_uncertainty_ms": [
+                  1.852,
+                  3.767
+                ],
+                "darwin_main_state_samples": {
+                  "1": 3,
+                  "3": 8
+                }
+              }
+            },
+            "player_and_resident_display": {
+              "forward_input": false,
+              "local": "(128.9981, 8.201, -69.30501)",
+              "local_step_m": 0.0,
+              "residents": {
+                "JadeCitizen_10": {
+                  "cursor": 2,
+                  "in_camera": true,
+                  "position": "(129.0, 7.983018, -57.84854)",
+                  "route_points": 50,
+                  "same_phase": true,
+                  "step_m": 0.0421570278704166
+                },
+                "JadeCitizen_31": {
+                  "cursor": 2,
+                  "in_camera": true,
+                  "position": "(129.0, 6.572243, -53.61298)",
+                  "route_points": 247,
+                  "same_phase": true,
+                  "step_m": 0.0419884473085403
+                },
+                "JadeCitizen_37": {
+                  "cursor": 20,
+                  "in_camera": false,
+                  "position": "(127.0, 8.348, -76.82)",
+                  "route_points": 20,
+                  "same_phase": true,
+                  "step_m": 0.0
+                }
+              },
+              "signed_m_along_input": 0.0
+            },
+            "native_viewport_reported_render_cpu_ms": null,
+            "native_viewport_reported_render_gpu_ms": null,
+            "guest_state": {
+              "JadeCitizen_10": "return/",
+              "JadeCitizen_31": "return/",
+              "JadeCitizen_37": "use/rest"
+            },
+            "physics_steps": 1,
+            "routine_repaths": 0
+          },
+          {
+            "frame": 377,
+            "input_walk": true,
+            "unix_end": 1796319669.65005,
+            "all_wall_ms": 35.217,
+            "segments": {
+              "idle_to_first_physics_ms": {
+                "wall_ms": 0.201,
+                "upper_main_cpu_ms": 3.57,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  0.614,
+                  3.606
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2
+                }
+              },
+              "physics_to_process_signal_ms": {
+                "wall_ms": 4.351,
+                "upper_main_cpu_ms": 7.687,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  0.815,
+                  3.486
+                ],
+                "darwin_main_state_samples": {
+                  "1": 2,
+                  "3": 1
+                }
+              },
+              "process_to_render_signal_ms": {
+                "wall_ms": 0.899,
+                "upper_main_cpu_ms": 4.117,
+                "lower_main_cpu_ms": 0.0,
+                "bracket_uncertainty_ms": [
+                  0.745,
+                  2.587
+                ],
+                "darwin_main_state_samples": {
+                  "1": 1,
+                  "3": 1
+                }
+              },
+              "render_signal_to_present_ms": {
+                "wall_ms": 29.766,
+                "upper_main_cpu_ms": 8.319,
+                "lower_main_cpu_ms": 0.084,
+                "bracket_uncertainty_ms": [
+                  1.644,
+                  2.219
+                ],
+                "darwin_main_state_samples": {
+                  "1": 3,
+                  "3": 6
+                }
+              }
+            },
+            "player_and_resident_display": {
+              "forward_input": false,
+              "local": "(128.9981, 8.201, -69.30501)",
+              "local_step_m": 0.0,
+              "residents": {
+                "JadeCitizen_10": {
+                  "cursor": 2,
+                  "in_camera": true,
+                  "position": "(129.0, 6.371129, -53.00911)",
+                  "route_points": 50,
+                  "same_phase": true,
+                  "step_m": 0.0421537086367607
+                },
+                "JadeCitizen_31": {
+                  "cursor": 7,
+                  "in_camera": true,
+                  "position": "(129.0, 5.997209, -48.65971)",
+                  "route_points": 247,
+                  "same_phase": true,
+                  "step_m": 0.0419884026050568
+                },
+                "JadeCitizen_37": {
+                  "cursor": 20,
+                  "in_camera": false,
+                  "position": "(127.0, 8.348, -76.82)",
+                  "route_points": 20,
+                  "same_phase": true,
+                  "step_m": 0.0
+                }
+              },
+              "signed_m_along_input": 0.0
+            },
+            "native_viewport_reported_render_cpu_ms": null,
+            "native_viewport_reported_render_gpu_ms": null,
+            "guest_state": {
+              "JadeCitizen_10": "return/",
+              "JadeCitizen_31": "return/",
+              "JadeCitizen_37": "use/rest"
+            },
+            "physics_steps": 1,
+            "routine_repaths": 0
+          }
+        ]
+      },
+      "physical_input": {
+        "display_intervals": 464,
+        "farthest_stretch_m": 8.0,
+        "focused_intervals": 464,
+        "input_backend": "macOS keyboard event verified against this frontmost game PID and window",
+        "key_messages": [
+          {
+            "accepted": false,
+            "focused": true,
+            "physical_w": false,
+            "pressed": true,
+            "sequence": 1
+          },
+          {
+            "accepted": true,
+            "focused": true,
+            "physical_w": false,
+            "pressed": false,
+            "sequence": 2
+          },
+          {
+            "accepted": false,
+            "focused": true,
+            "physical_w": false,
+            "pressed": true,
+            "sequence": 3
+          },
+          {
+            "accepted": true,
+            "focused": true,
+            "physical_w": false,
+            "pressed": false,
+            "sequence": 4
+          }
+        ],
+        "max_displayed_backwards_while_pressing_m": 0.0,
+        "max_displayed_player_step_m": 0.0,
+        "max_ms": 53.458,
+        "max_same_phase_guest_step_m": 0.132492065429688,
+        "max_same_phase_visible_guest_step_m": 0.126449584960938,
+        "outward_and_back": false,
+        "p95_ms": 21.988,
+        "physical_w_frames": 0,
+        "position_after_return": "(128.9981, 8.201, -69.30501)",
+        "rendered_intervals_with_input": 0
+      },
+      "macos_physical_key_delivery": [
+        {
+          "down": true,
+          "pid": 93577,
+          "seq": 1,
+          "utc_unix": 1796319663.327793,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=93577 target=93577 window=244624 area=273920 channel=application-window sent",
+          "channel": "target_PID_window_event",
+          "exit": 0
+        },
+        {
+          "down": true,
+          "pid": 93577,
+          "seq": 1,
+          "utc_unix": 1796319663.672859,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=93577 target=93577 window=244624 area=273920 channel=system-focused sent",
+          "channel": "focused_HID_keyboard",
+          "exit": 0
+        },
+        {
+          "down": true,
+          "pid": 93577,
+          "seq": 1,
+          "utc_unix": 1796319664.7186198,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=93577 target=93577 window=244624 area=273920 channel=system-focused sent",
+          "channel": "focused_HID_keyboard",
+          "exit": 0
+        },
+        {
+          "down": true,
+          "pid": 93577,
+          "seq": 1,
+          "utc_unix": 1796319665.682658,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=93577 target=93577 window=244624 area=273920 channel=system-focused sent",
+          "channel": "focused_HID_keyboard",
+          "exit": 0
+        },
+        {
+          "down": true,
+          "pid": 93577,
+          "seq": 1,
+          "utc_unix": 1796319666.703095,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=93577 target=93577 window=244624 area=273920 channel=system-focused sent",
+          "channel": "focused_HID_keyboard",
+          "exit": 0
+        },
+        {
+          "down": true,
+          "pid": 93577,
+          "seq": 3,
+          "utc_unix": 1796319667.22854,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=93577 target=93577 window=244624 area=273920 channel=application-window sent",
+          "channel": "target_PID_window_event",
+          "exit": 0
+        },
+        {
+          "down": true,
+          "pid": 93577,
+          "seq": 3,
+          "utc_unix": 1796319667.691345,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=93577 target=93577 window=244624 area=273920 channel=system-focused sent",
+          "channel": "focused_HID_keyboard",
+          "exit": 0
+        },
+        {
+          "down": true,
+          "pid": 93577,
+          "seq": 3,
+          "utc_unix": 1796319668.68338,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=93577 target=93577 window=244624 area=273920 channel=system-focused sent",
+          "channel": "focused_HID_keyboard",
+          "exit": 0
+        },
+        {
+          "down": true,
+          "pid": 93577,
+          "seq": 3,
+          "utc_unix": 1796319669.702844,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=93577 target=93577 window=244624 area=273920 channel=system-focused sent",
+          "channel": "focused_HID_keyboard",
+          "exit": 0
+        },
+        {
+          "down": true,
+          "pid": 93577,
+          "seq": 3,
+          "utc_unix": 1796319670.6904068,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=93577 target=93577 window=244624 area=273920 channel=system-focused sent",
+          "channel": "focused_HID_keyboard",
+          "exit": 0
+        },
+        {
+          "down": false,
+          "pid": 93577,
+          "seq": 4,
+          "utc_unix": 1796319671.229252,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=93577 target=93577 window=244624 area=273920 channel=application-window sent",
+          "channel": "target_PID_window_event",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "label": "ordinary foreground NSWindow, System Events key down/up with exact frontmost PID guard",
+      "samples": 599,
+      "fps": 59.9266014183696,
+      "p95_ms": 17.587,
+      "max_ms": 26.166,
+      "over_50ms": 0,
+      "scale_3d": 1.0,
+      "source": ".qa-artifacts/20261204-014832-629107/spa_island_walk/run.log",
+      "clock_at_pan_start": 18.289105731111,
+      "position": "(128.9981, 8.201, -69.30501)",
+      "window": {
+        "display": "native_window",
+        "focus_at_end_of_pan": true,
+        "mode": 0,
+        "os_window_pixels": "(1280, 800)",
+        "viewport_size": "(1280, 800)"
+      },
+      "displayed_actors": {
+        "display_intervals": 599,
+        "focused_intervals": 599,
+        "max_displayed_backwards_while_pressing_m": 0.0,
+        "max_displayed_player_step_m": 0.0,
+        "max_same_phase_guest_step_m": 0.0601844787597656,
+        "max_same_phase_visible_guest_step_m": 0.060028076171875,
+        "physical_w_frames": 0,
+        "rendered_intervals_with_input": 0
+      },
+      "physical_input": {
+        "display_intervals": 459,
+        "farthest_stretch_m": 8.0,
+        "focused_intervals": 459,
+        "input_backend": "macOS keyboard event verified against this frontmost game PID and window",
+        "key_messages": [
+          {
+            "accepted": false,
+            "focused": true,
+            "physical_w": false,
+            "pressed": true,
+            "sequence": 1
+          },
+          {
+            "accepted": true,
+            "focused": true,
+            "physical_w": false,
+            "pressed": false,
+            "sequence": 2
+          },
+          {
+            "accepted": false,
+            "focused": true,
+            "physical_w": false,
+            "pressed": true,
+            "sequence": 3
+          },
+          {
+            "accepted": true,
+            "focused": true,
+            "physical_w": false,
+            "pressed": false,
+            "sequence": 4
+          }
+        ],
+        "max_displayed_backwards_while_pressing_m": 0.0,
+        "max_displayed_player_step_m": 0.0,
+        "max_ms": 57.821,
+        "max_same_phase_guest_step_m": 0.12548828125,
+        "max_same_phase_visible_guest_step_m": 0.12548828125,
+        "native_window_event_counts": {
+          "other_keys_without_recording_codes": 0,
+          "w_down": 0,
+          "w_up": 0
+        },
+        "outward_and_back": false,
+        "p95_ms": 24.946,
+        "physical_w_frames": 0,
+        "position_after_return": "(128.9981, 8.201, -69.30501)",
+        "rendered_intervals_with_input": 0
+      },
+      "macos_physical_key_delivery": [
+        {
+          "down": true,
+          "pid": 96656,
+          "seq": 1,
+          "utc_unix": 1796320162.499061,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=96656 target=96656 window=244677 area=273920 channel=probe post_authorized=1 AX_trusted=1 verified system_events_permission=0 target=96656 front=96656",
+          "channel": "System Events physical key",
+          "exit": 0
+        },
+        {
+          "down": true,
+          "pid": 96656,
+          "seq": 1,
+          "utc_unix": 1796320162.692102,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=96656 target=96656 window=244677 area=273920 channel=plain-system-HID post_authorized=1 AX_trusted=1 sent",
+          "channel": "plain_foreground_system_HID",
+          "exit": 0
+        },
+        {
+          "down": true,
+          "pid": 96656,
+          "seq": 1,
+          "utc_unix": 1796320163.395822,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=96656 target=96656 window=244677 area=273920 channel=accessibility post_authorized=1 AX_trusted=1 ax_status=-25204",
+          "channel": "accessibility_key",
+          "exit": 4
+        },
+        {
+          "down": true,
+          "pid": 96656,
+          "seq": 1,
+          "utc_unix": 1796320164.0255191,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=96656 target=96656 window=244677 area=273920 channel=session-event post_authorized=1 AX_trusted=1 sent",
+          "channel": "session_keyboard",
+          "exit": 0
+        },
+        {
+          "down": true,
+          "pid": 96656,
+          "seq": 1,
+          "utc_unix": 1796320164.699028,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=96656 target=96656 window=244677 area=273920 channel=application-window post_authorized=1 AX_trusted=1 sent",
+          "channel": "pid_and_window",
+          "exit": 0
+        },
+        {
+          "down": true,
+          "pid": 96656,
+          "seq": 1,
+          "utc_unix": 1796320165.629339,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=96656 target=96656 window=244677 area=273920 channel=probe post_authorized=1 AX_trusted=1 verified system_events_permission=0 target=96656 front=96656",
+          "channel": "System Events physical key",
+          "exit": 0
+        },
+        {
+          "down": true,
+          "pid": 96656,
+          "seq": 1,
+          "utc_unix": 1796320166.018204,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=96656 target=96656 window=244677 area=273920 channel=plain-system-HID post_authorized=1 AX_trusted=1 sent",
+          "channel": "plain_foreground_system_HID",
+          "exit": 0
+        },
+        {
+          "down": true,
+          "pid": 96656,
+          "seq": 3,
+          "utc_unix": 1796320166.137214,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=96656 target=96656 window=244677 area=273920 channel=plain-system-HID post_authorized=1 AX_trusted=1 sent",
+          "channel": "plain_foreground_system_HID",
+          "exit": 0
+        },
+        {
+          "down": true,
+          "pid": 96656,
+          "seq": 3,
+          "utc_unix": 1796320166.708333,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=96656 target=96656 window=244677 area=273920 channel=plain-system-HID post_authorized=1 AX_trusted=1 sent",
+          "channel": "plain_foreground_system_HID",
+          "exit": 0
+        },
+        {
+          "down": true,
+          "pid": 96656,
+          "seq": 3,
+          "utc_unix": 1796320167.370858,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=96656 target=96656 window=244677 area=273920 channel=accessibility post_authorized=1 AX_trusted=1 ax_status=-25204",
+          "channel": "accessibility_key",
+          "exit": 4
+        },
+        {
+          "down": true,
+          "pid": 96656,
+          "seq": 3,
+          "utc_unix": 1796320168.058455,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=96656 target=96656 window=244677 area=273920 channel=session-event post_authorized=1 AX_trusted=1 sent",
+          "channel": "session_keyboard",
+          "exit": 0
+        },
+        {
+          "down": true,
+          "pid": 96656,
+          "seq": 3,
+          "utc_unix": 1796320168.69217,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=96656 target=96656 window=244677 area=273920 channel=application-window post_authorized=1 AX_trusted=1 sent",
+          "channel": "pid_and_window",
+          "exit": 0
+        },
+        {
+          "down": true,
+          "pid": 96656,
+          "seq": 3,
+          "utc_unix": 1796320169.624375,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=96656 target=96656 window=244677 area=273920 channel=probe post_authorized=1 AX_trusted=1 verified system_events_permission=0 target=96656 front=96656",
+          "channel": "System Events physical key",
+          "exit": 0
+        },
+        {
+          "down": true,
+          "pid": 96656,
+          "seq": 3,
+          "utc_unix": 1796320170.0337532,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=96656 target=96656 window=244677 area=273920 channel=plain-system-HID post_authorized=1 AX_trusted=1 sent",
+          "channel": "plain_foreground_system_HID",
+          "exit": 0
+        },
+        {
+          "down": false,
+          "pid": 96656,
+          "seq": 4,
+          "utc_unix": 1796320170.157045,
+          "virtual_keycode": 13,
+          "physical_key": "W",
+          "native_window_receipt": "front=96656 target=96656 window=244677 area=273920 channel=plain-system-HID post_authorized=1 AX_trusted=1 sent",
+          "channel": "plain_foreground_system_HID",
+          "exit": 0
+        }
+      ]
+    }
+  ],
+  "caldera_independent_camera_samples": [
+    {
+      "case": "separate-aegean-1",
+      "log": ".qa-artifacts/20261204-011317-292347/spa_island_walk/run.log",
+      "samples": 599,
+      "fps": 59.8850646648726,
+      "p95_ms": 22.141,
+      "max_ms": 41.423,
+      "over_50ms": 0,
+      "scale_3d": 1.0
+    },
+    {
+      "case": "separate-aegean-2",
+      "log": ".qa-artifacts/20261204-011432-745169/spa_island_walk/run.log",
+      "samples": 599,
+      "fps": 59.7963490086285,
+      "p95_ms": 22.273,
+      "max_ms": 80.574,
+      "over_50ms": 1,
+      "scale_3d": 1.0
+    }
+  ],
+  "blue_coast_long_frame_counter_bounds": {
+    "map": "aegean",
+    "actual_pan_game_hour": 17.0223746777772,
+    "state_key": {
+      "1": "runnable",
+      "2": "stopped",
+      "3": "waiting",
+      "4": "uninterruptible",
+      "5": "halted"
+    },
+    "note": "Upper/lower thread CPU bound uses consecutive OS observations bracketing each game callback. Viewport GPU timestamp is unavailable when the engine reports zero for every frame.",
+    "events": [
+      {
+        "frame": 44,
+        "input_walk": false,
+        "unix_end": 1796318207.63181,
+        "all_wall_ms": 80.574,
+        "segments": {
+          "idle_to_first_physics_ms": {
+            "wall_ms": 11.882,
+            "upper_main_cpu_ms": 4.812,
+            "lower_main_cpu_ms": 0.0,
+            "bracket_uncertainty_ms": [
+              3.798,
+              4.557
+            ],
+            "darwin_main_state_samples": {
+              "1": 2,
+              "3": 3
+            }
+          },
+          "physics_to_process_signal_ms": {
+            "wall_ms": 35.454,
+            "upper_main_cpu_ms": 7.456,
+            "lower_main_cpu_ms": 5.066,
+            "bracket_uncertainty_ms": [
+              0.766,
+              18.014
+            ],
+            "darwin_main_state_samples": {
+              "1": 7,
+              "3": 1
+            }
+          },
+          "process_to_render_signal_ms": {
+            "wall_ms": 0.711,
+            "upper_main_cpu_ms": 1.27,
+            "lower_main_cpu_ms": 0.0,
+            "bracket_uncertainty_ms": [
+              0.05,
+              17.303
+            ],
+            "darwin_main_state_samples": {
+              "1": 2
+            }
+          },
+          "render_signal_to_present_ms": {
+            "wall_ms": 32.527,
+            "upper_main_cpu_ms": 3.984,
+            "lower_main_cpu_ms": 0.671,
+            "bracket_uncertainty_ms": [
+              0.761,
+              4.461
+            ],
+            "darwin_main_state_samples": {
+              "1": 5
+            }
+          }
+        },
+        "player_and_resident_display": null,
+        "native_viewport_reported_render_cpu_ms": 0.439999997615814,
+        "native_viewport_reported_render_gpu_ms": 0.0,
+        "guest_state": {
+          "CalderaCitizen19": "approach/",
+          "CalderaCitizen3": "walk/spring",
+          "CalderaCitizen5": "approach/"
+        },
+        "physics_steps": 1,
+        "routine_repaths": 0
+      },
+      {
+        "frame": 45,
+        "input_walk": false,
+        "unix_end": 1796318207.66756,
+        "all_wall_ms": 35.743,
+        "segments": {
+          "idle_to_first_physics_ms": {
+            "wall_ms": 0.647,
+            "upper_main_cpu_ms": 2.043,
+            "lower_main_cpu_ms": 0.0,
+            "bracket_uncertainty_ms": [
+              0.831,
+              3.807
+            ],
+            "darwin_main_state_samples": {
+              "1": 2
+            }
+          },
+          "physics_to_process_signal_ms": {
+            "wall_ms": 30.754,
+            "upper_main_cpu_ms": 17.9,
+            "lower_main_cpu_ms": 11.356,
+            "bracket_uncertainty_ms": [
+              1.478,
+              0.402
+            ],
+            "darwin_main_state_samples": {
+              "1": 7
+            }
+          },
+          "process_to_render_signal_ms": {
+            "wall_ms": 1.63,
+            "upper_main_cpu_ms": 8.509,
+            "lower_main_cpu_ms": 0.0,
+            "bracket_uncertainty_ms": [
+              4.904,
+              5.139
+            ],
+            "darwin_main_state_samples": {
+              "1": 3
+            }
+          },
+          "render_signal_to_present_ms": {
+            "wall_ms": 2.712,
+            "upper_main_cpu_ms": 4.008,
+            "lower_main_cpu_ms": 0.0,
+            "bracket_uncertainty_ms": [
+              1.228,
+              2.427
+            ],
+            "darwin_main_state_samples": {
+              "1": 2
+            }
+          }
+        },
+        "player_and_resident_display": null,
+        "native_viewport_reported_render_cpu_ms": 0.409999996423721,
+        "native_viewport_reported_render_gpu_ms": 0.0,
+        "guest_state": {
+          "CalderaCitizen19": "approach/",
+          "CalderaCitizen3": "walk/spring",
+          "CalderaCitizen5": "approach/"
+        },
+        "physics_steps": 4,
+        "routine_repaths": 0
+      }
+    ]
+  },
+  "full_garden": {
+    "initial_embedded": {
+      "log": ".qa-artifacts/20261204-011957-103470/spa_full_garden/run.log",
+      "frames": 240,
+      "fps": 57.1335117327237,
+      "p95_ms": 20.845,
+      "max_ms": 116.274,
+      "over_50ms": 3,
+      "scale_3d": 1.0,
+      "first_guest": {
+        "current_and_next_ms": [
+          16.41,
+          17.149,
+          16.801
+        ],
+        "previous_ms": [
+          16.746,
+          16.331
+        ],
+        "trigger": "visible_resident_enters_40m_garden"
+      },
+      "visible_guests": 2,
+      "paid_commit_to_all_models_ms": 3086.99,
+      "shutdown": "One ObjectDB shutdown warning with unnamed class on a nonverbose run."
+    },
+    "independent_foreground": {
+      "log": ".qa-artifacts/20261204-013605-948694/spa_capacity_trace/run.log",
+      "frames": 240,
+      "fps": 59.7596764611116,
+      "p95_ms": 17.548,
+      "max_ms": 26.324,
+      "over_50ms": 0,
+      "scale_3d": 1.0,
+      "first_guest": {
+        "current_and_next_ms": [
+          16.417,
+          16.663,
+          16.529
+        ],
+        "previous_ms": [
+          16.642,
+          17.076
+        ],
+        "trigger": "visible_resident_enters_40m_garden"
+      },
+      "visible_guests": 1,
+      "paid_commit_to_all_models_ms": 3097.638,
+      "actual_os_window": {
+        "actual_size": "(1280, 800)",
+        "display": "native_window",
+        "focused_frames": 240,
+        "frames": 240,
+        "mode": 0,
+        "os_pixels": "(1280, 800)"
+      },
+      "runtime": "All 177 checks passed. Complete verbose teardown exited normally with no ObjectDB/RID/resource diagnostic.",
+      "three_title_and_garden_reloads": {
+        "fully_reloaded_gardens": [
+          {
+            "buffer_bytes": 99440750,
+            "nodes": 13094,
+            "objects": 24675,
+            "orphan_nodes": 0,
+            "resources": 4257,
+            "texture_bytes": -637714944,
+            "video_bytes": 396984320
+          },
+          {
+            "buffer_bytes": 99440750,
+            "nodes": 13094,
+            "objects": 24674,
+            "orphan_nodes": 0,
+            "resources": 4257,
+            "texture_bytes": -1089241600,
+            "video_bytes": 405372928
+          },
+          {
+            "buffer_bytes": 99440750,
+            "nodes": 13094,
+            "objects": 24674,
+            "orphan_nodes": 0,
+            "resources": 4257,
+            "texture_bytes": -1540768256,
+            "video_bytes": 405372928
+          }
+        ],
+        "steadily_growing_title_metrics": [],
+        "title_after_leaving": [
+          {
+            "buffer_bytes": 119773950,
+            "nodes": 2358,
+            "objects": 7079,
+            "orphan_nodes": 0,
+            "resident_or_model_nodes_still_alive": 0,
+            "resources": 2442,
+            "texture_bytes": -351880320,
+            "video_bytes": 413450240,
+            "watched_previous_world_nodes": 210
+          },
+          {
+            "buffer_bytes": 119773950,
+            "nodes": 2358,
+            "objects": 7090,
+            "orphan_nodes": 0,
+            "resident_or_model_nodes_still_alive": 0,
+            "resources": 2442,
+            "texture_bytes": -802669696,
+            "video_bytes": 411172864,
+            "watched_previous_world_nodes": 210
+          },
+          {
+            "buffer_bytes": 119773950,
+            "nodes": 2358,
+            "objects": 7090,
+            "orphan_nodes": 0,
+            "resident_or_model_nodes_still_alive": 0,
+            "resources": 2442,
+            "texture_bytes": -1254196352,
+            "video_bytes": 419561472,
+            "watched_previous_world_nodes": 210
+          }
+        ]
+      },
+      "measurement_scope": "The Metal texture category returned negative byte counts and is unusable. Previous-world nodes are individually held through WeakRef only. Scene nodes, orphan nodes, resource counts, buffer bytes and total video bytes were read on the same screen after each complete return."
+    }
+  }
+}

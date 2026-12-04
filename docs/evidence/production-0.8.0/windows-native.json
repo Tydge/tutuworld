@@ -1,279 +1,870 @@
 {
   "version": "0.8.0",
-  "build": 22,
-  "windows_installation_pck_sha256": "91633f2ba4740108166a176284be72d8ad5902cd578e4c85a5aec5001c1b2b32",
+  "build": 30,
+  "windows_installation_pck_sha256": "335088c09c70b2be10fb05eefd84310f0c7414ce289f18e8ff5446b4193bbd35",
   "environment": {
-    "os": "Windows 11 Pro ARM64",
-    "game": "Windows x86-64 release export, running under Windows on Arm",
-    "display_adapter": "Parallels Display Adapter (WDDM)",
-    "driver_version": "20.18.2042.55999",
-    "host_gpu": "Apple M1 Pro",
-    "compatibility_backend": "Native WGL, OpenGL 4.1",
-    "stock_fallback": "D3D12 Shader Model 6 unavailable, Vulkan surface extension unavailable, native WGL available",
-    "scope": "Rendered-image and game-state verification. No physical Windows GPU frame-rate measurement."
-  },
-  "stock_ordinary_ui_entry": {
-    "stock21": {
-      "verified_package": "302d38f970c2322e609002256f7aa2bc162d4cb0bc50b1a4e0ba64e35f52513c",
-      "stock_executable_unmodified": true,
-      "default_renderer": true,
-      "window_input": [
-        "开始游戏",
-        "出发，去岛上走走"
-      ],
-      "version_build": "0.8.0 build=21",
-      "loaded_aegean_game_and_navigation": true,
-      "instance_uniform_pool_exhaustion": 762,
-      "duplicate_instance_allocation": 1,
-      "shader_compile_errors": 0,
-      "script_errors": 0,
-      "driver_resource_cleanup_messages": 42
-    },
-    "verified22": {
-      "verified_package": "91633f2ba4740108166a176284be72d8ad5902cd578e4c85a5aec5001c1b2b32",
-      "stock_executable_unmodified": true,
-      "default_renderer": true,
-      "window_input": [
-        "开始游戏",
-        "出发，去岛上走走"
-      ],
-      "version_build": "0.8.0 build=22",
-      "loaded_aegean_game_and_navigation": true,
-      "instance_uniform_pool_exhaustion": 0,
-      "duplicate_instance_allocation": 0,
-      "shader_compile_errors": 0,
-      "script_errors": 0,
-      "driver_resource_cleanup_messages": 42
+    "os": "Windows 11 ARM64",
+    "game": "x86-64 official Windows executable and complete release PCK",
+    "display_adapter": "Parallels using Apple M1 Pro (Compat)",
+    "backend": "Native WGL, OpenGL 4.1",
+    "scope": "Gameplay and graphical correctness on a virtual WDDM adapter.",
+    "normal_title_backend": {
+      "automatic_fallback_to_opengl_wgl": true,
+      "observed_graphics_adapter": "Parallels using Apple M1 Pro (Compat)"
     }
   },
-  "matched_windows_capture": {
-    "stock_build_21": {
-      "completed": true,
-      "verified_package": "302d38f970c2322e609002256f7aa2bc162d4cb0bc50b1a4e0ba64e35f52513c",
-      "buy_and_draw": {
-        "aegean": 32
-      },
-      "avatar_enter_sit_exit": "passed",
-      "landmark_uniforms": {
-        "day_CalderaStairs": 0.0,
-        "day_CrossVaultAndBells": 0.0,
-        "night_CalderaStairs": 1.0,
-        "night_CrossVaultAndBells": 1.0
-      },
-      "instance_uniform_pool_exhaustion": 957,
-      "duplicate_instance_allocation": 33,
-      "shader_compile_errors": 0,
-      "script_errors": 0,
-      "driver_resource_cleanup_messages": 0
-    },
-    "final_build_22_aegean": {
-      "completed": true,
-      "verified_package": "91633f2ba4740108166a176284be72d8ad5902cd578e4c85a5aec5001c1b2b32",
-      "buy_and_draw": {
-        "aegean": 32
-      },
-      "avatar_enter_sit_exit": "passed",
-      "landmark_uniforms": {
-        "day_CalderaStairs": 0.0,
-        "day_CrossVaultAndBells": 0.0,
-        "night_CalderaStairs": 1.0,
-        "night_CrossVaultAndBells": 1.0
-      },
-      "instance_uniform_pool_exhaustion": 0,
-      "duplicate_instance_allocation": 0,
-      "shader_compile_errors": 0,
-      "script_errors": 0,
-      "driver_resource_cleanup_messages": 0
-    },
-    "camera": "same 1152×720 camera relative to pond, chapel and Sacred Way; 12:40 and 20:05 game time"
+  "gameplay": {
+    "dried_after_shower": true,
+    "pass": true,
+    "rose_in_water": true,
+    "run_in": true,
+    "seated": true,
+    "used_wet_shower": true,
+    "walked_ashore": true,
+    "wallet": 2144
   },
-  "final_windows_all_islands": {
-    "purchased_and_independently_rendered_water_surfaces": {
-      "aegean": 32,
-      "icefield": 32
+  "same_frame_rendering": {
+    "cold": {
+      "changed": 0,
+      "eye_mean_delta": 0.0,
+      "eye_samples": 0,
+      "wave_changes": 1190
     },
-    "errors": {
-      "instance_uniform_pool_exhaustion": 0,
-      "duplicate_instance_allocation": 0,
-      "shader_compile_errors": 0,
-      "script_errors": 0
+    "gpu": "Parallels using Apple M1 Pro (Compat)",
+    "hot": {
+      "changed": 9718,
+      "eye_mean_delta": 0.00519656107343476,
+      "eye_samples": 203,
+      "wave_changes": 1205
     },
-    "gallery_capture_revision": "preceding build 22 compatibility revision df411d272ef1, preserved 5-island photo",
-    "windows_32_pool_image": "Windows五图三十二池.jpg"
-  },
-  "original_alternate_driver_check": {
-    "driver": "ANGLE D3D11",
-    "build": 21,
-    "instance_uniform_pool_exhaustion": 761
-  },
-  "macos_opengl_crosscheck": {
-    "runtime": "Godot 4.6.3 native OpenGL 4.1 on macOS, earlier build 22 five-island compatibility revision",
-    "errors": {
-      "instance_uniform_pool_exhaustion": 0,
-      "duplicate_instance_allocation": 0,
-      "shader_compile_errors": 0,
-      "script_errors": 0
-    },
-    "completed": true,
-    "purchased_and_independently_rendered_water_surfaces": {
-      "city": 32,
-      "valley": 32,
-      "icefield": 32,
-      "jade": 32,
-      "aegean": 32
-    },
-    "destructor_texture_diagnostics_after_tests": 8
-  },
-  "icefield_midday_sky": {
-    "panorama_bound": true,
-    "daylight": 1,
-    "screenshot": "Windows冰原天空实拍.jpg",
-    "observed": "white clouds, alpine skyline and reflective frozen lake"
-  },
-  "signed_native_launcher_upgrade": {
-    "original_binary": "stock build 21 Windows executable",
-    "active_after": 22,
-    "previous_preserved": 21,
-    "pending_cleared": true,
-    "cleanup_and_process_exit": 0,
-    "signed_patch_sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
-  },
-  "legacy_driver_cleanup": "Previous builds could issue texture-disposal diagnostics at normal shutdown. The per-build counts above retain that distinction.",
-  "visual_comparison": "Windows兼容实机复验.jpg",
-  "polar_panorama_regression": {
-    "same_native_windows_renderer": true,
-    "resolution": [
-      1152,
-      720
-    ],
-    "fixed_fov_degrees": 58,
-    "mathematical_edge_y_at_x0_576_1151": [
-      154.08,
-      213.34,
-      154.08
-    ],
-    "mean_peak_dark_residual_per_column_0_255": {
-      "before": 4.713,
-      "after": 0.44
-    },
-    "p90_peak_dark_residual_per_column": {
-      "before": 9.274,
-      "after": 0.57
-    },
-    "changed_pixels": {
-      "seam": {
-        "sampled": 5600,
-        "changed_gt_1": 701,
-        "max_channel_delta": 18,
-        "mean_max_channel_delta": 1.4096
-      },
-      "adjacent_open_sky": {
-        "sampled": 4480,
-        "changed_gt_1": 0,
-        "max_channel_delta": 0,
-        "mean_max_channel_delta": 0
-      },
-      "distant_peaks": {
-        "sampled": 29120,
-        "changed_gt_1": 0,
-        "max_channel_delta": 1,
-        "mean_max_channel_delta": 0.0014
-      }
-    },
-    "against_zero_panorama_near_seam": {
-      "before": {
-        "sampled": 12320,
-        "exactly_equal": 11599,
-        "changed_gt_1": 701,
-        "peak": 18,
-        "total_max_channel_delta": 7894
-      },
-      "after": {
-        "sampled": 12320,
-        "exactly_equal": 12320,
-        "changed_gt_1": 0,
-        "peak": 0,
-        "total_max_channel_delta": 0
-      }
-    },
-    "evidence": "Windows冰原天空接缝复验.png"
-  },
-  "earlier_five_island_comparison": {
-    "package_sha256": "df411d272ef1767506180779b2779beec926e184760af6c505c8e21f33fed806",
-    "actual_windows_purchased_and_rendered_pools": {
-      "city": 32,
-      "valley": 32,
-      "icefield": 32,
-      "jade": 32,
-      "aegean": 32
-    },
-    "shader_compile_and_instance_capacity_errors": 0
-  },
-  "os_window_close_observations": {
-    "stock21": {
-      "procedure": "Windows system close sent from ordinary game after the saved character was chosen and the Aegean navigation/HUD loaded",
-      "renderer_teardown_buffer_diagnostics": 3645,
-      "renderer_teardown_texture_diagnostics": 42,
-      "scene_preparation_finished_before_window_close": false,
-      "objectdb_exit_diagnostic": true
-    },
-    "final22": {
-      "procedure": "Windows system close sent from ordinary game after the saved character was chosen and the Aegean navigation/HUD loaded",
-      "renderer_teardown_buffer_diagnostics": 3645,
-      "renderer_teardown_texture_diagnostics": 42,
-      "scene_preparation_finished_before_window_close": false,
-      "objectdb_exit_diagnostic": true
-    },
-    "verified22": {
-      "procedure": "Windows system close sent from ordinary game after the saved character was chosen and the Aegean navigation/HUD loaded",
-      "renderer_teardown_buffer_diagnostics": 3645,
-      "renderer_teardown_texture_diagnostics": 42,
-      "scene_preparation_finished_before_window_close": false,
-      "objectdb_exit_diagnostic": true
+    "renderer": "gl_compatibility",
+    "ring": true,
+    "water": {
+      "body_center_above_m": -0.228919982910156,
+      "chin_above_m": 0.00983047485351563,
+      "eyes_above_m": 0.803844451904297,
+      "neck_above_m": 0.0155448913574219,
+      "water_y": 44.0100059509277
     }
   },
-  "interrupted_vm_shader_cache_recovery": {
-    "previous_run_forcibly_stopped_for_host_disk_space": true,
-    "rejected_local_cache_headers": 4,
-    "icefield_render_and_gameplay_completed": true,
-    "artifacts": "Only the independently scoped test profile was affected."
+  "game_shader_errors": 0,
+  "drawing_evidence": "Windows温泉颈深与冷热实测-build30.jpg",
+  "windows_version_information": {
+    "game_version": "0.8.0",
+    "build": 30,
+    "file_version": "0.8.0.30",
+    "product_version": "0.8.0.0",
+    "exe_sha256": "67ec88ff90d754dda2a290ffcc006b65bd4f2fb105ce0d6b12c3dfc6154abd4e",
+    "pck_sha256": "335088c09c70b2be10fb05eefd84310f0c7414ce289f18e8ff5446b4193bbd35",
+    "zip_sha256": "d2b05ddbd277cb9f65ae2bd27c25a5f07ae652b277d4c9ff78509ec0098519d6",
+    "verified_zip_files": 6
   },
-  "final_native_mac_gl_seam_test": {
-    "pck_sha256": "91633f2ba4740108166a176284be72d8ad5902cd578e4c85a5aec5001c1b2b32",
-    "edge_pixels": 0,
-    "visible_mountain_samples": 17890,
-    "renderer": "OpenGL 4.1",
-    "previous_candidate_edge_pixels": 711
+  "clean_native_boot": {
+    "version": "0.8.0.30",
+    "actual_first_ready": 30,
+    "no_downloaded_updates": true,
+    "pck_sha256": "335088c09c70b2be10fb05eefd84310f0c7414ce289f18e8ff5446b4193bbd35",
+    "native_exit": 0
   },
-  "final_pack_polar_probe": {
-    "sampled": 12320,
-    "different_from_unobstructed_sky": 0,
-    "different_by_more_than_one_channel_level": 0,
-    "max_channel_difference": 0
+  "native_bath_evidence": {
+    "game_stdout_pass": true,
+    "real_images": 7,
+    "stderr_empty": true,
+    "world_unloaded": true,
+    "process": {
+      "verified_pck": "335088c09c70b2be10fb05eefd84310f0c7414ce289f18e8ff5446b4193bbd35",
+      "probe": "bath",
+      "finished": true,
+      "native_exit": 0,
+      "running_exe_file_version": "0.8.0.30"
+    }
   },
-  "real_public_title_auto_update": {
-    "original_ready": true,
-    "active_22": true,
-    "restart_log_reports_22": true,
-    "public_partial_observed": true,
-    "observed_partial_bytes": 97779712,
-    "previous_21_unchanged": true,
-    "pending_cleared": true,
-    "final_bytes": 260096708,
-    "downloaded_sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b",
-    "advertised_package_url": "https://47.119.37.251/tutuworld/releases/0.8.0-build22/city.pck",
-    "signed_public_manifest_source": true,
-    "original_clothing_preserved": true,
-    "saved_character_and_wallet_preserved": true,
-    "stock_title_and_avatar_entry": true,
-    "scene_prepared_log": true,
-    "scene_prepared_ms": 21545,
-    "actual_gameplay_key": "D",
-    "saved_horizontal_displacement_m": 1.82,
-    "tested_character_name": "海城旅人",
-    "wallet_before_and_after": 650,
-    "neck_item_before_and_after": "scarf_red",
-    "initial_scene_preparation_seconds_in_arm_wddm_vm": 21.545,
-    "window_images": "Windows公网升级后进入海城.jpg"
+  "desktop_landmarks": {
+    "icefield_sky": {
+      "gpu": "Parallels using Apple M1 Pro (Compat)",
+      "map": "icefield",
+      "panorama": true,
+      "pass": true,
+      "rendered_pixels": [
+        1024,
+        640
+      ],
+      "shader": "res://assets/shaders/polar_sky.gdshader",
+      "fixed_camera_seam": {
+        "edge_pixels": 0,
+        "visible_mountain_samples": 17890,
+        "renderer": "gl_compatibility"
+      }
+    },
+    "aegean_local_lights_by_hour": {
+      "12": [
+        0.0,
+        0.0
+      ],
+      "20": [
+        1.0,
+        1.0
+      ]
+    },
+    "image": "Windows海城昼夜与冰原天空实测-build30.jpg"
+  },
+  "native_title": {
+    "pck": "335088c09c70b2be10fb05eefd84310f0c7414ce289f18e8ff5446b4193bbd35",
+    "first_reported_build": 30,
+    "clean_install_without_downloaded_active": true,
+    "windows_file_version": "0.8.0.30",
+    "ready": true,
+    "map": "aegean",
+    "scene_prepared": true,
+    "scene_prepared_ms": 27383,
+    "enabled_title_used": true,
+    "roster_visual_match": true,
+    "stock_movement_steps": 2,
+    "opposite_key_order": [
+      "D",
+      "A"
+    ],
+    "saved_path_distance_m": 11.735,
+    "reverse_segment_cosine": -0.964,
+    "saved_distance_m": 4.36,
+    "wallet_preserved": true,
+    "outfit_preserved": true,
+    "closed_normally": true,
+    "actual_key_and_save_samples": [
+      {
+        "attempt": 1,
+        "key": "D",
+        "saved_position": [
+          19.5,
+          43.0550003051758,
+          -139.25
+        ],
+        "from_seed_m": 0,
+        "save_utc": "2026-12-04T03:00:48.7687029Z"
+      },
+      {
+        "attempt": 2,
+        "key": "D",
+        "saved_position": [
+          19.5,
+          43.0550003051758,
+          -139.25
+        ],
+        "from_seed_m": 0,
+        "save_utc": "2026-12-04T03:00:48.7687029Z"
+      },
+      {
+        "attempt": 3,
+        "key": "D",
+        "saved_position": [
+          19.5,
+          43.0550003051758,
+          -139.25
+        ],
+        "from_seed_m": 0,
+        "save_utc": "2026-12-04T03:00:48.7687029Z"
+      },
+      {
+        "attempt": 4,
+        "key": "D",
+        "saved_position": [
+          19.5,
+          43.0550003051758,
+          -139.25
+        ],
+        "from_seed_m": 0,
+        "save_utc": "2026-12-04T03:01:32.8888442Z"
+      },
+      {
+        "attempt": 5,
+        "key": "D",
+        "saved_position": [
+          19.5,
+          43.0550003051758,
+          -139.25
+        ],
+        "from_seed_m": 0,
+        "save_utc": "2026-12-04T03:01:32.8888442Z"
+      },
+      {
+        "attempt": 6,
+        "key": "D",
+        "saved_position": [
+          19.5,
+          43.0550003051758,
+          -139.25
+        ],
+        "from_seed_m": 0,
+        "save_utc": "2026-12-04T03:01:32.8888442Z"
+      },
+      {
+        "attempt": 7,
+        "key": "D",
+        "saved_position": [
+          19.5,
+          43.0550003051758,
+          -139.25
+        ],
+        "from_seed_m": 0,
+        "save_utc": "2026-12-04T03:01:32.8888442Z"
+      },
+      {
+        "attempt": 8,
+        "key": "D",
+        "saved_position": [
+          23.881856918335,
+          43.0010032653809,
+          -141.451477050781
+        ],
+        "from_seed_m": 4.904,
+        "save_utc": "2026-12-04T03:01:58.5203142Z"
+      },
+      {
+        "attempt": 9,
+        "key": "A",
+        "saved_position": [
+          23.881856918335,
+          43.0010032653809,
+          -141.451477050781
+        ],
+        "from_seed_m": 4.904,
+        "save_utc": "2026-12-04T03:01:58.5203142Z"
+      },
+      {
+        "attempt": 10,
+        "key": "A",
+        "saved_position": [
+          23.881856918335,
+          43.0010032653809,
+          -141.451477050781
+        ],
+        "from_seed_m": 4.904,
+        "save_utc": "2026-12-04T03:01:58.5203142Z"
+      },
+      {
+        "attempt": 11,
+        "key": "A",
+        "saved_position": [
+          17.1816692352295,
+          43.0655136108398,
+          -140.119888305664
+        ],
+        "from_seed_m": 2.476,
+        "save_utc": "2026-12-04T03:02:20.9786445Z"
+      }
+    ],
+    "preserved_first_run": {
+      "pck": "335088c09c70b2be10fb05eefd84310f0c7414ce289f18e8ff5446b4193bbd35",
+      "first_reported_build": 30,
+      "clean_install_without_downloaded_active": true,
+      "windows_file_version": "0.8.0.30",
+      "ready": true,
+      "map": "aegean",
+      "scene_prepared": true,
+      "scene_prepared_ms": 45230,
+      "enabled_title_used": true,
+      "roster_visual_match": true,
+      "stock_movement_steps": 1,
+      "saved_distance_m": 5.367,
+      "wallet_preserved": true,
+      "outfit_preserved": true,
+      "closed_normally": true
+    }
+  },
+  "signed_updates": {
+    "27": {
+      "old": 27,
+      "new": 30,
+      "active": 30,
+      "previous": 27,
+      "verified_game_boot": true,
+      "signed_update_pck_sha256": "a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8"
+    }
+  },
+  "public_updates": {
+    "27": {
+      "source_build": 27,
+      "old_launcher_file_version": "0.8.0.27",
+      "original_source": true,
+      "active": 30,
+      "previous_verbatim": true,
+      "target_sha": "a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8",
+      "observed_partial_bytes": 260347996,
+      "launch_to_restarted_window_s": 118.37,
+      "total_bytes": 260347996,
+      "public_url": "https://47.119.37.251/tutuworld/releases/0.8.0-build30/city.pck",
+      "pending_gone": true,
+      "real_restart_30": true,
+      "prepared": true,
+      "prepared_ms": 32253,
+      "original_profile": true,
+      "outfit": true,
+      "wallet": 650,
+      "title_and_roster_controls_recognized": true,
+      "saved_movement_samples": 2,
+      "opposite_key_order": [
+        "D",
+        "A"
+      ],
+      "saved_path_distance_m": 6.814,
+      "reverse_segment_cosine": -0.962,
+      "movement_m": 1.839,
+      "input_walks": 8,
+      "normal_window_close_and_process_exit": true,
+      "inflight_partial_size_observed": true,
+      "actual_key_and_save_samples": [
+        {
+          "attempt": 1,
+          "key": "D",
+          "saved_position": [
+            19.5,
+            43.0550003051758,
+            -139.25
+          ],
+          "from_seed_m": 0,
+          "save_utc": "2026-12-04T03:05:36.7240466Z"
+        },
+        {
+          "attempt": 2,
+          "key": "D",
+          "saved_position": [
+            19.5,
+            43.0550003051758,
+            -139.25
+          ],
+          "from_seed_m": 0,
+          "save_utc": "2026-12-04T03:05:36.7240466Z"
+        },
+        {
+          "attempt": 3,
+          "key": "D",
+          "saved_position": [
+            19.5,
+            43.0550003051758,
+            -139.25
+          ],
+          "from_seed_m": 0,
+          "save_utc": "2026-12-04T03:05:36.7240466Z"
+        },
+        {
+          "attempt": 4,
+          "key": "D",
+          "saved_position": [
+            19.5,
+            43.0550003051758,
+            -139.25
+          ],
+          "from_seed_m": 0,
+          "save_utc": "2026-12-04T03:06:30.2554231Z"
+        },
+        {
+          "attempt": 5,
+          "key": "D",
+          "saved_position": [
+            19.5,
+            43.0550003051758,
+            -139.25
+          ],
+          "from_seed_m": 0,
+          "save_utc": "2026-12-04T03:06:30.2554231Z"
+        },
+        {
+          "attempt": 6,
+          "key": "D",
+          "saved_position": [
+            23.4752044677734,
+            43.0010032653809,
+            -140.2314453125
+          ],
+          "from_seed_m": 4.095,
+          "save_utc": "2026-12-04T03:06:51.2487588Z"
+        },
+        {
+          "attempt": 7,
+          "key": "A",
+          "saved_position": [
+            23.4752044677734,
+            43.0010032653809,
+            -140.2314453125
+          ],
+          "from_seed_m": 4.095,
+          "save_utc": "2026-12-04T03:06:51.2487588Z"
+        },
+        {
+          "attempt": 8,
+          "key": "A",
+          "saved_position": [
+            20.7572937011719,
+            43.0010032653809,
+            -140.328506469727
+          ],
+          "from_seed_m": 1.656,
+          "save_utc": "2026-12-04T03:07:11.3477833Z"
+        }
+      ],
+      "observed_transfer_samples": [
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 0
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 3
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 5
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 7
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 10
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 12
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 14
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 17
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 19
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 21
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 24
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 26
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 28
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 31
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 33
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 35
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 38
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 40
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 42
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 45
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 47
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 49
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 52
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 54
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 56
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 59
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 61
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 63
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 66
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 68
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 0,
+          "seconds": 70
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 524288,
+          "seconds": 72
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 3997696,
+          "seconds": 72
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 10485760,
+          "seconds": 73
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 19136512,
+          "seconds": 73
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 28246016,
+          "seconds": 74
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 36896768,
+          "seconds": 74
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 46923776,
+          "seconds": 75
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 54722560,
+          "seconds": 75
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 61079552,
+          "seconds": 76
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 66977792,
+          "seconds": 76
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 75431936,
+          "seconds": 77
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 82051072,
+          "seconds": 77
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 88801280,
+          "seconds": 78
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 95748096,
+          "seconds": 78
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 99942400,
+          "seconds": 79
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 106692608,
+          "seconds": 79
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 113311744,
+          "seconds": 80
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 119078912,
+          "seconds": 80
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 124452864,
+          "seconds": 80
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 129892352,
+          "seconds": 81
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 134610944,
+          "seconds": 81
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 139722752,
+          "seconds": 82
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 145686528,
+          "seconds": 82
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 145948672,
+          "seconds": 83
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 153485312,
+          "seconds": 83
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 162332672,
+          "seconds": 84
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 169082880,
+          "seconds": 84
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 175243264,
+          "seconds": 85
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 181272576,
+          "seconds": 85
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 184156160,
+          "seconds": 86
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 185597952,
+          "seconds": 86
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 190185472,
+          "seconds": 87
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 193396736,
+          "seconds": 87
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 196476928,
+          "seconds": 88
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 199819264,
+          "seconds": 88
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 202768384,
+          "seconds": 89
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 206372864,
+          "seconds": 89
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 209911808,
+          "seconds": 90
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 212926464,
+          "seconds": 90
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 217055232,
+          "seconds": 91
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 220200960,
+          "seconds": 91
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 224133120,
+          "seconds": 92
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 228130816,
+          "seconds": 92
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 231145472,
+          "seconds": 93
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 235077632,
+          "seconds": 93
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 236847104,
+          "seconds": 94
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 240582656,
+          "seconds": 94
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 245170176,
+          "seconds": 95
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 248840192,
+          "seconds": 95
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 252444672,
+          "seconds": 96
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 256049152,
+          "seconds": 96
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 259588096,
+          "seconds": 96
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 260347996,
+          "seconds": 97
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 260347996,
+          "seconds": 99
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 260347996,
+          "seconds": 102
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 260347996,
+          "seconds": 104
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 260347996,
+          "seconds": 106
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 260347996,
+          "seconds": 109
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 260347996,
+          "seconds": 111
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 260347996,
+          "seconds": 113
+        },
+        {
+          "phase": "downloading_or_verifying",
+          "bytes_seen": 260347996,
+          "seconds": 116
+        }
+      ],
+      "image": "Windows公网27至30更新后进入海城.jpg"
+    }
   }
 }

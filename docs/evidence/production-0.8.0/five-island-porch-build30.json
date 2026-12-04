@@ -1,0 +1,327 @@
+{
+  "build": 30,
+  "source_commit": "e22a6505a9cc5b1fa2938436d937c66b15c770d3",
+  "verification": "The client SHA is attested by the signed update manifest. The dedicated server is paired by the frozen export inventory and loaded into the actual server test.",
+  "actual_signed_pair": {
+    "city": "a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8",
+    "server": "f045d4313da9fa31acf32952179b2583579deac21b8cfe44e83bb487f7657416"
+  },
+  "conditions": "The players keep their independently connected, stationary positions beside the public collection box. The test observes the same original townsfolk enter and exit and checks their routes under real body and ground collision. One extra live WebSocket pair verifies city arrivals, use, post-visit settlement and return.",
+  "runs": {
+    "downloaded_official_client": {
+      "two_real_clients": {
+        "assertions": 12,
+        "native_runtime_raw_sha256": "5361d80622a3593949d8c310a77dfda335d381f935a985f9650452c27b1e002a",
+        "client_sha256": "a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8",
+        "server_sha256": "f045d4313da9fa31acf32952179b2583579deac21b8cfe44e83bb487f7657416",
+        "city": {
+          "cashiers_stationary_max_m": 0.0,
+          "complete_id": "Youmu",
+          "confirmed_approach_deadlock": false,
+          "elapsed_simulated_s": 123.35,
+          "max_gate_stationary_s": 0.0833333333333333,
+          "observed": {
+            "Passerby0": {
+              "inside": true,
+              "last_movement_tick": 5339,
+              "last_station": "(-18.0, 0.158356, 49.95973)",
+              "max_gate_wait_seconds": 0.0666666666666667,
+              "origin": "(-7.0, -0.029, 22.32288)",
+              "phases": [
+                "approach",
+                "walk",
+                "use",
+                "exit",
+                "return"
+              ],
+              "registered_at": 1891
+            },
+            "Passerby3": {
+              "inside": false,
+              "last_movement_tick": 5340,
+              "last_station": "(-18.0, 0.145546, 48.12204)",
+              "max_gate_wait_seconds": 0.0,
+              "origin": "(42.13596, -0.029, -21.13596)",
+              "phases": [
+                "approach"
+              ],
+              "registered_at": 2639
+            },
+            "Youmu": {
+              "inside": true,
+              "last_movement_tick": 7397,
+              "last_station": "(14.0, -0.029642, 1.800223)",
+              "max_gate_wait_seconds": 0.0833333333333333,
+              "origin": "(14.0, -0.029348, 1.636578)",
+              "phases": [
+                "approach",
+                "walk",
+                "use",
+                "exit",
+                "return"
+              ],
+              "registered_at": 830,
+              "return_offset_m": 0.0
+            }
+          },
+          "phases_received_by_each_client": [
+            {
+              "Passerby0": [
+                "approach",
+                "walk",
+                "use",
+                "exit",
+                "return"
+              ],
+              "Passerby3": [
+                "approach"
+              ],
+              "Youmu": [
+                "approach",
+                "walk",
+                "use",
+                "exit",
+                "return"
+              ]
+            },
+            {
+              "Passerby0": [
+                "approach",
+                "walk",
+                "use",
+                "exit",
+                "return"
+              ],
+              "Passerby3": [
+                "approach"
+              ],
+              "Youmu": [
+                "approach",
+                "walk",
+                "use",
+                "exit",
+                "return"
+              ]
+            }
+          ],
+          "remaining_tips": 9,
+          "visits_after": 2,
+          "visits_before": 0
+        }
+      },
+      "all_five_islands": {
+        "assertions": 32,
+        "native_runtime_raw_sha256": "5364167e80ac965098daa7bc5880dbfdd9c0e2440c3d85a855aca7065d4054cc",
+        "client_sha256": "a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8",
+        "server_sha256": "f045d4313da9fa31acf32952179b2583579deac21b8cfe44e83bb487f7657416",
+        "maps": {
+          "aegean": {
+            "approach_m": 216.39,
+            "first_crossing": [
+              22.9575519561768,
+              43.0260009765625,
+              -143.037216186523
+            ],
+            "greatest_step_m": 0.123,
+            "home": [
+              28.0140533447266,
+              33.9746017456055,
+              20.0139980316162
+            ],
+            "last": [
+              27.9902687072754,
+              33.9800987243652,
+              20.0644969940186
+            ],
+            "nearest_player_center_m": 1.713,
+            "phases": [
+              "approach",
+              "walk",
+              "use",
+              "walk",
+              "use",
+              "exit",
+              "return"
+            ],
+            "players_moved_m": 0.0,
+            "reauthorized_routines": 1,
+            "resident": "CalderaCitizen7",
+            "return_m": 216.03,
+            "returned": true,
+            "seconds": 235.27,
+            "settled": true,
+            "stationary_seconds_near_gate": 0.0,
+            "tips_after": 5,
+            "used": true,
+            "visits_after": 1,
+            "visits_before": 0
+          },
+          "city": {
+            "approach_m": 70.46,
+            "first_crossing": [
+              -21.4592819213867,
+              0.215999990701675,
+              60.0042304992676
+            ],
+            "greatest_step_m": 0.124,
+            "home": [
+              16.0,
+              0.0479998029768467,
+              19.671667098999
+            ],
+            "last": [
+              16.0,
+              0.047913771122694,
+              19.6998920440674
+            ],
+            "nearest_player_center_m": 1.713,
+            "phases": [
+              "approach",
+              "walk",
+              "use",
+              "walk",
+              "use",
+              "exit",
+              "return"
+            ],
+            "players_moved_m": 0.0,
+            "reauthorized_routines": 1,
+            "resident": "Youmu",
+            "return_m": 70.09,
+            "returned": true,
+            "seconds": 89.3,
+            "settled": true,
+            "stationary_seconds_near_gate": 0.0,
+            "tips_after": 0,
+            "used": true,
+            "visits_after": 1,
+            "visits_before": 0
+          },
+          "icefield": {
+            "approach_m": 126.86,
+            "first_crossing": [
+              -14.9910831451416,
+              1.12600004673004,
+              -8.54096508026123
+            ],
+            "greatest_step_m": 0.127,
+            "home": [
+              15.9493236541748,
+              0.80089670419693,
+              21.0506763458252
+            ],
+            "last": [
+              15.9599962234497,
+              0.80070686340332,
+              21.0400047302246
+            ],
+            "nearest_player_center_m": 1.897,
+            "phases": [
+              "approach",
+              "walk",
+              "use",
+              "walk",
+              "use",
+              "exit",
+              "return"
+            ],
+            "players_moved_m": 0.0,
+            "reauthorized_routines": 1,
+            "resident": "SnowBunny3",
+            "return_m": 127.0,
+            "returned": true,
+            "seconds": 133.7,
+            "settled": true,
+            "stationary_seconds_near_gate": 0.0,
+            "tips_after": 4,
+            "used": true,
+            "visits_after": 1,
+            "visits_before": 0
+          },
+          "jade": {
+            "approach_m": 74.08,
+            "first_crossing": [
+              132.454818725586,
+              8.22599983215332,
+              -64.0893249511719
+            ],
+            "greatest_step_m": 0.135,
+            "home": [
+              99.0136260986328,
+              6.0009183883667,
+              -21.1189136505127
+            ],
+            "last": [
+              99.0130081176758,
+              6.00087690353394,
+              -21.1586933135986
+            ],
+            "nearest_player_center_m": 1.897,
+            "phases": [
+              "approach",
+              "walk",
+              "use",
+              "walk",
+              "use",
+              "exit",
+              "return"
+            ],
+            "players_moved_m": 0.0,
+            "reauthorized_routines": 1,
+            "resident": "JadeCitizen_10",
+            "return_m": 74.09,
+            "returned": true,
+            "seconds": 87.17,
+            "settled": true,
+            "stationary_seconds_near_gate": 0.0,
+            "tips_after": 9,
+            "used": true,
+            "visits_after": 1,
+            "visits_before": 0
+          },
+          "valley": {
+            "approach_m": 117.59,
+            "first_crossing": [
+              -116.050346374512,
+              48.0260009765625,
+              -11.4568710327148
+            ],
+            "greatest_step_m": 0.185,
+            "home": [
+              -36.0,
+              13.5008926391602,
+              40.0
+            ],
+            "last": [
+              -36.0,
+              13.4559602737427,
+              40.0
+            ],
+            "nearest_player_center_m": 2.114,
+            "phases": [
+              "approach",
+              "walk",
+              "use",
+              "walk",
+              "use",
+              "exit",
+              "return"
+            ],
+            "players_moved_m": 0.0,
+            "reauthorized_routines": 1,
+            "resident": "ValleyVisitor0",
+            "return_m": 117.77,
+            "returned": true,
+            "seconds": 262.57,
+            "settled": true,
+            "stationary_seconds_near_gate": 0.0,
+            "tips_after": 0,
+            "used": true,
+            "visits_after": 1,
+            "visits_before": 0
+          }
+        }
+      }
+    }
+  }
+}

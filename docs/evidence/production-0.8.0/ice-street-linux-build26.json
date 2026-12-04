@@ -1,0 +1,624 @@
+{
+  "version": "0.8.0",
+  "build": 26,
+  "source": "frozen publicly signed city.pck played by Godot 4.6.3 stable Linux in a single-map, offline namespace",
+  "pack_sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6",
+  "settings": {
+    "physics_hz": 60,
+    "fixtures_override_only_tests": true,
+    "cpu_quota_percent_of_one_core": 25,
+    "nice": 18,
+    "cpu_weight": 5,
+    "network": "private namespace with no world or auth service",
+    "public_state_path": "inaccessible",
+    "game_connections_guard": "immediate exit if any observed",
+    "host_available_mib_guard": 1280
+  },
+  "attempts": [
+    {
+      "fixture": "compact-01",
+      "started_utc": "2026-12-03T18:11:43.128+00:00",
+      "fixture_sha256": {
+        "tests/fixtures/spa_street_meeting.gd": "ca95bc0f8e2de76b6269b1d062a7349cda5ed192da19ecaca988a86a0d74db9e",
+        "tests/spa_ice_street_contact.gd": "7da7a9260fe80124a2b6a65abd54897aa4fd4c5d98344a2f4284c28500996edf"
+      },
+      "isolated_process_rc": 1,
+      "end_reason": null,
+      "limit_mib": 300,
+      "host_available_mib_min": 1732.45,
+      "simultaneous_public_players_peak": 0,
+      "world_service_started": false,
+      "max_sampled_fixture_cgroup_mib": 291.57,
+      "elapsed_wall_s": 21.47,
+      "pre_scene_limit": "Fixture-only cgroup OOM at 300 MiB during loading, confirmed by systemd; no gameplay sample."
+    },
+    {
+      "fixture": "compact-02",
+      "started_utc": "2026-12-03T18:12:35.888+00:00",
+      "fixture_sha256": {
+        "tests/fixtures/spa_street_meeting.gd": "ca95bc0f8e2de76b6269b1d062a7349cda5ed192da19ecaca988a86a0d74db9e",
+        "tests/spa_ice_street_contact.gd": "7da7a9260fe80124a2b6a65abd54897aa4fd4c5d98344a2f4284c28500996edf"
+      },
+      "isolated_process_rc": 0,
+      "end_reason": null,
+      "limit_mib": 520,
+      "host_available_mib_min": 1516.0,
+      "simultaneous_public_players_peak": 0,
+      "world_service_started": false,
+      "max_sampled_fixture_cgroup_mib": 485.59,
+      "elapsed_wall_s": 53.58,
+      "normal_controller_starts": [
+        {
+          "start": "(-47.0, 2.470577, -9.455)",
+          "target": "(-57.96, 3.229874, -9.5)",
+          "finish": "(-57.54528, 3.165702, -9.498424)",
+          "straight_succeeded": true,
+          "duration_physics_ticks": 115,
+          "blockage": {}
+        },
+        {
+          "start": "(-47.0, 2.470556, -9.565)",
+          "target": "(-57.96, 3.229874, -9.5)",
+          "finish": "(-57.54525, 3.16586, -9.502275)",
+          "straight_succeeded": true,
+          "duration_physics_ticks": 115,
+          "blockage": {}
+        },
+        {
+          "start": "(-47.0, 2.470569, -9.5)",
+          "target": "(-57.96, 3.229874, -9.5)",
+          "finish": "(-57.54533, 3.165771, -9.5)",
+          "straight_succeeded": true,
+          "duration_physics_ticks": 115,
+          "blockage": {}
+        },
+        {
+          "start": "(-47.0, 2.470608, -9.3)",
+          "target": "(-57.96, 3.229874, -9.5)",
+          "finish": "(-57.54399, 3.165393, -9.492975)",
+          "straight_succeeded": true,
+          "duration_physics_ticks": 115,
+          "blockage": {}
+        },
+        {
+          "start": "(-47.0, 2.470529, -9.7)",
+          "target": "(-57.96, 3.229874, -9.5)",
+          "finish": "(-57.54408, 3.165981, -9.507024)",
+          "straight_succeeded": true,
+          "duration_physics_ticks": 115,
+          "blockage": {}
+        },
+        {
+          "start": "(-47.0, 2.470577, -9.455)",
+          "target": "(-57.96, 3.229874, -9.5)",
+          "finish": "(-57.54528, 3.165702, -9.498424)",
+          "straight_succeeded": true,
+          "duration_physics_ticks": 115,
+          "blockage": {}
+        }
+      ]
+    },
+    {
+      "fixture": "journey-01",
+      "started_utc": "2026-12-03T18:13:42.637+00:00",
+      "fixture_sha256": {
+        "tests/fixtures/spa_street_meeting.gd": "ca95bc0f8e2de76b6269b1d062a7349cda5ed192da19ecaca988a86a0d74db9e",
+        "tests/spa_street_meetings.gd": "9e71afa48052010bd279402c59412c5029c118a9f0e685348d3c9f85fe9ee29e"
+      },
+      "isolated_process_rc": 0,
+      "end_reason": null,
+      "limit_mib": 520,
+      "host_available_mib_min": 1507.12,
+      "simultaneous_public_players_peak": 0,
+      "world_service_started": false,
+      "max_sampled_fixture_cgroup_mib": 480.2,
+      "elapsed_wall_s": 87.59,
+      "failed_assertions": [],
+      "real_resident_meeting": {
+        "blocked_player_periods": [],
+        "colliding_player_frames": 0,
+        "destination_tick": 115,
+        "distance_to_original_route_when_rejoined_m": 0.0,
+        "goal": "(-57.97144, 3.230582, -9.5)",
+        "journey_arc_metres_after_meeting": 10.0239105224609,
+        "longest_step_interval_seconds": 0.0166666666666667,
+        "map": "icefield",
+        "max_pushback_m": 0.0,
+        "maximum_feet_to_ground_m": 0.0265128993988037,
+        "min_gap_m": 1.81007659435272,
+        "missing_floor_frames": 0,
+        "nearby_second_player": false,
+        "origin": "(-51.97144, 2.829676, -9.5)",
+        "original_route_points": 12,
+        "parked": false,
+        "parked_ticks": 0,
+        "pass_tick": 57,
+        "player_start": "(-46.97144, 2.506855, -9.5)",
+        "rejoin_original_line_tick": 302,
+        "resident_max_step_m": 0.0616665296256542,
+        "resident_phase_at_entry": "approach",
+        "resident_progress_m": 10.0239105224609,
+        "selected_street_z": -9.5,
+        "standing_drift_m": 0.0,
+        "static_body_head_sweep_hits": 0,
+        "travelling_resident_id": "SnowBunny1",
+        "unexplained_step_after_speed_and_clock_margin_m": 0.0,
+        "waited_until_path_reopened": false
+      }
+    },
+    {
+      "fixture": "journey-02",
+      "started_utc": "2026-12-03T18:15:27.050+00:00",
+      "fixture_sha256": {
+        "tests/fixtures/spa_street_meeting.gd": "ca95bc0f8e2de76b6269b1d062a7349cda5ed192da19ecaca988a86a0d74db9e",
+        "tests/spa_street_meetings.gd": "9e71afa48052010bd279402c59412c5029c118a9f0e685348d3c9f85fe9ee29e"
+      },
+      "isolated_process_rc": 1,
+      "end_reason": null,
+      "limit_mib": 520,
+      "host_available_mib_min": 1500.23,
+      "simultaneous_public_players_peak": 0,
+      "world_service_started": false,
+      "max_sampled_fixture_cgroup_mib": 472.0,
+      "elapsed_wall_s": 132.91,
+      "failed_assertions": [
+        "icefield 十一米实路在四秒多内正常走完"
+      ],
+      "real_resident_meeting": {
+        "blocked_player_periods": [
+          {
+            "action": "",
+            "all_nearby_original_actors": [
+              {
+                "action": "",
+                "id": "SnowBunny1",
+                "on_spa_trip": true,
+                "position": "(-53.0, 2.879048, -9.98741)",
+                "velocity": "(0.0, 0.0, 0.0)",
+                "visible": true
+              },
+              {
+                "action": "",
+                "id": "SnowPanda",
+                "on_spa_trip": true,
+                "position": "(-49.33346, 2.653117, -7.8)",
+                "velocity": "(2.466202, -0.162406, 0.0)",
+                "visible": true
+              }
+            ],
+            "can_move": true,
+            "contacts": [
+              {
+                "at": "(-53.0, 2.879048, -9.98741)",
+                "contact_point": "(-52.19357, 4.620402, -9.70597)",
+                "node": "/root/FrostlightIsland/SnowBunny1",
+                "normal": "(0.943188, -0.0452, 0.32917)"
+              }
+            ],
+            "desired_direction": "(-0.999933, 0.0, -0.01154)",
+            "goal": "(-57.99045, 3.231759, -9.5)",
+            "ground_ahead": [
+              {
+                "floor_y": 2.76794481277466,
+                "forward_m": 0.0,
+                "normal": "(0.067644, 0.9977, 0.00439)",
+                "world_can_walk": true
+              },
+              {
+                "floor_y": 2.77608633041382,
+                "forward_m": 0.12,
+                "normal": "(0.067644, 0.9977, 0.00439)",
+                "world_can_walk": true
+              },
+              {
+                "floor_y": 2.79847574234009,
+                "forward_m": 0.45,
+                "normal": "(0.067644, 0.9977, 0.00439)",
+                "world_can_walk": true
+              },
+              {
+                "floor_y": 2.83443093299866,
+                "forward_m": 1.0,
+                "normal": "(0.064117, 0.997933, 0.004391)",
+                "world_can_walk": true
+              }
+            ],
+            "intent": "(-0.999933, -0.01154)",
+            "is_player_seated": false,
+            "move_up": true,
+            "on_floor": true,
+            "physical_bodies_14cm_ahead": [
+              [
+                "HeadCollision",
+                "/root/FrostlightIsland/SnowBunny1",
+                "(-53.0, 2.879048, -9.98741)"
+              ]
+            ],
+            "position": "(-51.38319, 2.769638, -9.423745)",
+            "stationary_frames": 15,
+            "still_tracked_visitor": "(-49.33346, 2.653117, -7.8)",
+            "text_entry": false,
+            "tick": 94,
+            "velocity": "(0.0, 0.0, 0.0)",
+            "world_paused": false
+          },
+          {
+            "action": "",
+            "all_nearby_original_actors": [
+              {
+                "action": "",
+                "id": "SnowBunny1",
+                "on_spa_trip": true,
+                "position": "(-53.0, 2.879048, -9.98741)",
+                "velocity": "(0.0, 0.0, 0.0)",
+                "visible": true
+              }
+            ],
+            "can_move": true,
+            "contacts": [
+              {
+                "at": "(-53.0, 2.879048, -9.98741)",
+                "contact_point": "(-52.19357, 4.620402, -9.70597)",
+                "node": "/root/FrostlightIsland/SnowBunny1",
+                "normal": "(0.943188, -0.0452, 0.32917)"
+              }
+            ],
+            "desired_direction": "(-0.999933, 0.0, -0.01154)",
+            "goal": "(-57.99045, 3.231759, -9.5)",
+            "ground_ahead": [
+              {
+                "floor_y": 2.76794481277466,
+                "forward_m": 0.0,
+                "normal": "(0.067644, 0.9977, 0.00439)",
+                "world_can_walk": true
+              },
+              {
+                "floor_y": 2.77608633041382,
+                "forward_m": 0.12,
+                "normal": "(0.067644, 0.9977, 0.00439)",
+                "world_can_walk": true
+              },
+              {
+                "floor_y": 2.79847574234009,
+                "forward_m": 0.45,
+                "normal": "(0.067644, 0.9977, 0.00439)",
+                "world_can_walk": true
+              },
+              {
+                "floor_y": 2.83443093299866,
+                "forward_m": 1.0,
+                "normal": "(0.064117, 0.997933, 0.004391)",
+                "world_can_walk": true
+              }
+            ],
+            "intent": "(-0.999933, -0.01154)",
+            "is_player_seated": false,
+            "move_up": true,
+            "on_floor": true,
+            "physical_bodies_14cm_ahead": [
+              [
+                "HeadCollision",
+                "/root/FrostlightIsland/SnowBunny1",
+                "(-53.0, 2.879048, -9.98741)"
+              ]
+            ],
+            "position": "(-51.38319, 2.769638, -9.423745)",
+            "stationary_frames": 60,
+            "still_tracked_visitor": "(-47.48383, 2.53004, -7.8)",
+            "text_entry": false,
+            "tick": 139,
+            "velocity": "(0.0, 0.0, 0.0)",
+            "world_paused": false
+          },
+          {
+            "action": "",
+            "all_nearby_original_actors": [
+              {
+                "action": "",
+                "id": "SnowBunny1",
+                "on_spa_trip": true,
+                "position": "(-53.0, 2.879048, -9.98741)",
+                "velocity": "(0.0, 0.0, 0.0)",
+                "visible": true
+              }
+            ],
+            "can_move": true,
+            "contacts": [
+              {
+                "at": "(-53.0, 2.879048, -9.98741)",
+                "contact_point": "(-52.19357, 4.620402, -9.70597)",
+                "node": "/root/FrostlightIsland/SnowBunny1",
+                "normal": "(0.943188, -0.0452, 0.32917)"
+              }
+            ],
+            "desired_direction": "(-0.999933, 0.0, -0.01154)",
+            "goal": "(-57.99045, 3.231759, -9.5)",
+            "ground_ahead": [
+              {
+                "floor_y": 2.76794481277466,
+                "forward_m": 0.0,
+                "normal": "(0.067644, 0.9977, 0.00439)",
+                "world_can_walk": true
+              },
+              {
+                "floor_y": 2.77608633041382,
+                "forward_m": 0.12,
+                "normal": "(0.067644, 0.9977, 0.00439)",
+                "world_can_walk": true
+              },
+              {
+                "floor_y": 2.79847574234009,
+                "forward_m": 0.45,
+                "normal": "(0.067644, 0.9977, 0.00439)",
+                "world_can_walk": true
+              },
+              {
+                "floor_y": 2.83443093299866,
+                "forward_m": 1.0,
+                "normal": "(0.064117, 0.997933, 0.004391)",
+                "world_can_walk": true
+              }
+            ],
+            "intent": "(-0.999933, -0.01154)",
+            "is_player_seated": false,
+            "move_up": true,
+            "on_floor": true,
+            "physical_bodies_14cm_ahead": [
+              [
+                "HeadCollision",
+                "/root/FrostlightIsland/SnowBunny1",
+                "(-53.0, 2.879048, -9.98741)"
+              ]
+            ],
+            "position": "(-51.38319, 2.769638, -9.423745)",
+            "stationary_frames": 120,
+            "still_tracked_visitor": "(-46.51864, 2.461661, -9.304193)",
+            "text_entry": false,
+            "tick": 199,
+            "velocity": "(0.0, 0.0, 0.0)",
+            "world_paused": false
+          },
+          {
+            "action": "",
+            "all_nearby_original_actors": [
+              {
+                "action": "",
+                "id": "SnowBunny1",
+                "on_spa_trip": true,
+                "position": "(-53.0, 2.879048, -9.98741)",
+                "velocity": "(0.0, 0.0, 0.0)",
+                "visible": true
+              }
+            ],
+            "can_move": true,
+            "contacts": [
+              {
+                "at": "(-53.0, 2.879048, -9.98741)",
+                "contact_point": "(-52.19357, 4.620402, -9.70597)",
+                "node": "/root/FrostlightIsland/SnowBunny1",
+                "normal": "(0.943188, -0.0452, 0.32917)"
+              }
+            ],
+            "desired_direction": "(-0.999933, 0.0, -0.01154)",
+            "goal": "(-57.99045, 3.231759, -9.5)",
+            "ground_ahead": [
+              {
+                "floor_y": 2.76794481277466,
+                "forward_m": 0.0,
+                "normal": "(0.067644, 0.9977, 0.00439)",
+                "world_can_walk": true
+              },
+              {
+                "floor_y": 2.77608633041382,
+                "forward_m": 0.12,
+                "normal": "(0.067644, 0.9977, 0.00439)",
+                "world_can_walk": true
+              },
+              {
+                "floor_y": 2.79847574234009,
+                "forward_m": 0.45,
+                "normal": "(0.067644, 0.9977, 0.00439)",
+                "world_can_walk": true
+              },
+              {
+                "floor_y": 2.83443093299866,
+                "forward_m": 1.0,
+                "normal": "(0.064117, 0.997933, 0.004391)",
+                "world_can_walk": true
+              }
+            ],
+            "intent": "(-0.999933, -0.01154)",
+            "is_player_seated": false,
+            "move_up": true,
+            "on_floor": true,
+            "physical_bodies_14cm_ahead": [
+              [
+                "HeadCollision",
+                "/root/FrostlightIsland/SnowBunny1",
+                "(-53.0, 2.879048, -9.98741)"
+              ]
+            ],
+            "position": "(-51.38319, 2.769638, -9.423745)",
+            "stationary_frames": 240,
+            "still_tracked_visitor": "(-41.79307, 2.132274, -9.5)",
+            "text_entry": false,
+            "tick": 319,
+            "velocity": "(0.0, 0.0, 0.0)",
+            "world_paused": false
+          },
+          {
+            "action": "",
+            "all_nearby_original_actors": [
+              {
+                "action": "",
+                "id": "SnowBunny1",
+                "on_spa_trip": true,
+                "position": "(-53.0, 2.879048, -9.98741)",
+                "velocity": "(0.0, 0.0, 0.0)",
+                "visible": true
+              }
+            ],
+            "can_move": true,
+            "contacts": [
+              {
+                "at": "(-53.0, 2.879048, -9.98741)",
+                "contact_point": "(-52.19357, 4.620402, -9.70597)",
+                "node": "/root/FrostlightIsland/SnowBunny1",
+                "normal": "(0.943188, -0.0452, 0.32917)"
+              }
+            ],
+            "desired_direction": "(-0.999933, 0.0, -0.01154)",
+            "goal": "(-57.99045, 3.231759, -9.5)",
+            "ground_ahead": [
+              {
+                "floor_y": 2.76794481277466,
+                "forward_m": 0.0,
+                "normal": "(0.067644, 0.9977, 0.00439)",
+                "world_can_walk": true
+              },
+              {
+                "floor_y": 2.77608633041382,
+                "forward_m": 0.12,
+                "normal": "(0.067644, 0.9977, 0.00439)",
+                "world_can_walk": true
+              },
+              {
+                "floor_y": 2.79847574234009,
+                "forward_m": 0.45,
+                "normal": "(0.067644, 0.9977, 0.00439)",
+                "world_can_walk": true
+              },
+              {
+                "floor_y": 2.83443093299866,
+                "forward_m": 1.0,
+                "normal": "(0.064117, 0.997933, 0.004391)",
+                "world_can_walk": true
+              }
+            ],
+            "intent": "(-0.999933, -0.01154)",
+            "is_player_seated": false,
+            "move_up": true,
+            "on_floor": true,
+            "physical_bodies_14cm_ahead": [
+              [
+                "HeadCollision",
+                "/root/FrostlightIsland/SnowBunny1",
+                "(-53.0, 2.879048, -9.98741)"
+              ]
+            ],
+            "position": "(-51.38319, 2.769638, -9.423745)",
+            "stationary_frames": 420,
+            "still_tracked_visitor": "(-34.64499, 1.608896, -11.14772)",
+            "text_entry": false,
+            "tick": 499,
+            "velocity": "(0.0, 0.0, 0.0)",
+            "world_paused": false
+          },
+          {
+            "action": "",
+            "all_nearby_original_actors": [
+              {
+                "action": "",
+                "id": "SnowBunny1",
+                "on_spa_trip": true,
+                "position": "(-53.0, 2.879048, -9.98741)",
+                "velocity": "(0.0, 0.0, 0.0)",
+                "visible": true
+              }
+            ],
+            "can_move": true,
+            "contacts": [
+              {
+                "at": "(-53.0, 2.879048, -9.98741)",
+                "contact_point": "(-52.19357, 4.620402, -9.70597)",
+                "node": "/root/FrostlightIsland/SnowBunny1",
+                "normal": "(0.943188, -0.0452, 0.32917)"
+              }
+            ],
+            "desired_direction": "(-0.999933, 0.0, -0.01154)",
+            "goal": "(-57.99045, 3.231759, -9.5)",
+            "ground_ahead": [
+              {
+                "floor_y": 2.76794481277466,
+                "forward_m": 0.0,
+                "normal": "(0.067644, 0.9977, 0.00439)",
+                "world_can_walk": true
+              },
+              {
+                "floor_y": 2.77608633041382,
+                "forward_m": 0.12,
+                "normal": "(0.067644, 0.9977, 0.00439)",
+                "world_can_walk": true
+              },
+              {
+                "floor_y": 2.79847574234009,
+                "forward_m": 0.45,
+                "normal": "(0.067644, 0.9977, 0.00439)",
+                "world_can_walk": true
+              },
+              {
+                "floor_y": 2.83443093299866,
+                "forward_m": 1.0,
+                "normal": "(0.064117, 0.997933, 0.004391)",
+                "world_can_walk": true
+              }
+            ],
+            "intent": "(-0.999933, -0.01154)",
+            "is_player_seated": false,
+            "move_up": true,
+            "on_floor": true,
+            "physical_bodies_14cm_ahead": [
+              [
+                "HeadCollision",
+                "/root/FrostlightIsland/SnowBunny1",
+                "(-53.0, 2.879048, -9.98741)"
+              ]
+            ],
+            "position": "(-51.38319, 2.769638, -9.423745)",
+            "stationary_frames": 600,
+            "still_tracked_visitor": "(-27.3735, 1.281104, -12.0)",
+            "text_entry": false,
+            "tick": 679,
+            "velocity": "(0.0, 0.0, 0.0)",
+            "world_paused": false
+          }
+        ],
+        "colliding_player_frames": 8,
+        "destination_tick": -1,
+        "distance_to_original_route_when_rejoined_m": 0.0,
+        "goal": "(-57.99045, 3.231759, -9.5)",
+        "journey_arc_metres_after_meeting": 10.0330200195312,
+        "longest_step_interval_seconds": 0.0666666666666667,
+        "map": "icefield",
+        "max_pushback_m": 0.0,
+        "maximum_feet_to_ground_m": 0.0261676692962647,
+        "min_gap_m": 1.59893035888672,
+        "missing_floor_frames": 0,
+        "nearby_second_player": false,
+        "normal_steering_after_block": {
+          "final": "(-58.26401, 3.205522, -9.172632)",
+          "outgoing_waypoint": "(-58.01122, 3.216321, -7.70012)",
+          "reached_original_goal": true,
+          "side_waypoint": "(-51.40396, 2.802331, -7.623865)",
+          "start": "(-51.38319, 2.769638, -9.423745)"
+        },
+        "origin": "(-51.99045, 2.830981, -9.5)",
+        "original_route_points": 78,
+        "parked": false,
+        "parked_ticks": 0,
+        "pass_tick": 73,
+        "player_start": "(-46.99045, 2.508184, -9.5)",
+        "rejoin_original_line_tick": 315,
+        "resident_max_step_m": 0.0616664923727512,
+        "resident_phase_at_entry": "approach",
+        "resident_progress_m": 26.2640571594238,
+        "selected_street_z": -9.5,
+        "standing_drift_m": 0.0,
+        "static_body_head_sweep_hits": 0,
+        "travelling_resident_id": "SnowPanda",
+        "unexplained_step_after_speed_and_clock_margin_m": 0.0,
+        "waited_until_path_reopened": false
+      }
+    }
+  ]
+}

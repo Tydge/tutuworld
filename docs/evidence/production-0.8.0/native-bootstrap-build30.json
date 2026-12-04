@@ -1,0 +1,24 @@
+{
+  "version": "0.8.0",
+  "rejected_candidate": 29,
+  "unmounted_native_29_first_ready": "TUTU_CLIENT_READY version=0.8.0 build=28",
+  "signed_29_upgrades_worked_from": [
+    20,
+    22,
+    24,
+    25,
+    26,
+    27,
+    28
+  ],
+  "public_when_discovered": 27,
+  "fixed_build": 30,
+  "unmounted_native_30_first_ready": "TUTU_CLIENT_READY version=0.8.0 build=30",
+  "separate_old_native_upgrades_and_clean_app": "native-distribution-build30.json",
+  "regressions_rejected_before_export": {
+    "config/bundled_build=30": "config/bundled_build must equal 30 for native and updated clients. Found ['28'].",
+    "application/version=\"30\"": "application/version must equal \"30\" for native and updated clients. Found ['\"29\"'].",
+    "application/file_version=\"0.8.0.30\"": "application/file_version must equal \"0.8.0.30\" for native and updated clients. Found ['\"0.8.0.29\"']."
+  },
+  "design": "The native bootstrap reads the application configuration before mounting a signed PCK. The build tool checks the native project, macOS and Windows metadata against the signed gameplay revision before export. Native 29 was never promoted."
+}

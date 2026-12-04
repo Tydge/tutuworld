@@ -1,0 +1,131 @@
+{
+  "version": "0.8.0",
+  "build": 28,
+  "windows_installation_pck_sha256": "819d6064d48eee010b4ac3c3fe07ea2290dea015c52a588fc2ed513754b82716",
+  "environment": {
+    "os": "Windows 11 ARM64",
+    "game": "x86-64 official Windows executable and complete release PCK",
+    "display_adapter": "Parallels using Apple M1 Pro (Compat)",
+    "backend": "Native WGL, OpenGL 4.1",
+    "scope": "Gameplay and graphical correctness on a virtual WDDM adapter.",
+    "normal_title_backend": {
+      "automatic_fallback_to_opengl_wgl": true,
+      "observed_graphics_adapter": "Parallels using Apple M1 Pro (Compat)"
+    }
+  },
+  "gameplay": {
+    "dried_after_shower": true,
+    "pass": true,
+    "rose_in_water": true,
+    "run_in": true,
+    "seated": true,
+    "used_wet_shower": true,
+    "walked_ashore": true,
+    "wallet": 2144
+  },
+  "same_frame_rendering": {
+    "cold": {
+      "changed": 0,
+      "eye_mean_delta": 0.0,
+      "eye_samples": 0,
+      "wave_changes": 1174
+    },
+    "gpu": "Parallels using Apple M1 Pro (Compat)",
+    "hot": {
+      "changed": 9533,
+      "eye_mean_delta": 0.0085579065853739,
+      "eye_samples": 203,
+      "wave_changes": 1220
+    },
+    "renderer": "gl_compatibility",
+    "ring": true,
+    "water": {
+      "body_center_above_m": -0.228919982910156,
+      "chin_above_m": 0.00983047485351563,
+      "eyes_above_m": 0.803844451904297,
+      "neck_above_m": 0.0155448913574219,
+      "water_y": 44.0100059509277
+    }
+  },
+  "game_shader_errors": 0,
+  "drawing_evidence": "Windows温泉颈深与冷热实测-build28.jpg",
+  "windows_version_information": {
+    "game_version": "0.8.0",
+    "build": 28,
+    "file_version": "0.8.0.28",
+    "product_version": "0.8.0.0",
+    "exe_sha256": "e68d06168093342ee2f97d35c2691474a91245dde0b051126c28b3a303cceb1b",
+    "pck_sha256": "819d6064d48eee010b4ac3c3fe07ea2290dea015c52a588fc2ed513754b82716",
+    "zip_sha256": "86b8c1dde48e438c0eac49110059a0a57fb463443b9109ab8ca46e566cce7424",
+    "verified_zip_files": 6
+  },
+  "native_bath_evidence": {
+    "game_stdout_pass": true,
+    "real_images": 7,
+    "stderr_empty": true,
+    "world_unloaded": true,
+    "process": {
+      "verified_pck": "819d6064d48eee010b4ac3c3fe07ea2290dea015c52a588fc2ed513754b82716",
+      "probe": "bath",
+      "finished": true,
+      "native_exit": 0,
+      "running_exe_file_version": "0.8.0.28"
+    }
+  },
+  "desktop_landmarks": {
+    "icefield_sky": {
+      "gpu": "Parallels using Apple M1 Pro (Compat)",
+      "map": "icefield",
+      "panorama": true,
+      "pass": true,
+      "rendered_pixels": [
+        1024,
+        640
+      ],
+      "shader": "res://assets/shaders/polar_sky.gdshader",
+      "fixed_camera_seam": {
+        "edge_pixels": 0,
+        "visible_mountain_samples": 17890,
+        "renderer": "gl_compatibility"
+      }
+    },
+    "aegean_local_lights_by_hour": {
+      "12": [
+        0.0,
+        0.0
+      ],
+      "20": [
+        1.0,
+        1.0
+      ]
+    },
+    "image": "Windows海城昼夜与冰原天空实测-build28.jpg"
+  },
+  "native_title": {
+    "pck": "819d6064d48eee010b4ac3c3fe07ea2290dea015c52a588fc2ed513754b82716",
+    "windows_file_version": "0.8.0.28",
+    "ready": true,
+    "map": "aegean",
+    "scene_prepared": true,
+    "scene_prepared_ms": 23842,
+    "enabled_title_used": true,
+    "roster_visual_match": true,
+    "stock_movement_steps": 2,
+    "saved_distance_m": 7.963,
+    "wallet_preserved": true,
+    "outfit_preserved": true,
+    "closed_normally": true
+  },
+  "signed_updates": {
+    "27": {
+      "old": 27,
+      "new": 28,
+      "active": 28,
+      "previous": 27,
+      "verified_game_boot": true,
+      "signed_update_pck_sha256": "3c83f0c927025d36019383adf95b6a896bfbff622e962f9bec70fb602a88baa2"
+    }
+  },
+  "release_status": "Unpublished build 28 candidate. Public production stayed on build 27.",
+  "public_update_status": "Not run: candidate 28 was not published to the official update channel."
+}

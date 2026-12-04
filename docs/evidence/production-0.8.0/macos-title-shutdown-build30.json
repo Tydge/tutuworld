@@ -1,0 +1,103 @@
+{
+  "version": "0.8.0",
+  "build": 30,
+  "official_macos_installer_sha256": "a15bb730dfea9c49744a243a5bf9bccd2b1e3ea50903f59fc9c85fed2caa14e5",
+  "pristine_installer_content_sha256": "b1d5b00dfa537823cc28fed02b3f1062533480b7775534136f480840fc597a32",
+  "renderer": [
+    "Metal 3.2 - Forward+ - Using Device #0: Apple - Apple M1 Pro (Apple7)"
+  ],
+  "method": "Independent fresh official app extractions and empty game profiles, Metal at 960×600. One ordinary launch requested --max-fps 24. A second pair requested --max-fps 3 and captured both title states. Effective frame rates were not measured. The game applies its normal frame policy. Each Cocoa application received a normal terminate request after its real window matched the selected state. The enabled-state detector also selected the 开始游戏 button for actual entry into the island.",
+  "preserved_first_run": {
+    "evidence": "macos-native-install-build30.json",
+    "checksums_unchanged": {
+      "macos-native-install-build30.json": "252b3ae63813b7fcd74ca1b0e838db16349ce2cfd6e7e85090fa9a8dd443c8de",
+      "macOS完整安装包30原生标题.jpg": "6f55ea284828504b4b88acb6b294c9a05265e29274b47810f617536c05fe15bc",
+      "stock-macos-window.log": "1ded7d537d8692bf587c0b7c9286b9bd9ee89d1c6ccb3f701525cd9a76a9dcfb",
+      "stock-macos-window.png": "6714fb36a9dfb897d8d720e784536de62a763f386e156795883bea8600134c56"
+    },
+    "exit_diagnostics": [
+      "WARNING: 1 RID of type \"Texture\" was leaked.",
+      "WARNING: ObjectDB instances leaked at exit (run with --verbose for details).",
+      "ERROR: 1 resources still in use at exit (run with --verbose for details).",
+      "ERROR: 1 RID allocations of type 'N10RendererRD14TextureStorage7TextureE' were leaked at exit.",
+      "ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit."
+    ]
+  },
+  "verbose_runs": {
+    "ready_24fps": {
+      "requested_command_line_frame_cap": 24,
+      "window_photo": "macOS完整安装包30可开始游戏标题.jpg",
+      "window_photo_sha256": "3e122410c6a80ebe8dff5185235e735eeabbda752ecf60a6728a05a4a294754d",
+      "enabled_button_detection": {
+        "x": 0.13801562500000003,
+        "y": 0.44279176201373,
+        "width": 0.2796875,
+        "rows": 10
+      },
+      "seconds_from_first_enabled_observation": 1.73,
+      "seconds_until_window_observation": 11.35,
+      "normal_appkit_exit": true,
+      "exit_diagnostics": [],
+      "resources_identified_by_engine": [],
+      "reported_font_rid": false,
+      "reported_texture_rid": false,
+      "verbose_log_sha256": "515ba1a113e34ae9a8a445cd9feb8b804cf2ee07cb811886ec5fcb673cb55198"
+    },
+    "preloading_3fps": {
+      "requested_command_line_frame_cap": 3,
+      "window_photo": "macOS完整安装包30角色预载对照.jpg",
+      "window_photo_sha256": "b421608b639a853bc2cd139841b06a4bf7efccd2bede1109a73eca68007def3c",
+      "enabled_button_detection": null,
+      "seconds_from_first_enabled_observation": null,
+      "seconds_until_window_observation": 7.17,
+      "normal_appkit_exit": true,
+      "exit_diagnostics": [],
+      "resources_identified_by_engine": [],
+      "reported_font_rid": false,
+      "reported_texture_rid": false,
+      "verbose_log_sha256": "515ba1a113e34ae9a8a445cd9feb8b804cf2ee07cb811886ec5fcb673cb55198"
+    },
+    "ready_3fps": {
+      "requested_command_line_frame_cap": 3,
+      "window_photo": "macOS完整安装包30同参数启用对照.jpg",
+      "window_photo_sha256": "4a2b102f6875a16876ef3f8447b3820815b677f67f39578d57acc6009437e81e",
+      "enabled_button_detection": {
+        "x": 0.13801562500000003,
+        "y": 0.44279176201373,
+        "width": 0.2796875,
+        "rows": 10
+      },
+      "seconds_from_first_enabled_observation": 1.84,
+      "seconds_until_window_observation": 10.64,
+      "normal_appkit_exit": true,
+      "exit_diagnostics": [],
+      "resources_identified_by_engine": [],
+      "reported_font_rid": false,
+      "reported_texture_rid": false,
+      "verbose_log_sha256": "515ba1a113e34ae9a8a445cd9feb8b804cf2ee07cb811886ec5fcb673cb55198"
+    }
+  },
+  "interpretation": {
+    "ready_title_showed_reported_cleanup_issue": false,
+    "second_preloading_capture_reproduced_original_warning": false,
+    "original_engine_types": [
+      "RenderingDevice Texture",
+      "RendererRD::TextureStorage::Texture",
+      "TextServerAdvanced::FontAdvanced"
+    ],
+    "original_named_resource_or_allocation_stack": null,
+    "evidence_limit": "The first non-verbose run identified one font RID and one texture RID during shutdown, without asset paths or an allocation backtrace. The verbose trial captured during character preparation reported neither warning. Seeing a font loaded by a successful run cannot identify which object survived the original teardown.",
+    "engine_states": "scripts/ui/title.gd enables the start button only after scripts/ui/character_preview.gd finishes traversing all character previews and their render frames. Screen state was recorded before sending the AppKit quit request; object destruction can occur later."
+  },
+  "logs": {
+    "file": "macOS标题关窗诊断-build30.zip",
+    "sha256": "de92a7b3cc2267c7f98c1eeee316718e411f0dc699088bb2ae6eb37d9719ee0d",
+    "bytes": 31520,
+    "entries": [
+      "stock-macos-window.log",
+      "stock-macos-verbose-ready.log",
+      "stock-macos-verbose-preloading-3fps.log",
+      "stock-macos-verbose-ready-3fps.log"
+    ]
+  }
+}

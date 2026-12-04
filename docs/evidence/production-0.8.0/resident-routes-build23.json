@@ -1,0 +1,113 @@
+{
+  "checks": 313,
+  "failures": [],
+  "maps": {
+    "aegean": {
+      "longest_walk_m": 394.0,
+      "reachable": 28,
+      "residents": 28,
+      "shopkeepers": 6,
+      "steepest_sample_rise_per_m": 0.86
+    },
+    "city": {
+      "longest_walk_m": 101.3,
+      "reachable": 9,
+      "residents": 9,
+      "shopkeepers": 3,
+      "steepest_sample_rise_per_m": 0.32
+    },
+    "icefield": {
+      "longest_walk_m": 155.8,
+      "reachable": 10,
+      "residents": 10,
+      "shopkeepers": 3,
+      "steepest_sample_rise_per_m": 0.41
+    },
+    "jade": {
+      "longest_walk_m": 398.9,
+      "reachable": 48,
+      "residents": 48,
+      "shopkeepers": 7,
+      "steepest_sample_rise_per_m": 0.66
+    },
+    "valley": {
+      "longest_walk_m": 254.3,
+      "reachable": 3,
+      "residents": 3,
+      "shopkeepers": 0,
+      "steepest_sample_rise_per_m": 0.64
+    }
+  },
+  "version": "0.8.0",
+  "build": 23,
+  "gate": "Real native map scenes, all originally spawned residents, complete routes from actual stations to each public gate, unoccupied entrance body clearance, nineteen indoor shop interactions.",
+  "shop_transaction_regressions": {
+    "coastal_inventory_scroll_26": true,
+    "icefield_server_115": true,
+    "aegean_real_multiplayer": true
+  },
+  "static_clearance": {
+    "maps": {
+      "aegean": {
+        "blocked_sweeps": 0,
+        "directional_segments": 3406,
+        "residents": 28,
+        "species": [
+          "bunny",
+          "cat_teacher",
+          "panda"
+        ]
+      },
+      "city": {
+        "blocked_sweeps": 0,
+        "directional_segments": 6,
+        "residents": 9,
+        "species": [
+          "bunny",
+          "cat_teacher",
+          "panda"
+        ]
+      },
+      "icefield": {
+        "blocked_sweeps": 0,
+        "closest_to_snowman_m": 3.5,
+        "directional_segments": 12,
+        "residents": 10,
+        "species": [
+          "bunny",
+          "cat_teacher",
+          "panda"
+        ]
+      },
+      "jade": {
+        "blocked_sweeps": 0,
+        "directional_segments": 6,
+        "residents": 48,
+        "species": [
+          "bunny",
+          "cat_teacher",
+          "panda"
+        ]
+      },
+      "valley": {
+        "blocked_sweeps": 0,
+        "directional_segments": 30,
+        "residents": 3,
+        "species": [
+          "bunny",
+          "cat_teacher",
+          "panda"
+        ]
+      }
+    },
+    "species": [
+      "bunny",
+      "cat_teacher",
+      "panda"
+    ],
+    "directions": "outbound and return",
+    "shape_tests": "Godot PhysicsDirectSpaceState3D casts the actual head sphere and body capsule continuously over each custom street connection; layer mask 5 covers solid walls, scenery and furniture. Separate baked civic movement grids retain their original routes.",
+    "unique_directional_edges": 3460,
+    "blocked": 0
+  }
+}

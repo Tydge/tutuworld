@@ -1,0 +1,73 @@
+{
+  "version": "0.8.0",
+  "from_build": 27,
+  "to_build": 30,
+  "cutover_started_utc": "2026-12-04T02:48:36+00:00",
+  "backup_while_services_stopped": true,
+  "active_game_connections_before_stop": 0,
+  "ok": true,
+  "checks": {
+    "accounts_and_sessions": true,
+    "characters_including_wallet_inventory_equipment_stats": true,
+    "clock": true,
+    "existing_house_layouts": true,
+    "parcels": true,
+    "existing_farm_plots": true,
+    "existing_resources": true,
+    "care_history": true,
+    "old_doors": true,
+    "other_world": true,
+    "new_aegean": true,
+    "five_existing_spas": true,
+    "each_spa_field_unchanged": true,
+    "spa_full_records": true,
+    "all_saved_wallets": true,
+    "tip_receipts_and_wallets": true,
+    "previous_six_shell_claimant": true
+  },
+  "spa_fields_unchanged": {
+    "city": {
+      "elements": true,
+      "stock": true,
+      "revision": true,
+      "visits": true,
+      "tips": true
+    },
+    "valley": {
+      "elements": true,
+      "stock": true,
+      "revision": true,
+      "visits": true,
+      "tips": true
+    },
+    "icefield": {
+      "elements": true,
+      "stock": true,
+      "revision": true,
+      "visits": true,
+      "tips": true
+    },
+    "jade": {
+      "elements": true,
+      "stock": true,
+      "revision": true,
+      "visits": true,
+      "tips": true
+    },
+    "aegean": {
+      "elements": true,
+      "stock": true,
+      "revision": true,
+      "visits": true,
+      "tips": true
+    }
+  },
+  "accounts": 6,
+  "characters": 7,
+  "existing_plots": 336,
+  "existing_resources": 134,
+  "spa_sites": 5,
+  "saved_tip_receipts": 1,
+  "six_shell_recipients": 1,
+  "published_at_utc": "2026-12-04T02:49:23+00:00"
+}

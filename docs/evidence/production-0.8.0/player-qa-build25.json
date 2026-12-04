@@ -1,0 +1,3443 @@
+{
+  "display_version": "0.8.0",
+  "build": 25,
+  "status": "held for the signed successor after a repeatable entrance blockage with two stationary clients",
+  "candidate_client_sha256": "21d62ca7a910958656801275df1e8b4275f1d04e3f3bf0d3ea1dfd51cd48bc39",
+  "candidate_dedicated_server_sha256": "b920a148ec9398f6502f14c3595f5bfaf2d6e02ceafb30b2cd1e4caa6d06e6ca",
+  "environment": "Apple M1 Pro 16 GiB, macOS 15.6.1 arm64, Godot 4.6.3 Forward+ Metal, 1280 x 800 render scale 1.0, 60 Hz cap",
+  "observed_blockage": "porch-stall-build25.json",
+  "pan_traces": {
+    "five-islands": {
+      "log": ".qa-artifacts/20261204-002110-725073/spa_island_walk/run.log",
+      "fps_threshold_failures": [
+        "city playable camera pan P95 ≤25 ms and all frames ≤50 ms",
+        "icefield playable camera pan P95 ≤25 ms and all frames ≤50 ms"
+      ],
+      "views": {
+        "aegean": {
+          "entry_40m": {
+            "current_and_next_ms": [
+              14.347,
+              19.325,
+              13.985
+            ],
+            "previous_ms": [
+              17.278,
+              20.431
+            ]
+          },
+          "fps": 60.1400731580395,
+          "game_hour_at_pan_start": 18.6831774066648,
+          "guest_arrivals_on_approach": [
+            {
+              "current_and_next_ms": [
+                18.347,
+                16.798,
+                16.418
+              ],
+              "previous_ms": [
+                15.902,
+                15.331
+              ],
+              "visible": 1
+            }
+          ],
+          "location": "(19.50761, 43.00101, -148.2724)",
+          "max_ms": 40.189,
+          "over_50ms": 0,
+          "p95_ms": 20.838,
+          "p99_ms": 22.226,
+          "samples": 599,
+          "scale_3d": 1.0,
+          "slow_frame_context": [
+            {
+              "event": {
+                "completed_pipeline_compilations": 0,
+                "completed_routine_repaths": 0,
+                "draws": 329,
+                "i": 261,
+                "idle_to_first_physics_ms": 11.824,
+                "pending_spa_models": 0,
+                "physics_ticks": 1,
+                "physics_to_process_signal_ms": 12.061,
+                "process_to_render_signal_ms": 10.118,
+                "render_signal_to_present_ms": 6.186,
+                "video_memory_delta_bytes": 0,
+                "visitor_state": {
+                  "CalderaCitizen14": "walk/spring",
+                  "CalderaCitizen2": "approach/",
+                  "CalderaCitizen7": "approach/"
+                },
+                "wall_ms": 40.189
+              },
+              "following": [
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 328,
+                  "i": 262,
+                  "idle_to_first_physics_ms": 3.641,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 7.451,
+                  "process_to_render_signal_ms": 0.742,
+                  "render_signal_to_present_ms": 2.517,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "CalderaCitizen14": "walk/spring",
+                    "CalderaCitizen2": "approach/",
+                    "CalderaCitizen7": "approach/"
+                  },
+                  "wall_ms": 14.351
+                },
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 328,
+                  "i": 263,
+                  "idle_to_first_physics_ms": 0.154,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 5.087,
+                  "process_to_render_signal_ms": 2.145,
+                  "render_signal_to_present_ms": 2.885,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "CalderaCitizen14": "walk/spring",
+                    "CalderaCitizen2": "approach/",
+                    "CalderaCitizen7": "approach/"
+                  },
+                  "wall_ms": 10.271
+                }
+              ],
+              "preceding": [
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 334,
+                  "i": 259,
+                  "idle_to_first_physics_ms": 10.846,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 3.721,
+                  "process_to_render_signal_ms": 0.728,
+                  "render_signal_to_present_ms": 1.582,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "CalderaCitizen14": "walk/spring",
+                    "CalderaCitizen2": "approach/",
+                    "CalderaCitizen7": "approach/"
+                  },
+                  "wall_ms": 16.877
+                },
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 333,
+                  "i": 260,
+                  "idle_to_first_physics_ms": 10.332,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 3.493,
+                  "process_to_render_signal_ms": 0.69,
+                  "render_signal_to_present_ms": 1.336,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "CalderaCitizen14": "walk/spring",
+                    "CalderaCitizen2": "approach/",
+                    "CalderaCitizen7": "approach/"
+                  },
+                  "wall_ms": 15.851
+                }
+              ],
+              "unix_seconds": 1796315266.40346
+            }
+          ],
+          "slow_frames": [
+            {
+              "engine_physics_ms": 6.045,
+              "engine_process_ms": 4.304,
+              "guests": 3,
+              "pending_spa_models": 0,
+              "render_cpu_ms": 0.488999992609024,
+              "render_gpu_ms": 0.0,
+              "sample": 261,
+              "unix_seconds": 1796315266.4035,
+              "wall_ms": 40.189
+            }
+          ],
+          "visible_residents": 3
+        },
+        "city": {
+          "entry_40m": {
+            "current_and_next_ms": [
+              23.333,
+              9.929,
+              19.071
+            ],
+            "previous_ms": [
+              20.506,
+              11.034
+            ]
+          },
+          "fps": 59.9136663072847,
+          "game_hour_at_pan_start": 16.3723893555554,
+          "guest_arrivals_on_approach": [
+            {
+              "current_and_next_ms": [
+                11.719,
+                20.848,
+                11.638
+              ],
+              "previous_ms": [
+                14.504,
+                21.901
+              ],
+              "visible": 1
+            }
+          ],
+          "location": "(-18.00158, 0.191, 65.28776)",
+          "max_ms": 78.069,
+          "over_50ms": 1,
+          "p95_ms": 21.85,
+          "p99_ms": 23.576,
+          "samples": 599,
+          "scale_3d": 1.0,
+          "slow_frame_context": [
+            {
+              "event": {
+                "completed_pipeline_compilations": 2,
+                "completed_routine_repaths": 0,
+                "draws": 201,
+                "i": 352,
+                "idle_to_first_physics_ms": 15.636,
+                "pending_spa_models": 0,
+                "physics_ticks": 1,
+                "physics_to_process_signal_ms": 1.495,
+                "process_to_render_signal_ms": 58.056,
+                "render_signal_to_present_ms": 2.882,
+                "video_memory_delta_bytes": 0,
+                "visitor_state": {
+                  "Passerby0": "use/spring",
+                  "Passerby1": "approach/",
+                  "Passerby3": "approach/"
+                },
+                "wall_ms": 78.069
+              },
+              "following": [
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 202,
+                  "i": 353,
+                  "idle_to_first_physics_ms": 0.165,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 4,
+                  "physics_to_process_signal_ms": 8.293,
+                  "process_to_render_signal_ms": 1.429,
+                  "render_signal_to_present_ms": 4.55,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "Passerby0": "use/spring",
+                    "Passerby1": "approach/",
+                    "Passerby3": "approach/"
+                  },
+                  "wall_ms": 14.437
+                },
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 202,
+                  "i": 354,
+                  "idle_to_first_physics_ms": 0.169,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 1.639,
+                  "process_to_render_signal_ms": 0.625,
+                  "render_signal_to_present_ms": 4.403,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "Passerby0": "use/spring",
+                    "Passerby1": "approach/",
+                    "Passerby3": "approach/"
+                  },
+                  "wall_ms": 6.836
+                }
+              ],
+              "preceding": [
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 201,
+                  "i": 350,
+                  "idle_to_first_physics_ms": 10.644,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 1.579,
+                  "process_to_render_signal_ms": 1.077,
+                  "render_signal_to_present_ms": 1.239,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "Passerby0": "walk/spring",
+                    "Passerby1": "approach/",
+                    "Passerby3": "approach/"
+                  },
+                  "wall_ms": 14.539
+                },
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 201,
+                  "i": 351,
+                  "idle_to_first_physics_ms": 10.355,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 1.786,
+                  "process_to_render_signal_ms": 0.779,
+                  "render_signal_to_present_ms": 1.24,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "Passerby0": "walk/spring",
+                    "Passerby1": "approach/",
+                    "Passerby3": "approach/"
+                  },
+                  "wall_ms": 14.16
+                }
+              ],
+              "unix_seconds": 1796314912.66103
+            }
+          ],
+          "slow_frames": [
+            {
+              "engine_physics_ms": 2.137,
+              "engine_process_ms": 6.125,
+              "guests": 3,
+              "pending_spa_models": 0,
+              "render_cpu_ms": 0.41100001335144,
+              "render_gpu_ms": 0.0,
+              "sample": 352,
+              "unix_seconds": 1796314912.66105,
+              "wall_ms": 78.069
+            }
+          ],
+          "visible_residents": 4
+        },
+        "icefield": {
+          "entry_40m": {
+            "current_and_next_ms": [
+              17.234,
+              16.895,
+              16.577
+            ],
+            "previous_ms": [
+              19.027,
+              14.926
+            ]
+          },
+          "fps": 59.6677849146691,
+          "game_hour_at_pan_start": 17.3305366266658,
+          "guest_arrivals_on_approach": [
+            {
+              "current_and_next_ms": [
+                19.529,
+                15.381,
+                16.943
+              ],
+              "previous_ms": [
+                17.655,
+                13.92
+              ],
+              "visible": 1
+            }
+          ],
+          "location": "(-10.24104, 1.101, -12.12401)",
+          "max_ms": 101.352,
+          "over_50ms": 1,
+          "p95_ms": 20.708,
+          "p99_ms": 22.231,
+          "samples": 599,
+          "scale_3d": 1.0,
+          "slow_frame_context": [
+            {
+              "event": {
+                "completed_pipeline_compilations": 0,
+                "completed_routine_repaths": 0,
+                "draws": 1223,
+                "i": 396,
+                "idle_to_first_physics_ms": 16.297,
+                "pending_spa_models": 0,
+                "physics_ticks": 1,
+                "physics_to_process_signal_ms": 39.758,
+                "process_to_render_signal_ms": 4.424,
+                "render_signal_to_present_ms": 40.873,
+                "video_memory_delta_bytes": 0,
+                "visitor_state": {
+                  "SnowBunny2": "walk/spring",
+                  "SnowCat": "approach/",
+                  "SnowPanda": "approach/"
+                },
+                "wall_ms": 101.352
+              },
+              "following": [
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 1221,
+                  "i": 397,
+                  "idle_to_first_physics_ms": 0.164,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 5,
+                  "physics_to_process_signal_ms": 17.52,
+                  "process_to_render_signal_ms": 6.636,
+                  "render_signal_to_present_ms": 8.069,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "SnowBunny2": "use/spring",
+                    "SnowCat": "approach/",
+                    "SnowPanda": "approach/"
+                  },
+                  "wall_ms": 32.389
+                },
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 1223,
+                  "i": 398,
+                  "idle_to_first_physics_ms": 0.119,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 2,
+                  "physics_to_process_signal_ms": 3.779,
+                  "process_to_render_signal_ms": 1.595,
+                  "render_signal_to_present_ms": 3.31,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "SnowBunny2": "use/spring",
+                    "SnowCat": "approach/",
+                    "SnowPanda": "approach/"
+                  },
+                  "wall_ms": 8.803
+                }
+              ],
+              "preceding": [
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 1221,
+                  "i": 394,
+                  "idle_to_first_physics_ms": 9.347,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 1.948,
+                  "process_to_render_signal_ms": 1.273,
+                  "render_signal_to_present_ms": 2.687,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "SnowBunny2": "walk/spring",
+                    "SnowCat": "approach/",
+                    "SnowPanda": "approach/"
+                  },
+                  "wall_ms": 15.255
+                },
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 1223,
+                  "i": 395,
+                  "idle_to_first_physics_ms": 11.3,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 2.089,
+                  "process_to_render_signal_ms": 1.22,
+                  "render_signal_to_present_ms": 4.948,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "SnowBunny2": "walk/spring",
+                    "SnowCat": "approach/",
+                    "SnowPanda": "approach/"
+                  },
+                  "wall_ms": 19.557
+                }
+              ],
+              "unix_seconds": 1796315060.4612
+            }
+          ],
+          "slow_frames": [
+            {
+              "engine_physics_ms": 2.703,
+              "engine_process_ms": 6.265,
+              "guests": 3,
+              "pending_spa_models": 0,
+              "render_cpu_ms": 0.938000023365021,
+              "render_gpu_ms": 0.0,
+              "sample": 396,
+              "unix_seconds": 1796315060.46121,
+              "wall_ms": 101.352
+            }
+          ],
+          "snowman_center_min_distance_m": 3.44601106643677,
+          "street_encounters": {},
+          "visible_residents": 6
+        },
+        "jade": {
+          "entry_40m": {
+            "current_and_next_ms": [
+              14.661,
+              16.28,
+              18.057
+            ],
+            "previous_ms": [
+              18.938,
+              17.339
+            ]
+          },
+          "fps": 59.9827582115045,
+          "game_hour_at_pan_start": 17.9857025222209,
+          "guest_arrivals_on_approach": [
+            {
+              "current_and_next_ms": [
+                18.788,
+                13.393,
+                18.321
+              ],
+              "previous_ms": [
+                19.655,
+                15.898
+              ],
+              "visible": 1
+            }
+          ],
+          "location": "(128.9981, 8.201, -69.30501)",
+          "max_ms": 33.133,
+          "over_50ms": 0,
+          "p95_ms": 19.739,
+          "p99_ms": 21.783,
+          "samples": 599,
+          "scale_3d": 1.0,
+          "slow_frame_context": [],
+          "slow_frames": [],
+          "visible_residents": 23
+        },
+        "valley": {
+          "entry_40m": {
+            "current_and_next_ms": [
+              20.549,
+              14.544,
+              17.763
+            ],
+            "previous_ms": [
+              19.758,
+              13.554
+            ]
+          },
+          "fps": 60.0956232728779,
+          "game_hour_at_pan_start": 16.7805619911107,
+          "guest_arrivals_on_approach": [
+            {
+              "current_and_next_ms": [
+                17.044,
+                13.581,
+                15.286
+              ],
+              "previous_ms": [
+                17.657,
+                15.95
+              ],
+              "visible": 1
+            }
+          ],
+          "location": "(-121.2522, 48.001, -8.000899)",
+          "max_ms": 32.593,
+          "over_50ms": 0,
+          "p95_ms": 22.327,
+          "p99_ms": 26.201,
+          "samples": 599,
+          "scale_3d": 1.0,
+          "slow_frame_context": [],
+          "slow_frames": [],
+          "visible_residents": 1
+        }
+      }
+    },
+    "separate-aegean-1": {
+      "log": ".qa-artifacts/20261204-002806-883851/spa_island_walk/run.log",
+      "fps_threshold_failures": [],
+      "views": {
+        "aegean": {
+          "entry_40m": {
+            "current_and_next_ms": [
+              19.56,
+              14.392,
+              18.267
+            ],
+            "previous_ms": [
+              16.832,
+              13.889
+            ]
+          },
+          "fps": 60.1461541504762,
+          "game_hour_at_pan_start": 16.9386584777772,
+          "guest_arrivals_on_approach": [
+            {
+              "current_and_next_ms": [
+                16.169,
+                17.231,
+                13.482
+              ],
+              "previous_ms": [
+                16.705,
+                16.694
+              ],
+              "visible": 1
+            }
+          ],
+          "location": "(19.50761, 43.00101, -148.2724)",
+          "max_ms": 29.652,
+          "over_50ms": 0,
+          "p95_ms": 20.813,
+          "p99_ms": 25.068,
+          "samples": 599,
+          "scale_3d": 1.0,
+          "slow_frame_context": [],
+          "slow_frames": [],
+          "visible_residents": 4
+        }
+      }
+    },
+    "separate-aegean-2": {
+      "log": ".qa-artifacts/20261204-003031-617991/spa_island_walk/run.log",
+      "fps_threshold_failures": [],
+      "views": {
+        "aegean": {
+          "entry_40m": {
+            "current_and_next_ms": [
+              15.124,
+              16.636,
+              14.403
+            ],
+            "previous_ms": [
+              16.866,
+              18.531
+            ]
+          },
+          "fps": 60.1456226939576,
+          "game_hour_at_pan_start": 16.649009833333,
+          "guest_arrivals_on_approach": [
+            {
+              "current_and_next_ms": [
+                16.433,
+                15.404,
+                21.281
+              ],
+              "previous_ms": [
+                14.693,
+                15.286
+              ],
+              "visible": 1
+            }
+          ],
+          "location": "(19.50761, 43.00101, -148.2724)",
+          "max_ms": 34.205,
+          "over_50ms": 0,
+          "p95_ms": 20.017,
+          "p99_ms": 22.451,
+          "samples": 599,
+          "scale_3d": 1.0,
+          "slow_frame_context": [],
+          "slow_frames": [],
+          "visible_residents": 2
+        }
+      }
+    }
+  },
+  "operating_gardens": {
+    "32-pieces": {
+      "log": ".qa-artifacts/20261204-003213-557351/spa_occupied_performance/run.log",
+      "metrics": {
+        "fps": 59.9822602465321,
+        "frames": 240,
+        "gpu": "Apple M1 Pro (Apple7)",
+        "max_draw_calls": 1503,
+        "max_ms": 22.374,
+        "models": 32,
+        "over_50ms": 0,
+        "p95_ms": 20.726,
+        "paid_commit_to_all_models_ms": 600.872,
+        "resolution": "(1280, 800)",
+        "scale_3d": 1.0,
+        "visible_guests": 2
+      }
+    },
+    "58-pieces": {
+      "log": ".qa-artifacts/20261204-003322-578743/spa_mature_garden/run.log",
+      "metrics": {
+        "decorations": 24,
+        "facilities": 4,
+        "first_guest": {
+          "current_and_next_ms": [
+            19.57,
+            14.244,
+            16.231
+          ],
+          "previous_ms": [
+            14.614,
+            16.509
+          ],
+          "trigger": "visible_resident_enters_40m_garden"
+        },
+        "fps": 59.9958152918834,
+        "frames": 240,
+        "gpu": "Apple M1 Pro (Apple7)",
+        "instance_shaders": {
+          "lamplight.gdshader": 76,
+          "spring_water.gdshader": 30
+        },
+        "instances_using_shader_parameters": 106,
+        "map": "aegean",
+        "max_draw_calls": 547,
+        "max_ms": 21.842,
+        "models": 58,
+        "over_50ms": 0,
+        "p95_ms": 20.457,
+        "paid_commit_to_all_models_ms": 990.29,
+        "pool_water_instances": 30,
+        "price_paid": 3327,
+        "reachable_pools": 30,
+        "rendering_method": "forward_plus",
+        "resolution": "(1280, 800)",
+        "scale_3d": 1.0,
+        "scene_mesh_instances": 3295,
+        "visible_guests": 1
+      }
+    },
+    "180-pieces": {
+      "log": ".qa-artifacts/20261204-003458-799230/spa_full_garden/run.log",
+      "metrics": {
+        "decorations": 146,
+        "facilities": 4,
+        "first_guest": {
+          "current_and_next_ms": [
+            14.521,
+            22.09,
+            20.964
+          ],
+          "previous_ms": [
+            14.174,
+            15.959
+          ],
+          "trigger": "visible_resident_enters_40m_garden"
+        },
+        "fps": 60.0388451328009,
+        "frames": 240,
+        "gpu": "Apple M1 Pro (Apple7)",
+        "instance_shaders": {
+          "lamplight.gdshader": 76,
+          "spring_water.gdshader": 30
+        },
+        "instances_using_shader_parameters": 106,
+        "map": "aegean",
+        "max_draw_calls": 714,
+        "max_ms": 29.008,
+        "models": 180,
+        "over_50ms": 0,
+        "p95_ms": 20.663,
+        "paid_commit_to_all_models_ms": 3269.89,
+        "pool_water_instances": 30,
+        "price_paid": 6443,
+        "reachable_pools": 30,
+        "rendering_method": "forward_plus",
+        "resolution": "(1280, 800)",
+        "scale_3d": 1.0,
+        "scene_mesh_instances": 3417,
+        "visible_guests": 2
+      }
+    }
+  },
+  "cold_process_first_bather": [
+    {
+      "log": ".qa-artifacts/20261204-003907-077103/spa_first_occupied_pool/run.log",
+      "camera": "original 0.002 rad/frame panorama",
+      "scene_prepared_ms": 3710,
+      "first_frame": {
+        "compiled": {
+          "specialization": 1,
+          "surface": 1
+        },
+        "draws": 231,
+        "residents": {
+          "Youmu": {
+            "in_camera": false,
+            "pool": "pool_tile",
+            "ring": "(-24.636, 1.209, 71.818)",
+            "water": "yuzu"
+          }
+        },
+        "tick": 427,
+        "unix_seconds": 1796315992.73575,
+        "visible_towels": 1,
+        "wall_ms": 27.151
+      },
+      "stationary_window_frames": [
+        {
+          "compiled": {},
+          "draws": 222,
+          "residents": {},
+          "tick": 420,
+          "unix_seconds": 1796315992.60889,
+          "visible_towels": 1,
+          "wall_ms": 16.698
+        },
+        {
+          "compiled": {},
+          "draws": 226,
+          "residents": {},
+          "tick": 421,
+          "unix_seconds": 1796315992.62705,
+          "visible_towels": 1,
+          "wall_ms": 18.163
+        },
+        {
+          "compiled": {},
+          "draws": 226,
+          "residents": {},
+          "tick": 422,
+          "unix_seconds": 1796315992.64611,
+          "visible_towels": 1,
+          "wall_ms": 19.06
+        },
+        {
+          "compiled": {},
+          "draws": 228,
+          "residents": {},
+          "tick": 423,
+          "unix_seconds": 1796315992.66147,
+          "visible_towels": 1,
+          "wall_ms": 15.351
+        },
+        {
+          "compiled": {},
+          "draws": 231,
+          "residents": {},
+          "tick": 424,
+          "unix_seconds": 1796315992.67618,
+          "visible_towels": 1,
+          "wall_ms": 14.708
+        },
+        {
+          "compiled": {},
+          "draws": 233,
+          "residents": {},
+          "tick": 425,
+          "unix_seconds": 1796315992.69622,
+          "visible_towels": 1,
+          "wall_ms": 20.033
+        },
+        {
+          "compiled": {},
+          "draws": 225,
+          "residents": {},
+          "tick": 426,
+          "unix_seconds": 1796315992.70858,
+          "visible_towels": 1,
+          "wall_ms": 12.377
+        },
+        {
+          "compiled": {
+            "specialization": 1,
+            "surface": 1
+          },
+          "draws": 231,
+          "residents": {
+            "Youmu": {
+              "in_camera": false,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 427,
+          "unix_seconds": 1796315992.73575,
+          "visible_towels": 1,
+          "wall_ms": 27.151
+        },
+        {
+          "compiled": {},
+          "draws": 231,
+          "residents": {
+            "Youmu": {
+              "in_camera": false,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 428,
+          "unix_seconds": 1796315992.74802,
+          "visible_towels": 1,
+          "wall_ms": 12.252
+        },
+        {
+          "compiled": {},
+          "draws": 231,
+          "residents": {
+            "Youmu": {
+              "in_camera": false,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 429,
+          "unix_seconds": 1796315992.75769,
+          "visible_towels": 1,
+          "wall_ms": 9.702
+        },
+        {
+          "compiled": {},
+          "draws": 231,
+          "residents": {
+            "Youmu": {
+              "in_camera": false,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 430,
+          "unix_seconds": 1796315992.77959,
+          "visible_towels": 1,
+          "wall_ms": 21.893
+        },
+        {
+          "compiled": {},
+          "draws": 232,
+          "residents": {
+            "Youmu": {
+              "in_camera": false,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 431,
+          "unix_seconds": 1796315992.79416,
+          "visible_towels": 1,
+          "wall_ms": 14.582
+        },
+        {
+          "compiled": {},
+          "draws": 232,
+          "residents": {
+            "Youmu": {
+              "in_camera": false,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 432,
+          "unix_seconds": 1796315992.81231,
+          "visible_towels": 1,
+          "wall_ms": 18.159
+        },
+        {
+          "compiled": {},
+          "draws": 232,
+          "residents": {
+            "Youmu": {
+              "in_camera": false,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 433,
+          "unix_seconds": 1796315992.82822,
+          "visible_towels": 1,
+          "wall_ms": 15.899
+        },
+        {
+          "compiled": {},
+          "draws": 232,
+          "residents": {
+            "Youmu": {
+              "in_camera": false,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 434,
+          "unix_seconds": 1796315992.84545,
+          "visible_towels": 1,
+          "wall_ms": 17.223
+        },
+        {
+          "compiled": {},
+          "draws": 232,
+          "residents": {
+            "Youmu": {
+              "in_camera": false,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 435,
+          "unix_seconds": 1796315992.86129,
+          "visible_towels": 1,
+          "wall_ms": 15.832
+        },
+        {
+          "compiled": {},
+          "draws": 232,
+          "residents": {
+            "Youmu": {
+              "in_camera": false,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 436,
+          "unix_seconds": 1796315992.87922,
+          "visible_towels": 1,
+          "wall_ms": 17.946
+        }
+      ],
+      "max_ms_from_first_ten_frames": 27.151,
+      "pass": false
+    },
+    {
+      "log": ".qa-artifacts/20261204-004000-459366/spa_first_occupied_pool/run.log",
+      "camera": "original 0.002 rad/frame panorama",
+      "scene_prepared_ms": 3801,
+      "first_frame": {
+        "compiled": {
+          "specialization": 1,
+          "surface": 1
+        },
+        "draws": 231,
+        "residents": {
+          "Youmu": {
+            "in_camera": false,
+            "pool": "pool_tile",
+            "ring": "(-24.636, 1.209, 71.818)",
+            "water": "yuzu"
+          }
+        },
+        "tick": 427,
+        "unix_seconds": 1796316042.07277,
+        "visible_towels": 1,
+        "wall_ms": 18.951
+      },
+      "stationary_window_frames": [
+        {
+          "compiled": {},
+          "draws": 226,
+          "residents": {},
+          "tick": 420,
+          "unix_seconds": 1796316041.95278,
+          "visible_towels": 1,
+          "wall_ms": 18.713
+        },
+        {
+          "compiled": {},
+          "draws": 226,
+          "residents": {},
+          "tick": 421,
+          "unix_seconds": 1796316041.96767,
+          "visible_towels": 1,
+          "wall_ms": 14.894
+        },
+        {
+          "compiled": {},
+          "draws": 228,
+          "residents": {},
+          "tick": 422,
+          "unix_seconds": 1796316041.98546,
+          "visible_towels": 1,
+          "wall_ms": 17.782
+        },
+        {
+          "compiled": {},
+          "draws": 228,
+          "residents": {},
+          "tick": 423,
+          "unix_seconds": 1796316041.99788,
+          "visible_towels": 1,
+          "wall_ms": 12.426
+        },
+        {
+          "compiled": {},
+          "draws": 231,
+          "residents": {},
+          "tick": 424,
+          "unix_seconds": 1796316042.02093,
+          "visible_towels": 1,
+          "wall_ms": 23.046
+        },
+        {
+          "compiled": {},
+          "draws": 233,
+          "residents": {},
+          "tick": 425,
+          "unix_seconds": 1796316042.03142,
+          "visible_towels": 1,
+          "wall_ms": 10.489
+        },
+        {
+          "compiled": {},
+          "draws": 233,
+          "residents": {},
+          "tick": 426,
+          "unix_seconds": 1796316042.05378,
+          "visible_towels": 1,
+          "wall_ms": 22.358
+        },
+        {
+          "compiled": {
+            "specialization": 1,
+            "surface": 1
+          },
+          "draws": 231,
+          "residents": {
+            "Youmu": {
+              "in_camera": false,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 427,
+          "unix_seconds": 1796316042.07277,
+          "visible_towels": 1,
+          "wall_ms": 18.951
+        },
+        {
+          "compiled": {},
+          "draws": 231,
+          "residents": {
+            "Youmu": {
+              "in_camera": false,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 428,
+          "unix_seconds": 1796316042.08388,
+          "visible_towels": 1,
+          "wall_ms": 11.114
+        },
+        {
+          "compiled": {},
+          "draws": 231,
+          "residents": {
+            "Youmu": {
+              "in_camera": false,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 429,
+          "unix_seconds": 1796316042.10395,
+          "visible_towels": 1,
+          "wall_ms": 20.089
+        },
+        {
+          "compiled": {},
+          "draws": 231,
+          "residents": {
+            "Youmu": {
+              "in_camera": false,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 430,
+          "unix_seconds": 1796316042.11447,
+          "visible_towels": 1,
+          "wall_ms": 10.535
+        },
+        {
+          "compiled": {},
+          "draws": 232,
+          "residents": {
+            "Youmu": {
+              "in_camera": false,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 431,
+          "unix_seconds": 1796316042.13727,
+          "visible_towels": 1,
+          "wall_ms": 22.795
+        },
+        {
+          "compiled": {},
+          "draws": 232,
+          "residents": {
+            "Youmu": {
+              "in_camera": false,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 432,
+          "unix_seconds": 1796316042.1498,
+          "visible_towels": 1,
+          "wall_ms": 12.54
+        },
+        {
+          "compiled": {},
+          "draws": 232,
+          "residents": {
+            "Youmu": {
+              "in_camera": false,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 433,
+          "unix_seconds": 1796316042.16751,
+          "visible_towels": 1,
+          "wall_ms": 17.69
+        },
+        {
+          "compiled": {},
+          "draws": 232,
+          "residents": {
+            "Youmu": {
+              "in_camera": false,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 434,
+          "unix_seconds": 1796316042.18595,
+          "visible_towels": 1,
+          "wall_ms": 18.459
+        },
+        {
+          "compiled": {},
+          "draws": 234,
+          "residents": {
+            "Youmu": {
+              "in_camera": false,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 435,
+          "unix_seconds": 1796316042.2027,
+          "visible_towels": 1,
+          "wall_ms": 16.729
+        },
+        {
+          "compiled": {},
+          "draws": 236,
+          "residents": {
+            "Youmu": {
+              "in_camera": false,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 436,
+          "unix_seconds": 1796316042.2182,
+          "visible_towels": 1,
+          "wall_ms": 15.507
+        }
+      ],
+      "max_ms_from_first_ten_frames": 22.795,
+      "pass": false
+    },
+    {
+      "log": ".qa-artifacts/20261204-004058-390636/spa_first_occupied_pool/run.log",
+      "camera": "native camera at fixed viewing angle towards spring",
+      "scene_prepared_ms": 3690,
+      "first_frame": {
+        "compiled": {
+          "specialization": 1,
+          "surface": 1
+        },
+        "draws": 255,
+        "residents": {
+          "Youmu": {
+            "in_camera": true,
+            "pool": "pool_tile",
+            "ring": "(-24.636, 1.209, 71.818)",
+            "water": "yuzu"
+          }
+        },
+        "tick": 427,
+        "unix_seconds": 1796316102.87648,
+        "visible_towels": 1,
+        "wall_ms": 27.226
+      },
+      "stationary_window_frames": [
+        {
+          "compiled": {},
+          "draws": 254,
+          "residents": {},
+          "tick": 420,
+          "unix_seconds": 1796316102.75445,
+          "visible_towels": 1,
+          "wall_ms": 22.933
+        },
+        {
+          "compiled": {},
+          "draws": 254,
+          "residents": {},
+          "tick": 421,
+          "unix_seconds": 1796316102.76779,
+          "visible_towels": 1,
+          "wall_ms": 13.342
+        },
+        {
+          "compiled": {},
+          "draws": 254,
+          "residents": {},
+          "tick": 422,
+          "unix_seconds": 1796316102.78599,
+          "visible_towels": 1,
+          "wall_ms": 18.196
+        },
+        {
+          "compiled": {},
+          "draws": 254,
+          "residents": {},
+          "tick": 423,
+          "unix_seconds": 1796316102.79881,
+          "visible_towels": 1,
+          "wall_ms": 12.82
+        },
+        {
+          "compiled": {},
+          "draws": 254,
+          "residents": {},
+          "tick": 424,
+          "unix_seconds": 1796316102.81595,
+          "visible_towels": 1,
+          "wall_ms": 17.142
+        },
+        {
+          "compiled": {},
+          "draws": 254,
+          "residents": {},
+          "tick": 425,
+          "unix_seconds": 1796316102.83787,
+          "visible_towels": 1,
+          "wall_ms": 21.901
+        },
+        {
+          "compiled": {},
+          "draws": 254,
+          "residents": {},
+          "tick": 426,
+          "unix_seconds": 1796316102.84924,
+          "visible_towels": 1,
+          "wall_ms": 11.38
+        },
+        {
+          "compiled": {
+            "specialization": 1,
+            "surface": 1
+          },
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 427,
+          "unix_seconds": 1796316102.87648,
+          "visible_towels": 1,
+          "wall_ms": 27.226
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 428,
+          "unix_seconds": 1796316102.88525,
+          "visible_towels": 1,
+          "wall_ms": 8.772
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 429,
+          "unix_seconds": 1796316102.90174,
+          "visible_towels": 1,
+          "wall_ms": 16.509
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 430,
+          "unix_seconds": 1796316102.91849,
+          "visible_towels": 1,
+          "wall_ms": 16.755
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 431,
+          "unix_seconds": 1796316102.9334,
+          "visible_towels": 1,
+          "wall_ms": 14.898
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 432,
+          "unix_seconds": 1796316102.95002,
+          "visible_towels": 1,
+          "wall_ms": 16.593
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 433,
+          "unix_seconds": 1796316102.96516,
+          "visible_towels": 1,
+          "wall_ms": 15.174
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 434,
+          "unix_seconds": 1796316102.98702,
+          "visible_towels": 1,
+          "wall_ms": 21.861
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 435,
+          "unix_seconds": 1796316103.00043,
+          "visible_towels": 1,
+          "wall_ms": 13.387
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 436,
+          "unix_seconds": 1796316103.01557,
+          "visible_towels": 1,
+          "wall_ms": 15.17
+        }
+      ],
+      "max_ms_from_first_ten_frames": 27.226,
+      "pass": true
+    },
+    {
+      "log": ".qa-artifacts/20261204-004150-721868/spa_first_occupied_pool/run.log",
+      "camera": "native camera at fixed viewing angle towards spring",
+      "scene_prepared_ms": 3722,
+      "first_frame": {
+        "compiled": {
+          "specialization": 1,
+          "surface": 1
+        },
+        "draws": 255,
+        "residents": {
+          "Youmu": {
+            "in_camera": true,
+            "pool": "pool_tile",
+            "ring": "(-24.636, 1.209, 71.818)",
+            "water": "yuzu"
+          }
+        },
+        "tick": 431,
+        "unix_seconds": 1796316150.65837,
+        "visible_towels": 1,
+        "wall_ms": 21.625
+      },
+      "stationary_window_frames": [
+        {
+          "compiled": {},
+          "draws": 254,
+          "residents": {},
+          "tick": 424,
+          "unix_seconds": 1796316150.53674,
+          "visible_towels": 1,
+          "wall_ms": 15.703
+        },
+        {
+          "compiled": {},
+          "draws": 254,
+          "residents": {},
+          "tick": 425,
+          "unix_seconds": 1796316150.55383,
+          "visible_towels": 1,
+          "wall_ms": 17.089
+        },
+        {
+          "compiled": {},
+          "draws": 254,
+          "residents": {},
+          "tick": 426,
+          "unix_seconds": 1796316150.57057,
+          "visible_towels": 1,
+          "wall_ms": 16.74
+        },
+        {
+          "compiled": {},
+          "draws": 254,
+          "residents": {},
+          "tick": 427,
+          "unix_seconds": 1796316150.58632,
+          "visible_towels": 1,
+          "wall_ms": 15.746
+        },
+        {
+          "compiled": {},
+          "draws": 254,
+          "residents": {},
+          "tick": 428,
+          "unix_seconds": 1796316150.60437,
+          "visible_towels": 1,
+          "wall_ms": 18.042
+        },
+        {
+          "compiled": {},
+          "draws": 254,
+          "residents": {},
+          "tick": 429,
+          "unix_seconds": 1796316150.62075,
+          "visible_towels": 1,
+          "wall_ms": 16.383
+        },
+        {
+          "compiled": {},
+          "draws": 254,
+          "residents": {},
+          "tick": 430,
+          "unix_seconds": 1796316150.63671,
+          "visible_towels": 1,
+          "wall_ms": 15.957
+        },
+        {
+          "compiled": {
+            "specialization": 1,
+            "surface": 1
+          },
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 431,
+          "unix_seconds": 1796316150.65837,
+          "visible_towels": 1,
+          "wall_ms": 21.625
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 432,
+          "unix_seconds": 1796316150.66934,
+          "visible_towels": 1,
+          "wall_ms": 10.987
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 433,
+          "unix_seconds": 1796316150.68785,
+          "visible_towels": 1,
+          "wall_ms": 18.521
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 434,
+          "unix_seconds": 1796316150.70174,
+          "visible_towels": 1,
+          "wall_ms": 13.898
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 435,
+          "unix_seconds": 1796316150.72119,
+          "visible_towels": 1,
+          "wall_ms": 19.457
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 436,
+          "unix_seconds": 1796316150.73466,
+          "visible_towels": 1,
+          "wall_ms": 13.461
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 437,
+          "unix_seconds": 1796316150.7545,
+          "visible_towels": 1,
+          "wall_ms": 19.837
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 438,
+          "unix_seconds": 1796316150.77105,
+          "visible_towels": 1,
+          "wall_ms": 16.56
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 439,
+          "unix_seconds": 1796316150.78675,
+          "visible_towels": 1,
+          "wall_ms": 15.705
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 440,
+          "unix_seconds": 1796316150.80405,
+          "visible_towels": 1,
+          "wall_ms": 17.306
+        }
+      ],
+      "max_ms_from_first_ten_frames": 21.625,
+      "pass": true
+    }
+  ],
+  "native_camera_checks": {
+    "log": ".qa-artifacts/20261204-003756-313826/spa_camera_review/run.log",
+    "angles": 21,
+    "seams": [
+      {
+        "camera_travel_cm": 7.5,
+        "map": "icefield",
+        "pixels": 8320,
+        "return_changes": 0,
+        "seam_metres": 20.4,
+        "strong_changes": 0
+      },
+      {
+        "camera_travel_cm": 7.5,
+        "map": "icefield",
+        "pixels": 8320,
+        "return_changes": 0,
+        "seam_metres": 25.5,
+        "strong_changes": 0
+      },
+      {
+        "camera_travel_cm": 7.5,
+        "map": "aegean",
+        "pixels": 8320,
+        "return_changes": 0,
+        "seam_metres": 20.4,
+        "strong_changes": 0
+      },
+      {
+        "camera_travel_cm": 7.5,
+        "map": "aegean",
+        "pixels": 8320,
+        "return_changes": 0,
+        "seam_metres": 25.5,
+        "strong_changes": 0
+      },
+      {
+        "camera_travel_cm": 7.5,
+        "map": "city",
+        "pixels": 8320,
+        "return_changes": 0,
+        "seam_metres": 20.4,
+        "strong_changes": 0
+      },
+      {
+        "camera_travel_cm": 7.5,
+        "map": "city",
+        "pixels": 8320,
+        "return_changes": 0,
+        "seam_metres": 25.5,
+        "strong_changes": 0
+      },
+      {
+        "camera_travel_cm": 7.5,
+        "map": "jade",
+        "pixels": 8320,
+        "return_changes": 0,
+        "seam_metres": 20.4,
+        "strong_changes": 0
+      },
+      {
+        "camera_travel_cm": 7.5,
+        "map": "jade",
+        "pixels": 8320,
+        "return_changes": 0,
+        "seam_metres": 25.5,
+        "strong_changes": 0
+      },
+      {
+        "camera_travel_cm": 7.5,
+        "map": "valley",
+        "pixels": 8320,
+        "return_changes": 0,
+        "seam_metres": 20.4,
+        "strong_changes": 0
+      },
+      {
+        "camera_travel_cm": 7.5,
+        "map": "valley",
+        "pixels": 8320,
+        "return_changes": 0,
+        "seam_metres": 25.5,
+        "strong_changes": 0
+      }
+    ],
+    "failures": []
+  },
+  "signed_functional_tests": {
+    "spa_online_street_meetings": {
+      "log": ".qa-artifacts/20261204-001625-017434/spa_online_street_meetings/run.log",
+      "assertions_passed": 22,
+      "failed_assertions": [],
+      "end_marker": "SPA_ONLINE_STREET_MEETINGS_RESULT failures=0",
+      "measurements": {
+        "spa_headon_meeting": [
+          {
+            "colliding_player_frames": 54,
+            "destination_tick": 195,
+            "encounter_trace": [
+              {
+                "player": "(-95.0788, 40.44303, -8.0)",
+                "resident": "(-90.12775, 37.96399, -8.0)",
+                "tick": 0
+              },
+              {
+                "player": "(-94.47768, 40.14592, -8.0)",
+                "resident": "(-90.14507, 37.97252, -8.0)",
+                "tick": 15
+              },
+              {
+                "player": "(-93.15334, 39.49447, -8.0)",
+                "resident": "(-90.14507, 37.97252, -8.0)",
+                "tick": 30
+              },
+              {
+                "player": "(-91.94215, 39.03198, -7.749346)",
+                "resident": "(-90.14507, 37.98225, -7.32227)",
+                "tick": 45
+              },
+              {
+                "player": "(-91.49944, 38.69421, -7.564426)",
+                "resident": "(-90.14507, 37.99697, -6.297625)",
+                "tick": 60
+              },
+              {
+                "player": "(-91.14609, 38.56326, -7.560357)",
+                "resident": "(-90.25803, 38.05416, -6.19)",
+                "tick": 75
+              },
+              {
+                "player": "(-91.17344, 38.51987, -7.557231)",
+                "resident": "(-90.25803, 38.05416, -6.19)",
+                "tick": 90
+              },
+              {
+                "player": "(-91.13668, 38.50999, -7.560824)",
+                "resident": "(-89.99042, 37.92234, -6.248653)",
+                "tick": 105
+              },
+              {
+                "player": "(-90.28043, 38.07822, -7.638733)",
+                "resident": "(-88.4631, 37.16992, -6.583414)",
+                "tick": 120
+              },
+              {
+                "player": "(-89.08095, 37.54866, -7.847786)",
+                "resident": "(-87.72488, 36.80618, -6.765547)",
+                "tick": 135
+              },
+              {
+                "player": "(-87.97357, 36.94179, -8.164299)",
+                "resident": "(-86.51102, 36.20824, -7.027291)",
+                "tick": 150
+              },
+              {
+                "player": "(-86.78735, 36.53838, -8.334112)",
+                "resident": "(-85.58697, 35.75306, -7.226545)",
+                "tick": 165
+              },
+              {
+                "player": "(-85.78908, 35.86564, -8.632179)",
+                "resident": "(-85.78772, 35.85195, -6.5996)",
+                "tick": 180
+              },
+              {
+                "player": "(-84.52634, 35.24454, -8.17533)",
+                "resident": "(-86.37814, 36.1428, -6.61793)",
+                "tick": 195
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-86.95192, 36.42547, -6.635744)",
+                "tick": 210
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-87.54208, 36.71621, -6.654067)",
+                "tick": 225
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-88.12254, 37.00215, -6.672087)",
+                "tick": 240
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-88.76263, 37.31748, -6.69196)",
+                "tick": 255
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-89.35783, 37.6107, -6.710439)",
+                "tick": 270
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-89.92782, 37.8915, -6.728135)",
+                "tick": 285
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-90.52442, 38.18541, -6.746658)",
+                "tick": 300
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-91.09504, 38.4665, -6.764372)",
+                "tick": 315
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-91.72928, 38.77895, -6.784063)",
+                "tick": 330
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-92.30969, 39.06488, -6.802083)",
+                "tick": 345
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-92.94444, 39.37757, -6.821789)",
+                "tick": 360
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-93.17387, 39.4906, -7.213481)",
+                "tick": 375
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-93.48748, 39.64461, -7.471825)",
+                "tick": 390
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-94.06423, 39.92787, -7.489731)",
+                "tick": 405
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-94.70577, 40.24295, -7.509649)",
+                "tick": 420
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-95.30295, 40.53624, -7.528188)",
+                "tick": 435
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-95.88763, 40.8234, -7.546341)",
+                "tick": 450
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-96.51799, 41.13298, -7.565911)",
+                "tick": 465
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-97.11019, 41.42383, -7.584297)",
+                "tick": 480
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-97.69458, 41.71084, -7.602439)",
+                "tick": 495
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-98.28413, 42.00039, -7.620743)",
+                "tick": 510
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-98.84623, 42.27645, -7.638195)",
+                "tick": 525
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-99.41608, 42.55632, -7.655886)",
+                "tick": 540
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-100.0554, 42.87033, -7.675736)",
+                "tick": 555
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-100.6438, 43.1593, -7.694003)",
+                "tick": 570
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-101.2406, 43.45242, -7.712532)",
+                "tick": 585
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-101.8534, 43.75342, -7.731559)",
+                "tick": 600
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-102.4396, 44.04129, -7.749756)",
+                "tick": 615
+              },
+              {
+                "player": "(-83.98909, 34.9789, -8.10253)",
+                "resident": "(-103.0323, 44.33236, -7.768156)",
+                "tick": 630
+              }
+            ],
+            "goal": "(-84.0788, 35.02408, -8.0)",
+            "longest_step_interval_seconds": 0.0666666666666667,
+            "map": "valley",
+            "max_pushback_m": 0.0389785766601562,
+            "maximum_feet_to_ground_m": 0.0260153198242179,
+            "min_gap_m": 1.59283602237701,
+            "missing_floor_frames": 0,
+            "nearby_second_player": true,
+            "origin": "(-90.0788, 37.93987, -8.0)",
+            "parked": false,
+            "parked_ticks": 0,
+            "pass_tick": 190,
+            "player_start": "(-95.0788, 40.44303, -8.0)",
+            "rejoin_original_line_tick": 640,
+            "resident_max_step_m": 0.352935314178467,
+            "resident_phase_at_entry": "approach",
+            "resident_progress_m": 13.3709335327148,
+            "second_player_drift_m": 0.0,
+            "second_player_min_gap_m": 1.65036916732788,
+            "second_player_start": "(-91.3288, 38.59566, -9.15)",
+            "standing_drift_m": 0.0,
+            "static_body_head_sweep_hits": 0,
+            "travelling_resident_id": "ValleyVisitor0",
+            "unexplained_step_after_speed_and_clock_margin_m": 0.0,
+            "waited_until_path_reopened": false
+          }
+        ]
+      }
+    },
+    "spa_online_parked_on_street": {
+      "log": ".qa-artifacts/20261204-001625-017434/spa_online_parked_on_street/run.log",
+      "assertions_passed": 20,
+      "failed_assertions": [],
+      "end_marker": "SPA_ONLINE_STREET_MEETINGS_RESULT failures=0",
+      "measurements": {
+        "spa_headon_meeting": [
+          {
+            "colliding_player_frames": 0,
+            "destination_tick": -1,
+            "encounter_trace": [
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-90.09233, 37.94656, -8.0)",
+                "tick": 0
+              },
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-90.13568, 37.97409, -7.569752)",
+                "tick": 15
+              },
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-90.13568, 37.98695, -6.673719)",
+                "tick": 30
+              },
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-90.36716, 38.10792, -6.19)",
+                "tick": 45
+              },
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-90.91908, 38.37981, -6.19)",
+                "tick": 60
+              },
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-91.43724, 38.63508, -6.19)",
+                "tick": 75
+              },
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-91.93317, 38.87939, -6.19)",
+                "tick": 90
+              },
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-92.44348, 39.13079, -6.19)",
+                "tick": 105
+              },
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-92.99624, 39.40309, -6.19)",
+                "tick": 120
+              },
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-93.51327, 39.65779, -6.19)",
+                "tick": 135
+              },
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-94.02893, 39.91183, -6.19)",
+                "tick": 150
+              },
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-94.53021, 40.15878, -6.19)",
+                "tick": 165
+              },
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-95.07791, 40.42859, -6.19)",
+                "tick": 180
+              },
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-95.5954, 40.68352, -6.19)",
+                "tick": 195
+              },
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-96.10718, 40.93564, -6.19)",
+                "tick": 210
+              },
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-96.61316, 41.18491, -6.19)",
+                "tick": 225
+              },
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-96.93232, 41.34213, -6.388968)",
+                "tick": 240
+              },
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-96.93232, 41.34213, -7.011091)",
+                "tick": 255
+              },
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-96.93232, 41.34213, -7.582764)",
+                "tick": 270
+              },
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-97.06113, 41.40534, -8.0)",
+                "tick": 285
+              },
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-97.62152, 41.68032, -8.0)",
+                "tick": 300
+              },
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-98.12521, 41.92749, -8.0)",
+                "tick": 315
+              },
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-98.64256, 42.18136, -8.0)",
+                "tick": 330
+              },
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-99.14769, 42.42924, -8.0)",
+                "tick": 345
+              },
+              {
+                "player": "(-95.06229, 40.43489, -8.0)",
+                "resident": "(-99.64685, 42.67418, -8.0)",
+                "tick": 360
+              }
+            ],
+            "goal": "(-110.0623, 40.43489, -8.0)",
+            "longest_step_interval_seconds": 0.05,
+            "map": "valley",
+            "max_pushback_m": 0.388725280761719,
+            "maximum_feet_to_ground_m": 0.0260115051269523,
+            "min_gap_m": 1.81005084514618,
+            "missing_floor_frames": 0,
+            "nearby_second_player": true,
+            "origin": "(-90.06229, 37.93177, -8.0)",
+            "parked": true,
+            "parked_ticks": 360,
+            "pass_tick": 213,
+            "player_start": "(-95.06229, 40.43489, -8.0)",
+            "rejoin_original_line_tick": 371,
+            "resident_max_step_m": 0.123320952057838,
+            "resident_phase_at_entry": "approach",
+            "resident_progress_m": 10.0060348510742,
+            "second_player_drift_m": 0.0,
+            "second_player_min_gap_m": 1.64527106285095,
+            "second_player_start": "(-91.31229, 38.58753, -9.15)",
+            "standing_drift_m": 0.0,
+            "static_body_head_sweep_hits": 0,
+            "travelling_resident_id": "ValleyVisitor0",
+            "unexplained_step_after_speed_and_clock_margin_m": 0.0,
+            "waited_until_path_reopened": true
+          }
+        ]
+      }
+    },
+    "spa_multiplayer_acceptance": {
+      "log": ".qa-artifacts/20261204-001625-017434/spa_multiplayer_acceptance/run.log",
+      "assertions_passed": 30,
+      "failed_assertions": [],
+      "end_marker": "SPA_MULTIPLAYER_RESULT failures=0",
+      "measurements": {}
+    },
+    "spa_service_continuity": {
+      "log": ".qa-artifacts/20261204-001625-017649/spa_service_continuity/run.log",
+      "assertions_passed": 251,
+      "failed_assertions": [],
+      "end_marker": "SPA_SERVICE_CONTINUITY_RESULT PASS {\"failures\":[],\"maps\":{\"aegean\":{\"departed_or_duplicate_services\":{},\"longest_ordinary_walk_m\":67.4995651245117,\"maximum_fixed_counter_drift_m\":0.0,\"observed_ordinary\":[\"CalderaCitizen20\",\"CalderaCitizen17\",\"CalderaCitizen6\"],\"ordinary\":[\"CalderaCitizen0\",\"CalderaCitizen1\",\"CalderaCitizen2\",\"CalderaCitizen3\",\"CalderaCitizen4\",\"CalderaCitizen5\",\"CalderaCitizen6\",\"CalderaCitizen7\",\"CalderaCitizen8\",\"CalderaCitizen9\",\"CalderaCitizen10\",\"CalderaCitizen11\",\"CalderaCitizen12\",\"CalderaCitizen13\",\"CalderaCitizen14\",\"CalderaCitizen15\",\"CalderaCitizen16\",\"CalderaCitizen17\",\"CalderaCitizen18\",\"CalderaCitizen19\",\"CalderaCitizen20\",\"CalderaCitizen21\"],\"protected\":{\"CalderaSeller_bread\":\"shop/bread\",\"CalderaSeller_clothes\":\"shop/clothes\",\"CalderaSeller_fish\":\"shop/fish\",\"CalderaSeller_honey\":\"shop/honey\",\"CalderaSeller_oil\":\"shop/oil\",\"CalderaSeller_tea\":\"shop/tea\"},\"purchases\":[{\"id\":\"CalderaSeller_clothes\",\"item\":\"aegean_laurel\",\"ok\":true,\"paid\":64,\"received\":1},{\"id\":\"CalderaSeller_bread\",\"item\":\"aegean_round\",\"ok\":true,\"paid\":8,\"received\":1},{\"id\":\"CalderaSeller_fish\",\"item\":\"aegean_sardine\",\"ok\":true,\"paid\":9,\"received\":1},{\"id\":\"CalderaSeller_oil\",\"item\":\"aegean_olive\",\"ok\":true,\"paid\":6,\"received\":1},{\"id\":\"CalderaSeller_tea\",\"item\":\"aegean_tea\",\"ok\":true,\"paid\":6,\"received\":1},{\"id\":\"CalderaSeller_honey\",\"item\":\"aegean_honey\",\"ok\":true,\"paid\":10,\"received\":1},{\"id\":\"CalderaSeller_clothes\",\"item\":\"aegean_fillet\",\"ok\":true,\"paid\":44,\"received\":1},{\"id\":\"CalderaSeller_bread\",\"item\":\"aegean_round\",\"ok\":true,\"paid\":8,\"received\":1},{\"id\":\"CalderaSeller_fish\",\"item\":\"aegean_sardine\",\"ok\":true,\"paid\":9,\"received\":1},{\"id\":\"CalderaSeller_oil\",\"item\":\"aegean_olive\",\"ok\":true,\"paid\":6,\"received\":1},{\"id\":\"CalderaSeller_tea\",\"item\":\"aegean_tea\",\"ok\":true,\"paid\":6,\"received\":1},{\"id\":\"CalderaSeller_honey\",\"item\":\"aegean_honey\",\"ok\":true,\"paid\":10,\"received\":1}],\"station_locations\":{\"ferry\":\"(-37.6441, 1.15, 64.0)\",\"marshal\":\"(-26.80863, 2.021614, 69.0)\"},\"unused_or_replaced_actors\":{}},\"city\":{\"departed_or_duplicate_services\":{},\"longest_ordinary_walk_m\":88.1105194091797,\"maximum_fixed_counter_drift_m\":0.0,\"observed_ordinary\":[\"Passerby2\",\"Youmu\",\"Passerby3\"],\"ordinary\":[\"Passerby0\",\"Passerby1\",\"Passerby2\",\"Passerby3\",\"Youmu\"],\"protected\":{\"CatTeacher\":\"town_mentor\",\"Merchant_clothes\":\"shop/clothes\",\"Merchant_farm\":\"shop/farm\",\"Merchant_tools\":\"shop/tools\"},\"purchases\":[{\"id\":\"Merchant_farm\",\"item\":\"seed_carrot\",\"ok\":true,\"paid\":10,\"received\":1},{\"id\":\"Merchant_tools\",\"item\":\"watering_can\",\"ok\":true,\"paid\":80,\"received\":1},{\"id\":\"Merchant_clothes\",\"item\":\"apron_honey\",\"ok\":true,\"paid\":72,\"received\":1},{\"id\":\"Merchant_farm\",\"item\":\"seed_carrot\",\"ok\":true,\"paid\":10,\"received\":1},{\"id\":\"Merchant_tools\",\"item\":\"stone_hammer\",\"ok\":true,\"paid\":100,\"received\":1},{\"id\":\"Merchant_clothes\",\"item\":\"bell_blue\",\"ok\":true,\"paid\":60,\"received\":1}],\"station_locations\":{\"ferry\":\"(13.0, 0.1, 41.5)\",\"marshal\":\"(8.0, 0.12, 10.8)\"},\"unused_or_replaced_actors\":{}},\"icefield\":{\"departed_or_duplicate_services\":{},\"longest_ordinary_walk_m\":85.6209411621094,\"maximum_fixed_counter_drift_m\":0.0,\"observed_ordinary\":[\"SnowBunny2\",\"SnowBunny1\",\"SnowBunny3\"],\"ordinary\":[\"SnowBunny1\",\"SnowBunny2\",\"SnowBunny3\",\"SnowCat\",\"SnowPanda\"],\"protected\":{\"FrostMerchant_clothes\":\"shop/clothes\",\"FrostMerchant_farm\":\"shop/farm\",\"FrostMerchant_tools\":\"shop/tools\",\"SnowBaker\":\"bakery\",\"SnowBunny0\":\"race_marshal_identity\"},\"purchases\":[{\"id\":\"FrostMerchant_farm\",\"item\":\"seed_carrot\",\"ok\":true,\"paid\":10,\"received\":1},{\"id\":\"FrostMerchant_tools\",\"item\":\"watering_can\",\"ok\":true,\"paid\":80,\"received\":1},{\"id\":\"FrostMerchant_clothes\",\"item\":\"apron_honey\",\"ok\":true,\"paid\":72,\"received\":1},{\"id\":\"FrostMerchant_farm\",\"item\":\"seed_carrot\",\"ok\":true,\"paid\":10,\"received\":1},{\"id\":\"FrostMerchant_tools\",\"item\":\"stone_hammer\",\"ok\":true,\"paid\":100,\"received\":1},{\"id\":\"FrostMerchant_clothes\",\"item\":\"bell_blue\",\"ok\":true,\"paid\":60,\"received\":1}],\"station_locations\":{\"ferry\":\"(-104.0, 1.15, 121.0)\",\"marshal\":\"(-110.0, 1.674473, 109.0)\"},\"unused_or_replaced_actors\":{}},\"jade\":{\"departed_or_duplicate_services\":{},\"longest_ordinary_walk_m\":59.5020408630371,\"maximum_fixed_counter_drift_m\":0.0,\"observed_ordinary\":[\"JadeCitizen_16\",\"JadeCitizen_5\",\"JadeCitizen_26\"],\"ordinary\":[\"JadeCitizen_4\",\"JadeCitizen_5\",\"JadeCitizen_6\",\"JadeCitizen_7\",\"JadeCitizen_9\",\"JadeCitizen_10\",\"JadeCitizen_11\",\"JadeCitizen_13\",\"JadeCitizen_15\",\"JadeCitizen_16\",\"JadeCitizen_17\",\"JadeCitizen_18\",\"JadeCitizen_19\",\"JadeCitizen_20\",\"JadeCitizen_22\",\"JadeCitizen_24\",\"JadeCitizen_25\",\"JadeCitizen_26\",\"JadeCitizen_27\",\"JadeCitizen_28\",\"JadeCitizen_29\",\"JadeCitizen_31\",\"JadeCitizen_32\",\"JadeCitizen_33\",\"JadeCitizen_37\",\"JadeCitizen_39\"],\"protected\":{\"JadeCitizen_0\":\"workshop_story\",\"JadeCitizen_1\":\"market_scene\",\"JadeCitizen_12\":\"morning_court\",\"JadeCitizen_14\":\"morning_court\",\"JadeCitizen_2\":\"workshop_story\",\"JadeCitizen_21\":\"workshop_story\",\"JadeCitizen_23\":\"workshop_story\",\"JadeCitizen_3\":\"market_scene\",\"JadeCitizen_30\":\"workshop_story\",\"JadeCitizen_34\":\"morning_court\",\"JadeCitizen_35\":\"workshop_story\",\"JadeCitizen_36\":\"morning_court\",\"JadeCitizen_38\":\"workshop_story\",\"JadeCitizen_8\":\"district_decree\",\"JadeEmperor\":\"throne_audience\",\"JadeVendor_almond\":\"shop/almond\",\"JadeVendor_clothes\":\"shop/clothes\",\"JadeVendor_farm\":\"shop/farm\",\"JadeVendor_furniture\":\"shop/furniture\",\"JadeVendor_silk\":\"shop/silk\",\"JadeVendor_spice\":\"shop/spice\",\"JadeVendor_tools\":\"shop/tools\"},\"purchases\":[{\"id\":\"JadeVendor_spice\",\"item\":\"sweet_osmanthus\",\"ok\":true,\"paid\":18,\"received\":1},{\"id\":\"JadeVendor_almond\",\"item\":\"almond_biscuit\",\"ok\":true,\"paid\":24,\"received\":1},{\"id\":\"JadeVendor_farm\",\"item\":\"seed_carrot\",\"ok\":true,\"paid\":10,\"received\":1},{\"id\":\"JadeVendor_clothes\",\"item\":\"reed_hat\",\"ok\":true,\"paid\":68,\"received\":1},{\"id\":\"JadeVendor_tools\",\"item\":\"watering_can\",\"ok\":true,\"paid\":80,\"received\":1},{\"id\":\"JadeVendor_furniture\",\"item\":\"jade_screen\",\"ok\":true,\"paid\":96,\"received\":1},{\"id\":\"JadeVendor_silk\",\"item\":\"peony_qitou\",\"ok\":true,\"paid\":156,\"received\":1},{\"id\":\"JadeVendor_spice\",\"item\":\"sweet_osmanthus\",\"ok\":true,\"paid\":18,\"received\":1},{\"id\":\"JadeVendor_almond\",\"item\":\"almond_biscuit\",\"ok\":true,\"paid\":24,\"received\":1},{\"id\":\"JadeVendor_farm\",\"item\":\"seed_carrot\",\"ok\":true,\"paid\":10,\"received\":1},{\"id\":\"JadeVendor_clothes\",\"item\":\"indigo_wrap\",\"ok\":true,\"paid\":74,\"received\":1},{\"id\":\"JadeVendor_tools\",\"item\":\"stone_hammer\",\"ok\":true,\"paid\":100,\"received\":1},{\"id\":\"JadeVendor_furniture\",\"item\":\"jade_screen\",\"ok\":true,\"paid\":96,\"received\":1},{\"id\":\"JadeVendor_silk\",\"item\":\"cloud_dao_robe\",\"ok\":true,\"paid\":148,\"received\":1}],\"station_locations\":{\"ferry\":\"(0.0, 2.05, 209.0)\",\"marshal\":\"(6.5, 2.02, 191.0)\"},\"unused_or_replaced_actors\":{}},\"valley\":{\"departed_or_duplicate_services\":{},\"longest_ordinary_walk_m\":93.620246887207,\"maximum_fixed_counter_drift_m\":0.0,\"observed_ordinary\":[\"ValleyVisitor0\",\"ValleyVisitor1\"],\"ordinary\":[\"ValleyVisitor0\",\"ValleyVisitor1\"],\"protected\":{\"Panda\":\"resident_cottage\"},\"purchases\":[],\"station_locations\":{\"ferry\":\"(-14.2, 0.1, 94.4)\",\"marshal\":\"(-28.0, 0.526207, 82.0)\"},\"unused_or_replaced_actors\":{}}}}",
+      "measurements": {}
+    },
+    "spa_resident_lottery": {
+      "log": ".qa-artifacts/20261204-001625-017649/spa_resident_lottery/run.log",
+      "assertions_passed": 135,
+      "failed_assertions": [],
+      "end_marker": "SPA_RESIDENT_JOURNEY_RESULT PASS {\"failures\":[],\"maps\":{\"aegean\":{\"admitted_services\":{},\"departed_services\":{},\"distinct\":14,\"eligible\":[\"CalderaCitizen0\",\"CalderaCitizen1\",\"CalderaCitizen2\",\"CalderaCitizen3\",\"CalderaCitizen4\",\"CalderaCitizen5\",\"CalderaCitizen6\",\"CalderaCitizen7\",\"CalderaCitizen8\",\"CalderaCitizen9\",\"CalderaCitizen10\",\"CalderaCitizen11\",\"CalderaCitizen12\",\"CalderaCitizen13\",\"CalderaCitizen14\",\"CalderaCitizen15\",\"CalderaCitizen16\",\"CalderaCitizen17\",\"CalderaCitizen18\",\"CalderaCitizen19\",\"CalderaCitizen20\",\"CalderaCitizen21\"],\"first_24_departures\":[\"CalderaCitizen21\",\"CalderaCitizen19\",\"CalderaCitizen10\",\"CalderaCitizen19\",\"CalderaCitizen8\",\"CalderaCitizen7\",\"CalderaCitizen7\",\"CalderaCitizen15\",\"CalderaCitizen17\",\"CalderaCitizen2\",\"CalderaCitizen2\",\"CalderaCitizen8\",\"CalderaCitizen15\",\"CalderaCitizen17\",\"CalderaCitizen6\",\"CalderaCitizen20\",\"CalderaCitizen0\",\"CalderaCitizen18\",\"CalderaCitizen21\",\"CalderaCitizen8\",\"CalderaCitizen0\",\"CalderaCitizen1\",\"CalderaCitizen20\",\"CalderaCitizen16\"],\"minimum\":8,\"ordinary_roster\":[\"CalderaCitizen0\",\"CalderaCitizen1\",\"CalderaCitizen2\",\"CalderaCitizen3\",\"CalderaCitizen4\",\"CalderaCitizen5\",\"CalderaCitizen6\",\"CalderaCitizen7\",\"CalderaCitizen8\",\"CalderaCitizen9\",\"CalderaCitizen10\",\"CalderaCitizen11\",\"CalderaCitizen12\",\"CalderaCitizen13\",\"CalderaCitizen14\",\"CalderaCitizen15\",\"CalderaCitizen16\",\"CalderaCitizen17\",\"CalderaCitizen18\",\"CalderaCitizen19\",\"CalderaCitizen20\",\"CalderaCitizen21\"],\"protected_services\":{\"CalderaSeller_bread\":\"shop/bread\",\"CalderaSeller_clothes\":\"shop/clothes\",\"CalderaSeller_fish\":\"shop/fish\",\"CalderaSeller_honey\":\"shop/honey\",\"CalderaSeller_oil\":\"shop/oil\",\"CalderaSeller_tea\":\"shop/tea\"}},\"city\":{\"admitted_services\":{},\"departed_services\":{},\"distinct\":5,\"eligible\":[\"Passerby0\",\"Passerby1\",\"Passerby2\",\"Passerby3\",\"Youmu\"],\"first_24_departures\":[\"Passerby3\",\"Passerby3\",\"Passerby3\",\"Passerby2\",\"Youmu\",\"Passerby0\",\"Passerby3\",\"Passerby3\",\"Passerby0\",\"Passerby2\",\"Passerby2\",\"Passerby1\",\"Passerby1\",\"Passerby1\",\"Passerby1\",\"Passerby0\",\"Passerby0\",\"Passerby1\",\"Passerby3\",\"Passerby0\",\"Passerby0\",\"Passerby1\",\"Youmu\",\"Passerby1\"],\"minimum\":3,\"ordinary_roster\":[\"Passerby0\",\"Passerby1\",\"Passerby2\",\"Passerby3\",\"Youmu\"],\"protected_services\":{\"CatTeacher\":\"town_mentor\",\"Merchant_clothes\":\"shop/clothes\",\"Merchant_farm\":\"shop/farm\",\"Merchant_tools\":\"shop/tools\"}},\"icefield\":{\"admitted_services\":{},\"departed_services\":{},\"distinct\":5,\"eligible\":[\"SnowBunny1\",\"SnowBunny2\",\"SnowBunny3\",\"SnowCat\",\"SnowPanda\"],\"first_24_departures\":[\"SnowCat\",\"SnowCat\",\"SnowCat\",\"SnowBunny3\",\"SnowPanda\",\"SnowBunny1\",\"SnowCat\",\"SnowCat\",\"SnowBunny1\",\"SnowBunny3\",\"SnowBunny3\",\"SnowBunny2\",\"SnowBunny2\",\"SnowBunny2\",\"SnowBunny2\",\"SnowBunny1\",\"SnowBunny1\",\"SnowBunny2\",\"SnowCat\",\"SnowBunny1\",\"SnowBunny1\",\"SnowBunny2\",\"SnowPanda\",\"SnowBunny2\"],\"minimum\":3,\"ordinary_roster\":[\"SnowBunny1\",\"SnowBunny2\",\"SnowBunny3\",\"SnowCat\",\"SnowPanda\"],\"protected_services\":{\"FrostMerchant_clothes\":\"shop/clothes\",\"FrostMerchant_farm\":\"shop/farm\",\"FrostMerchant_tools\":\"shop/tools\",\"SnowBaker\":\"bakery\",\"SnowBunny0\":\"race_marshal_identity\"}},\"jade\":{\"admitted_services\":{},\"departed_services\":{},\"distinct\":13,\"eligible\":[\"JadeCitizen_4\",\"JadeCitizen_5\",\"JadeCitizen_6\",\"JadeCitizen_7\",\"JadeCitizen_9\",\"JadeCitizen_10\",\"JadeCitizen_11\",\"JadeCitizen_13\",\"JadeCitizen_15\",\"JadeCitizen_16\",\"JadeCitizen_17\",\"JadeCitizen_18\",\"JadeCitizen_19\",\"JadeCitizen_20\",\"JadeCitizen_22\",\"JadeCitizen_24\",\"JadeCitizen_25\",\"JadeCitizen_26\",\"JadeCitizen_27\",\"JadeCitizen_28\",\"JadeCitizen_29\",\"JadeCitizen_31\",\"JadeCitizen_32\",\"JadeCitizen_33\",\"JadeCitizen_37\",\"JadeCitizen_39\"],\"first_24_departures\":[\"JadeCitizen_31\",\"JadeCitizen_33\",\"JadeCitizen_33\",\"JadeCitizen_28\",\"JadeCitizen_39\",\"JadeCitizen_13\",\"JadeCitizen_15\",\"JadeCitizen_25\",\"JadeCitizen_27\",\"JadeCitizen_7\",\"JadeCitizen_7\",\"JadeCitizen_16\",\"JadeCitizen_26\",\"JadeCitizen_26\",\"JadeCitizen_13\",\"JadeCitizen_37\",\"JadeCitizen_4\",\"JadeCitizen_31\",\"JadeCitizen_39\",\"JadeCitizen_15\",\"JadeCitizen_37\",\"JadeCitizen_7\",\"JadeCitizen_39\",\"JadeCitizen_28\"],\"minimum\":8,\"ordinary_roster\":[\"JadeCitizen_4\",\"JadeCitizen_5\",\"JadeCitizen_6\",\"JadeCitizen_7\",\"JadeCitizen_9\",\"JadeCitizen_10\",\"JadeCitizen_11\",\"JadeCitizen_13\",\"JadeCitizen_15\",\"JadeCitizen_16\",\"JadeCitizen_17\",\"JadeCitizen_18\",\"JadeCitizen_19\",\"JadeCitizen_20\",\"JadeCitizen_22\",\"JadeCitizen_24\",\"JadeCitizen_25\",\"JadeCitizen_26\",\"JadeCitizen_27\",\"JadeCitizen_28\",\"JadeCitizen_29\",\"JadeCitizen_31\",\"JadeCitizen_32\",\"JadeCitizen_33\",\"JadeCitizen_37\",\"JadeCitizen_39\"],\"protected_services\":{\"JadeCitizen_0\":\"workshop_story\",\"JadeCitizen_1\":\"market_scene\",\"JadeCitizen_12\":\"morning_court\",\"JadeCitizen_14\":\"morning_court\",\"JadeCitizen_2\":\"workshop_story\",\"JadeCitizen_21\":\"workshop_story\",\"JadeCitizen_23\":\"workshop_story\",\"JadeCitizen_3\":\"market_scene\",\"JadeCitizen_30\":\"workshop_story\",\"JadeCitizen_34\":\"morning_court\",\"JadeCitizen_35\":\"workshop_story\",\"JadeCitizen_36\":\"morning_court\",\"JadeCitizen_38\":\"workshop_story\",\"JadeCitizen_8\":\"district_decree\",\"JadeEmperor\":\"throne_audience\",\"JadeVendor_almond\":\"shop/almond\",\"JadeVendor_clothes\":\"shop/clothes\",\"JadeVendor_farm\":\"shop/farm\",\"JadeVendor_furniture\":\"shop/furniture\",\"JadeVendor_silk\":\"shop/silk\",\"JadeVendor_spice\":\"shop/spice\",\"JadeVendor_tools\":\"shop/tools\"}},\"valley\":{\"admitted_services\":{},\"departed_services\":{},\"distinct\":2,\"eligible\":[\"ValleyVisitor0\",\"ValleyVisitor1\"],\"first_24_departures\":[\"ValleyVisitor1\",\"ValleyVisitor1\",\"ValleyVisitor1\",\"ValleyVisitor1\",\"ValleyVisitor1\",\"ValleyVisitor0\",\"ValleyVisitor1\",\"ValleyVisitor1\",\"ValleyVisitor0\",\"ValleyVisitor1\",\"ValleyVisitor1\",\"ValleyVisitor1\",\"ValleyVisitor1\",\"ValleyVisitor1\",\"ValleyVisitor1\",\"ValleyVisitor0\",\"ValleyVisitor0\",\"ValleyVisitor1\",\"ValleyVisitor1\",\"ValleyVisitor0\",\"ValleyVisitor0\",\"ValleyVisitor1\",\"ValleyVisitor1\",\"ValleyVisitor1\"],\"minimum\":2,\"ordinary_roster\":[\"ValleyVisitor0\",\"ValleyVisitor1\"],\"protected_services\":{\"Panda\":\"resident_cottage\"}}}}",
+      "measurements": {}
+    },
+    "spa_tip_box_passage": {
+      "log": ".qa-artifacts/20261204-004403-178789/spa_tip_box_passage/run.log",
+      "assertions_passed": 10,
+      "failed_assertions": [
+        "FAIL 两人占用钱箱两侧时，同一居民在两端均完成进园、使用和步行回原处",
+        "FAIL 入口有人收款时仍能正常完成访客结算"
+      ],
+      "end_marker": "SPA_TIP_BOX_PASSAGE_RESULT failures=2",
+      "measurements": {
+        "spa_tip_box_passage": [
+          {
+            "cashiers_stationary_max_m": 0.0,
+            "complete_id": "",
+            "confirmed_approach_deadlock": true,
+            "elapsed_simulated_s": 114.783333333333,
+            "max_gate_stationary_s": 70.0166666666667,
+            "observed": {
+              "Passerby0": {
+                "inside": false,
+                "last_movement_tick": 3198,
+                "last_station": "(-18.0, 0.19, 55.89383)",
+                "max_gate_wait_seconds": 61.4833333333333,
+                "origin": "(-37.77837, 0.048, 11.82094)",
+                "phases": [
+                  "approach"
+                ],
+                "registered_at": 1890
+              },
+              "Passerby3": {
+                "inside": false,
+                "last_movement_tick": 4969,
+                "last_station": "(-18.0, 0.19, 56.02547)",
+                "max_gate_wait_seconds": 31.9666666666667,
+                "origin": "(1.142262, 0.048, -21.17172)",
+                "phases": [
+                  "approach"
+                ],
+                "registered_at": 2638
+              },
+              "Youmu": {
+                "inside": false,
+                "last_movement_tick": 2686,
+                "last_station": "(-18.0, 0.19, 56.0732)",
+                "max_gate_wait_seconds": 70.0166666666667,
+                "origin": "(31.47401, -0.029, 18.0)",
+                "phases": [
+                  "approach"
+                ],
+                "registered_at": 829
+              }
+            },
+            "phases_received_by_each_client": [
+              {
+                "Passerby0": [
+                  "approach"
+                ],
+                "Passerby3": [
+                  "approach"
+                ],
+                "Youmu": [
+                  "approach"
+                ]
+              },
+              {
+                "Passerby0": [
+                  "approach"
+                ],
+                "Passerby3": [
+                  "approach"
+                ],
+                "Youmu": [
+                  "approach"
+                ]
+              }
+            ],
+            "remaining_tips": 0,
+            "visits_after": 0,
+            "visits_before": 0
+          }
+        ]
+      }
+    },
+    "spa_online_view": {
+      "log": ".qa-artifacts/20261204-004456-670392/spa_online_view/run.log",
+      "assertions_passed": 91,
+      "failed_assertions": [],
+      "end_marker": "SPA_MULTIPLAYER_RESULT failures=0",
+      "measurements": {
+        "spa_remote_stand": [
+          {
+            "client_standing": "(-24.364, 0.215, 71.182)",
+            "horizontal_delta_m": 0.0,
+            "seat": "(-24.364, 0.245, 71.182)",
+            "server_return": [
+              -24.3640003204346,
+              0.215000063180923,
+              71.181999206543
+            ],
+            "server_seat": "(-24.364, 0.245, 71.182)"
+          }
+        ],
+        "spa_original_resident_observer": [
+          {
+            "action": "spa_bathe",
+            "facility": "pool_tile",
+            "frames": 32,
+            "id": "Passerby3",
+            "lost_frames": 0,
+            "seated": true
+          }
+        ],
+        "spa_facility_observer": [
+          {
+            "arrived": true,
+            "kind": "sauna",
+            "missing_after_visible_frames": 0,
+            "transitions": [
+              {
+                "frame": 0,
+                "state": {
+                  "dressed": false,
+                  "observed_use": {
+                    "id": "sauna",
+                    "slot": 0.0
+                  },
+                  "observer_state": "sauna",
+                  "prop": false,
+                  "server_use": "sauna",
+                  "towel": true,
+                  "visible_action": "spa_sauna",
+                  "wire_action": "",
+                  "wire_pose": "sauna"
+                }
+              }
+            ]
+          },
+          {
+            "arrived": true,
+            "kind": "shower",
+            "missing_after_visible_frames": 0,
+            "transitions": [
+              {
+                "frame": 0,
+                "state": {
+                  "dressed": false,
+                  "observed_use": {
+                    "id": "shower",
+                    "slot": 0.0
+                  },
+                  "observer_state": "shower",
+                  "prop": false,
+                  "server_use": "shower",
+                  "towel": true,
+                  "visible_action": "spa_shower",
+                  "wire_action": "",
+                  "wire_pose": "shower"
+                }
+              }
+            ]
+          },
+          {
+            "arrived": true,
+            "kind": "footbath",
+            "missing_after_visible_frames": 0,
+            "transitions": [
+              {
+                "frame": 0,
+                "state": {
+                  "dressed": false,
+                  "observed_use": {
+                    "id": "footbath",
+                    "slot": 0.0
+                  },
+                  "observer_state": "footbath",
+                  "prop": false,
+                  "server_use": "footbath",
+                  "towel": true,
+                  "visible_action": "spa_footbath",
+                  "wire_action": "",
+                  "wire_pose": "footbath"
+                }
+              }
+            ]
+          },
+          {
+            "arrived": true,
+            "kind": "waterfall",
+            "missing_after_visible_frames": 0,
+            "transitions": [
+              {
+                "frame": 0,
+                "state": {
+                  "dressed": false,
+                  "observed_use": {
+                    "id": "waterfall",
+                    "slot": 0.0
+                  },
+                  "observer_state": "waterfall",
+                  "prop": false,
+                  "server_use": "waterfall",
+                  "towel": true,
+                  "visible_action": "spa_cascade",
+                  "wire_action": "",
+                  "wire_pose": "waterfall"
+                }
+              }
+            ]
+          },
+          {
+            "arrived": true,
+            "kind": "steam",
+            "missing_after_visible_frames": 0,
+            "transitions": [
+              {
+                "frame": 0,
+                "state": {
+                  "dressed": false,
+                  "observed_use": {
+                    "id": "steam",
+                    "slot": 0.0
+                  },
+                  "observer_state": "steam",
+                  "prop": false,
+                  "server_use": "steam",
+                  "towel": true,
+                  "visible_action": "spa_aroma",
+                  "wire_action": "",
+                  "wire_pose": "steam"
+                }
+              }
+            ]
+          },
+          {
+            "arrived": true,
+            "kind": "bucket",
+            "missing_after_visible_frames": 0,
+            "transitions": [
+              {
+                "frame": 0,
+                "state": {
+                  "dressed": false,
+                  "observed_use": {
+                    "id": "bucket",
+                    "slot": 0.0
+                  },
+                  "observer_state": "bucket",
+                  "prop": false,
+                  "server_use": "bucket",
+                  "towel": true,
+                  "visible_action": "spa_cool",
+                  "wire_action": "",
+                  "wire_pose": "bucket"
+                }
+              }
+            ]
+          },
+          {
+            "arrived": true,
+            "kind": "scrub",
+            "missing_after_visible_frames": 0,
+            "transitions": [
+              {
+                "frame": 0,
+                "state": {
+                  "dressed": false,
+                  "observed_use": {
+                    "id": "scrub",
+                    "slot": 0.0
+                  },
+                  "observer_state": "scrub",
+                  "prop": false,
+                  "server_use": "scrub",
+                  "towel": true,
+                  "visible_action": "spa_wash",
+                  "wire_action": "",
+                  "wire_pose": "scrub"
+                }
+              }
+            ]
+          },
+          {
+            "arrived": true,
+            "kind": "bench",
+            "missing_after_visible_frames": 0,
+            "transitions": [
+              {
+                "frame": 0,
+                "state": {
+                  "dressed": true,
+                  "observed_use": {
+                    "id": "bench",
+                    "slot": 0.0
+                  },
+                  "observer_state": "bench",
+                  "prop": false,
+                  "server_use": "bench",
+                  "towel": false,
+                  "visible_action": "spa_sit",
+                  "wire_action": "",
+                  "wire_pose": "bench"
+                }
+              }
+            ]
+          },
+          {
+            "arrived": true,
+            "kind": "vending",
+            "missing_after_visible_frames": 0,
+            "transitions": [
+              {
+                "frame": 0,
+                "state": {
+                  "dressed": true,
+                  "observed_use": {
+                    "id": "vending",
+                    "slot": 0.0
+                  },
+                  "observer_state": "vending",
+                  "prop": true,
+                  "server_use": "vending",
+                  "towel": false,
+                  "visible_action": "spa_drink",
+                  "wire_action": "",
+                  "wire_pose": "vending"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "spa_online_street_view": {
+      "log": ".qa-artifacts/20261204-004456-670392/spa_online_street_view/run.log",
+      "assertions_passed": 23,
+      "failed_assertions": [],
+      "end_marker": "SPA_ONLINE_STREET_MEETINGS_RESULT failures=0",
+      "measurements": {
+        "spa_headon_meeting": [
+          {
+            "colliding_player_frames": 40,
+            "destination_tick": 173,
+            "encounter_trace": [
+              {
+                "player": "(-95.00166, 40.40503, -8.0)",
+                "resident": "(-90.00166, 37.90187, -8.0)",
+                "tick": 0
+              },
+              {
+                "player": "(-94.67064, 40.23867, -8.0)",
+                "resident": "(-90.00166, 37.90282, -7.938343)",
+                "tick": 15
+              },
+              {
+                "player": "(-93.34486, 39.58555, -8.0)",
+                "resident": "(-90.00166, 37.91695, -7.013489)",
+                "tick": 30
+              },
+              {
+                "player": "(-92.01553, 39.05778, -7.818994)",
+                "resident": "(-90.1263, 37.98927, -6.3)",
+                "tick": 45
+              },
+              {
+                "player": "(-91.21394, 38.59096, -7.550392)",
+                "resident": "(-90.32822, 38.08875, -6.3)",
+                "tick": 60
+              },
+              {
+                "player": "(-91.23513, 38.54739, -7.550222)",
+                "resident": "(-90.32822, 38.08875, -6.3)",
+                "tick": 75
+              },
+              {
+                "player": "(-91.1776, 38.53014, -7.551402)",
+                "resident": "(-89.9091, 37.88227, -6.385552)",
+                "tick": 90
+              },
+              {
+                "player": "(-90.17173, 38.02334, -7.633405)",
+                "resident": "(-88.65174, 37.26286, -6.64221)",
+                "tick": 105
+              },
+              {
+                "player": "(-88.97216, 37.50758, -7.927899)",
+                "resident": "(-87.98559, 36.93465, -6.72599)",
+                "tick": 120
+              },
+              {
+                "player": "(-88.01593, 36.96147, -8.071844)",
+                "resident": "(-88.21872, 37.04954, -6.184868)",
+                "tick": 135
+              },
+              {
+                "player": "(-86.58978, 36.25876, -8.046419)",
+                "resident": "(-88.72295, 37.29793, -6.212019)",
+                "tick": 150
+              },
+              {
+                "player": "(-85.16352, 35.55517, -8.020885)",
+                "resident": "(-89.22717, 37.54633, -6.239169)",
+                "tick": 165
+              },
+              {
+                "player": "(-83.86336, 34.91576, -8.004892)",
+                "resident": "(-89.7314, 37.79473, -6.266318)",
+                "tick": 180
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-90.23563, 38.04312, -6.293469)",
+                "tick": 195
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-90.73985, 38.29153, -6.320617)",
+                "tick": 210
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-91.24408, 38.53992, -6.347767)",
+                "tick": 225
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-91.30688, 38.57087, -6.816468)",
+                "tick": 240
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-91.66884, 38.74867, -6.986042)",
+                "tick": 255
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-92.17341, 38.99655, -7.013207)",
+                "tick": 270
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-92.67798, 39.24443, -7.040373)",
+                "tick": 285
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-93.18255, 39.49231, -7.067538)",
+                "tick": 300
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-93.68712, 39.74019, -7.094704)",
+                "tick": 315
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-94.19169, 39.98807, -7.121869)",
+                "tick": 330
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-94.69626, 40.23595, -7.149035)",
+                "tick": 345
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-95.20083, 40.48383, -7.1762)",
+                "tick": 360
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-95.7054, 40.7317, -7.203365)",
+                "tick": 375
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-96.20995, 40.97958, -7.230532)",
+                "tick": 390
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-96.71424, 41.22733, -7.257685)",
+                "tick": 405
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-97.21971, 41.47566, -7.284903)",
+                "tick": 420
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-97.71793, 41.72042, -7.31173)",
+                "tick": 435
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-98.22515, 41.9696, -7.339043)",
+                "tick": 450
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-98.75565, 42.23023, -7.367606)",
+                "tick": 465
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-99.26022, 42.47811, -7.394771)",
+                "tick": 480
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-99.76479, 42.72599, -7.421937)",
+                "tick": 495
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-100.2694, 42.97387, -7.449102)",
+                "tick": 510
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-100.7739, 43.22174, -7.476267)",
+                "tick": 525
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-101.2785, 43.46962, -7.503433)",
+                "tick": 540
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-101.7831, 43.7175, -7.530598)",
+                "tick": 555
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-102.2876, 43.96538, -7.557764)",
+                "tick": 570
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-102.7922, 44.21326, -7.584935)",
+                "tick": 585
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-103.2968, 44.46114, -7.612106)",
+                "tick": 600
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-103.8013, 44.70902, -7.639277)",
+                "tick": 615
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-104.3059, 44.9569, -7.666448)",
+                "tick": 630
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-104.8105, 45.20478, -7.693619)",
+                "tick": 645
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-105.3151, 45.45266, -7.720789)",
+                "tick": 660
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-105.8196, 45.70053, -7.747961)",
+                "tick": 675
+              },
+              {
+                "player": "(-83.65289, 34.81196, -8.004892)",
+                "resident": "(-106.3242, 45.94841, -7.775131)",
+                "tick": 690
+              }
+            ],
+            "goal": "(-84.00166, 34.98608, -8.0)",
+            "longest_step_interval_seconds": 0.0666666666666667,
+            "map": "valley",
+            "max_pushback_m": 0.0391769409179688,
+            "maximum_feet_to_ground_m": 0.0260115051269523,
+            "min_gap_m": 1.46350753307343,
+            "missing_floor_frames": 0,
+            "nearby_second_player": true,
+            "origin": "(-90.00166, 37.90187, -8.0)",
+            "parked": false,
+            "parked_ticks": 0,
+            "pass_tick": 141,
+            "player_start": "(-95.00166, 40.40503, -8.0)",
+            "rejoin_original_line_tick": 693,
+            "resident_max_step_m": 0.150078371167183,
+            "resident_phase_at_entry": "approach",
+            "resident_progress_m": 16.4234466552734,
+            "second_player_drift_m": 0.0,
+            "second_player_min_gap_m": 1.6985285282135,
+            "second_player_start": "(-91.25166, 38.55766, -9.15)",
+            "standing_drift_m": 0.0,
+            "static_body_head_sweep_hits": 0,
+            "travelling_resident_id": "ValleyVisitor0",
+            "unexplained_step_after_speed_and_clock_margin_m": 0.0,
+            "waited_until_path_reopened": false
+          }
+        ],
+        "spa_headon_prediction": [
+          {
+            "displayed_frames": 688,
+            "hard_corrections_after_initial_test_spawn": 0,
+            "largest_displayed_backwards_m": 0.040924072265625,
+            "largest_displayed_player_step_m": 0.252226859331131,
+            "largest_displayed_resident_step_m": 0.213879585266113,
+            "maximum_local_vs_authoritative_m": 0.833061814308167,
+            "native_intervals": 676,
+            "native_max_ms": 97.04,
+            "native_p95_ms": 21.413,
+            "screen_capture_frame": 22,
+            "simultaneous_visible_frames": 152
+          }
+        ]
+      }
+    }
+  },
+  "successor_source_first_visible_bather": {
+    "evidence": ".qa-artifacts/20261204-004306-965047/spa_first_occupied_pool/screenshots/first-seat.json",
+    "observations": {
+      "capture_max_from_first_10_frames_ms": 19.819,
+      "complete_normal_scene_preparation": true,
+      "frames": [
+        {
+          "compiled": {},
+          "draws": 254,
+          "residents": {},
+          "tick": 415,
+          "unix_seconds": 1796316234.70232,
+          "visible_towels": 1,
+          "wall_ms": 15.979
+        },
+        {
+          "compiled": {},
+          "draws": 254,
+          "residents": {},
+          "tick": 416,
+          "unix_seconds": 1796316234.71977,
+          "visible_towels": 1,
+          "wall_ms": 17.45
+        },
+        {
+          "compiled": {},
+          "draws": 254,
+          "residents": {},
+          "tick": 417,
+          "unix_seconds": 1796316234.73314,
+          "visible_towels": 1,
+          "wall_ms": 13.371
+        },
+        {
+          "compiled": {},
+          "draws": 254,
+          "residents": {},
+          "tick": 418,
+          "unix_seconds": 1796316234.75383,
+          "visible_towels": 1,
+          "wall_ms": 20.697
+        },
+        {
+          "compiled": {},
+          "draws": 253,
+          "residents": {},
+          "tick": 419,
+          "unix_seconds": 1796316234.76847,
+          "visible_towels": 1,
+          "wall_ms": 14.641
+        },
+        {
+          "compiled": {},
+          "draws": 254,
+          "residents": {},
+          "tick": 420,
+          "unix_seconds": 1796316234.78643,
+          "visible_towels": 1,
+          "wall_ms": 17.969
+        },
+        {
+          "compiled": {},
+          "draws": 254,
+          "residents": {},
+          "tick": 421,
+          "unix_seconds": 1796316234.80324,
+          "visible_towels": 1,
+          "wall_ms": 16.8
+        },
+        {
+          "compiled": {
+            "specialization": 1
+          },
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 422,
+          "unix_seconds": 1796316234.81737,
+          "visible_towels": 1,
+          "wall_ms": 14.111
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 423,
+          "unix_seconds": 1796316234.83717,
+          "visible_towels": 1,
+          "wall_ms": 19.819
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 424,
+          "unix_seconds": 1796316234.85249,
+          "visible_towels": 1,
+          "wall_ms": 15.314
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 425,
+          "unix_seconds": 1796316234.86993,
+          "visible_towels": 1,
+          "wall_ms": 17.419
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 426,
+          "unix_seconds": 1796316234.88569,
+          "visible_towels": 1,
+          "wall_ms": 15.784
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 427,
+          "unix_seconds": 1796316234.90212,
+          "visible_towels": 1,
+          "wall_ms": 16.435
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 428,
+          "unix_seconds": 1796316234.91914,
+          "visible_towels": 1,
+          "wall_ms": 17.017
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 429,
+          "unix_seconds": 1796316234.93483,
+          "visible_towels": 1,
+          "wall_ms": 15.681
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 430,
+          "unix_seconds": 1796316234.95331,
+          "visible_towels": 1,
+          "wall_ms": 18.488
+        },
+        {
+          "compiled": {},
+          "draws": 255,
+          "residents": {
+            "Youmu": {
+              "in_camera": true,
+              "pool": "pool_tile",
+              "ring": "(-24.636, 1.209, 71.818)",
+              "water": "yuzu"
+            }
+          },
+          "tick": 431,
+          "unix_seconds": 1796316234.96929,
+          "visible_towels": 1,
+          "wall_ms": 15.948
+        }
+      ],
+      "original_residents": {
+        "Youmu": {
+          "in_camera": true,
+          "pool": "pool_tile",
+          "ring": "(-24.636, 1.209, 71.818)",
+          "water": "yuzu"
+        }
+      },
+      "pipeline_frames_from_first_10": 1,
+      "ring_first_frame": 422
+    }
+  },
+  "successor_source_porch": {
+    "evidence": ".qa-artifacts/20261204-004418-426162/spa_tip_box_passage/screenshots/tip-box-passage.json",
+    "observations": {
+      "cashiers_stationary_max_m": 0.0,
+      "complete_id": "Youmu",
+      "confirmed_approach_deadlock": false,
+      "elapsed_simulated_s": 119.016666666667,
+      "max_gate_stationary_s": 0.0833333333333333,
+      "observed": {
+        "Passerby0": {
+          "inside": true,
+          "last_movement_tick": 7141,
+          "last_station": "(5.687201, 0.022914, 16.3128)",
+          "max_gate_wait_seconds": 0.0666666666666667,
+          "origin": "(9.670196, 0.048, 12.26459)",
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "registered_at": 1890
+        },
+        "Passerby3": {
+          "inside": true,
+          "last_movement_tick": 6840,
+          "last_station": "(-31.02096, 0.194313, 65.0)",
+          "max_gate_wait_seconds": 0.0833333333333333,
+          "origin": "(60.54216, 0.268693, 15.0)",
+          "phases": [
+            "approach",
+            "walk",
+            "use"
+          ],
+          "registered_at": 2638
+        },
+        "Youmu": {
+          "inside": true,
+          "last_movement_tick": 7137,
+          "last_station": "(14.0, -0.030001, 2.132758)",
+          "max_gate_wait_seconds": 0.0666666666666667,
+          "origin": "(14.0, -0.029348, 1.979921)",
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "registered_at": 829,
+          "return_offset_m": 0.0
+        }
+      },
+      "phases_received_by_each_client": [
+        {
+          "Passerby0": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "Passerby3": [
+            "approach",
+            "walk",
+            "use"
+          ],
+          "Youmu": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ]
+        },
+        {
+          "Passerby0": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "Passerby3": [
+            "approach",
+            "walk",
+            "use"
+          ],
+          "Youmu": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ]
+        }
+      ],
+      "remaining_tips": 3,
+      "visits_after": 2,
+      "visits_before": 0
+    }
+  },
+  "slow_frame_host_counters": {
+    "clock_source": "Unix CLOCK_REALTIME synchronized to Godot wall endpoint; main-thread CPU nanoseconds from proc_pidinfo, process CPU Mach ticks converted via recorded timebase, VM counters updated about every 30ms",
+    "runs": {
+      "five-islands": {
+        "game_log": ".qa-artifacts/20261204-002110-725073/spa_island_walk/run.log",
+        "native_cpu_log": ".qa-artifacts/spa-023-review/release25-five-islands-73236.csv",
+        "native_capture_header": "# pid=73236 first-thread=8609849760 name= threads=3 mach_timebase_numer=125 denom=3",
+        "maps": {
+          "aegean": {
+            "pan_frames": 599,
+            "p95_ms": 20.838,
+            "max_ms": 40.189,
+            "over_50ms": 0,
+            "game_hour_at_start": 18.6831774066648,
+            "slow_windows": [
+              {
+                "index": 261,
+                "wall_ms": 40.189,
+                "unix_end": 1796315266.40346,
+                "source_duration_ms": 42.51217842102051,
+                "boundary_uncertainty_ms": [
+                  1.2850761413574219,
+                  1.0380744934082031
+                ],
+                "main_thread_cpu_in_bracket_ms": 10.351,
+                "all_game_threads_cpu_in_bracket_ms": 12.679416666666667,
+                "game_pageins": 0,
+                "game_bytes_read": 16384,
+                "game_bytes_written": 0,
+                "host_pageins": 0,
+                "host_compressions": 0,
+                "host_decompressions": 0,
+                "host_swapins": 0,
+                "host_swapouts": 0,
+                "resident_repaths": 0,
+                "compiled_pipelines": 0,
+                "gpu_memory_change": 0,
+                "pending_spa_models": 0,
+                "physics_ms": 12.061,
+                "idle_before_first_physics_ms": 11.824,
+                "game_and_ui_ms": 10.118,
+                "render_signal_to_post_draw_ms": 6.186
+              }
+            ]
+          },
+          "city": {
+            "pan_frames": 599,
+            "p95_ms": 21.85,
+            "max_ms": 78.069,
+            "over_50ms": 1,
+            "game_hour_at_start": 16.3723893555554,
+            "slow_windows": [
+              {
+                "index": 352,
+                "wall_ms": 78.069,
+                "unix_end": 1796314912.66103,
+                "source_duration_ms": 82.18502998352051,
+                "boundary_uncertainty_ms": [
+                  3.9060115814208984,
+                  0.21004676818847656
+                ],
+                "main_thread_cpu_in_bracket_ms": 17.288,
+                "all_game_threads_cpu_in_bracket_ms": 22.736166666666666,
+                "game_pageins": 33,
+                "game_bytes_read": 684032,
+                "game_bytes_written": 0,
+                "host_pageins": 0,
+                "host_compressions": 0,
+                "host_decompressions": 0,
+                "host_swapins": 0,
+                "host_swapouts": 0,
+                "resident_repaths": 0,
+                "compiled_pipelines": 2,
+                "gpu_memory_change": 0,
+                "pending_spa_models": 0,
+                "physics_ms": 1.495,
+                "idle_before_first_physics_ms": 15.636,
+                "game_and_ui_ms": 58.056,
+                "render_signal_to_post_draw_ms": 2.882
+              }
+            ]
+          },
+          "icefield": {
+            "pan_frames": 599,
+            "p95_ms": 20.708,
+            "max_ms": 101.352,
+            "over_50ms": 1,
+            "game_hour_at_start": 17.3305366266658,
+            "slow_windows": [
+              {
+                "index": 396,
+                "wall_ms": 101.352,
+                "unix_end": 1796315060.4612,
+                "source_duration_ms": 104.91490364074707,
+                "boundary_uncertainty_ms": [
+                  3.083944320678711,
+                  0.47898292541503906
+                ],
+                "main_thread_cpu_in_bracket_ms": 12.136,
+                "all_game_threads_cpu_in_bracket_ms": 13.686625,
+                "game_pageins": 0,
+                "game_bytes_read": 0,
+                "game_bytes_written": 0,
+                "host_pageins": 0,
+                "host_compressions": 0,
+                "host_decompressions": 0,
+                "host_swapins": 0,
+                "host_swapouts": 0,
+                "resident_repaths": 0,
+                "compiled_pipelines": 0,
+                "gpu_memory_change": 0,
+                "pending_spa_models": 0,
+                "physics_ms": 39.758,
+                "idle_before_first_physics_ms": 16.297,
+                "game_and_ui_ms": 4.424,
+                "render_signal_to_post_draw_ms": 40.873
+              }
+            ]
+          },
+          "jade": {
+            "pan_frames": 599,
+            "p95_ms": 19.739,
+            "max_ms": 33.133,
+            "over_50ms": 0,
+            "game_hour_at_start": 17.9857025222209,
+            "slow_windows": []
+          },
+          "valley": {
+            "pan_frames": 599,
+            "p95_ms": 22.327,
+            "max_ms": 32.593,
+            "over_50ms": 0,
+            "game_hour_at_start": 16.7805619911107,
+            "slow_windows": []
+          }
+        }
+      },
+      "separate-aegean-1": {
+        "game_log": ".qa-artifacts/20261204-002806-883851/spa_island_walk/run.log",
+        "native_cpu_log": ".qa-artifacts/spa-023-review/release25-separate-aegean-1-75298.csv",
+        "native_capture_header": "# pid=75298 first-thread=8609849760 name= threads=1 mach_timebase_numer=125 denom=3",
+        "maps": {
+          "aegean": {
+            "pan_frames": 599,
+            "p95_ms": 20.813,
+            "max_ms": 29.652,
+            "over_50ms": 0,
+            "game_hour_at_start": 16.9386584777772,
+            "slow_windows": []
+          }
+        }
+      },
+      "separate-aegean-2": {
+        "game_log": ".qa-artifacts/20261204-003031-617991/spa_island_walk/run.log",
+        "native_cpu_log": ".qa-artifacts/spa-023-review/release25-separate-aegean-2-75943.csv",
+        "native_capture_header": "# pid=75943 first-thread=8609849760 name= threads=1 mach_timebase_numer=125 denom=3",
+        "maps": {
+          "aegean": {
+            "pan_frames": 599,
+            "p95_ms": 20.017,
+            "max_ms": 34.205,
+            "over_50ms": 0,
+            "game_hour_at_start": 16.649009833333,
+            "slow_windows": []
+          }
+        }
+      }
+    }
+  }
+}

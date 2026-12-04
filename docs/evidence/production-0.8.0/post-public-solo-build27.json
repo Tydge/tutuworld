@@ -1,0 +1,123 @@
+{
+  "build": 27,
+  "signed_city_sha256": "db00071286c97c67ddb8e74f4c6be1f1ca86e88f52c9b43d19aeac78e1a2237a",
+  "scope": "Twelve post-release cases selected before fixing the stationary-player merge. Additional build-27 native, gameplay and rendering evidence is in player-qa-build27.json and windows-native-build27.json.",
+  "cases": {
+    "spa_service_continuity": {
+      "passed_all": true,
+      "failed_checks": [],
+      "raw_log": ".qa-artifacts/20261204-025508-954698/spa_service_continuity/run.log",
+      "assertions_printed": 251,
+      "summary": "SPA_SERVICE_CONTINUITY_RESULT PASS"
+    },
+    "spa_parked_on_street": {
+      "passed_all": false,
+      "failed_checks": [
+        "icefield 同一名原居民让行后重新走回原街中心线"
+      ],
+      "raw_log": ".qa-artifacts/20261204-025246-104274/spa_parked_on_street/run.log",
+      "assertions_printed": 16,
+      "summary": "SPA_STREET_MEETINGS_RESULT FAIL",
+      "icefield_stopped_trial": {
+        "colliding_player_frames": 5,
+        "destination_tick": 548,
+        "distance_to_original_route_when_rejoined_m": -1.0,
+        "goal": "(-31.99395, 1.485741, -9.5)",
+        "journey_arc_metres_after_meeting": -1.0,
+        "longest_step_interval_seconds": 0.0166666666666667,
+        "map": "icefield",
+        "max_pushback_m": 15.2253475189209,
+        "maximum_feet_to_ground_m": 0.0268621826171875,
+        "min_gap_m": 1.5955206155777,
+        "missing_floor_frames": 0,
+        "nearby_second_player": false,
+        "origin": "(-51.99395, 2.831222, -9.5)",
+        "original_route_points": 79,
+        "parked": true,
+        "parked_ticks": 360,
+        "pass_tick": 175,
+        "player_start": "(-46.99395, 2.508428, -9.5)",
+        "rejoin_original_line_tick": -1,
+        "resident_max_step_m": 0.0616670995950699,
+        "resident_phase_at_entry": "approach",
+        "resident_progress_m": 15.3507232666016,
+        "selected_street_z": -9.5,
+        "standing_drift_m": 0.0,
+        "static_body_head_sweep_hits": 0,
+        "travelling_resident_id": "SnowPanda",
+        "unexplained_step_after_speed_and_clock_margin_m": 0.0,
+        "waited_until_path_reopened": true
+      }
+    },
+    "spa_two_resident_passage": {
+      "passed_all": true,
+      "failed_checks": [],
+      "raw_log": ".qa-artifacts/20261204-025246-104274/spa_two_resident_passage/run.log",
+      "assertions_printed": 19,
+      "summary": "SPA_STREET_MEETINGS_RESULT PASS"
+    },
+    "spa_resident_journey": {
+      "passed_all": true,
+      "failed_checks": [],
+      "raw_log": ".qa-artifacts/20261204-025508-954698/spa_resident_journey/run.log",
+      "assertions_printed": 34,
+      "summary": "SPA_RESIDENT_JOURNEY_RESULT PASS"
+    },
+    "spa_street_group": {
+      "passed_all": true,
+      "failed_checks": [],
+      "raw_log": ".qa-artifacts/20261204-025246-104274/spa_street_group/run.log",
+      "assertions_printed": 14,
+      "summary": "SPA_STREET_GROUP_RESULT PASS"
+    },
+    "spa_street_meetings": {
+      "passed_all": true,
+      "failed_checks": [],
+      "raw_log": ".qa-artifacts/20261204-025246-104274/spa_street_meetings/run.log",
+      "assertions_printed": 20,
+      "summary": "SPA_STREET_MEETINGS_RESULT PASS"
+    },
+    "spa_resident_roster": {
+      "passed_all": true,
+      "failed_checks": [],
+      "raw_log": ".qa-artifacts/20261204-025508-954698/spa_resident_roster/run.log",
+      "assertions_printed": 0,
+      "summary": "SPA_RESIDENT_ROSTER_RESULT"
+    },
+    "spa_resident_lottery": {
+      "passed_all": true,
+      "failed_checks": [],
+      "raw_log": ".qa-artifacts/20261204-025508-954698/spa_resident_lottery/run.log",
+      "assertions_printed": 135,
+      "summary": "SPA_RESIDENT_JOURNEY_RESULT PASS"
+    },
+    "spa_street_clearance": {
+      "passed_all": true,
+      "failed_checks": [],
+      "raw_log": ".qa-artifacts/20261204-025508-954698/spa_street_clearance/run.log",
+      "assertions_printed": 0,
+      "summary": "SPA_STREET_CLEARANCE_RESULT"
+    },
+    "spa_bath_clearance": {
+      "passed_all": true,
+      "failed_checks": [],
+      "raw_log": ".qa-artifacts/20261204-025508-954698/spa_bath_clearance/run.log",
+      "assertions_printed": 0,
+      "summary": "SPA_BATH_CLEARANCE seats_with_all_bodies=78 neck_minus_water_m=(0.009345, 0.04486) lowest_mouth_m=0.21179378032684 body_above_basin_m=0.04297366738319"
+    },
+    "spa_material_seams": {
+      "passed_all": true,
+      "failed_checks": [],
+      "raw_log": ".qa-artifacts/20261204-025508-954698/spa_material_seams/run.log",
+      "assertions_printed": 0,
+      "summary": "SPA_MATERIAL_RESULT PASS"
+    },
+    "aegean_paving": {
+      "passed_all": true,
+      "failed_checks": [],
+      "raw_log": ".qa-artifacts/20261204-025036-653569/aegean_paving/run.log",
+      "assertions_printed": 0,
+      "summary": "AEGEAN_PAVING meshes=871 horizontal_faces=57705 stair_joints=396 failures=0"
+    }
+  }
+}

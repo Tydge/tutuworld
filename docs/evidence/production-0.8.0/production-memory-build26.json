@@ -1,0 +1,501 @@
+{
+  "build": 26,
+  "version": "0.8.0",
+  "world_only": true,
+  "runtime_change_utc": "2026-12-03T17:48:47.566+00:00",
+  "persisted_utc": "2026-12-03T18:06:31.342+00:00",
+  "world_main_pid_before_and_after": [
+    "240571",
+    "240571"
+  ],
+  "auth_main_pid_before_and_after": [
+    "240570",
+    "240570"
+  ],
+  "world_invocation_unchanged": true,
+  "auth_invocation_unchanged": true,
+  "cpu_weights": {
+    "world": 160,
+    "auth": 40
+  },
+  "memory_limit_bytes": {
+    "previous": 1572864000,
+    "current": 2147483648,
+    "high": "max",
+    "swap_max": "max",
+    "auth_unchanged": 671088640
+  },
+  "original_cumulative_while_on_1500_mib": {
+    "at_runtime_change": {
+      "low": 0,
+      "high": 0,
+      "max": 141,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "prior_peak_bytes": 1572864000,
+    "major_faults": 3420,
+    "subsequent_first_sample_after_original_mixed_login": {
+      "utc": "2026-12-03T17:44:39.417+00:00",
+      "major_faults_since_start": 3396,
+      "swap_bytes": 186413056,
+      "full_memory_psi_us": 2060910
+    }
+  },
+  "at_runtime_change": {
+    "available_mib": 1589.25,
+    "physical_mib": 3627.23,
+    "world_current_mib": 1448.5,
+    "world_swap_current_mib": 177.8,
+    "world_anon_pss_mib": 1395.88,
+    "world_proc_swap_mib": 162.64,
+    "auth_current_mib": 10.94,
+    "auth_majflt": 0
+  },
+  "at_persistence": {
+    "available_mib": 1605.78,
+    "physical_mib": 3627.23,
+    "world_current_mib": 1452.64,
+    "world_swap_current_mib": 177.8,
+    "world_anon_pss_mib": 1402.33,
+    "world_proc_swap_mib": 158.86,
+    "auth_current_mib": 12.1,
+    "auth_majflt": 0
+  },
+  "delta_until_persistence": {
+    "world_memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "world_major_faults": 289,
+    "world_psi_memory_full_us": 0,
+    "world_psi_io_full_us": 125600,
+    "world_swap_current_bytes": 0
+  },
+  "public_phases": [
+    {
+      "description": "After service start, first two ordinary admissions and installer activity under 1500 MiB",
+      "start_utc": "2026-12-03T17:41:11.000+00:00",
+      "end_utc": "2026-12-03T17:41:42.000+00:00",
+      "emitted_world_windows_ending_within_range": [
+        {
+          "about_start_utc": "2026-12-03T17:41:11.774+00:00",
+          "end_utc": "2026-12-03T17:41:41.774+00:00",
+          "players_at_log": 2,
+          "avg_ms": 34.5,
+          "max_ms": 933.7,
+          "queued_inputs": 0
+        }
+      ],
+      "main_thread_optional_33ms_sampler": null,
+      "one_second_memory": null,
+      "host_one_second": {
+        "samples": 31,
+        "mean_world_cpu_percent_one_core": 16.84,
+        "max_100ms_main_runnable_ms": 39.12,
+        "host_steal_ticks": 0,
+        "cgroup_cpu_throttled_ms": 0.0
+      },
+      "host_transport": {
+        "samples": 31,
+        "nic_egress_mbps_max": 137.339,
+        "tcp_retransmissions": 1898,
+        "game_backend_max_sendq_bytes": 0
+      }
+    },
+    {
+      "description": "Second public login with two ordinary accounts before raising the cap",
+      "start_utc": "2026-12-03T17:47:34.000+00:00",
+      "end_utc": "2026-12-03T17:48:36.000+00:00",
+      "emitted_world_windows_ending_within_range": [
+        {
+          "about_start_utc": "2026-12-03T17:47:42.160+00:00",
+          "end_utc": "2026-12-03T17:48:12.160+00:00",
+          "players_at_log": 2,
+          "avg_ms": 33.3,
+          "max_ms": 56.6,
+          "queued_inputs": 0
+        }
+      ],
+      "main_thread_optional_33ms_sampler": {
+        "samples": 1841,
+        "major_faults": 24,
+        "in_uninterruptible_sleep": {
+          "folio_wait_bit_common": 1
+        },
+        "largest_majflt_in_one_approx_33ms_tick": 5,
+        "max_main_thread_scheduler_wait_in_one_sample_ms": 17.13
+      },
+      "one_second_memory": null,
+      "host_one_second": {
+        "samples": 62,
+        "mean_world_cpu_percent_one_core": 18.82,
+        "max_100ms_main_runnable_ms": 40.35,
+        "host_steal_ticks": 0,
+        "cgroup_cpu_throttled_ms": 0.0
+      },
+      "host_transport": {
+        "samples": 61,
+        "nic_egress_mbps_max": 0.683,
+        "tcp_retransmissions": 5,
+        "game_backend_max_sendq_bytes": 0
+      }
+    },
+    {
+      "description": "Runtime enlargement was applied in this mixed one-character ferry/map window, which also read previously evicted pages",
+      "start_utc": "2026-12-03T17:48:42.000+00:00",
+      "end_utc": "2026-12-03T17:49:13.000+00:00",
+      "emitted_world_windows_ending_within_range": [
+        {
+          "about_start_utc": "2026-12-03T17:48:42.225+00:00",
+          "end_utc": "2026-12-03T17:49:12.225+00:00",
+          "players_at_log": 1,
+          "avg_ms": 33.4,
+          "max_ms": 137.3,
+          "queued_inputs": 0
+        }
+      ],
+      "main_thread_optional_33ms_sampler": {
+        "samples": 921,
+        "major_faults": 217,
+        "in_uninterruptible_sleep": {
+          "folio_wait_bit_common": 3,
+          "0": 1
+        },
+        "largest_majflt_in_one_approx_33ms_tick": 35,
+        "max_main_thread_scheduler_wait_in_one_sample_ms": 6.61
+      },
+      "one_second_memory": null,
+      "host_one_second": {
+        "samples": 31,
+        "mean_world_cpu_percent_one_core": 12.98,
+        "max_100ms_main_runnable_ms": 7.7,
+        "host_steal_ticks": 0,
+        "cgroup_cpu_throttled_ms": 0.0
+      },
+      "host_transport": {
+        "samples": 31,
+        "nic_egress_mbps_max": 0.414,
+        "tcp_retransmissions": 1,
+        "game_backend_max_sendq_bytes": 0
+      }
+    },
+    {
+      "description": "Two ordinary accounts, renderer steady gate with active residents",
+      "start_utc": "2026-12-03T17:50:32.000+00:00",
+      "end_utc": "2026-12-03T17:52:04.000+00:00",
+      "emitted_world_windows_ending_within_range": [
+        {
+          "about_start_utc": "2026-12-03T17:50:12.272+00:00",
+          "end_utc": "2026-12-03T17:50:42.272+00:00",
+          "players_at_log": 2,
+          "avg_ms": 33.3,
+          "max_ms": 46.9,
+          "queued_inputs": 0
+        },
+        {
+          "about_start_utc": "2026-12-03T17:50:42.308+00:00",
+          "end_utc": "2026-12-03T17:51:12.308+00:00",
+          "players_at_log": 2,
+          "avg_ms": 33.3,
+          "max_ms": 49.6,
+          "queued_inputs": 0
+        },
+        {
+          "about_start_utc": "2026-12-03T17:51:12.339+00:00",
+          "end_utc": "2026-12-03T17:51:42.339+00:00",
+          "players_at_log": 2,
+          "avg_ms": 33.3,
+          "max_ms": 41.7,
+          "queued_inputs": 0
+        }
+      ],
+      "main_thread_optional_33ms_sampler": {
+        "samples": 2738,
+        "major_faults": 30,
+        "in_uninterruptible_sleep": {},
+        "largest_majflt_in_one_approx_33ms_tick": 20,
+        "max_main_thread_scheduler_wait_in_one_sample_ms": 10.435
+      },
+      "one_second_memory": {
+        "first_utc": "2026-12-03T17:50:42.585+00:00",
+        "last_utc": "2026-12-03T17:52:03.723+00:00",
+        "samples": 82,
+        "host_available_mib_min": 1565.06,
+        "world_current_mib_peak": 1452.77,
+        "delta_memory_max_events": 0,
+        "delta_world_oom": 0,
+        "delta_host_oom_kills": 0,
+        "delta_world_full_memory_psi_us": 0,
+        "delta_world_full_io_psi_us": 18381,
+        "host_swap_pages_read": 30,
+        "host_swap_pages_written": 0
+      },
+      "host_one_second": {
+        "samples": 91,
+        "mean_world_cpu_percent_one_core": 20.79,
+        "max_100ms_main_runnable_ms": 12.22,
+        "host_steal_ticks": 0,
+        "cgroup_cpu_throttled_ms": 0.0
+      },
+      "host_transport": {
+        "samples": 91,
+        "nic_egress_mbps_max": 0.575,
+        "tcp_retransmissions": 4,
+        "game_backend_max_sendq_bytes": 1593
+      }
+    },
+    {
+      "description": "Two ordinary reconnects plus the real Mac 22 to 26 updater. The separate complete Mac installer was also transferred beginning at 17:53:11.624",
+      "start_utc": "2026-12-03T17:52:49.000+00:00",
+      "end_utc": "2026-12-03T17:53:28.000+00:00",
+      "emitted_world_windows_ending_within_range": [
+        {
+          "about_start_utc": "2026-12-03T17:52:42.415+00:00",
+          "end_utc": "2026-12-03T17:53:12.415+00:00",
+          "players_at_log": 2,
+          "avg_ms": 33.3,
+          "max_ms": 57.4,
+          "queued_inputs": 0
+        }
+      ],
+      "main_thread_optional_33ms_sampler": {
+        "samples": 1154,
+        "major_faults": 13,
+        "in_uninterruptible_sleep": {
+          "folio_wait_bit_common": 1
+        },
+        "largest_majflt_in_one_approx_33ms_tick": 4,
+        "max_main_thread_scheduler_wait_in_one_sample_ms": 13.519
+      },
+      "one_second_memory": {
+        "first_utc": "2026-12-03T17:52:49.807+00:00",
+        "last_utc": "2026-12-03T17:53:27.917+00:00",
+        "samples": 39,
+        "host_available_mib_min": 1582.24,
+        "world_current_mib_peak": 1452.83,
+        "delta_memory_max_events": 0,
+        "delta_world_oom": 0,
+        "delta_host_oom_kills": 0,
+        "delta_world_full_memory_psi_us": 0,
+        "delta_world_full_io_psi_us": 6195,
+        "host_swap_pages_read": 16,
+        "host_swap_pages_written": 0
+      },
+      "host_one_second": {
+        "samples": 38,
+        "mean_world_cpu_percent_one_core": 21.79,
+        "max_100ms_main_runnable_ms": 20.97,
+        "host_steal_ticks": 0,
+        "cgroup_cpu_throttled_ms": 0.0
+      },
+      "host_transport": {
+        "samples": 39,
+        "nic_egress_mbps_max": 175.264,
+        "tcp_retransmissions": 9690,
+        "game_backend_max_sendq_bytes": 0
+      }
+    },
+    {
+      "description": "Further independent production pair; two completed 30-second reports, without matching the large downloads",
+      "start_utc": "2026-12-03T17:59:10.000+00:00",
+      "end_utc": "2026-12-03T18:00:32.000+00:00",
+      "emitted_world_windows_ending_within_range": [
+        {
+          "about_start_utc": "2026-12-03T17:59:12.807+00:00",
+          "end_utc": "2026-12-03T17:59:42.807+00:00",
+          "players_at_log": 2,
+          "avg_ms": 33.3,
+          "max_ms": 41.3,
+          "queued_inputs": 0
+        },
+        {
+          "about_start_utc": "2026-12-03T17:59:42.842+00:00",
+          "end_utc": "2026-12-03T18:00:12.842+00:00",
+          "players_at_log": 2,
+          "avg_ms": 33.3,
+          "max_ms": 55.6,
+          "queued_inputs": 0
+        }
+      ],
+      "main_thread_optional_33ms_sampler": {
+        "samples": 2437,
+        "major_faults": 8,
+        "in_uninterruptible_sleep": {},
+        "largest_majflt_in_one_approx_33ms_tick": 4,
+        "max_main_thread_scheduler_wait_in_one_sample_ms": 13.055
+      },
+      "one_second_memory": {
+        "first_utc": "2026-12-03T17:59:10.553+00:00",
+        "last_utc": "2026-12-03T18:00:31.768+00:00",
+        "samples": 82,
+        "host_available_mib_min": 1562.46,
+        "world_current_mib_peak": 1452.88,
+        "delta_memory_max_events": 0,
+        "delta_world_oom": 0,
+        "delta_host_oom_kills": 0,
+        "delta_world_full_memory_psi_us": 0,
+        "delta_world_full_io_psi_us": 3659,
+        "host_swap_pages_read": 14,
+        "host_swap_pages_written": 0
+      },
+      "host_one_second": {
+        "samples": 81,
+        "mean_world_cpu_percent_one_core": 17.13,
+        "max_100ms_main_runnable_ms": 17.93,
+        "host_steal_ticks": 0,
+        "cgroup_cpu_throttled_ms": 0.0
+      },
+      "host_transport": {
+        "samples": 81,
+        "nic_egress_mbps_max": 0.68,
+        "tcp_retransmissions": 13,
+        "game_backend_max_sendq_bytes": 2
+      }
+    }
+  ],
+  "extra_installer_observation": {
+    "start": 1796320391.623904,
+    "end": 1796320435.695491,
+    "elapsed_s": 44.072,
+    "actual": 345277067,
+    "sha256": "e2189b83e09e12faa851df766fbb22852d5b485ff91e08373df65473d2747ecf",
+    "http": 200,
+    "id": "macos_full_zip_second_ordinary_pair_with_ota",
+    "participant": "outside_public_host"
+  },
+  "fixture_shape": {
+    "production": {
+      "world_bytes": 220020,
+      "character_count": 7,
+      "plots": 336,
+      "resources": 134,
+      "land_parcels": 2,
+      "spa_rows": {
+        "city": 7,
+        "valley": 7,
+        "icefield": 7,
+        "jade": 7,
+        "aegean": 7
+      },
+      "building_layouts": {
+        "build_layout": {
+          "elements": 154,
+          "grandfathered": 0
+        },
+        "icefield_build_layout": {
+          "elements": 102,
+          "grandfathered": 0
+        },
+        "aegean_build_layout": {
+          "elements": 0,
+          "grandfathered": 0
+        },
+        "jade_build_layout": {
+          "elements": 12,
+          "grandfathered": 0
+        }
+      }
+    },
+    "stage_five_island": {
+      "world_bytes": 54774,
+      "character_count": 8,
+      "plots": 336,
+      "resources": 134,
+      "land_parcels": 2,
+      "spa_rows": {
+        "city": 10,
+        "valley": 7,
+        "icefield": 7,
+        "jade": 7,
+        "aegean": 7
+      },
+      "building_layouts": {
+        "build_layout": {
+          "elements": 0,
+          "grandfathered": 0
+        },
+        "icefield_build_layout": {
+          "elements": 0,
+          "grandfathered": 0
+        },
+        "aegean_build_layout": {
+          "elements": 0,
+          "grandfathered": 0
+        },
+        "jade_build_layout": {
+          "elements": 0,
+          "grandfathered": 0
+        }
+      }
+    },
+    "stage_single_island": {
+      "world_bytes": 54785,
+      "character_count": 8,
+      "plots": 336,
+      "resources": 134,
+      "land_parcels": 2,
+      "spa_rows": {
+        "city": 10,
+        "valley": 7,
+        "icefield": 7,
+        "jade": 7,
+        "aegean": 7
+      },
+      "building_layouts": {
+        "build_layout": {
+          "elements": 0,
+          "grandfathered": 0
+        },
+        "icefield_build_layout": {
+          "elements": 0,
+          "grandfathered": 0
+        },
+        "aegean_build_layout": {
+          "elements": 0,
+          "grandfathered": 0
+        },
+        "jade_build_layout": {
+          "elements": 0,
+          "grandfathered": 0
+        }
+      }
+    }
+  },
+  "stage_two_six_user_runs_memory_peak_mib": [
+    848.0,
+    847.5
+  ],
+  "preceding_build22_unit_lifetime_max": {
+    "memory": "1.4G",
+    "swap": "1.3G"
+  },
+  "saved_configuration": {
+    "private_directory": "/root/tutuworld-deploy-backups/0.8.0-build26-memory-limit-20261203T180211Z",
+    "old_base_sha256": "54fef01b030ff0bf0d5b1e48b3ee02206aaf7211490e19f91998bca47c12e0d6",
+    "original_base_setting": [
+      "MemoryMax=1500M"
+    ],
+    "new_drop_in_path": "/etc/systemd/system.control/tutuworld-world.service.d/50-MemoryMax.conf",
+    "new_drop_in_sha256": "b98be5aebad526f68781064de564e1a119f4f50bd3fcc9e50398fa7f0d4acac5",
+    "checked_effective_in_kernel": true,
+    "single_service_rollback_script": "/root/tutuworld-deploy-backups/0.8.0-build26-memory-limit-20261203T180211Z/rollback.sh",
+    "single_service_rollback_commands": [
+      "systemctl set-property tutuworld-world.service MemoryMax=1500M",
+      "systemctl set-property --runtime tutuworld-world.service MemoryMax=1500M",
+      "cat /sys/fs/cgroup/system.slice/tutuworld-world.service/memory.max"
+    ],
+    "rollback_kernel_expected": 1572864000
+  },
+  "interpretation": [
+    "The baseline public world used 268 existing structural modules. Under 1500 MiB, the world hit the kernel hard limit 141 times and swapped pages despite general host headroom. Both the normal fixture and full production use the same binary and engine; the six-player isolated fixture had no constructed houses, so its memory footprint is not a production bound.",
+    "The first production admission after restart shared the 933.7 ms mixed window with a full public installer transfer. Its exact frame was not instrumented for page faults. Subsequent main-thread D-state with folio_wait_bit_common and clustered major faults directly demonstrate real page-in stalls when previously swapped areas were first revisited; they do not identify the exact cause or duration of the initial peak.",
+    "The dual reconnect during signed update download after raising the cap peaked at 57.4 ms, with zero queued inputs. An earlier warm ordinary reconnect at the old limit also peaked at 56.6 ms. The logins were repeated inside one live world, so cache warming, changed content and the limit cannot be cleanly separated. No production cache was cleared, no service was restarted and no artificial memory load was placed on the host.",
+    "The 2 GiB limit grants the mature world headroom on future starts. It is a maximum, not a reservation. Previously evicted pages may still need to be fetched. Render frame time, network packet spacing and server main-loop wall spacing are measured separately."
+  ]
+}

@@ -1,0 +1,422 @@
+{
+  "public_build": 26,
+  "server": "wss://47.119.37.251/tutuworld/ws",
+  "completed_utc": "2026-12-03T18:01:23+00:00",
+  "delivery": {
+    "health": {
+      "ok": true,
+      "version": "0.8.0",
+      "build": 26
+    },
+    "manifest_sha256": "24555f84b12336b70fbfad75caa8bca86ea614295c5413cdbb11651a6b06e0e6",
+    "payload_signature_verified": true,
+    "city": {
+      "download": "https://47.119.37.251/tutuworld/releases/0.8.0-build26/city.pck",
+      "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6",
+      "bytes": 260342844
+    },
+    "installers": {
+      "windows": {
+        "url": "https://47.119.37.251/tutuworld/releases/0.8.0-build26/TutuWorld-Windows.zip",
+        "bytes": 333026348,
+        "sha256": "bf434aa44be4584a77039663ab29b8e4080409f4c1d7969b6669e876f6027b4c"
+      },
+      "macos": {
+        "url": "https://47.119.37.251/tutuworld/releases/0.8.0-build26/TutuWorld-macOS.zip",
+        "bytes": 345277067,
+        "sha256": "e2189b83e09e12faa851df766fbb22852d5b485ff91e08373df65473d2747ecf"
+      }
+    },
+    "completed_utc": "2026-12-03T17:41:30+00:00"
+  },
+  "spa_release_walk": {
+    "measurements": {
+      "checks": 20,
+      "failures": [],
+      "latest_rtt_ms": [
+        535.0,
+        408.0
+      ],
+      "motion_arrivals": [
+        {
+          "max_ms": 355,
+          "p95_ms": 118,
+          "samples": 563
+        },
+        {
+          "max_ms": 181,
+          "p95_ms": 117,
+          "samples": 542
+        }
+      ],
+      "visitor_phases": 8
+    },
+    "checks": [
+      "ordinary account 0 connects",
+      "client 0 enters the released world",
+      "client 0 receives public garden and movement",
+      "ordinary account 1 connects",
+      "client 1 enters the released world",
+      "client 1 receives public garden and movement",
+      "first visitor opens the shared site",
+      "second client sees the closure",
+      "other visitor moved out of the construction area",
+      "successful publication preserves all objects and wallet",
+      "observer receives revision and reopening",
+      "second visitor can also build",
+      "second visitor can cancel and reopen",
+      "actual pool grants a bathing seat",
+      "bathing seat and action reach other client",
+      "bather stands and regains movement",
+      "standing position reaches the bather before departure",
+      "bather walks out through the pool steps and garden aisle",
+      "an independently moving visitor uses a facility",
+      "both clients see the pre-existing public balance"
+    ],
+    "public_ferries": [],
+    "server_steady_utc": [],
+    "connection_failures_before_success": [],
+    "earlier_failed_attempts": [
+      {
+        "path": ".qa-artifacts/20261204-014117-689186/spa_release_walk/run.log",
+        "observations": [
+          "walk 0 to (-19.4, 58.0), last authoritative X/Z (-23.8376, 69.7445)"
+        ],
+        "measured": {
+          "checks": 17,
+          "failures": [
+            "walk 0 to (-19.4, 58.0), last authoritative X/Z (-23.8376, 69.7445)"
+          ],
+          "latest_rtt_ms": [
+            549.0,
+            401.0
+          ],
+          "motion_arrivals": [
+            {
+              "max_ms": 332,
+              "p95_ms": 116,
+              "samples": 391
+            },
+            {
+              "max_ms": 202,
+              "p95_ms": 115,
+              "samples": 368
+            }
+          ],
+          "visitor_phases": 4
+        }
+      },
+      {
+        "path": ".qa-artifacts/20261204-014733-935908/spa_release_walk/run.log",
+        "observations": [
+          "walk 0 to (-26.0, 67.65), last authoritative X/Z (-27.4407, 69.56462)"
+        ],
+        "measured": {
+          "checks": 17,
+          "failures": [
+            "walk 0 to (-26.0, 67.65), last authoritative X/Z (-27.4407, 69.56462)"
+          ],
+          "latest_rtt_ms": [
+            399.0,
+            384.0
+          ],
+          "motion_arrivals": [
+            {
+              "max_ms": 227,
+              "p95_ms": 116,
+              "samples": 514
+            },
+            {
+              "max_ms": 192,
+              "p95_ms": 119,
+              "samples": 493
+            }
+          ],
+          "visitor_phases": 7
+        }
+      },
+      {
+        "path": ".qa-artifacts/20261204-015249-463424/spa_release_walk/run.log",
+        "observations": [
+          "walk 0 to (-26.0, 63.5), last authoritative X/Z (-26.56419, 62.65427)"
+        ],
+        "measured": {
+          "checks": 14,
+          "failures": [
+            "walk 0 to (-26.0, 63.5), last authoritative X/Z (-26.56419, 62.65427)"
+          ],
+          "latest_rtt_ms": [
+            397.0,
+            399.0
+          ],
+          "motion_arrivals": [
+            {
+              "max_ms": 1380,
+              "p95_ms": 244,
+              "samples": 324
+            },
+            {
+              "max_ms": 1137,
+              "p95_ms": 286,
+              "samples": 298
+            }
+          ],
+          "visitor_phases": 4
+        }
+      }
+    ],
+    "preexisting_shared_balance_left_in_place": 69
+  },
+  "spa_release_ferries": {
+    "measurements": {
+      "checks": 35,
+      "failures": [],
+      "latest_rtt_ms": [
+        417.0
+      ],
+      "motion_arrivals": [
+        {
+          "max_ms": 251,
+          "p95_ms": 156,
+          "samples": 129
+        }
+      ],
+      "visitor_phases": 5
+    },
+    "checks": [
+      "ordinary account 0 connects",
+      "client 0 enters the released world",
+      "client 0 receives public garden and movement",
+      "ferry to valley 出发，前往眠风山谷。",
+      "valley arrival delivers an authoritative position and current garden",
+      "valley outbound ticket costs 10",
+      "valley receives the island's layout, inventory and ledger",
+      "valley undeveloped garden has its regional bath and seven furnishings",
+      "ferry to city 出发，前往海岛城。",
+      "city arrival delivers an authoritative position and current garden",
+      "valley return journey is free",
+      "ferry to icefield 出发，前往冰原岛。",
+      "icefield arrival delivers an authoritative position and current garden",
+      "icefield outbound ticket costs 10",
+      "icefield receives the island's layout, inventory and ledger",
+      "icefield undeveloped garden has its regional bath and seven furnishings",
+      "ferry to city 出发，前往海岛城。",
+      "city arrival delivers an authoritative position and current garden",
+      "icefield return journey is free",
+      "ferry to jade 出发，前往玉京城。",
+      "jade arrival delivers an authoritative position and current garden",
+      "jade outbound ticket costs 10",
+      "jade receives the island's layout, inventory and ledger",
+      "jade undeveloped garden has its regional bath and seven furnishings",
+      "ferry to city 出发，前往海岛城。",
+      "city arrival delivers an authoritative position and current garden",
+      "jade return journey is free",
+      "ferry to aegean 出发，前往蓝穹海城。",
+      "aegean arrival delivers an authoritative position and current garden",
+      "aegean outbound ticket costs 10",
+      "aegean receives the island's layout, inventory and ledger",
+      "aegean undeveloped garden has its regional bath and seven furnishings",
+      "ferry to city 出发，前往海岛城。",
+      "city arrival delivers an authoritative position and current garden",
+      "aegean return journey is free"
+    ],
+    "public_ferries": [
+      {
+        "map": "valley",
+        "objects": [
+          "pool_rock/herbal",
+          "footbath",
+          "tea",
+          "bamboo",
+          "pine",
+          "raked_gravel",
+          "spring_deer"
+        ],
+        "revision": 0.0
+      },
+      {
+        "map": "icefield",
+        "objects": [
+          "pool_cedar/milk",
+          "sauna",
+          "vending",
+          "stone_lantern",
+          "pine",
+          "lanterns",
+          "screen"
+        ],
+        "revision": 0.0
+      },
+      {
+        "map": "jade",
+        "objects": [
+          "pool_lotus/sakura",
+          "tea",
+          "scrub",
+          "bamboo",
+          "maple",
+          "noren",
+          "raked_gravel"
+        ],
+        "revision": 0.0
+      },
+      {
+        "map": "aegean",
+        "objects": [
+          "pool_marble/mineral",
+          "shower",
+          "lounger",
+          "hydrangea",
+          "lanterns",
+          "stone_lantern",
+          "hydrangea"
+        ],
+        "revision": 0.0
+      }
+    ],
+    "server_steady_utc": [],
+    "connection_failures_before_success": [],
+    "earlier_failed_attempts": []
+  },
+  "spa_public_view": {
+    "measurements": {
+      "checks": 33,
+      "failures": [],
+      "guest_phases": [
+        "return",
+        "approach",
+        "walk",
+        "use",
+        "exit"
+      ],
+      "motion_packets": 1218,
+      "on_duty": {
+        "displaced": [],
+        "guest_ids_received": [
+          "Youmu",
+          "Passerby3",
+          "Passerby1",
+          "Passerby2"
+        ],
+        "roles": {
+          "CatTeacher": "town_mentor",
+          "Merchant_clothes": "shop/clothes",
+          "Merchant_farm": "shop/farm",
+          "Merchant_tools": "shop/tools"
+        },
+        "shop_distances_m": {
+          "Merchant_clothes": 0.0,
+          "Merchant_farm": 0.0,
+          "Merchant_tools": 0.0
+        }
+      },
+      "on_screen": {
+        "fps": 59.9917811259857,
+        "hard_corrections": 0,
+        "max_ms": 20.825,
+        "p95_ms": 19.094,
+        "renderer": "Apple M1 Pro (Apple7)",
+        "samples": 240,
+        "view": "(1280, 800)"
+      },
+      "peer_walk": {
+        "in_camera_view": 156,
+        "max_forward_frame_m": 0.0700035095214844,
+        "max_reverse_frame_m": 0.0,
+        "metres": 6.72933197021484,
+        "rendered_frames": 156,
+        "wire_intervals": 24,
+        "wire_max_ms": 103.459,
+        "wire_p95_ms": 100.649
+      },
+      "rendered_guest_motion": {
+        "invalid_residents": [],
+        "longest_gap_guest": "Passerby2",
+        "max_frame_metres": 0.382156372070312,
+        "max_visible_straight_interval_ms": 154.313,
+        "metres": 492.491528261919,
+        "metres_in_camera_view": 492.491528261919,
+        "moving_render_samples": 11967,
+        "original_roster": [
+          "Merchant_farm",
+          "Merchant_tools",
+          "Merchant_clothes",
+          "Passerby0",
+          "Passerby1",
+          "Passerby2",
+          "Passerby3",
+          "CatTeacher",
+          "Youmu"
+        ],
+        "player_waterline": {
+          "body_center_above_m": -0.220553755760193,
+          "chin_above_m": 0.0186293125152588,
+          "eyes_above_m": 0.812470436096191,
+          "neck_above_m": 0.0239746570587158,
+          "water_y": 1.20000505447388
+        },
+        "resident_ids": [
+          "Passerby3",
+          "Passerby1",
+          "Passerby2"
+        ],
+        "seated_residents": [
+          "Passerby3",
+          "Passerby1",
+          "Passerby2"
+        ],
+        "visible_straight_intervals": 11881,
+        "walking_guests": 3
+      }
+    },
+    "checks": [
+      "现有访客进入正式账号",
+      "角色与公开庭院从服务器恢复",
+      "公开客户端原生场景与网络人物已绘制",
+      "服务器送达的庭院中有可用汤池",
+      "用行走输入沿步道路面到达 (-26.0, 71.0)",
+      "用行走输入沿步道路面到达 (-26.0, 67.65)",
+      "用行走输入沿步道路面到达 (-26.0, 63.5)",
+      "用行走输入沿步道路面到达 (-18.8, 63.5)",
+      "用行走输入沿步道路面到达 (-26.0, 63.5)",
+      "用行走输入沿步道路面到达 (-26.0, 67.65)",
+      "公网实际跑入水里显示头巾并隐藏原服装",
+      "按 E 获得服务端席位并播放泡澡动作",
+      "正式服坐下后渲染水面实际及颈且嘴部露出",
+      "实机截图 public-seated",
+      "实机截图 public-bath-portrait",
+      "第二名独立普通访客回到温泉",
+      "两名玩家同时在正式海岛城",
+      "在原生场景中画出现场另一名访客",
+      "同行玩家收到正式服的运动序号",
+      "公网中同行者实际穿过门廊，旁观画面连续前进",
+      "实机截图 public-peer-arrived",
+      "公网双人游玩稳态渲染P95不超过25毫秒，未出现位置硬纠正",
+      "正式服至少两位原有居民赴汤，现场见到同一居民的入浴姿态和头巾",
+      "正式服开园期间三位店主都在原柜台，猫咪老师保留导师职责，所有汤客广播只含普通街坊",
+      "正式服汤客在原生画面中连续步行，没有跨步跳位",
+      "镜头里沿同一方向行走的普通居民没有停住四分之一秒",
+      "再次按 E 放开公网席位",
+      "公网起身仍站在同一个池内，保持头巾直到上岸",
+      "起身后沿池内通道走向正面的台阶",
+      "角色可以从池沿跑回干地",
+      "走到岸上取下头巾并穿回入水前同一套衣饰",
+      "实机截图 public-dry",
+      "网上持续收到移动广播和真实汤客活动"
+    ],
+    "public_ferries": [],
+    "server_steady_utc": [
+      "2026-12-03T17:50:32Z",
+      "2026-12-03T17:52:04Z"
+    ],
+    "connection_failures_before_success": [],
+    "earlier_failed_attempts": [],
+    "rendered_with": "Apple M1 Pro / Metal, ordinary game camera, in-engine movement action and interaction-key events",
+    "seated_portrait": "公网潮声海汤颈深-build26.png"
+  },
+  "version_negotiation": "MULTIPLAYER_PUBLIC_RESULT PASS checks=4 failures=[]",
+  "stable_player_scope": "Two returning ordinary accounts played together on production. The ferry used another ordinary account. No changes were made to another player’s design, wallet or preexisting jar balance.",
+  "connection_observations": {
+    "scope": "Attempts are listed for each completed trip. Frame measurements are from the two-client rendered interval. The shared production balance of real players was preserved during testing."
+  }
+}

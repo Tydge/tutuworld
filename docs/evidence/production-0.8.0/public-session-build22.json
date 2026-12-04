@@ -1,0 +1,271 @@
+{
+  "public_build": 22,
+  "server": "wss://47.119.37.251/tutuworld/ws",
+  "completed_utc": "2026-12-03T07:57:10+00:00",
+  "delivery": {
+    "health": {
+      "ok": true,
+      "version": "0.8.0",
+      "build": 22
+    },
+    "manifest_sha256": "a3096b81be065d95649ad6f9ce998be6da5767bc71dea646228630c8d06b3cc2",
+    "payload_signature_verified": true,
+    "city": {
+      "download": "https://47.119.37.251/tutuworld/releases/0.8.0-build22/city.pck",
+      "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b",
+      "bytes": 260096708
+    },
+    "installers": {
+      "windows": {
+        "url": "https://47.119.37.251/tutuworld/releases/0.8.0-build22/TutuWorld-Windows.zip",
+        "bytes": 332763344,
+        "sha256": "a881db68e60ca5032882bf6c2830f7dd9a05a3487131988615804bfccb779c04"
+      },
+      "macos": {
+        "url": "https://47.119.37.251/tutuworld/releases/0.8.0-build22/TutuWorld-macOS.zip",
+        "bytes": 345012266,
+        "sha256": "35eb188cbef9f8bda6145086fe62947dcee93b36374fc338d090a7b6ab4ac833"
+      }
+    },
+    "completed_utc": "2026-12-02T19:32:13+00:00"
+  },
+  "spa_release_walk": {
+    "measurements": {
+      "checks": 18,
+      "failures": [],
+      "latest_rtt_ms": [
+        245.0,
+        284.0
+      ],
+      "motion_arrivals": [
+        {
+          "max_ms": 162,
+          "p95_ms": 157,
+          "samples": 165
+        },
+        {
+          "max_ms": 170,
+          "p95_ms": 147,
+          "samples": 149
+        }
+      ],
+      "visitor_phases": 3
+    },
+    "checks": [
+      "ordinary account 0 connects",
+      "client 0 enters the released world",
+      "client 0 receives public garden and movement",
+      "ordinary account 1 connects",
+      "client 1 enters the released world",
+      "client 1 receives public garden and movement",
+      "first visitor opens the shared site",
+      "second client sees the closure",
+      "other visitor moved out of the construction area",
+      "successful publication preserves all objects and wallet",
+      "observer receives revision and reopening",
+      "second visitor can also build",
+      "second visitor can cancel and reopen",
+      "actual pool grants a bathing seat",
+      "bathing seat and action reach other client",
+      "bather stands and regains movement",
+      "an independently moving visitor uses a facility",
+      "both clients see the pre-existing public balance"
+    ],
+    "public_ferries": [],
+    "server_steady_utc": [],
+    "connection_failures_before_success": [
+      "PUBLIC_LOGIN_CONNECTION_FAILED attempt=1 message=暂时联系不到小岛，检查网络后再试吧。"
+    ],
+    "preexisting_shared_balance_left_in_place": 36
+  },
+  "spa_release_ferries": {
+    "measurements": {
+      "checks": 35,
+      "failures": [],
+      "latest_rtt_ms": [
+        273.0
+      ],
+      "motion_arrivals": [
+        {
+          "max_ms": 216,
+          "p95_ms": 182,
+          "samples": 89
+        }
+      ],
+      "visitor_phases": 2
+    },
+    "checks": [
+      "ordinary account 0 connects",
+      "client 0 enters the released world",
+      "client 0 receives public garden and movement",
+      "ferry to valley 出发，前往眠风山谷。",
+      "valley arrival delivers an authoritative position and current garden",
+      "valley outbound ticket costs 10",
+      "valley receives the island's layout, inventory and ledger",
+      "valley undeveloped garden has its regional bath and seven furnishings",
+      "ferry to city 出发，前往海岛城。",
+      "city arrival delivers an authoritative position and current garden",
+      "valley return journey is free",
+      "ferry to icefield 出发，前往冰原岛。",
+      "icefield arrival delivers an authoritative position and current garden",
+      "icefield outbound ticket costs 10",
+      "icefield receives the island's layout, inventory and ledger",
+      "icefield undeveloped garden has its regional bath and seven furnishings",
+      "ferry to city 出发，前往海岛城。",
+      "city arrival delivers an authoritative position and current garden",
+      "icefield return journey is free",
+      "ferry to jade 出发，前往玉京城。",
+      "jade arrival delivers an authoritative position and current garden",
+      "jade outbound ticket costs 10",
+      "jade receives the island's layout, inventory and ledger",
+      "jade undeveloped garden has its regional bath and seven furnishings",
+      "ferry to city 出发，前往海岛城。",
+      "city arrival delivers an authoritative position and current garden",
+      "jade return journey is free",
+      "ferry to aegean 出发，前往蓝穹海城。",
+      "aegean arrival delivers an authoritative position and current garden",
+      "aegean outbound ticket costs 10",
+      "aegean receives the island's layout, inventory and ledger",
+      "aegean undeveloped garden has its regional bath and seven furnishings",
+      "ferry to city 出发，前往海岛城。",
+      "city arrival delivers an authoritative position and current garden",
+      "aegean return journey is free"
+    ],
+    "public_ferries": [
+      {
+        "map": "valley",
+        "objects": [
+          "pool_rock/herbal",
+          "footbath",
+          "tea",
+          "bamboo",
+          "pine",
+          "raked_gravel",
+          "spring_deer"
+        ],
+        "revision": 0.0
+      },
+      {
+        "map": "icefield",
+        "objects": [
+          "pool_cedar/milk",
+          "sauna",
+          "vending",
+          "stone_lantern",
+          "pine",
+          "lanterns",
+          "screen"
+        ],
+        "revision": 0.0
+      },
+      {
+        "map": "jade",
+        "objects": [
+          "pool_lotus/sakura",
+          "tea",
+          "scrub",
+          "bamboo",
+          "maple",
+          "noren",
+          "raked_gravel"
+        ],
+        "revision": 0.0
+      },
+      {
+        "map": "aegean",
+        "objects": [
+          "pool_marble/mineral",
+          "shower",
+          "lounger",
+          "hydrangea",
+          "lanterns",
+          "stone_lantern",
+          "hydrangea"
+        ],
+        "revision": 0.0
+      }
+    ],
+    "server_steady_utc": [],
+    "connection_failures_before_success": []
+  },
+  "spa_public_view": {
+    "measurements": {
+      "checks": 23,
+      "failures": [],
+      "guest_phases": [
+        "walk",
+        "use",
+        "exit"
+      ],
+      "motion_packets": 1220,
+      "on_screen": {
+        "fps": 60.0171499005841,
+        "hard_corrections": 0,
+        "max_ms": 21.499,
+        "p95_ms": 18.773,
+        "renderer": "Apple M1 Pro (Apple7)",
+        "samples": 240,
+        "view": "(1280, 800)"
+      },
+      "peer_walk": {
+        "in_camera_view": 155,
+        "max_forward_frame_m": 0.0787506103515625,
+        "max_reverse_frame_m": 0.0,
+        "metres": 6.96011734008789,
+        "rendered_frames": 155,
+        "wire_intervals": 20,
+        "wire_max_ms": 135.573,
+        "wire_p95_ms": 134.686
+      },
+      "rendered_guest_motion": {
+        "max_frame_metres": 0.21332374215126,
+        "metres": 219.251585301012,
+        "metres_in_camera_view": 219.251585301012,
+        "moving_render_samples": 4186,
+        "walking_guests": 7
+      }
+    },
+    "checks": [
+      "现有访客进入正式账号",
+      "角色与公开庭院从服务器恢复",
+      "公开客户端原生场景与网络人物已绘制",
+      "服务器送达的庭院中有可用汤池",
+      "用行走输入沿步道路面到达 (-18.8, 63.5)",
+      "用行走输入沿步道路面到达 (-26.0, 63.5)",
+      "用行走输入沿步道路面到达 (-26.0, 67.65)",
+      "公网实际跑入水里显示头巾并隐藏原服装",
+      "按 E 获得服务端席位并播放泡澡动作",
+      "实机截图 public-seated",
+      "实机截图 public-bath-portrait",
+      "第二名独立普通访客回到温泉",
+      "两名玩家同时在正式海岛城",
+      "在原生场景中画出现场另一名访客",
+      "同行玩家收到正式服的运动序号",
+      "公网中同行者实际穿过门廊，旁观画面连续前进",
+      "实机截图 public-peer-arrived",
+      "正式服汤客在原生画面中连续步行，没有跨步跳位",
+      "再次按 E 放开公网席位",
+      "角色可以从池沿跑回干地",
+      "走到岸上取下头巾并穿回入水前同一套衣饰",
+      "实机截图 public-dry",
+      "网上持续收到移动广播和真实汤客活动"
+    ],
+    "public_ferries": [],
+    "server_steady_utc": [
+      "2026-12-02T19:51:24Z",
+      "2026-12-02T19:52:56Z"
+    ],
+    "connection_failures_before_success": [
+      "PUBLIC_LOGIN_CONNECTION_FAILED attempt=1 message=暂时联系不到小岛，检查网络后再试吧。",
+      "PUBLIC_LOGIN_CONNECTION_FAILED attempt=2 message=暂时联系不到小岛，检查网络后再试吧。"
+    ],
+    "rendered_with": "Apple M1 Pro / Metal, ordinary game camera and physical keyboard inputs"
+  },
+  "version_negotiation": "MULTIPLAYER_PUBLIC_RESULT PASS checks=4 failures=[]",
+  "stable_player_scope": "Two returning ordinary accounts played together on production. The ferry used another ordinary account. No changes were made to another player’s design, wallet or preexisting jar balance.",
+  "connection_observations": {
+    "earlier_attempts": "The public game also had intermittent pre-login HTTPS/TLS or WebSocket connection failures on this Mac. Later the ordinary signed-root and compatibility handshake passed all four checks. Only completed gameplay sessions contribute frame statistics.",
+    "server_measurements": "server-frames-build22.json",
+    "first_release_real_tip_claim": "public-session-build21.json"
+  }
+}

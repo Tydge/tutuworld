@@ -3,6 +3,7 @@ extends "res://tests/spa_playthrough.gd"
 const TOWN:="city"
 const PublicLogin=preload("res://tests/fixtures/public_login.gd")
 const ServiceRoles=preload("res://tests/fixtures/spa_service_roles.gd")
+const FrameTrace=preload("res://tests/fixtures/spa_frame_trace.gd")
 var arrivals:=0
 var previous_wire_ms:=0
 var previous_wire_tick:=0
@@ -41,6 +42,7 @@ var longest_gap_guest:=""
 var previous_draw_usec:=0
 var steady_frame_times:Array[float]=[]
 var long_render_frames:Array[Dictionary]=[]
+var steady_trace:FrameTrace
 
 func run() -> void:
 	var path:=OS.get_environment("TUTU_SPA_ACCEPTANCE_LOGINS")
@@ -114,6 +116,11 @@ func observe_world(message:Dictionary) -> void:
 		wire_residents[str(guest.get("resident_id",""))]=true
 
 func bath_in_town() -> void:
+	if OS.get_cmdline_user_args().has("--windowed-steady"):
+		root.mode=Window.MODE_WINDOWED
+		for i in 15:await process_frame
+		root.size=Vector2i(1280,800)
+		root.grab_focus()
 	change_scene_to_file("res://scenes/city.tscn");await scene_changed
 	game=current_scene
 	var deadline:=Time.get_ticks_msec()+30000
@@ -174,6 +181,10 @@ func bath_in_town() -> void:
 	await follow_friend()
 	prediction_phase="steady_bath"
 	var hard_at_steady_start:int=game.online_view.prediction.hard_corrections
+	if OS.get_cmdline_user_args().has("--trace-steady-frames"):
+		steady_trace=FrameTrace.new()
+		steady_trace.begin(game)
+		RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(),true)
 	print("SPA_PUBLIC_STEADY_BEGIN ",Time.get_datetime_string_from_system(true))
 	RenderingServer.frame_post_draw.connect(track_walking_guests)
 	deadline=Time.get_ticks_msec()+92500
@@ -186,6 +197,10 @@ func bath_in_town() -> void:
 		times.append((now-prior)/1000.);prior=now
 	times.sort()
 	frame_data={"samples":times.size(),"fps":1000.*times.size()/float(times.reduce(func(total,x):return total+x,0.)),"p95_ms":times[227],"max_ms":times[-1],"hard_corrections":game.online_view.prediction.hard_corrections,"renderer":RenderingServer.get_video_adapter_name(),"view":str(root.size)}
+	frame_data["window_mode"]=root.mode
+	frame_data["render_scale"]=root.scaling_3d_scale
+	if OS.get_cmdline_user_args().has("--windowed-steady"):
+		check(root.mode==Window.MODE_WINDOWED and root.size==Vector2i(1280,800),"普通桌面窗口实际以 1280 × 800 显示正式服温泉")
 	while Time.get_ticks_msec()<deadline:await process_frame
 	# Long trips still use the original street route. Observe late arrivals for one
 	# more visit cycle without changing the measured 240-frame rendering sample.
@@ -202,6 +217,10 @@ func bath_in_town() -> void:
 	check(observed_residents.size()>=2 and invalid_residents.is_empty() and not seated_residents.is_empty(),"正式服至少两位原有居民赴汤，现场见到同一居民的入浴姿态和头巾")
 	check_duty_stations()
 	RenderingServer.frame_post_draw.disconnect(track_walking_guests)
+	if steady_trace:
+		steady_trace.finish()
+		frame_data["render_trace_windows"]=steady_trace.windows
+		RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(),false)
 	print("SPA_PUBLIC_STEADY_END ",Time.get_datetime_string_from_system(true))
 	prediction_phase="leaving_pool"
 	check(guest_total>3.0 and visible_guest_metres>1. and guest_step_count>60 and guest_max_step<.85,"正式服汤客在原生画面中连续步行，没有跨步跳位")
@@ -229,8 +248,15 @@ func track_walking_guests() -> void:
 	if previous_draw_usec>0:
 		var interval_ms:=(now-previous_draw_usec)/1000.
 		steady_frame_times.append(interval_ms)
+		if steady_trace:
+			steady_trace.frame(previous_draw_usec,now,steady_frame_times.size())
 		if interval_ms>50:
-			long_render_frames.append({"physics_frame":Engine.get_physics_frames(),"ms":interval_ms,"window_focused":DisplayServer.window_is_focused(),"walking_guests":game.spa.guests.size()})
+			var event:={"unix_seconds":Time.get_unix_time_from_system(),"physics_frame":Engine.get_physics_frames(),"ms":interval_ms,"window_focused":DisplayServer.window_is_focused(),"guests_in_scene":game.spa.guests.size(),"since_last_motion_ms":Time.get_ticks_msec()-previous_wire_ms,"rtt_ms":session.remote.round_trip_ms}
+			if steady_trace:
+				var rid:=root.get_viewport_rid()
+				event["measured_viewport_cpu_ms"]=RenderingServer.viewport_get_measured_render_time_cpu(rid)
+				event["measured_viewport_gpu_ms"]=RenderingServer.viewport_get_measured_render_time_gpu(rid)
+			long_render_frames.append(event)
 	previous_draw_usec=now
 	for id:String in game.spa.guests:
 		var state:Dictionary=game.spa.guests[id]
@@ -316,6 +342,8 @@ func follow_friend() -> void:
 	game.distance_=13.
 	for i in 45:await physics_frame
 	var start:Vector3=peer.position
+	# A returning test character may already be inside the gate from the last visit.
+	var along_z:= -1. if start.z>Sites.entrance(TOWN).z+.75 else 1.
 	var frames: Array[Vector3]=[]
 	var visible_frames:Array[int]=[]
 	var record:=func():
@@ -327,7 +355,7 @@ func follow_friend() -> void:
 	friend_packets.clear()
 	for i in 156:
 		friend_sequence+=1
-		batch.append({"seq":friend_sequence,"direction":[0.,0.,1. if i<132 else 0.],"jump":false,"running":false})
+		batch.append({"seq":friend_sequence,"direction":[0.,0.,along_z if i<132 else 0.],"jump":false,"running":false})
 		if batch.size()==3:
 			friend.remote.send({"type":"motion","generation":friend_generation,"inputs":batch})
 			batch=[]
@@ -335,12 +363,13 @@ func follow_friend() -> void:
 	RenderingServer.frame_post_draw.disconnect(record)
 	var forward:=0.;var back:=0.
 	for i in range(1,frames.size()):
-		forward=maxf(forward,frames[i].z-frames[i-1].z)
-		back=maxf(back,frames[i-1].z-frames[i].z)
+		var signed_step:float=(frames[i].z-frames[i-1].z)*along_z
+		forward=maxf(forward,signed_step)
+		back=maxf(back,-signed_step)
 	var gaps:Array[float]=[]
 	for i in range(1,friend_packets.size()):gaps.append((friend_packets[i]-friend_packets[i-1])/1000.)
 	gaps.sort()
-	var moved:=peer.position.z-start.z
-	walk_data={"metres":moved,"rendered_frames":frames.size(),"in_camera_view":visible_frames.count(1),"wire_intervals":gaps.size(),"wire_p95_ms":gaps[ceili(gaps.size()*.95)-1] if not gaps.is_empty() else 0.,"wire_max_ms":gaps[-1] if not gaps.is_empty() else 0.,"max_forward_frame_m":forward,"max_reverse_frame_m":back}
+	var moved:float=(peer.position.z-start.z)*along_z
+	walk_data={"metres":moved,"direction_z":along_z,"start_z":start.z,"end_z":peer.position.z,"rendered_frames":frames.size(),"in_camera_view":visible_frames.count(1),"wire_intervals":gaps.size(),"wire_p95_ms":gaps[ceili(gaps.size()*.95)-1] if not gaps.is_empty() else 0.,"wire_max_ms":gaps[-1] if not gaps.is_empty() else 0.,"max_forward_frame_m":forward,"max_reverse_frame_m":back}
 	check(moved>2. and frames.size()>=35 and visible_frames.count(1)>frames.size()*.5 and back<.18 and forward<.85,"公网中同行者实际穿过门廊，旁观画面连续前进")
 	await shot("public-peer-arrived")

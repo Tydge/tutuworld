@@ -1,0 +1,2760 @@
+{
+  "build": 26,
+  "signed_city_sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6",
+  "public_pck_bytes": 260342844,
+  "completed_utc": "2026-12-03T18:29:03+00:00",
+  "cases": {
+    "spa_street_meetings": {
+      "checks": 0,
+      "outcome": "confirmed runtime defect on build 26",
+      "result": "A second original bather at a right-angle turn can obstruct straight player input while the first passes. An ordinary 1.8 m sidestep reaches the destination. Separate controlled reproduction records the actor and contacts.",
+      "independent_reproduction": "ice-street-linux-build26.json",
+      "attempts": [
+        {
+          "log": ".qa-artifacts/20261204-014223-035544/spa_street_meetings/run.log",
+          "failures": [
+            "FAIL icefield 同一名原居民让行后重新走回原街中心线",
+            "SPA_STREET_MEETINGS_RESULT FAIL {\"failures\":[\"icefield 同一名原居民让行后重新走回原街中心线\"],\"maps\":{\"icefield\":{\"colliding_player_frames\":2,\"destination_tick\":118,\"encounter_trace\":[{\"player\":\"(-45.15425, 2.303776, 26.85148)\",\"resident\":\"(-50.12564, 2.475403, 26.87451)\",\"tick\":0},{\"player\":\"(-45.90388, 2.325874, 26.85148)\",\"resident\":\"(-50.22015, 2.477827, 26.77985)\",\"tick\":15},{\"player\":\"(-47.38585, 2.374974, 26.85148)\",\"resident\":\"(-50.56591, 2.492401, 26.4341)\",\"tick\":30},{\"player\":\"(-48.87244, 2.427315, 26.85148)\",\"resident\":\"(-50.91166, 2.506976, 26.08834)\",\"tick\":45},{\"player\":\"(-50.14303, 2.476644, 27.01186)\",\"resident\":\"(-51.25739, 2.522077, 25.74261)\",\"tick\":60},{\"player\":\"(-51.50225, 2.530975, 27.12391)\",\"resident\":\"(-51.60312, 2.537359, 25.39688)\",\"tick\":75},{\"player\":\"(-52.98584, 2.594774, 27.03693)\",\"resident\":\"(-51.94884, 2.552639, 25.05116)\",\"tick\":90},{\"player\":\"(-54.4693, 2.661507, 26.94996)\",\"resident\":\"(-52.29457, 2.569184, 24.70545)\",\"tick\":105},{\"player\":\"(-55.91277, 2.728687, 26.88037)\",\"resident\":\"(-52.64029, 2.585952, 24.35973)\",\"tick\":120},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-52.986, 2.60272, 24.014)\",\"tick\":135},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.605019, 23.53063)\",\"tick\":150},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.606707, 23.04146)\",\"tick\":165},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.608909, 22.55228)\",\"tick\":180},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.611159, 22.0631)\",\"tick\":195},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.613367, 21.57392)\",\"tick\":210},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.615568, 21.08475)\",\"tick\":225},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.618194, 20.59557)\",\"tick\":240},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.620909, 20.10639)\",\"tick\":255},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.623663, 19.61721)\",\"tick\":270},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.626426, 19.12803)\",\"tick\":285},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.629461, 18.63886)\",\"tick\":300},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.632592, 18.14968)\",\"tick\":315},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.635825, 17.6605)\",\"tick\":330},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.639102, 17.17132)\",\"tick\":345},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.642571, 16.68215)\",\"tick\":360},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.646142, 16.19297)\",\"tick\":375},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.649846, 15.70379)\",\"tick\":390},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.653636, 15.21461)\",\"tick\":405},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.657522, 14.72544)\",\"tick\":420},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.661485, 14.23626)\",\"tick\":435},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.665561, 13.74708)\",\"tick\":450},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.669745, 13.2579)\",\"tick\":465},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.674044, 12.76873)\",\"tick\":480},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.678469, 12.27957)\",\"tick\":495},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.682948, 11.7904)\",\"tick\":510},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.687497, 11.30124)\",\"tick\":525},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.692169, 10.81208)\",\"tick\":540},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.697036, 10.32291)\",\"tick\":555},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.701877, 9.833751)\",\"tick\":570},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.706671, 9.344587)\",\"tick\":585},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.711573, 8.855424)\",\"tick\":600},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.716734, 8.366261)\",\"tick\":615},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.721835, 7.877097)\",\"tick\":630},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.726751, 7.387934)\",\"tick\":645},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.731767, 6.89877)\",\"tick\":660},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.737173, 6.409607)\",\"tick\":675},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.742499, 5.920444)\",\"tick\":690},{\"player\":\"(-56.34129, 2.746921, 26.88037)\",\"resident\":\"(-53.0, 2.747416, 5.43128)\",\"tick\":705}],\"goal\":\"(-56.1487, 2.77758, 26.85148)\",\"longest_step_interval_seconds\":0.0166666666666667,\"map\":\"icefield\",\"max_pushback_m\":0.0,\"maximum_feet_to_ground_m\":0.00168351173400882,\"min_gap_m\":1.6113508939743,\"missing_floor_frames\":0,\"nearby_second_player\":false,\"origin\":\"(-50.1487, 2.47666, 26.85148)\",\"parked\":false,\"parked_ticks\":0,\"pass_tick\":91,\"player_start\":\"(-45.1487, 2.342057, 26.85148)\",\"rejoin_original_line_tick\":-1,\"resident_max_step_m\":0.0326145254075527,\"resident_phase_at_entry\":\"approach\",\"resident_progress_m\":-2.85130310058594,\"standing_drift_m\":0.0,\"static_body_head_sweep_hits\":0,\"travelling_resident_id\":\"SnowCat\",\"unexplained_step_after_speed_and_clock_margin_m\":0.0,\"waited_until_path_reopened\":false},\"valley\":{\"colliding_player_frames\":7,\"destination_tick\":143,\"encounter_trace\":[{\"player\":\"(-95.02787, 40.41737, -8.0)\",\"resident\":\"(-90.0732, 37.93692, -8.0)\",\"tick\":0},{\"player\":\"(-94.35181, 40.08488, -8.0)\",\"resident\":\"(-90.66921, 38.23052, -8.0)\",\"tick\":15},{\"player\":\"(-93.01859, 39.42712, -8.0)\",\"resident\":\"(-91.26522, 38.52412, -8.0)\",\"tick\":30},{\"player\":\"(-92.64874, 39.24595, -7.996685)\",\"resident\":\"(-91.26522, 38.53572, -8.801578)\",\"tick\":45},{\"player\":\"(-91.86353, 38.9021, -7.922045)\",\"resident\":\"(-91.26522, 38.54913, -9.726475)\",\"tick\":60},{\"player\":\"(-90.52177, 38.19808, -7.935602)\",\"resident\":\"(-91.81747, 38.82238, -9.809999)\",\"tick\":75},{\"player\":\"(-89.18436, 37.53826, -7.948849)\",\"resident\":\"(-92.41348, 39.116, -9.809999)\",\"tick\":90},{\"player\":\"(-87.8466, 36.88021, -7.962104)\",\"resident\":\"(-93.00948, 39.40961, -9.809999)\",\"tick\":105},{\"player\":\"(-86.50919, 36.22038, -7.975371)\",\"resident\":\"(-93.60549, 39.70321, -9.809999)\",\"tick\":120},{\"player\":\"(-85.17143, 35.56234, -7.988656)\",\"resident\":\"(-94.2015, 39.99684, -9.809999)\",\"tick\":135},{\"player\":\"(-84.04932, 35.00858, -7.994868)\",\"resident\":\"(-94.79751, 40.29044, -9.809999)\",\"tick\":150},{\"player\":\"(-83.92698, 34.94928, -7.994868)\",\"resident\":\"(-95.05527, 40.41743, -9.432937)\",\"tick\":165},{\"player\":\"(-83.92698, 34.94928, -7.994868)\",\"resident\":\"(-95.05527, 40.41743, -8.768536)\",\"tick\":180},{\"player\":\"(-83.92698, 34.94928, -7.994868)\",\"resident\":\"(-95.05527, 40.41743, -8.104135)\",\"tick\":195},{\"player\":\"(-83.92698, 34.94928, -7.994868)\",\"resident\":\"(-95.53235, 40.65167, -8.0)\",\"tick\":210},{\"player\":\"(-83.92698, 34.94928, -7.994868)\",\"resident\":\"(-96.1287, 40.94447, -8.0)\",\"tick\":225},{\"player\":\"(-83.92698, 34.94928, -7.994868)\",\"resident\":\"(-96.72505, 41.23727, -8.0)\",\"tick\":240},{\"player\":\"(-83.92698, 34.94928, -7.994868)\",\"resident\":\"(-97.3214, 41.53006, -8.0)\",\"tick\":255},{\"player\":\"(-83.92698, 34.94928, -7.994868)\",\"resident\":\"(-97.91776, 41.82286, -8.0)\",\"tick\":270},{\"player\":\"(-83.92698, 34.94928, -7.994868)\",\"resident\":\"(-98.51411, 42.11566, -8.0)\",\"tick\":285},{\"player\":\"(-83.92698, 34.94928, -7.994868)\",\"resident\":\"(-99.11046, 42.40845, -8.0)\",\"tick\":300},{\"player\":\"(-83.92698, 34.94928, -7.994868)\",\"resident\":\"(-99.70681, 42.70125, -8.0)\",\"tick\":315}],\"goal\":\"(-84.03347, 35.00175, -8.0)\",\"longest_step_interval_seconds\":0.0166666666666667,\"map\":\"valley\",\"max_pushback_m\":0.00408172607421875,\"maximum_feet_to_ground_m\":0.0260000610351554,\"min_gap_m\":1.50461316108704,\"missing_floor_frames\":0,\"nearby_second_player\":false,\"origin\":\"(-90.03347, 37.91735, -8.0)\",\"parked\":false,\"parked_ticks\":0,\"pass_tick\":74,\"player_start\":\"(-95.03347, 40.4207, -8.0)\",\"rejoin_original_line_tick\":324,\"resident_max_step_m\":0.0616663284599781,\"resident_phase_at_entry\":\"approach\",\"resident_progress_m\":10.0311508178711,\"standing_drift_m\":0.0,\"static_body_head_sweep_hits\":0,\"travelling_resident_id\":\"ValleyVisitor0\",\"unexplained_step_after_speed_and_clock_margin_m\":0.0,\"waited_until_path_reopened\":false}}}"
+          ],
+          "exit_diagnostics": []
+        },
+        {
+          "log": ".qa-artifacts/20261204-015347-948232/spa_street_meetings/run.log",
+          "failures": [],
+          "exit_diagnostics": []
+        },
+        {
+          "log": ".qa-artifacts/20261204-020136-890494/spa_street_meetings/run.log",
+          "failures": [
+            "FAIL icefield 十一米实路在四秒多内正常走完",
+            "SPA_STREET_MEETINGS_RESULT FAIL {\"failures\":[\"icefield 十一米实路在四秒多内正常走完\"],\"maps\":{\"icefield\":{\"colliding_player_frames\":0,\"destination_tick\":-1,\"distance_to_original_route_when_rejoined_m\":0.0,\"encounter_trace\":[{\"player\":\"(-46.96669, 2.467855, -9.5)\",\"resident\":\"(-51.92004, 2.826146, -9.5)\",\"tick\":0},{\"player\":\"(-47.71487, 2.520951, -9.5)\",\"resident\":\"(-51.4269, 2.792115, -9.315001)\",\"tick\":15},{\"player\":\"(-49.19418, 2.622414, -9.5)\",\"resident\":\"(-51.4269, 2.791314, -8.390003)\",\"tick\":30},{\"player\":\"(-50.67826, 2.72306, -9.5)\",\"resident\":\"(-51.19477, 2.775623, -7.8)\",\"tick\":45},{\"player\":\"(-51.34408, 2.767897, -9.483281)\",\"resident\":\"(-50.57822, 2.735302, -7.8)\",\"tick\":60},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-49.96167, 2.694983, -7.8)\",\"tick\":75},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-49.34512, 2.653993, -7.8)\",\"tick\":90},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-48.72857, 2.612901, -7.8)\",\"tick\":105},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-48.11205, 2.571748, -7.8)\",\"tick\":120},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-47.49555, 2.530492, -7.8)\",\"tick\":135},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-46.87906, 2.489235, -7.8)\",\"tick\":150},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-46.26257, 2.447814, -7.8)\",\"tick\":165},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-45.64607, 2.406364, -7.8)\",\"tick\":180},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-45.02958, 2.364804, -7.8)\",\"tick\":195},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-44.83102, 2.349538, -8.218881)\",\"tick\":210},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-44.83102, 2.346861, -8.836761)\",\"tick\":225},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-44.83102, 2.344184, -9.454642)\",\"tick\":240},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-44.29683, 2.306776, -9.5)\",\"tick\":255},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-43.68045, 2.263839, -9.5)\",\"tick\":270},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-43.06407, 2.220902, -9.5)\",\"tick\":285},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-42.44769, 2.177965, -9.5)\",\"tick\":300},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-41.83131, 2.135028, -9.5)\",\"tick\":315},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-41.21494, 2.092092, -9.5)\",\"tick\":330},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-40.59856, 2.049155, -9.5)\",\"tick\":345},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-39.98293, 2.006222, -9.505121)\",\"tick\":360},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-39.39253, 1.963347, -9.682247)\",\"tick\":375},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-38.80213, 1.920473, -9.859373)\",\"tick\":390},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-38.21173, 1.877599, -10.03649)\",\"tick\":405},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-37.62133, 1.834725, -10.21361)\",\"tick\":420},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-37.03093, 1.791851, -10.39073)\",\"tick\":435},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-36.44092, 1.748698, -10.56904)\",\"tick\":450},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-35.85441, 1.703041, -10.75802)\",\"tick\":465},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-35.2679, 1.657385, -10.94701)\",\"tick\":480},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-34.68139, 1.611729, -11.13599)\",\"tick\":495},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-34.09488, 1.566073, -11.32498)\",\"tick\":510},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-33.50837, 1.520417, -11.51396)\",\"tick\":525},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-32.92186, 1.474761, -11.70295)\",\"tick\":540},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-32.33535, 1.429105, -11.89194)\",\"tick\":555},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-31.7355, 1.396031, -12.0)\",\"tick\":570},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-31.11783, 1.379757, -12.0)\",\"tick\":585},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-30.50017, 1.363483, -12.0)\",\"tick\":600},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-29.8825, 1.347209, -12.0)\",\"tick\":615},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-29.26483, 1.330936, -12.0)\",\"tick\":630},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-28.64717, 1.314662, -12.0)\",\"tick\":645},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-28.0295, 1.298388, -12.0)\",\"tick\":660},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-27.41183, 1.282114, -12.0)\",\"tick\":675},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-26.79417, 1.26584, -12.0)\",\"tick\":690},{\"player\":\"(-51.35902, 2.768873, -9.454967)\",\"resident\":\"(-26.1765, 1.249566, -12.0)\",\"tick\":705}],\"goal\":\"(-57.96114, 3.229944, -9.5)\",\"journey_arc_metres_after_meeting\":10.0065536499023,\"longest_step_interval_seconds\":0.0166666666666667,\"map\":\"icefield\",\"max_pushback_m\":0.0,\"maximum_feet_to_ground_m\":0.0265546226501465,\"min_gap_m\":1.70000016689301,\"missing_floor_frames\":0,\"nearby_second_player\":false,\"origin\":\"(-51.96114, 2.828968, -9.5)\",\"original_route_points\":79,\"parked\":false,\"parked_ticks\":0,\"pass_tick\":68,\"player_start\":\"(-46.96114, 2.506136, -9.5)\",\"rejoin_original_line_tick\":312,\"resident_max_step_m\":0.0616665109992027,\"resident_phase_at_entry\":\"approach\",\"resident_progress_m\":26.3611259460449,\"selected_street_z\":-9.5,\"standing_drift_m\":0.0,\"static_body_head_sweep_hits\":0,\"travelling_resident_id\":\"SnowPanda\",\"unexplained_step_after_speed_and_clock_margin_m\":0.0,\"waited_until_path_reopened\":false},\"valley\":{\"colliding_player_frames\":0,\"destination_tick\":126,\"distance_to_original_route_when_rejoined_m\":0.0,\"encounter_trace\":[{\"player\":\"(-95.02466, 40.41579, -8.0)\",\"resident\":\"(-90.06999, 37.93534, -8.0)\",\"tick\":0},{\"player\":\"(-94.34861, 40.0833, -8.0)\",\"resident\":\"(-90.50706, 38.15421, -8.246639)\",\"tick\":15},{\"player\":\"(-93.01543, 39.42654, -8.0)\",\"resident\":\"(-90.50706, 38.1676, -9.171536)\",\"tick\":30},{\"player\":\"(-91.67799, 38.7667, -8.0)\",\"resident\":\"(-90.70171, 38.27273, -9.809999)\",\"tick\":45},{\"player\":\"(-90.34019, 38.10862, -8.0)\",\"resident\":\"(-91.29771, 38.56633, -9.809999)\",\"tick\":60},{\"player\":\"(-89.00272, 37.44878, -8.0)\",\"resident\":\"(-91.89372, 38.85996, -9.809999)\",\"tick\":75},{\"player\":\"(-87.66492, 36.79071, -8.0)\",\"resident\":\"(-92.48973, 39.15356, -9.809999)\",\"tick\":90},{\"player\":\"(-86.32747, 36.13195, -8.0)\",\"resident\":\"(-93.08574, 39.44717, -9.809999)\",\"tick\":105},{\"player\":\"(-84.99011, 35.47301, -8.0)\",\"resident\":\"(-93.68175, 39.74079, -9.809999)\",\"tick\":120},{\"player\":\"(-83.98158, 34.9752, -8.0)\",\"resident\":\"(-94.27776, 40.03439, -9.809999)\",\"tick\":135},{\"player\":\"(-83.9239, 34.94679, -8.0)\",\"resident\":\"(-94.87376, 40.32801, -9.809999)\",\"tick\":150},{\"player\":\"(-83.9239, 34.94679, -8.0)\",\"resident\":\"(-95.46977, 40.62161, -9.809999)\",\"tick\":165},{\"player\":\"(-83.9239, 34.94679, -8.0)\",\"resident\":\"(-96.06578, 40.91525, -9.809999)\",\"tick\":180},{\"player\":\"(-83.9239, 34.94679, -8.0)\",\"resident\":\"(-96.59038, 41.17368, -9.730395)\",\"tick\":195},{\"player\":\"(-83.9239, 34.94679, -8.0)\",\"resident\":\"(-96.59038, 41.17368, -9.065994)\",\"tick\":210},{\"player\":\"(-83.9239, 34.94679, -8.0)\",\"resident\":\"(-96.59038, 41.17368, -8.401593)\",\"tick\":225},{\"player\":\"(-83.9239, 34.94679, -8.0)\",\"resident\":\"(-96.7892, 41.27126, -8.0)\",\"tick\":240},{\"player\":\"(-83.9239, 34.94679, -8.0)\",\"resident\":\"(-97.38567, 41.564, -8.0)\",\"tick\":255},{\"player\":\"(-83.9239, 34.94679, -8.0)\",\"resident\":\"(-97.98213, 41.85672, -8.0)\",\"tick\":270},{\"player\":\"(-83.9239, 34.94679, -8.0)\",\"resident\":\"(-98.5786, 42.14944, -8.0)\",\"tick\":285},{\"player\":\"(-83.9239, 34.94679, -8.0)\",\"resident\":\"(-99.17506, 42.44217, -8.0)\",\"tick\":300},{\"player\":\"(-83.9239, 34.94679, -8.0)\",\"resident\":\"(-99.77153, 42.73489, -8.0)\",\"tick\":315}],\"goal\":\"(-84.03026, 35.00017, -8.0)\",\"journey_arc_metres_after_meeting\":10.0196228027344,\"longest_step_interval_seconds\":0.0166666666666667,\"map\":\"valley\",\"max_pushback_m\":0.0,\"maximum_feet_to_ground_m\":0.026003875732421,\"min_gap_m\":1.81083464622498,\"missing_floor_frames\":0,\"nearby_second_player\":false,\"origin\":\"(-90.03026, 37.91576, -8.0)\",\"original_route_points\":29,\"parked\":false,\"parked_ticks\":0,\"pass_tick\":62,\"player_start\":\"(-95.03026, 40.41911, -8.0)\",\"rejoin_original_line_tick\":322,\"resident_max_step_m\":0.0616663284599781,\"resident_phase_at_entry\":\"approach\",\"resident_progress_m\":10.0196228027344,\"selected_street_z\":-8.0,\"standing_drift_m\":0.0,\"static_body_head_sweep_hits\":0,\"travelling_resident_id\":\"ValleyVisitor0\",\"unexplained_step_after_speed_and_clock_margin_m\":0.0,\"waited_until_path_reopened\":false}}}"
+          ],
+          "exit_diagnostics": []
+        }
+      ]
+    },
+    "spa_parked_on_street": {
+      "checks": 16,
+      "log": ".qa-artifacts/20261204-015802-667560/spa_parked_on_street/run.log",
+      "result": "SPA_STREET_MEETINGS_RESULT",
+      "maps": {
+        "icefield": {
+          "colliding_player_frames": 0,
+          "destination_tick": -1,
+          "distance_to_original_route_when_rejoined_m": 0.0,
+          "encounter_trace": [
+            {
+              "player": "(-46.96935, 2.468428, -9.5)",
+              "resident": "(-51.92825, 2.826709, -9.5)",
+              "tick": 0
+            },
+            {
+              "player": "(-46.96935, 2.468428, -9.5)",
+              "resident": "(-51.31182, 2.784372, -9.5)",
+              "tick": 15
+            },
+            {
+              "player": "(-46.96935, 2.468428, -9.5)",
+              "resident": "(-51.31182, 2.783764, -8.575003)",
+              "tick": 30
+            },
+            {
+              "player": "(-46.96935, 2.468428, -9.5)",
+              "resident": "(-51.20301, 2.776131, -7.8)",
+              "tick": 45
+            },
+            {
+              "player": "(-46.96935, 2.468428, -9.5)",
+              "resident": "(-50.58646, 2.735762, -7.8)",
+              "tick": 60
+            },
+            {
+              "player": "(-46.96935, 2.468428, -9.5)",
+              "resident": "(-49.96991, 2.695393, -7.8)",
+              "tick": 75
+            },
+            {
+              "player": "(-46.96935, 2.468428, -9.5)",
+              "resident": "(-49.35336, 2.654542, -7.8)",
+              "tick": 90
+            },
+            {
+              "player": "(-46.96935, 2.468428, -9.5)",
+              "resident": "(-48.7368, 2.61345, -7.8)",
+              "tick": 105
+            },
+            {
+              "player": "(-46.96935, 2.468428, -9.5)",
+              "resident": "(-48.12027, 2.572323, -7.8)",
+              "tick": 120
+            },
+            {
+              "player": "(-46.96935, 2.468428, -9.5)",
+              "resident": "(-47.50377, 2.531031, -7.8)",
+              "tick": 135
+            },
+            {
+              "player": "(-46.96935, 2.468428, -9.5)",
+              "resident": "(-46.88728, 2.489741, -7.8)",
+              "tick": 150
+            },
+            {
+              "player": "(-46.96935, 2.468428, -9.5)",
+              "resident": "(-46.27079, 2.448336, -7.8)",
+              "tick": 165
+            },
+            {
+              "player": "(-46.96935, 2.468428, -9.5)",
+              "resident": "(-45.65429, 2.40687, -7.8)",
+              "tick": 180
+            },
+            {
+              "player": "(-46.96935, 2.468428, -9.5)",
+              "resident": "(-45.0378, 2.365361, -7.8)",
+              "tick": 195
+            },
+            {
+              "player": "(-46.96935, 2.468428, -9.5)",
+              "resident": "(-44.42131, 2.323594, -7.8)",
+              "tick": 210
+            },
+            {
+              "player": "(-46.96935, 2.468428, -9.5)",
+              "resident": "(-44.33578, 2.315225, -8.332167)",
+              "tick": 225
+            },
+            {
+              "player": "(-46.96935, 2.468428, -9.5)",
+              "resident": "(-44.33578, 2.312235, -8.950047)",
+              "tick": 240
+            },
+            {
+              "player": "(-46.96935, 2.468428, -9.5)",
+              "resident": "(-44.29469, 2.306711, -9.5)",
+              "tick": 255
+            },
+            {
+              "player": "(-46.96935, 2.468428, -9.5)",
+              "resident": "(-43.67831, 2.26376, -9.5)",
+              "tick": 270
+            },
+            {
+              "player": "(-46.96935, 2.468428, -9.5)",
+              "resident": "(-43.06194, 2.220811, -9.5)",
+              "tick": 285
+            },
+            {
+              "player": "(-46.96935, 2.468428, -9.5)",
+              "resident": "(-42.44556, 2.177863, -9.5)",
+              "tick": 300
+            },
+            {
+              "player": "(-46.96935, 2.468428, -9.5)",
+              "resident": "(-41.82918, 2.134915, -9.5)",
+              "tick": 315
+            },
+            {
+              "player": "(-46.96935, 2.468428, -9.5)",
+              "resident": "(-41.2128, 2.091967, -9.5)",
+              "tick": 330
+            },
+            {
+              "player": "(-46.96935, 2.468428, -9.5)",
+              "resident": "(-40.59642, 2.049019, -9.5)",
+              "tick": 345
+            },
+            {
+              "player": "(-46.9638, 2.468138, -9.5)",
+              "resident": "(-39.98088, 2.006073, -9.505735)",
+              "tick": 360
+            }
+          ],
+          "goal": "(-31.96935, 1.484178, -9.5)",
+          "journey_arc_metres_after_meeting": 10.0168991088867,
+          "longest_step_interval_seconds": 0.0166666666666667,
+          "map": "icefield",
+          "max_pushback_m": 0.00555038452148438,
+          "maximum_feet_to_ground_m": 0.026337423324585,
+          "min_gap_m": 1.69999980926514,
+          "missing_floor_frames": 0,
+          "nearby_second_player": false,
+          "origin": "(-51.96935, 2.829532, -9.5)",
+          "original_route_points": 79,
+          "parked": true,
+          "parked_ticks": 360,
+          "pass_tick": 175,
+          "player_start": "(-46.96935, 2.506709, -9.5)",
+          "rejoin_original_line_tick": 312,
+          "resident_max_step_m": 0.0616665035486221,
+          "resident_phase_at_entry": "approach",
+          "resident_progress_m": 11.988468170166,
+          "selected_street_z": -9.5,
+          "standing_drift_m": 0.0,
+          "static_body_head_sweep_hits": 0,
+          "travelling_resident_id": "SnowPanda",
+          "unexplained_step_after_speed_and_clock_margin_m": 0.0,
+          "waited_until_path_reopened": false
+        },
+        "valley": {
+          "colliding_player_frames": 0,
+          "destination_tick": -1,
+          "distance_to_original_route_when_rejoined_m": 0.0,
+          "encounter_trace": [
+            {
+              "player": "(-95.02103, 40.41457, -8.0)",
+              "resident": "(-90.06077, 37.93079, -8.0)",
+              "tick": 0
+            },
+            {
+              "player": "(-95.02103, 40.41457, -8.0)",
+              "resident": "(-90.65678, 38.22439, -8.0)",
+              "tick": 15
+            },
+            {
+              "player": "(-95.02103, 40.41457, -8.0)",
+              "resident": "(-91.25278, 38.51799, -8.0)",
+              "tick": 30
+            },
+            {
+              "player": "(-95.02103, 40.41457, -8.0)",
+              "resident": "(-91.29252, 38.55006, -8.863237)",
+              "tick": 45
+            },
+            {
+              "player": "(-95.02103, 40.41457, -8.0)",
+              "resident": "(-91.29252, 38.56347, -9.788135)",
+              "tick": 60
+            },
+            {
+              "player": "(-95.02103, 40.41457, -8.0)",
+              "resident": "(-91.8845, 38.8554, -9.809999)",
+              "tick": 75
+            },
+            {
+              "player": "(-95.02103, 40.41457, -8.0)",
+              "resident": "(-92.48051, 39.14902, -9.809999)",
+              "tick": 90
+            },
+            {
+              "player": "(-95.02103, 40.41457, -8.0)",
+              "resident": "(-93.07652, 39.44263, -9.809999)",
+              "tick": 105
+            },
+            {
+              "player": "(-95.02103, 40.41457, -8.0)",
+              "resident": "(-93.67252, 39.73624, -9.809999)",
+              "tick": 120
+            },
+            {
+              "player": "(-95.02103, 40.41457, -8.0)",
+              "resident": "(-94.26853, 40.02987, -9.809999)",
+              "tick": 135
+            },
+            {
+              "player": "(-95.02103, 40.41457, -8.0)",
+              "resident": "(-94.86454, 40.32346, -9.809999)",
+              "tick": 150
+            },
+            {
+              "player": "(-95.02103, 40.41457, -8.0)",
+              "resident": "(-95.46055, 40.61709, -9.809999)",
+              "tick": 165
+            },
+            {
+              "player": "(-95.02103, 40.41457, -8.0)",
+              "resident": "(-96.05656, 40.91069, -9.809999)",
+              "tick": 180
+            },
+            {
+              "player": "(-95.02103, 40.41457, -8.0)",
+              "resident": "(-96.65257, 41.20431, -9.809999)",
+              "tick": 195
+            },
+            {
+              "player": "(-95.02103, 40.41457, -8.0)",
+              "resident": "(-97.01437, 41.38255, -9.548917)",
+              "tick": 210
+            },
+            {
+              "player": "(-95.02103, 40.41457, -8.0)",
+              "resident": "(-97.01437, 41.38255, -8.884516)",
+              "tick": 225
+            },
+            {
+              "player": "(-95.02103, 40.41457, -8.0)",
+              "resident": "(-97.01437, 41.38255, -8.220115)",
+              "tick": 240
+            },
+            {
+              "player": "(-95.02103, 40.41457, -8.0)",
+              "resident": "(-97.41201, 41.57767, -8.0)",
+              "tick": 255
+            },
+            {
+              "player": "(-95.02103, 40.41457, -8.0)",
+              "resident": "(-98.00848, 41.87035, -8.0)",
+              "tick": 270
+            },
+            {
+              "player": "(-95.02103, 40.41457, -8.0)",
+              "resident": "(-98.60494, 42.16303, -8.0)",
+              "tick": 285
+            },
+            {
+              "player": "(-95.02103, 40.41457, -8.0)",
+              "resident": "(-99.20141, 42.45572, -8.0)",
+              "tick": 300
+            },
+            {
+              "player": "(-95.02103, 40.41457, -8.0)",
+              "resident": "(-99.79787, 42.7484, -8.0)",
+              "tick": 315
+            },
+            {
+              "player": "(-95.02103, 40.41457, -8.0)",
+              "resident": "(-100.3943, 43.04108, -8.0)",
+              "tick": 330
+            },
+            {
+              "player": "(-95.02103, 40.41457, -8.0)",
+              "resident": "(-100.9908, 43.33376, -8.0)",
+              "tick": 345
+            },
+            {
+              "player": "(-95.02602, 40.41693, -8.0)",
+              "resident": "(-101.5873, 43.62645, -8.0)",
+              "tick": 360
+            }
+          ],
+          "goal": "(-110.021, 40.41457, -8.0)",
+          "journey_arc_metres_after_meeting": 10.0154266357422,
+          "longest_step_interval_seconds": 0.0166666666666667,
+          "map": "valley",
+          "max_pushback_m": 0.00498199462890625,
+          "maximum_feet_to_ground_m": 0.026003875732421,
+          "min_gap_m": 1.81000113487244,
+          "missing_floor_frames": 0,
+          "nearby_second_player": false,
+          "origin": "(-90.02103, 37.91122, -8.0)",
+          "original_route_points": 36,
+          "parked": true,
+          "parked_ticks": 360,
+          "pass_tick": 182,
+          "player_start": "(-95.02103, 40.41457, -8.0)",
+          "rejoin_original_line_tick": 321,
+          "resident_max_step_m": 0.0616663284599781,
+          "resident_phase_at_entry": "approach",
+          "resident_progress_m": 11.5662384033203,
+          "selected_street_z": -8.0,
+          "standing_drift_m": 0.0,
+          "static_body_head_sweep_hits": 0,
+          "travelling_resident_id": "ValleyVisitor0",
+          "unexplained_step_after_speed_and_clock_margin_m": 0.0,
+          "waited_until_path_reopened": false
+        }
+      },
+      "failures": [],
+      "attempts": [
+        {
+          "log": ".qa-artifacts/20261204-015802-667560/spa_parked_on_street/run.log",
+          "failures": [],
+          "exit_diagnostics": []
+        }
+      ]
+    },
+    "spa_service_continuity": {
+      "checks": 251,
+      "log": ".qa-artifacts/20261204-015306-465966/spa_service_continuity/run.log",
+      "result": "SPA_SERVICE_CONTINUITY_RESULT",
+      "maps": {
+        "aegean": {
+          "departed_or_duplicate_services": {},
+          "longest_ordinary_walk_m": 93.2549133300781,
+          "maximum_fixed_counter_drift_m": 0.0,
+          "observed_ordinary": [
+            "CalderaCitizen0",
+            "CalderaCitizen17",
+            "CalderaCitizen12"
+          ],
+          "ordinary": [
+            "CalderaCitizen0",
+            "CalderaCitizen1",
+            "CalderaCitizen2",
+            "CalderaCitizen3",
+            "CalderaCitizen4",
+            "CalderaCitizen5",
+            "CalderaCitizen6",
+            "CalderaCitizen7",
+            "CalderaCitizen8",
+            "CalderaCitizen9",
+            "CalderaCitizen10",
+            "CalderaCitizen11",
+            "CalderaCitizen12",
+            "CalderaCitizen13",
+            "CalderaCitizen14",
+            "CalderaCitizen15",
+            "CalderaCitizen16",
+            "CalderaCitizen17",
+            "CalderaCitizen18",
+            "CalderaCitizen19",
+            "CalderaCitizen20",
+            "CalderaCitizen21"
+          ],
+          "protected": {
+            "CalderaSeller_bread": "shop/bread",
+            "CalderaSeller_clothes": "shop/clothes",
+            "CalderaSeller_fish": "shop/fish",
+            "CalderaSeller_honey": "shop/honey",
+            "CalderaSeller_oil": "shop/oil",
+            "CalderaSeller_tea": "shop/tea"
+          },
+          "purchases": [
+            {
+              "id": "CalderaSeller_clothes",
+              "item": "aegean_laurel",
+              "ok": true,
+              "paid": 64,
+              "received": 1
+            },
+            {
+              "id": "CalderaSeller_bread",
+              "item": "aegean_round",
+              "ok": true,
+              "paid": 8,
+              "received": 1
+            },
+            {
+              "id": "CalderaSeller_fish",
+              "item": "aegean_sardine",
+              "ok": true,
+              "paid": 9,
+              "received": 1
+            },
+            {
+              "id": "CalderaSeller_oil",
+              "item": "aegean_olive",
+              "ok": true,
+              "paid": 6,
+              "received": 1
+            },
+            {
+              "id": "CalderaSeller_tea",
+              "item": "aegean_tea",
+              "ok": true,
+              "paid": 6,
+              "received": 1
+            },
+            {
+              "id": "CalderaSeller_honey",
+              "item": "aegean_honey",
+              "ok": true,
+              "paid": 10,
+              "received": 1
+            },
+            {
+              "id": "CalderaSeller_clothes",
+              "item": "aegean_fillet",
+              "ok": true,
+              "paid": 44,
+              "received": 1
+            },
+            {
+              "id": "CalderaSeller_bread",
+              "item": "aegean_round",
+              "ok": true,
+              "paid": 8,
+              "received": 1
+            },
+            {
+              "id": "CalderaSeller_fish",
+              "item": "aegean_sardine",
+              "ok": true,
+              "paid": 9,
+              "received": 1
+            },
+            {
+              "id": "CalderaSeller_oil",
+              "item": "aegean_olive",
+              "ok": true,
+              "paid": 6,
+              "received": 1
+            },
+            {
+              "id": "CalderaSeller_tea",
+              "item": "aegean_tea",
+              "ok": true,
+              "paid": 6,
+              "received": 1
+            },
+            {
+              "id": "CalderaSeller_honey",
+              "item": "aegean_honey",
+              "ok": true,
+              "paid": 10,
+              "received": 1
+            }
+          ],
+          "station_locations": {
+            "ferry": "(-37.6441, 1.15, 64.0)",
+            "marshal": "(-26.80863, 2.021614, 69.0)"
+          },
+          "unused_or_replaced_actors": {}
+        },
+        "city": {
+          "departed_or_duplicate_services": {},
+          "longest_ordinary_walk_m": 67.6030807495117,
+          "maximum_fixed_counter_drift_m": 0.0,
+          "observed_ordinary": [
+            "Youmu",
+            "Passerby2",
+            "Passerby0"
+          ],
+          "ordinary": [
+            "Passerby0",
+            "Passerby1",
+            "Passerby2",
+            "Passerby3",
+            "Youmu"
+          ],
+          "protected": {
+            "CatTeacher": "town_mentor",
+            "Merchant_clothes": "shop/clothes",
+            "Merchant_farm": "shop/farm",
+            "Merchant_tools": "shop/tools"
+          },
+          "purchases": [
+            {
+              "id": "Merchant_farm",
+              "item": "seed_carrot",
+              "ok": true,
+              "paid": 10,
+              "received": 1
+            },
+            {
+              "id": "Merchant_tools",
+              "item": "watering_can",
+              "ok": true,
+              "paid": 80,
+              "received": 1
+            },
+            {
+              "id": "Merchant_clothes",
+              "item": "apron_honey",
+              "ok": true,
+              "paid": 72,
+              "received": 1
+            },
+            {
+              "id": "Merchant_farm",
+              "item": "seed_carrot",
+              "ok": true,
+              "paid": 10,
+              "received": 1
+            },
+            {
+              "id": "Merchant_tools",
+              "item": "stone_hammer",
+              "ok": true,
+              "paid": 100,
+              "received": 1
+            },
+            {
+              "id": "Merchant_clothes",
+              "item": "bell_blue",
+              "ok": true,
+              "paid": 60,
+              "received": 1
+            }
+          ],
+          "station_locations": {
+            "ferry": "(13.0, 0.1, 41.5)",
+            "marshal": "(8.0, 0.12, 10.8)"
+          },
+          "unused_or_replaced_actors": {}
+        },
+        "icefield": {
+          "departed_or_duplicate_services": {},
+          "longest_ordinary_walk_m": 74.9802322387695,
+          "maximum_fixed_counter_drift_m": 0.0,
+          "observed_ordinary": [
+            "SnowBunny3",
+            "SnowBunny2",
+            "SnowPanda"
+          ],
+          "ordinary": [
+            "SnowBunny1",
+            "SnowBunny2",
+            "SnowBunny3",
+            "SnowCat",
+            "SnowPanda"
+          ],
+          "protected": {
+            "FrostMerchant_clothes": "shop/clothes",
+            "FrostMerchant_farm": "shop/farm",
+            "FrostMerchant_tools": "shop/tools",
+            "SnowBaker": "bakery",
+            "SnowBunny0": "race_marshal_identity"
+          },
+          "purchases": [
+            {
+              "id": "FrostMerchant_farm",
+              "item": "seed_carrot",
+              "ok": true,
+              "paid": 10,
+              "received": 1
+            },
+            {
+              "id": "FrostMerchant_tools",
+              "item": "watering_can",
+              "ok": true,
+              "paid": 80,
+              "received": 1
+            },
+            {
+              "id": "FrostMerchant_clothes",
+              "item": "apron_honey",
+              "ok": true,
+              "paid": 72,
+              "received": 1
+            },
+            {
+              "id": "FrostMerchant_farm",
+              "item": "seed_carrot",
+              "ok": true,
+              "paid": 10,
+              "received": 1
+            },
+            {
+              "id": "FrostMerchant_tools",
+              "item": "stone_hammer",
+              "ok": true,
+              "paid": 100,
+              "received": 1
+            },
+            {
+              "id": "FrostMerchant_clothes",
+              "item": "bell_blue",
+              "ok": true,
+              "paid": 60,
+              "received": 1
+            }
+          ],
+          "station_locations": {
+            "ferry": "(-104.0, 1.15, 121.0)",
+            "marshal": "(-110.0, 1.674473, 109.0)"
+          },
+          "unused_or_replaced_actors": {}
+        },
+        "jade": {
+          "departed_or_duplicate_services": {},
+          "longest_ordinary_walk_m": 63.2518615722656,
+          "maximum_fixed_counter_drift_m": 0.0,
+          "observed_ordinary": [
+            "JadeCitizen_16",
+            "JadeCitizen_15",
+            "JadeCitizen_29"
+          ],
+          "ordinary": [
+            "JadeCitizen_4",
+            "JadeCitizen_5",
+            "JadeCitizen_6",
+            "JadeCitizen_7",
+            "JadeCitizen_9",
+            "JadeCitizen_10",
+            "JadeCitizen_11",
+            "JadeCitizen_13",
+            "JadeCitizen_15",
+            "JadeCitizen_16",
+            "JadeCitizen_17",
+            "JadeCitizen_18",
+            "JadeCitizen_19",
+            "JadeCitizen_20",
+            "JadeCitizen_22",
+            "JadeCitizen_24",
+            "JadeCitizen_25",
+            "JadeCitizen_26",
+            "JadeCitizen_27",
+            "JadeCitizen_28",
+            "JadeCitizen_29",
+            "JadeCitizen_31",
+            "JadeCitizen_32",
+            "JadeCitizen_33",
+            "JadeCitizen_37",
+            "JadeCitizen_39"
+          ],
+          "protected": {
+            "JadeCitizen_0": "workshop_story",
+            "JadeCitizen_1": "market_scene",
+            "JadeCitizen_12": "morning_court",
+            "JadeCitizen_14": "morning_court",
+            "JadeCitizen_2": "workshop_story",
+            "JadeCitizen_21": "workshop_story",
+            "JadeCitizen_23": "workshop_story",
+            "JadeCitizen_3": "market_scene",
+            "JadeCitizen_30": "workshop_story",
+            "JadeCitizen_34": "morning_court",
+            "JadeCitizen_35": "workshop_story",
+            "JadeCitizen_36": "morning_court",
+            "JadeCitizen_38": "workshop_story",
+            "JadeCitizen_8": "district_decree",
+            "JadeEmperor": "throne_audience",
+            "JadeVendor_almond": "shop/almond",
+            "JadeVendor_clothes": "shop/clothes",
+            "JadeVendor_farm": "shop/farm",
+            "JadeVendor_furniture": "shop/furniture",
+            "JadeVendor_silk": "shop/silk",
+            "JadeVendor_spice": "shop/spice",
+            "JadeVendor_tools": "shop/tools"
+          },
+          "purchases": [
+            {
+              "id": "JadeVendor_spice",
+              "item": "sweet_osmanthus",
+              "ok": true,
+              "paid": 18,
+              "received": 1
+            },
+            {
+              "id": "JadeVendor_almond",
+              "item": "almond_biscuit",
+              "ok": true,
+              "paid": 24,
+              "received": 1
+            },
+            {
+              "id": "JadeVendor_farm",
+              "item": "seed_carrot",
+              "ok": true,
+              "paid": 10,
+              "received": 1
+            },
+            {
+              "id": "JadeVendor_clothes",
+              "item": "reed_hat",
+              "ok": true,
+              "paid": 68,
+              "received": 1
+            },
+            {
+              "id": "JadeVendor_tools",
+              "item": "watering_can",
+              "ok": true,
+              "paid": 80,
+              "received": 1
+            },
+            {
+              "id": "JadeVendor_furniture",
+              "item": "jade_screen",
+              "ok": true,
+              "paid": 96,
+              "received": 1
+            },
+            {
+              "id": "JadeVendor_silk",
+              "item": "peony_qitou",
+              "ok": true,
+              "paid": 156,
+              "received": 1
+            },
+            {
+              "id": "JadeVendor_spice",
+              "item": "sweet_osmanthus",
+              "ok": true,
+              "paid": 18,
+              "received": 1
+            },
+            {
+              "id": "JadeVendor_almond",
+              "item": "almond_biscuit",
+              "ok": true,
+              "paid": 24,
+              "received": 1
+            },
+            {
+              "id": "JadeVendor_farm",
+              "item": "seed_carrot",
+              "ok": true,
+              "paid": 10,
+              "received": 1
+            },
+            {
+              "id": "JadeVendor_clothes",
+              "item": "indigo_wrap",
+              "ok": true,
+              "paid": 74,
+              "received": 1
+            },
+            {
+              "id": "JadeVendor_tools",
+              "item": "stone_hammer",
+              "ok": true,
+              "paid": 100,
+              "received": 1
+            },
+            {
+              "id": "JadeVendor_furniture",
+              "item": "jade_screen",
+              "ok": true,
+              "paid": 96,
+              "received": 1
+            },
+            {
+              "id": "JadeVendor_silk",
+              "item": "cloud_dao_robe",
+              "ok": true,
+              "paid": 148,
+              "received": 1
+            }
+          ],
+          "station_locations": {
+            "ferry": "(0.0, 2.05, 209.0)",
+            "marshal": "(6.5, 2.02, 191.0)"
+          },
+          "unused_or_replaced_actors": {}
+        },
+        "valley": {
+          "departed_or_duplicate_services": {},
+          "longest_ordinary_walk_m": 85.9624710083008,
+          "maximum_fixed_counter_drift_m": 0.0,
+          "observed_ordinary": [
+            "ValleyVisitor1",
+            "ValleyVisitor0"
+          ],
+          "ordinary": [
+            "ValleyVisitor0",
+            "ValleyVisitor1"
+          ],
+          "protected": {
+            "Panda": "resident_cottage"
+          },
+          "purchases": [],
+          "station_locations": {
+            "ferry": "(-14.2, 0.1, 94.4)",
+            "marshal": "(-28.0, 0.526207, 82.0)"
+          },
+          "unused_or_replaced_actors": {}
+        }
+      },
+      "failures": [],
+      "attempts": [
+        {
+          "log": ".qa-artifacts/20261204-015306-465966/spa_service_continuity/run.log",
+          "failures": [],
+          "exit_diagnostics": []
+        }
+      ]
+    },
+    "spa_resident_journey": {
+      "checks": 34,
+      "log": ".qa-artifacts/20261204-015306-465966/spa_resident_journey/run.log",
+      "result": "SPA_RESIDENT_JOURNEY_RESULT",
+      "maps": {
+        "aegean": {
+          "completed_trips": [
+            {
+              "complete": true,
+              "distance_from_departure_after_return_m": 0.0,
+              "final_step_m": 0.0181625448167324,
+              "first_phase": "approach",
+              "first_step_m": 0.0444676727056503,
+              "id": "CalderaCitizen0",
+              "key": "CalderaCitizen0",
+              "largest_phase_boundary_step_m": 0.0388603210449219,
+              "last_phase": "return",
+              "max_street_step_m": 0.0616735741496086,
+              "name": "伊莉",
+              "origin_distance_from_prior_m": 0.0,
+              "phases": [
+                "approach",
+                "walk",
+                "use",
+                "exit",
+                "return"
+              ],
+              "species": "bunny",
+              "used": true,
+              "walk_back_m": 299.502253020182,
+              "walk_in_m": 301.655567167327,
+              "was_inside": true
+            }
+          ],
+          "observed_distinct_residents": [
+            "CalderaCitizen19",
+            "CalderaCitizen2",
+            "CalderaCitizen0"
+          ],
+          "ordinary_roster": [
+            "CalderaCitizen0",
+            "CalderaCitizen1",
+            "CalderaCitizen2",
+            "CalderaCitizen3",
+            "CalderaCitizen4",
+            "CalderaCitizen5",
+            "CalderaCitizen6",
+            "CalderaCitizen7",
+            "CalderaCitizen8",
+            "CalderaCitizen9",
+            "CalderaCitizen10",
+            "CalderaCitizen11",
+            "CalderaCitizen12",
+            "CalderaCitizen13",
+            "CalderaCitizen14",
+            "CalderaCitizen15",
+            "CalderaCitizen16",
+            "CalderaCitizen17",
+            "CalderaCitizen18",
+            "CalderaCitizen19",
+            "CalderaCitizen20",
+            "CalderaCitizen21"
+          ],
+          "photos": [],
+          "protected_services": {
+            "CalderaSeller_bread": "shop/bread",
+            "CalderaSeller_clothes": "shop/clothes",
+            "CalderaSeller_fish": "shop/fish",
+            "CalderaSeller_honey": "shop/honey",
+            "CalderaSeller_oil": "shop/oil",
+            "CalderaSeller_tea": "shop/tea"
+          },
+          "roster_size": 28,
+          "simulated_seconds": 293.533333333395
+        },
+        "city": {
+          "completed_trips": [
+            {
+              "complete": true,
+              "distance_from_departure_after_return_m": 0.0,
+              "final_step_m": 0.0115518569946289,
+              "first_phase": "approach",
+              "first_step_m": 0.0394134521484375,
+              "id": "Passerby1",
+              "key": "Passerby1",
+              "largest_phase_boundary_step_m": 0.0333563834428787,
+              "last_phase": "return",
+              "max_street_step_m": 0.0616686567664146,
+              "name": "小葵",
+              "origin_distance_from_prior_m": 0.0,
+              "phases": [
+                "approach",
+                "walk",
+                "use",
+                "exit",
+                "return"
+              ],
+              "species": "bunny",
+              "used": true,
+              "walk_back_m": 53.4129338879138,
+              "walk_in_m": 55.6137101501226,
+              "was_inside": true
+            }
+          ],
+          "observed_distinct_residents": [
+            "Passerby1",
+            "Passerby0",
+            "Youmu"
+          ],
+          "ordinary_roster": [
+            "Passerby0",
+            "Passerby1",
+            "Passerby2",
+            "Passerby3",
+            "Youmu"
+          ],
+          "photos": [],
+          "protected_services": {
+            "CatTeacher": "town_mentor",
+            "Merchant_clothes": "shop/clothes",
+            "Merchant_farm": "shop/farm",
+            "Merchant_tools": "shop/tools"
+          },
+          "roster_size": 9,
+          "simulated_seconds": 83.8999999999965
+        },
+        "icefield": {
+          "completed_trips": [
+            {
+              "complete": true,
+              "distance_from_departure_after_return_m": 0.0,
+              "final_step_m": 0.00792312622070312,
+              "first_phase": "approach",
+              "first_step_m": 0.0454597473144531,
+              "id": "SnowBunny2",
+              "key": "SnowBunny2",
+              "largest_phase_boundary_step_m": 0.0422191508114338,
+              "last_phase": "return",
+              "max_street_step_m": 0.0616674274206161,
+              "name": "松露",
+              "origin_distance_from_prior_m": 0.0,
+              "phases": [
+                "approach",
+                "walk",
+                "use",
+                "exit",
+                "return"
+              ],
+              "species": "bunny",
+              "used": true,
+              "walk_back_m": 103.904141942039,
+              "walk_in_m": 106.347715105861,
+              "was_inside": true
+            }
+          ],
+          "observed_distinct_residents": [
+            "SnowBunny2",
+            "SnowPanda",
+            "SnowBunny3"
+          ],
+          "ordinary_roster": [
+            "SnowBunny1",
+            "SnowBunny2",
+            "SnowBunny3",
+            "SnowCat",
+            "SnowPanda"
+          ],
+          "photos": [],
+          "protected_services": {
+            "FrostMerchant_clothes": "shop/clothes",
+            "FrostMerchant_farm": "shop/farm",
+            "FrostMerchant_tools": "shop/tools",
+            "SnowBaker": "bakery",
+            "SnowBunny0": "race_marshal_identity"
+          },
+          "roster_size": 10,
+          "simulated_seconds": 111.966666666662
+        },
+        "jade": {
+          "completed_trips": [
+            {
+              "complete": true,
+              "distance_from_departure_after_return_m": 0.0,
+              "final_step_m": 0.037060733884573,
+              "first_phase": "approach",
+              "first_step_m": 0.0372847430408001,
+              "id": "JadeCitizen_17",
+              "key": "JadeCitizen_17",
+              "largest_phase_boundary_step_m": 0.0371322631835938,
+              "last_phase": "return",
+              "max_street_step_m": 0.0616707131266594,
+              "name": "兰因",
+              "origin_distance_from_prior_m": 0.0,
+              "phases": [
+                "approach",
+                "walk",
+                "use",
+                "exit",
+                "return"
+              ],
+              "species": "cat_teacher",
+              "used": true,
+              "walk_back_m": 142.145481051877,
+              "walk_in_m": 141.520999071654,
+              "was_inside": true
+            }
+          ],
+          "observed_distinct_residents": [
+            "JadeCitizen_17",
+            "JadeCitizen_29",
+            "JadeCitizen_39"
+          ],
+          "ordinary_roster": [
+            "JadeCitizen_4",
+            "JadeCitizen_5",
+            "JadeCitizen_6",
+            "JadeCitizen_7",
+            "JadeCitizen_9",
+            "JadeCitizen_10",
+            "JadeCitizen_11",
+            "JadeCitizen_13",
+            "JadeCitizen_15",
+            "JadeCitizen_16",
+            "JadeCitizen_17",
+            "JadeCitizen_18",
+            "JadeCitizen_19",
+            "JadeCitizen_20",
+            "JadeCitizen_22",
+            "JadeCitizen_24",
+            "JadeCitizen_25",
+            "JadeCitizen_26",
+            "JadeCitizen_27",
+            "JadeCitizen_28",
+            "JadeCitizen_29",
+            "JadeCitizen_31",
+            "JadeCitizen_32",
+            "JadeCitizen_33",
+            "JadeCitizen_37",
+            "JadeCitizen_39"
+          ],
+          "photos": [],
+          "protected_services": {
+            "JadeCitizen_0": "workshop_story",
+            "JadeCitizen_1": "market_scene",
+            "JadeCitizen_12": "morning_court",
+            "JadeCitizen_14": "morning_court",
+            "JadeCitizen_2": "workshop_story",
+            "JadeCitizen_21": "workshop_story",
+            "JadeCitizen_23": "workshop_story",
+            "JadeCitizen_3": "market_scene",
+            "JadeCitizen_30": "workshop_story",
+            "JadeCitizen_34": "morning_court",
+            "JadeCitizen_35": "workshop_story",
+            "JadeCitizen_36": "morning_court",
+            "JadeCitizen_38": "workshop_story",
+            "JadeCitizen_8": "district_decree",
+            "JadeEmperor": "throne_audience",
+            "JadeVendor_almond": "shop/almond",
+            "JadeVendor_clothes": "shop/clothes",
+            "JadeVendor_farm": "shop/farm",
+            "JadeVendor_furniture": "shop/furniture",
+            "JadeVendor_silk": "shop/silk",
+            "JadeVendor_spice": "shop/spice",
+            "JadeVendor_tools": "shop/tools"
+          },
+          "roster_size": 48,
+          "simulated_seconds": 167.316666666692
+        },
+        "valley": {
+          "completed_trips": [
+            {
+              "complete": true,
+              "distance_from_departure_after_return_m": 0.0,
+              "final_step_m": 0.0154590457677841,
+              "first_phase": "approach",
+              "first_step_m": 0.0413895584642887,
+              "id": "ValleyVisitor0",
+              "key": "ValleyVisitor0",
+              "largest_phase_boundary_step_m": 0.0403117313981056,
+              "last_phase": "return",
+              "max_street_step_m": 0.061670009046793,
+              "name": "叶芽",
+              "origin_distance_from_prior_m": 0.0,
+              "phases": [
+                "approach",
+                "walk",
+                "use",
+                "exit",
+                "return"
+              ],
+              "species": "bunny",
+              "used": true,
+              "walk_back_m": 106.343978513964,
+              "walk_in_m": 109.54957584478,
+              "was_inside": true
+            }
+          ],
+          "observed_distinct_residents": [
+            "ValleyVisitor0",
+            "ValleyVisitor1"
+          ],
+          "ordinary_roster": [
+            "ValleyVisitor0",
+            "ValleyVisitor1"
+          ],
+          "photos": [],
+          "protected_services": {
+            "Panda": "resident_cottage"
+          },
+          "roster_size": 3,
+          "simulated_seconds": 121.783333333328
+        }
+      },
+      "failures": [],
+      "attempts": [
+        {
+          "log": ".qa-artifacts/20261204-015306-465966/spa_resident_journey/run.log",
+          "failures": [],
+          "exit_diagnostics": []
+        }
+      ]
+    },
+    "spa_resident_roster": {
+      "checks": 237,
+      "log": ".qa-artifacts/20261204-015335-498510/spa_resident_roster/run.log",
+      "result": "SPA_RESIDENT_ROSTER_RESULT",
+      "maps": {
+        "aegean": {
+          "longest_walk_m": 397.0,
+          "on_duty": {
+            "CalderaSeller_bread": "shop",
+            "CalderaSeller_clothes": "shop",
+            "CalderaSeller_fish": "shop",
+            "CalderaSeller_honey": "shop",
+            "CalderaSeller_oil": "shop",
+            "CalderaSeller_tea": "shop"
+          },
+          "ordinary_ids": [
+            "CalderaCitizen0",
+            "CalderaCitizen1",
+            "CalderaCitizen2",
+            "CalderaCitizen3",
+            "CalderaCitizen4",
+            "CalderaCitizen5",
+            "CalderaCitizen6",
+            "CalderaCitizen7",
+            "CalderaCitizen8",
+            "CalderaCitizen9",
+            "CalderaCitizen10",
+            "CalderaCitizen11",
+            "CalderaCitizen12",
+            "CalderaCitizen13",
+            "CalderaCitizen14",
+            "CalderaCitizen15",
+            "CalderaCitizen16",
+            "CalderaCitizen17",
+            "CalderaCitizen18",
+            "CalderaCitizen19",
+            "CalderaCitizen20",
+            "CalderaCitizen21"
+          ],
+          "reachable": 22,
+          "residents": 28,
+          "shopkeepers": 6,
+          "steepest_sample_rise_per_m": 0.86
+        },
+        "city": {
+          "longest_walk_m": 90.6,
+          "on_duty": {
+            "CatTeacher": "mentor",
+            "Merchant_clothes": "shop",
+            "Merchant_farm": "shop",
+            "Merchant_tools": "shop"
+          },
+          "ordinary_ids": [
+            "Passerby0",
+            "Passerby1",
+            "Passerby2",
+            "Passerby3",
+            "Youmu"
+          ],
+          "reachable": 5,
+          "residents": 9,
+          "shopkeepers": 3,
+          "steepest_sample_rise_per_m": 0.11
+        },
+        "icefield": {
+          "longest_walk_m": 124.2,
+          "on_duty": {
+            "FrostMerchant_clothes": "shop",
+            "FrostMerchant_farm": "shop",
+            "FrostMerchant_tools": "shop",
+            "SnowBaker": "bakery",
+            "SnowBunny0": "race_host"
+          },
+          "ordinary_ids": [
+            "SnowBunny1",
+            "SnowBunny2",
+            "SnowBunny3",
+            "SnowCat",
+            "SnowPanda"
+          ],
+          "reachable": 5,
+          "residents": 10,
+          "shopkeepers": 3,
+          "steepest_sample_rise_per_m": 0.08
+        },
+        "jade": {
+          "longest_walk_m": 390.7,
+          "on_duty": {
+            "JadeCitizen_0": "errand_contact",
+            "JadeCitizen_1": "market_scene",
+            "JadeCitizen_12": "imperial_court",
+            "JadeCitizen_14": "imperial_court",
+            "JadeCitizen_2": "errand_contact",
+            "JadeCitizen_21": "errand_contact",
+            "JadeCitizen_23": "errand_contact",
+            "JadeCitizen_3": "market_delivery",
+            "JadeCitizen_30": "errand_contact",
+            "JadeCitizen_34": "imperial_court",
+            "JadeCitizen_35": "imperial_court",
+            "JadeCitizen_36": "imperial_court",
+            "JadeCitizen_38": "imperial_court",
+            "JadeCitizen_8": "errand_contact",
+            "JadeEmperor": "emperor",
+            "JadeVendor_almond": "shop",
+            "JadeVendor_clothes": "shop",
+            "JadeVendor_farm": "shop",
+            "JadeVendor_furniture": "shop",
+            "JadeVendor_silk": "shop",
+            "JadeVendor_spice": "shop",
+            "JadeVendor_tools": "shop"
+          },
+          "ordinary_ids": [
+            "JadeCitizen_4",
+            "JadeCitizen_5",
+            "JadeCitizen_6",
+            "JadeCitizen_7",
+            "JadeCitizen_9",
+            "JadeCitizen_10",
+            "JadeCitizen_11",
+            "JadeCitizen_13",
+            "JadeCitizen_15",
+            "JadeCitizen_16",
+            "JadeCitizen_17",
+            "JadeCitizen_18",
+            "JadeCitizen_19",
+            "JadeCitizen_20",
+            "JadeCitizen_22",
+            "JadeCitizen_24",
+            "JadeCitizen_25",
+            "JadeCitizen_26",
+            "JadeCitizen_27",
+            "JadeCitizen_28",
+            "JadeCitizen_29",
+            "JadeCitizen_31",
+            "JadeCitizen_32",
+            "JadeCitizen_33",
+            "JadeCitizen_37",
+            "JadeCitizen_39"
+          ],
+          "reachable": 26,
+          "residents": 48,
+          "shopkeepers": 7,
+          "steepest_sample_rise_per_m": 0.66
+        },
+        "valley": {
+          "longest_walk_m": 236.0,
+          "on_duty": {
+            "Panda": "valley_home"
+          },
+          "ordinary_ids": [
+            "ValleyVisitor0",
+            "ValleyVisitor1"
+          ],
+          "reachable": 2,
+          "residents": 3,
+          "shopkeepers": 0,
+          "steepest_sample_rise_per_m": 0.64
+        }
+      },
+      "failures": [],
+      "attempts": [
+        {
+          "log": ".qa-artifacts/20261204-015335-498510/spa_resident_roster/run.log",
+          "failures": [],
+          "exit_diagnostics": []
+        }
+      ]
+    },
+    "spa_resident_lottery": {
+      "checks": 135,
+      "log": ".qa-artifacts/20261204-015306-465966/spa_resident_lottery/run.log",
+      "result": "SPA_RESIDENT_JOURNEY_RESULT",
+      "maps": {
+        "aegean": {
+          "admitted_services": {},
+          "departed_services": {},
+          "distinct": 14,
+          "eligible": [
+            "CalderaCitizen0",
+            "CalderaCitizen1",
+            "CalderaCitizen2",
+            "CalderaCitizen3",
+            "CalderaCitizen4",
+            "CalderaCitizen5",
+            "CalderaCitizen6",
+            "CalderaCitizen7",
+            "CalderaCitizen8",
+            "CalderaCitizen9",
+            "CalderaCitizen10",
+            "CalderaCitizen11",
+            "CalderaCitizen12",
+            "CalderaCitizen13",
+            "CalderaCitizen14",
+            "CalderaCitizen15",
+            "CalderaCitizen16",
+            "CalderaCitizen17",
+            "CalderaCitizen18",
+            "CalderaCitizen19",
+            "CalderaCitizen20",
+            "CalderaCitizen21"
+          ],
+          "first_24_departures": [
+            "CalderaCitizen21",
+            "CalderaCitizen19",
+            "CalderaCitizen10",
+            "CalderaCitizen19",
+            "CalderaCitizen8",
+            "CalderaCitizen7",
+            "CalderaCitizen7",
+            "CalderaCitizen15",
+            "CalderaCitizen17",
+            "CalderaCitizen2",
+            "CalderaCitizen2",
+            "CalderaCitizen8",
+            "CalderaCitizen15",
+            "CalderaCitizen17",
+            "CalderaCitizen6",
+            "CalderaCitizen20",
+            "CalderaCitizen0",
+            "CalderaCitizen18",
+            "CalderaCitizen21",
+            "CalderaCitizen8",
+            "CalderaCitizen0",
+            "CalderaCitizen1",
+            "CalderaCitizen20",
+            "CalderaCitizen16"
+          ],
+          "minimum": 8,
+          "ordinary_roster": [
+            "CalderaCitizen0",
+            "CalderaCitizen1",
+            "CalderaCitizen2",
+            "CalderaCitizen3",
+            "CalderaCitizen4",
+            "CalderaCitizen5",
+            "CalderaCitizen6",
+            "CalderaCitizen7",
+            "CalderaCitizen8",
+            "CalderaCitizen9",
+            "CalderaCitizen10",
+            "CalderaCitizen11",
+            "CalderaCitizen12",
+            "CalderaCitizen13",
+            "CalderaCitizen14",
+            "CalderaCitizen15",
+            "CalderaCitizen16",
+            "CalderaCitizen17",
+            "CalderaCitizen18",
+            "CalderaCitizen19",
+            "CalderaCitizen20",
+            "CalderaCitizen21"
+          ],
+          "protected_services": {
+            "CalderaSeller_bread": "shop/bread",
+            "CalderaSeller_clothes": "shop/clothes",
+            "CalderaSeller_fish": "shop/fish",
+            "CalderaSeller_honey": "shop/honey",
+            "CalderaSeller_oil": "shop/oil",
+            "CalderaSeller_tea": "shop/tea"
+          }
+        },
+        "city": {
+          "admitted_services": {},
+          "departed_services": {},
+          "distinct": 5,
+          "eligible": [
+            "Passerby0",
+            "Passerby1",
+            "Passerby2",
+            "Passerby3",
+            "Youmu"
+          ],
+          "first_24_departures": [
+            "Passerby3",
+            "Passerby3",
+            "Passerby3",
+            "Passerby2",
+            "Youmu",
+            "Passerby0",
+            "Passerby3",
+            "Passerby3",
+            "Passerby0",
+            "Passerby2",
+            "Passerby2",
+            "Passerby1",
+            "Passerby1",
+            "Passerby1",
+            "Passerby1",
+            "Passerby0",
+            "Passerby0",
+            "Passerby1",
+            "Passerby3",
+            "Passerby0",
+            "Passerby0",
+            "Passerby1",
+            "Youmu",
+            "Passerby1"
+          ],
+          "minimum": 3,
+          "ordinary_roster": [
+            "Passerby0",
+            "Passerby1",
+            "Passerby2",
+            "Passerby3",
+            "Youmu"
+          ],
+          "protected_services": {
+            "CatTeacher": "town_mentor",
+            "Merchant_clothes": "shop/clothes",
+            "Merchant_farm": "shop/farm",
+            "Merchant_tools": "shop/tools"
+          }
+        },
+        "icefield": {
+          "admitted_services": {},
+          "departed_services": {},
+          "distinct": 5,
+          "eligible": [
+            "SnowBunny1",
+            "SnowBunny2",
+            "SnowBunny3",
+            "SnowCat",
+            "SnowPanda"
+          ],
+          "first_24_departures": [
+            "SnowCat",
+            "SnowCat",
+            "SnowCat",
+            "SnowBunny3",
+            "SnowPanda",
+            "SnowBunny1",
+            "SnowCat",
+            "SnowCat",
+            "SnowBunny1",
+            "SnowBunny3",
+            "SnowBunny3",
+            "SnowBunny2",
+            "SnowBunny2",
+            "SnowBunny2",
+            "SnowBunny2",
+            "SnowBunny1",
+            "SnowBunny1",
+            "SnowBunny2",
+            "SnowCat",
+            "SnowBunny1",
+            "SnowBunny1",
+            "SnowBunny2",
+            "SnowPanda",
+            "SnowBunny2"
+          ],
+          "minimum": 3,
+          "ordinary_roster": [
+            "SnowBunny1",
+            "SnowBunny2",
+            "SnowBunny3",
+            "SnowCat",
+            "SnowPanda"
+          ],
+          "protected_services": {
+            "FrostMerchant_clothes": "shop/clothes",
+            "FrostMerchant_farm": "shop/farm",
+            "FrostMerchant_tools": "shop/tools",
+            "SnowBaker": "bakery",
+            "SnowBunny0": "race_marshal_identity"
+          }
+        },
+        "jade": {
+          "admitted_services": {},
+          "departed_services": {},
+          "distinct": 16,
+          "eligible": [
+            "JadeCitizen_4",
+            "JadeCitizen_5",
+            "JadeCitizen_6",
+            "JadeCitizen_7",
+            "JadeCitizen_9",
+            "JadeCitizen_10",
+            "JadeCitizen_11",
+            "JadeCitizen_13",
+            "JadeCitizen_15",
+            "JadeCitizen_16",
+            "JadeCitizen_17",
+            "JadeCitizen_18",
+            "JadeCitizen_19",
+            "JadeCitizen_20",
+            "JadeCitizen_22",
+            "JadeCitizen_24",
+            "JadeCitizen_25",
+            "JadeCitizen_26",
+            "JadeCitizen_27",
+            "JadeCitizen_28",
+            "JadeCitizen_29",
+            "JadeCitizen_31",
+            "JadeCitizen_32",
+            "JadeCitizen_33",
+            "JadeCitizen_37",
+            "JadeCitizen_39"
+          ],
+          "first_24_departures": [
+            "JadeCitizen_31",
+            "JadeCitizen_33",
+            "JadeCitizen_33",
+            "JadeCitizen_28",
+            "JadeCitizen_15",
+            "JadeCitizen_13",
+            "JadeCitizen_17",
+            "JadeCitizen_27",
+            "JadeCitizen_29",
+            "JadeCitizen_7",
+            "JadeCitizen_7",
+            "JadeCitizen_18",
+            "JadeCitizen_25",
+            "JadeCitizen_26",
+            "JadeCitizen_13",
+            "JadeCitizen_39",
+            "JadeCitizen_5",
+            "JadeCitizen_31",
+            "JadeCitizen_33",
+            "JadeCitizen_16",
+            "JadeCitizen_39",
+            "JadeCitizen_5",
+            "JadeCitizen_32",
+            "JadeCitizen_26"
+          ],
+          "minimum": 8,
+          "ordinary_roster": [
+            "JadeCitizen_4",
+            "JadeCitizen_5",
+            "JadeCitizen_6",
+            "JadeCitizen_7",
+            "JadeCitizen_9",
+            "JadeCitizen_10",
+            "JadeCitizen_11",
+            "JadeCitizen_13",
+            "JadeCitizen_15",
+            "JadeCitizen_16",
+            "JadeCitizen_17",
+            "JadeCitizen_18",
+            "JadeCitizen_19",
+            "JadeCitizen_20",
+            "JadeCitizen_22",
+            "JadeCitizen_24",
+            "JadeCitizen_25",
+            "JadeCitizen_26",
+            "JadeCitizen_27",
+            "JadeCitizen_28",
+            "JadeCitizen_29",
+            "JadeCitizen_31",
+            "JadeCitizen_32",
+            "JadeCitizen_33",
+            "JadeCitizen_37",
+            "JadeCitizen_39"
+          ],
+          "protected_services": {
+            "JadeCitizen_0": "workshop_story",
+            "JadeCitizen_1": "market_scene",
+            "JadeCitizen_12": "morning_court",
+            "JadeCitizen_14": "morning_court",
+            "JadeCitizen_2": "workshop_story",
+            "JadeCitizen_21": "workshop_story",
+            "JadeCitizen_23": "workshop_story",
+            "JadeCitizen_3": "market_scene",
+            "JadeCitizen_30": "workshop_story",
+            "JadeCitizen_34": "morning_court",
+            "JadeCitizen_35": "workshop_story",
+            "JadeCitizen_36": "morning_court",
+            "JadeCitizen_38": "workshop_story",
+            "JadeCitizen_8": "district_decree",
+            "JadeEmperor": "throne_audience",
+            "JadeVendor_almond": "shop/almond",
+            "JadeVendor_clothes": "shop/clothes",
+            "JadeVendor_farm": "shop/farm",
+            "JadeVendor_furniture": "shop/furniture",
+            "JadeVendor_silk": "shop/silk",
+            "JadeVendor_spice": "shop/spice",
+            "JadeVendor_tools": "shop/tools"
+          }
+        },
+        "valley": {
+          "admitted_services": {},
+          "departed_services": {},
+          "distinct": 2,
+          "eligible": [
+            "ValleyVisitor0",
+            "ValleyVisitor1"
+          ],
+          "first_24_departures": [
+            "ValleyVisitor1",
+            "ValleyVisitor1",
+            "ValleyVisitor1",
+            "ValleyVisitor1",
+            "ValleyVisitor1",
+            "ValleyVisitor0",
+            "ValleyVisitor1",
+            "ValleyVisitor1",
+            "ValleyVisitor0",
+            "ValleyVisitor1",
+            "ValleyVisitor1",
+            "ValleyVisitor1",
+            "ValleyVisitor1",
+            "ValleyVisitor1",
+            "ValleyVisitor1",
+            "ValleyVisitor0",
+            "ValleyVisitor0",
+            "ValleyVisitor1",
+            "ValleyVisitor1",
+            "ValleyVisitor0",
+            "ValleyVisitor0",
+            "ValleyVisitor1",
+            "ValleyVisitor1",
+            "ValleyVisitor1"
+          ],
+          "minimum": 2,
+          "ordinary_roster": [
+            "ValleyVisitor0",
+            "ValleyVisitor1"
+          ],
+          "protected_services": {
+            "Panda": "resident_cottage"
+          }
+        }
+      },
+      "failures": [],
+      "attempts": [
+        {
+          "log": ".qa-artifacts/20261204-015306-465966/spa_resident_lottery/run.log",
+          "failures": [],
+          "exit_diagnostics": []
+        }
+      ]
+    },
+    "spa_street_clearance": {
+      "checks": null,
+      "log": ".qa-artifacts/20261204-015306-465966/spa_street_clearance/run.log",
+      "result": "SPA_STREET_CLEARANCE_RESULT",
+      "maps": {
+        "aegean": {
+          "blocked_sweeps": 0,
+          "directional_segments": 3346,
+          "residents": 22,
+          "species": [
+            "bunny",
+            "cat_teacher",
+            "panda"
+          ]
+        },
+        "city": {
+          "blocked_sweeps": 0,
+          "directional_segments": 8,
+          "residents": 5,
+          "species": [
+            "bunny",
+            "cat_teacher",
+            "panda"
+          ]
+        },
+        "icefield": {
+          "blocked_sweeps": 0,
+          "closest_to_snowman_m": 3.5,
+          "directional_segments": 14,
+          "residents": 5,
+          "species": [
+            "bunny",
+            "cat_teacher",
+            "panda"
+          ]
+        },
+        "jade": {
+          "blocked_sweeps": 0,
+          "directional_segments": 8,
+          "residents": 26,
+          "species": [
+            "bunny",
+            "cat_teacher",
+            "panda"
+          ]
+        },
+        "valley": {
+          "blocked_sweeps": 0,
+          "directional_segments": 32,
+          "residents": 2,
+          "species": [
+            "bunny",
+            "cat_teacher",
+            "panda"
+          ]
+        }
+      },
+      "failures": [],
+      "attempts": [
+        {
+          "log": ".qa-artifacts/20261204-015306-465966/spa_street_clearance/run.log",
+          "failures": [],
+          "exit_diagnostics": []
+        }
+      ]
+    },
+    "spa_bath_clearance": {
+      "checks": 0,
+      "log": ".qa-artifacts/20261204-015306-465966/spa_bath_clearance/run.log",
+      "result": "SPA_BATH_CLEARANCE",
+      "summary": "SPA_BATH_CLEARANCE seats_with_all_bodies=78 neck_minus_water_m=(0.009345, 0.04486) lowest_mouth_m=0.21179378032684 body_above_basin_m=0.04297366738319",
+      "measured_lines": [
+        "SPA_BATH_CLEARANCE seats_with_all_bodies=78 neck_minus_water_m=(0.009345, 0.04486) lowest_mouth_m=0.21179378032684 body_above_basin_m=0.04297366738319"
+      ],
+      "attempts": [
+        {
+          "log": ".qa-artifacts/20261204-015306-465966/spa_bath_clearance/run.log",
+          "failures": [],
+          "exit_diagnostics": []
+        }
+      ]
+    },
+    "spa_material_seams": {
+      "checks": 0,
+      "log": ".qa-artifacts/20261204-015306-465966/spa_material_seams/run.log",
+      "result": "SPA_MATERIAL_RESULT",
+      "summary": "SPA_MATERIAL_RESULT PASS",
+      "measured_lines": [
+        "SPA_MATERIAL_SEAMS controls=true decks=10 pools=8 top_faces=5248 overlapping_bounds=28642 different_finishes=4 conflicts=0"
+      ],
+      "attempts": [
+        {
+          "log": ".qa-artifacts/20261204-015306-465966/spa_material_seams/run.log",
+          "failures": [],
+          "exit_diagnostics": []
+        }
+      ]
+    },
+    "spa_playthrough": {
+      "checks": 195,
+      "log": ".qa-artifacts/20261204-020601-168227/spa_playthrough/run.log",
+      "result": "SPA_PLAYTHROUGH_RESULT",
+      "summary": "SPA_PLAYTHROUGH_RESULT PASS passed=195 failures=[]",
+      "attempts": [
+        {
+          "log": ".qa-artifacts/20261204-020601-168227/spa_playthrough/run.log",
+          "failures": [],
+          "exit_diagnostics": []
+        }
+      ]
+    },
+    "spa_cat_wardrobe": {
+      "checks": 84,
+      "log": ".qa-artifacts/20261204-020601-168227/spa_cat_wardrobe/run.log",
+      "result": "SPA_PLAYTHROUGH_RESULT",
+      "summary": "SPA_PLAYTHROUGH_RESULT PASS passed=84 failures=[]",
+      "attempts": [
+        {
+          "log": ".qa-artifacts/20261204-020601-168227/spa_cat_wardrobe/run.log",
+          "failures": [],
+          "exit_diagnostics": []
+        }
+      ]
+    },
+    "spa_panda_wardrobe": {
+      "checks": 84,
+      "log": ".qa-artifacts/20261204-020601-168227/spa_panda_wardrobe/run.log",
+      "result": "SPA_PLAYTHROUGH_RESULT",
+      "summary": "SPA_PLAYTHROUGH_RESULT PASS passed=84 failures=[]",
+      "attempts": [
+        {
+          "log": ".qa-artifacts/20261204-020601-168227/spa_panda_wardrobe/run.log",
+          "failures": [],
+          "exit_diagnostics": []
+        }
+      ]
+    },
+    "spa_temperature": {
+      "checks": 21,
+      "log": ".qa-artifacts/20261204-020601-168227/spa_temperature/run.log",
+      "result": "SPA_PLAYTHROUGH_RESULT",
+      "summary": "SPA_PLAYTHROUGH_RESULT PASS passed=21 failures=[]",
+      "measurements": [
+        {
+          "cold": {
+            "changed": 0,
+            "eye_mean_delta": 0.0,
+            "eye_samples": 0,
+            "wave_changes": 1098
+          },
+          "hot": {
+            "changed": 6869,
+            "eye_mean_delta": 0.0247195385285278,
+            "eye_samples": 201,
+            "wave_changes": 1033
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "log": ".qa-artifacts/20261204-020601-168227/spa_temperature/run.log",
+          "failures": [],
+          "exit_diagnostics": []
+        }
+      ]
+    },
+    "spa_guestbook": {
+      "checks": 10,
+      "log": ".qa-artifacts/20261204-020601-168227/spa_guestbook/run.log",
+      "result": "SPA_PLAYTHROUGH_RESULT",
+      "summary": "SPA_PLAYTHROUGH_RESULT PASS passed=10 failures=[]",
+      "attempts": [
+        {
+          "log": ".qa-artifacts/20261204-020601-168227/spa_guestbook/run.log",
+          "failures": [],
+          "exit_diagnostics": []
+        }
+      ]
+    },
+    "spa_catalog_review": {
+      "checks": 0,
+      "log": ".qa-artifacts/20261204-020601-168227/spa_catalog_review/run.log",
+      "result": "SPA_CATALOG_REVIEW_RESULT",
+      "summary": "SPA_CATALOG_REVIEW_RESULT PASS []",
+      "attempts": [
+        {
+          "log": ".qa-artifacts/20261204-020601-168227/spa_catalog_review/run.log",
+          "failures": [],
+          "exit_diagnostics": []
+        }
+      ]
+    },
+    "spa_camera_review": {
+      "checks": 0,
+      "log": ".qa-artifacts/20261204-021145-790334/spa_camera_review/run.log",
+      "result": "SPA_CAMERA_REVIEW_RESULT",
+      "summary": "SPA_CAMERA_REVIEW_RESULT PASS scenes=21 failures=[]",
+      "camera": {
+        "failures": [],
+        "measurements": [
+          {
+            "desired_radius_m": 6.5,
+            "max_stationary_step_m": 0.000236065214267001,
+            "measured_radius_m": 6.88380718231201,
+            "pitch": 0.189999997615814,
+            "venue": "pool/icefield",
+            "yaw": 0.300000011920929
+          },
+          {
+            "desired_radius_m": 10.0,
+            "max_stationary_step_m": 0.00012381341366563,
+            "measured_radius_m": 10.4164342880249,
+            "pitch": 0.25,
+            "venue": "pool/icefield",
+            "yaw": 2.70000004768372
+          },
+          {
+            "desired_radius_m": 16.0,
+            "max_stationary_step_m": 0.000385427207220346,
+            "measured_radius_m": 16.871488571167,
+            "pitch": 0.670000016689301,
+            "venue": "pool/icefield",
+            "yaw": 4.19999980926514
+          },
+          {
+            "desired_radius_m": 6.5,
+            "max_stationary_step_m": 0.000230614241445437,
+            "measured_radius_m": 6.88384628295898,
+            "pitch": 0.189999997615814,
+            "venue": "bridge/icefield",
+            "yaw": 0.300000011920929
+          },
+          {
+            "desired_radius_m": 10.0,
+            "max_stationary_step_m": 0.000362041260814294,
+            "measured_radius_m": 10.416392326355,
+            "pitch": 0.25,
+            "venue": "bridge/icefield",
+            "yaw": 2.70000004768372
+          },
+          {
+            "desired_radius_m": 16.0,
+            "max_stationary_step_m": 0.000376706186216325,
+            "measured_radius_m": 16.8714866638184,
+            "pitch": 0.670000016689301,
+            "venue": "bridge/icefield",
+            "yaw": 4.19999980926514
+          },
+          {
+            "desired_radius_m": 6.5,
+            "max_stationary_step_m": 0.000515397230628878,
+            "measured_radius_m": 6.88395309448242,
+            "pitch": 0.189999997615814,
+            "venue": "pool/aegean",
+            "yaw": 0.300000011920929
+          },
+          {
+            "desired_radius_m": 10.0,
+            "max_stationary_step_m": 0.000325346947647631,
+            "measured_radius_m": 10.4163827896118,
+            "pitch": 0.25,
+            "venue": "pool/aegean",
+            "yaw": 2.70000004768372
+          },
+          {
+            "desired_radius_m": 16.0,
+            "max_stationary_step_m": 0.000356694596121088,
+            "measured_radius_m": 16.8714923858643,
+            "pitch": 0.670000016689301,
+            "venue": "pool/aegean",
+            "yaw": 4.19999980926514
+          },
+          {
+            "desired_radius_m": 6.5,
+            "max_stationary_step_m": 0.00072022300446406,
+            "measured_radius_m": 6.88366889953613,
+            "pitch": 0.189999997615814,
+            "venue": "bridge/aegean",
+            "yaw": 0.300000011920929
+          },
+          {
+            "desired_radius_m": 10.0,
+            "max_stationary_step_m": 0.000325061671901494,
+            "measured_radius_m": 10.4164381027222,
+            "pitch": 0.25,
+            "venue": "bridge/aegean",
+            "yaw": 2.70000004768372
+          },
+          {
+            "desired_radius_m": 16.0,
+            "max_stationary_step_m": 0.000366786669474095,
+            "measured_radius_m": 16.8715267181396,
+            "pitch": 0.670000016689301,
+            "venue": "bridge/aegean",
+            "yaw": 4.19999980926514
+          },
+          {
+            "desired_radius_m": 6.5,
+            "max_stationary_step_m": 0.000241520727286115,
+            "measured_radius_m": 6.88379240036011,
+            "pitch": 0.189999997615814,
+            "venue": "pool/city",
+            "yaw": 0.300000011920929
+          },
+          {
+            "desired_radius_m": 10.0,
+            "max_stationary_step_m": 0.000282584253000095,
+            "measured_radius_m": 10.4164123535156,
+            "pitch": 0.25,
+            "venue": "pool/city",
+            "yaw": 2.70000004768372
+          },
+          {
+            "desired_radius_m": 16.0,
+            "max_stationary_step_m": 0.000366171210771427,
+            "measured_radius_m": 16.8714923858643,
+            "pitch": 0.670000016689301,
+            "venue": "pool/city",
+            "yaw": 4.19999980926514
+          },
+          {
+            "desired_radius_m": 6.5,
+            "max_stationary_step_m": 0.000490222941152751,
+            "measured_radius_m": 6.88393259048462,
+            "pitch": 0.189999997615814,
+            "venue": "pool/jade",
+            "yaw": 0.300000011920929
+          },
+          {
+            "desired_radius_m": 10.0,
+            "max_stationary_step_m": 0.000108236781670712,
+            "measured_radius_m": 10.4164161682129,
+            "pitch": 0.25,
+            "venue": "pool/jade",
+            "yaw": 2.70000004768372
+          },
+          {
+            "desired_radius_m": 16.0,
+            "max_stationary_step_m": 0.000395424227463081,
+            "measured_radius_m": 16.8714790344238,
+            "pitch": 0.670000016689301,
+            "venue": "pool/jade",
+            "yaw": 4.19999980926514
+          },
+          {
+            "desired_radius_m": 6.5,
+            "max_stationary_step_m": 0.00021761805692222,
+            "measured_radius_m": 6.88383960723877,
+            "pitch": 0.189999997615814,
+            "venue": "pool/valley",
+            "yaw": 0.300000011920929
+          },
+          {
+            "desired_radius_m": 10.0,
+            "max_stationary_step_m": 0.000329701084410772,
+            "measured_radius_m": 10.4163885116577,
+            "pitch": 0.25,
+            "venue": "pool/valley",
+            "yaw": 2.70000004768372
+          },
+          {
+            "desired_radius_m": 16.0,
+            "max_stationary_step_m": 0.000362648366717622,
+            "measured_radius_m": 16.8714866638184,
+            "pitch": 0.670000016689301,
+            "venue": "pool/valley",
+            "yaw": 4.19999980926514
+          }
+        ],
+        "seam_pixels": [
+          {
+            "camera_travel_cm": 7.5,
+            "map": "icefield",
+            "pixels": 8320,
+            "return_changes": 0,
+            "seam_metres": 20.4,
+            "strong_changes": 0
+          },
+          {
+            "camera_travel_cm": 7.5,
+            "map": "icefield",
+            "pixels": 8320,
+            "return_changes": 0,
+            "seam_metres": 25.5,
+            "strong_changes": 0
+          },
+          {
+            "camera_travel_cm": 7.5,
+            "map": "aegean",
+            "pixels": 8320,
+            "return_changes": 0,
+            "seam_metres": 20.4,
+            "strong_changes": 0
+          },
+          {
+            "camera_travel_cm": 7.5,
+            "map": "aegean",
+            "pixels": 8320,
+            "return_changes": 0,
+            "seam_metres": 25.5,
+            "strong_changes": 0
+          },
+          {
+            "camera_travel_cm": 7.5,
+            "map": "city",
+            "pixels": 8320,
+            "return_changes": 0,
+            "seam_metres": 20.4,
+            "strong_changes": 0
+          },
+          {
+            "camera_travel_cm": 7.5,
+            "map": "city",
+            "pixels": 8320,
+            "return_changes": 0,
+            "seam_metres": 25.5,
+            "strong_changes": 0
+          },
+          {
+            "camera_travel_cm": 7.5,
+            "map": "jade",
+            "pixels": 8320,
+            "return_changes": 0,
+            "seam_metres": 20.4,
+            "strong_changes": 0
+          },
+          {
+            "camera_travel_cm": 7.5,
+            "map": "jade",
+            "pixels": 8320,
+            "return_changes": 0,
+            "seam_metres": 25.5,
+            "strong_changes": 0
+          },
+          {
+            "camera_travel_cm": 7.5,
+            "map": "valley",
+            "pixels": 8320,
+            "return_changes": 0,
+            "seam_metres": 20.4,
+            "strong_changes": 0
+          },
+          {
+            "camera_travel_cm": 7.5,
+            "map": "valley",
+            "pixels": 8320,
+            "return_changes": 0,
+            "seam_metres": 25.5,
+            "strong_changes": 0
+          }
+        ]
+      },
+      "measurements": [
+        {
+          "desired_radius_m": 6.5,
+          "max_stationary_step_m": 0.000236065214267001,
+          "measured_radius_m": 6.88380718231201,
+          "pitch": 0.189999997615814,
+          "venue": "pool/icefield",
+          "yaw": 0.300000011920929
+        },
+        {
+          "desired_radius_m": 10.0,
+          "max_stationary_step_m": 0.00012381341366563,
+          "measured_radius_m": 10.4164342880249,
+          "pitch": 0.25,
+          "venue": "pool/icefield",
+          "yaw": 2.70000004768372
+        },
+        {
+          "desired_radius_m": 16.0,
+          "max_stationary_step_m": 0.000385427207220346,
+          "measured_radius_m": 16.871488571167,
+          "pitch": 0.670000016689301,
+          "venue": "pool/icefield",
+          "yaw": 4.19999980926514
+        },
+        {
+          "desired_radius_m": 6.5,
+          "max_stationary_step_m": 0.000230614241445437,
+          "measured_radius_m": 6.88384628295898,
+          "pitch": 0.189999997615814,
+          "venue": "bridge/icefield",
+          "yaw": 0.300000011920929
+        },
+        {
+          "desired_radius_m": 10.0,
+          "max_stationary_step_m": 0.000362041260814294,
+          "measured_radius_m": 10.416392326355,
+          "pitch": 0.25,
+          "venue": "bridge/icefield",
+          "yaw": 2.70000004768372
+        },
+        {
+          "desired_radius_m": 16.0,
+          "max_stationary_step_m": 0.000376706186216325,
+          "measured_radius_m": 16.8714866638184,
+          "pitch": 0.670000016689301,
+          "venue": "bridge/icefield",
+          "yaw": 4.19999980926514
+        },
+        {
+          "camera_travel_cm": 7.5,
+          "map": "icefield",
+          "pixels": 8320,
+          "return_changes": 0,
+          "seam_metres": 20.4,
+          "strong_changes": 0
+        },
+        {
+          "camera_travel_cm": 7.5,
+          "map": "icefield",
+          "pixels": 8320,
+          "return_changes": 0,
+          "seam_metres": 25.5,
+          "strong_changes": 0
+        },
+        {
+          "desired_radius_m": 6.5,
+          "max_stationary_step_m": 0.000515397230628878,
+          "measured_radius_m": 6.88395309448242,
+          "pitch": 0.189999997615814,
+          "venue": "pool/aegean",
+          "yaw": 0.300000011920929
+        },
+        {
+          "desired_radius_m": 10.0,
+          "max_stationary_step_m": 0.000325346947647631,
+          "measured_radius_m": 10.4163827896118,
+          "pitch": 0.25,
+          "venue": "pool/aegean",
+          "yaw": 2.70000004768372
+        },
+        {
+          "desired_radius_m": 16.0,
+          "max_stationary_step_m": 0.000356694596121088,
+          "measured_radius_m": 16.8714923858643,
+          "pitch": 0.670000016689301,
+          "venue": "pool/aegean",
+          "yaw": 4.19999980926514
+        },
+        {
+          "desired_radius_m": 6.5,
+          "max_stationary_step_m": 0.00072022300446406,
+          "measured_radius_m": 6.88366889953613,
+          "pitch": 0.189999997615814,
+          "venue": "bridge/aegean",
+          "yaw": 0.300000011920929
+        },
+        {
+          "desired_radius_m": 10.0,
+          "max_stationary_step_m": 0.000325061671901494,
+          "measured_radius_m": 10.4164381027222,
+          "pitch": 0.25,
+          "venue": "bridge/aegean",
+          "yaw": 2.70000004768372
+        },
+        {
+          "desired_radius_m": 16.0,
+          "max_stationary_step_m": 0.000366786669474095,
+          "measured_radius_m": 16.8715267181396,
+          "pitch": 0.670000016689301,
+          "venue": "bridge/aegean",
+          "yaw": 4.19999980926514
+        },
+        {
+          "camera_travel_cm": 7.5,
+          "map": "aegean",
+          "pixels": 8320,
+          "return_changes": 0,
+          "seam_metres": 20.4,
+          "strong_changes": 0
+        },
+        {
+          "camera_travel_cm": 7.5,
+          "map": "aegean",
+          "pixels": 8320,
+          "return_changes": 0,
+          "seam_metres": 25.5,
+          "strong_changes": 0
+        },
+        {
+          "desired_radius_m": 6.5,
+          "max_stationary_step_m": 0.000241520727286115,
+          "measured_radius_m": 6.88379240036011,
+          "pitch": 0.189999997615814,
+          "venue": "pool/city",
+          "yaw": 0.300000011920929
+        },
+        {
+          "desired_radius_m": 10.0,
+          "max_stationary_step_m": 0.000282584253000095,
+          "measured_radius_m": 10.4164123535156,
+          "pitch": 0.25,
+          "venue": "pool/city",
+          "yaw": 2.70000004768372
+        },
+        {
+          "desired_radius_m": 16.0,
+          "max_stationary_step_m": 0.000366171210771427,
+          "measured_radius_m": 16.8714923858643,
+          "pitch": 0.670000016689301,
+          "venue": "pool/city",
+          "yaw": 4.19999980926514
+        },
+        {
+          "camera_travel_cm": 7.5,
+          "map": "city",
+          "pixels": 8320,
+          "return_changes": 0,
+          "seam_metres": 20.4,
+          "strong_changes": 0
+        },
+        {
+          "camera_travel_cm": 7.5,
+          "map": "city",
+          "pixels": 8320,
+          "return_changes": 0,
+          "seam_metres": 25.5,
+          "strong_changes": 0
+        },
+        {
+          "desired_radius_m": 6.5,
+          "max_stationary_step_m": 0.000490222941152751,
+          "measured_radius_m": 6.88393259048462,
+          "pitch": 0.189999997615814,
+          "venue": "pool/jade",
+          "yaw": 0.300000011920929
+        },
+        {
+          "desired_radius_m": 10.0,
+          "max_stationary_step_m": 0.000108236781670712,
+          "measured_radius_m": 10.4164161682129,
+          "pitch": 0.25,
+          "venue": "pool/jade",
+          "yaw": 2.70000004768372
+        },
+        {
+          "desired_radius_m": 16.0,
+          "max_stationary_step_m": 0.000395424227463081,
+          "measured_radius_m": 16.8714790344238,
+          "pitch": 0.670000016689301,
+          "venue": "pool/jade",
+          "yaw": 4.19999980926514
+        },
+        {
+          "camera_travel_cm": 7.5,
+          "map": "jade",
+          "pixels": 8320,
+          "return_changes": 0,
+          "seam_metres": 20.4,
+          "strong_changes": 0
+        },
+        {
+          "camera_travel_cm": 7.5,
+          "map": "jade",
+          "pixels": 8320,
+          "return_changes": 0,
+          "seam_metres": 25.5,
+          "strong_changes": 0
+        },
+        {
+          "desired_radius_m": 6.5,
+          "max_stationary_step_m": 0.00021761805692222,
+          "measured_radius_m": 6.88383960723877,
+          "pitch": 0.189999997615814,
+          "venue": "pool/valley",
+          "yaw": 0.300000011920929
+        },
+        {
+          "desired_radius_m": 10.0,
+          "max_stationary_step_m": 0.000329701084410772,
+          "measured_radius_m": 10.4163885116577,
+          "pitch": 0.25,
+          "venue": "pool/valley",
+          "yaw": 2.70000004768372
+        },
+        {
+          "desired_radius_m": 16.0,
+          "max_stationary_step_m": 0.000362648366717622,
+          "measured_radius_m": 16.8714866638184,
+          "pitch": 0.670000016689301,
+          "venue": "pool/valley",
+          "yaw": 4.19999980926514
+        },
+        {
+          "camera_travel_cm": 7.5,
+          "map": "valley",
+          "pixels": 8320,
+          "return_changes": 0,
+          "seam_metres": 20.4,
+          "strong_changes": 0
+        },
+        {
+          "camera_travel_cm": 7.5,
+          "map": "valley",
+          "pixels": 8320,
+          "return_changes": 0,
+          "seam_metres": 25.5,
+          "strong_changes": 0
+        }
+      ],
+      "attempts": [
+        {
+          "log": ".qa-artifacts/20261204-020601-168227/spa_camera_review/run.log",
+          "failures": [
+            "ERROR: Can't open pack-referenced file \"res://assets/audio/music/night1.mp3.import\" from pack \"/Users/wangtaizhi/兔兔的世界/.qa-artifacts/20261204-020601-168227/pack-harness/under-test.pck\".",
+            "ERROR: Can't open pack-referenced file \"res://assets/audio/music/night2.mp3.import\" from pack \"/Users/wangtaizhi/兔兔的世界/.qa-artifacts/20261204-020601-168227/pack-harness/under-test.pck\".",
+            "ERROR: Can't open pack-referenced file \"res://scenes/aegean_spring_walk.res\" from pack \"/Users/wangtaizhi/兔兔的世界/.qa-artifacts/20261204-020601-168227/pack-harness/under-test.pck\".",
+            "ERROR: Unrecognized binary resource file: 'res://scenes/aegean_spring_walk.res'.",
+            "ERROR: Can't open pack-referenced file \"res://scenes/city.tscn.remap\" from pack \"/Users/wangtaizhi/兔兔的世界/.qa-artifacts/20261204-020601-168227/pack-harness/under-test.pck\"."
+          ],
+          "exit_diagnostics": []
+        },
+        {
+          "log": ".qa-artifacts/20261204-021145-790334/spa_camera_review/run.log",
+          "failures": [],
+          "exit_diagnostics": []
+        }
+      ]
+    },
+    "aegean_paving": {
+      "checks": 0,
+      "log": ".qa-artifacts/20261204-021145-790334/aegean_paving/run.log",
+      "result": "AEGEAN_PAVING",
+      "summary": "AEGEAN_PAVING meshes=871 horizontal_faces=57705 stair_joints=396 failures=0",
+      "attempts": [
+        {
+          "log": ".qa-artifacts/20261204-021145-790334/aegean_paving/run.log",
+          "failures": [],
+          "exit_diagnostics": []
+        }
+      ]
+    },
+    "icefield_sky_seam": {
+      "checks": 0,
+      "log": ".qa-artifacts/20261204-021145-790334/icefield_sky_seam/run.log",
+      "result": "POLAR_SKY_SEAM",
+      "summary": "POLAR_SKY_SEAM edge_pixels=0 visible_mountain_samples=17890 renderer=gl_compatibility",
+      "attempts": [
+        {
+          "log": ".qa-artifacts/20261204-021145-790334/icefield_sky_seam/run.log",
+          "failures": [],
+          "exit_diagnostics": []
+        }
+      ]
+    },
+    "spa_island_walk": {
+      "checks": 202,
+      "log": ".qa-artifacts/20261204-021324-310028/spa_island_walk/run.log",
+      "result": "SPA_ISLAND_WALK_RESULT",
+      "map_frames": {
+        "aegean": {
+          "entry_40m": {
+            "current_and_next_ms": [
+              16.699,
+              16.513,
+              17.757
+            ],
+            "previous_ms": [
+              16.55,
+              16.71
+            ]
+          },
+          "fps": 60.1616611126773,
+          "game_hour_at_pan_start": 19.3022283066642,
+          "max_ms": 23.831,
+          "over_50ms": 0,
+          "p95_ms": 17.947,
+          "p99_ms": 19.067,
+          "samples": 599,
+          "visible_residents": 4
+        },
+        "city": {
+          "entry_40m": {
+            "current_and_next_ms": [
+              17.506,
+              16.703,
+              16.778
+            ],
+            "previous_ms": [
+              15.652,
+              17.438
+            ]
+          },
+          "fps": 60.1281261104631,
+          "game_hour_at_pan_start": 16.3275545933333,
+          "max_ms": 24.506,
+          "over_50ms": 0,
+          "p95_ms": 19.725,
+          "p99_ms": 21.508,
+          "samples": 599,
+          "visible_residents": 5
+        },
+        "icefield": {
+          "entry_40m": {
+            "current_and_next_ms": [
+              17.053,
+              16.439,
+              16.551
+            ],
+            "previous_ms": [
+              16.866,
+              16.353
+            ]
+          },
+          "fps": 60.0058503199643,
+          "game_hour_at_pan_start": 17.4847182622212,
+          "max_ms": 30.751,
+          "over_50ms": 0,
+          "p95_ms": 17.026,
+          "p99_ms": 21.157,
+          "samples": 599,
+          "visible_residents": 6
+        },
+        "jade": {
+          "entry_40m": {
+            "current_and_next_ms": [
+              18.167,
+              15.058,
+              17.77
+            ],
+            "previous_ms": [
+              16.68,
+              16.449
+            ]
+          },
+          "fps": 59.9729811207258,
+          "game_hour_at_pan_start": 18.3179377177761,
+          "max_ms": 40.238,
+          "over_50ms": 0,
+          "p95_ms": 17.09,
+          "p99_ms": 18.797,
+          "samples": 599,
+          "visible_residents": 23
+        },
+        "valley": {
+          "entry_40m": {
+            "current_and_next_ms": [
+              21.018,
+              15.603,
+              16.553
+            ],
+            "previous_ms": [
+              20.136,
+              12.924
+            ]
+          },
+          "fps": 60.1317658651741,
+          "game_hour_at_pan_start": 16.8843108688884,
+          "max_ms": 25.187,
+          "over_50ms": 0,
+          "p95_ms": 21.305,
+          "p99_ms": 22.522,
+          "samples": 599,
+          "visible_residents": 2
+        }
+      },
+      "failures": [],
+      "attempts": [
+        {
+          "log": ".qa-artifacts/20261204-021324-310028/spa_island_walk/run.log",
+          "failures": [],
+          "exit_diagnostics": []
+        }
+      ]
+    },
+    "spa_warm_occupied_pool": {
+      "checks": 28,
+      "log": ".qa-artifacts/20261204-022207-239185/spa_warm_occupied_pool/run.log",
+      "result": "SPA_ISLAND_WALK_RESULT",
+      "map_frames": {
+        "city": {}
+      },
+      "failures": [],
+      "attempts": [
+        {
+          "log": ".qa-artifacts/20261204-022207-239185/spa_warm_occupied_pool/run.log",
+          "failures": [],
+          "exit_diagnostics": []
+        }
+      ]
+    },
+    "spa_occupied_performance": {
+      "checks": 19,
+      "log": ".qa-artifacts/20261204-022207-239185/spa_occupied_performance/run.log",
+      "result": "SPA_PLAYTHROUGH_RESULT",
+      "summary": "SPA_PLAYTHROUGH_RESULT PASS passed=19 failures=[]",
+      "measurements": [
+        {
+          "fps": 59.9969101591268,
+          "frames": 240,
+          "game_hour_at_pan_start": 16.1954427266664,
+          "gpu": "Apple M1 Pro (Apple7)",
+          "max_draw_calls": 1475,
+          "max_ms": 20.622,
+          "models": 32,
+          "over_50ms": 0,
+          "p95_ms": 17.977,
+          "paid_commit_to_all_models_ms": 619.498,
+          "resolution": "(1280, 800)",
+          "scale_3d": 1.0,
+          "visible_guests": 2
+        }
+      ],
+      "attempts": [
+        {
+          "log": ".qa-artifacts/20261204-022207-239185/spa_occupied_performance/run.log",
+          "failures": [],
+          "exit_diagnostics": []
+        }
+      ]
+    },
+    "spa_mature_garden": {
+      "checks": 38,
+      "log": ".qa-artifacts/20261204-022720-283041/spa_mature_garden/run.log",
+      "result": "SPA_PLAYTHROUGH_RESULT",
+      "summary": "SPA_PLAYTHROUGH_RESULT PASS passed=38 failures=[]",
+      "measurements": [
+        {
+          "decorations": 24,
+          "facilities": 4,
+          "first_guest": {
+            "current_and_next_ms": [
+              16.618,
+              16.533,
+              16.677
+            ],
+            "previous_ms": [
+              16.86,
+              16.723
+            ],
+            "trigger": "visible_resident_enters_40m_garden"
+          },
+          "fps": 60.0112521097706,
+          "frames": 240,
+          "game_hour_at_pan_start": 16.2747384488886,
+          "gpu": "Apple M1 Pro (Apple7)",
+          "instance_shaders": {
+            "lamplight.gdshader": 76,
+            "spring_water.gdshader": 30
+          },
+          "instances_using_shader_parameters": 106,
+          "map": "aegean",
+          "max_draw_calls": 574,
+          "max_ms": 19.384,
+          "models": 58,
+          "over_50ms": 0,
+          "p95_ms": 18.4,
+          "paid_commit_to_all_models_ms": 1009.975,
+          "pool_water_instances": 30,
+          "price_paid": 3327,
+          "reachable_pools": 30,
+          "rendering_method": "forward_plus",
+          "resolution": "(1280, 800)",
+          "scale_3d": 1.0,
+          "scene_mesh_instances": 3374,
+          "visible_guests": 1,
+          "window": {
+            "actual_size": "(1280, 800)",
+            "display": "native_window",
+            "focused_frames": 240,
+            "frames": 240,
+            "mode": 0,
+            "os_pixels": "(1280, 800)"
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "log": ".qa-artifacts/20261204-022207-239185/spa_mature_garden/run.log",
+          "failures": [
+            "FAIL 庭院营业转镜 P95 ≤25 ms，单帧 ≤50 ms",
+            "SPA_PLAYTHROUGH_RESULT FAIL passed=36 failures=[\"庭院营业转镜 P95 ≤25 ms，单帧 ≤50 ms\"]"
+          ],
+          "exit_diagnostics": []
+        },
+        {
+          "log": ".qa-artifacts/20261204-022720-283041/spa_mature_garden/run.log",
+          "failures": [],
+          "exit_diagnostics": []
+        }
+      ]
+    },
+    "spa_full_garden": {
+      "checks": 177,
+      "log": ".qa-artifacts/20261204-022506-311517/spa_full_garden/run.log",
+      "result": "SPA_PLAYTHROUGH_RESULT",
+      "summary": "SPA_PLAYTHROUGH_RESULT PASS passed=177 failures=[]",
+      "measurements": [
+        {
+          "decorations": 146,
+          "displayed_bodies": {
+            "display_intervals": 0,
+            "focused_intervals": 0,
+            "max_displayed_backwards_while_pressing_m": 0.0,
+            "max_displayed_player_step_m": 0.0,
+            "max_same_phase_guest_step_m": 0.0,
+            "max_same_phase_visible_guest_step_m": 0.0,
+            "physical_w_frames": 0,
+            "rendered_intervals_with_input": 0
+          },
+          "facilities": 4,
+          "first_guest": {
+            "current_and_next_ms": [
+              16.536,
+              16.55,
+              16.744
+            ],
+            "previous_ms": [
+              14.439,
+              16.317
+            ],
+            "trigger": "visible_resident_enters_40m_garden"
+          },
+          "fps": 59.8643025920993,
+          "frames": 240,
+          "game_hour_at_pan_start": 16.3942563533329,
+          "gpu": "Apple M1 Pro (Apple7)",
+          "instance_shaders": {
+            "lamplight.gdshader": 76,
+            "spring_water.gdshader": 30
+          },
+          "instances_using_shader_parameters": 106,
+          "map": "aegean",
+          "max_draw_calls": 588,
+          "max_ms": 24.938,
+          "models": 180,
+          "over_50ms": 0,
+          "p95_ms": 17.731,
+          "paid_commit_to_all_models_ms": 3097.321,
+          "pool_water_instances": 30,
+          "price_paid": 6443,
+          "reachable_pools": 30,
+          "rendering_method": "forward_plus",
+          "resolution": "(1280, 800)",
+          "scale_3d": 1.0,
+          "scene_mesh_instances": 3496,
+          "slow_frame_context": [],
+          "slow_frames": [],
+          "visible_guests": 1,
+          "window": {
+            "actual_size": "(1280, 800)",
+            "display": "native_window",
+            "focused_frames": 240,
+            "frames": 240,
+            "mode": 0,
+            "os_pixels": "(1280, 800)"
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "log": ".qa-artifacts/20261204-022506-311517/spa_full_garden/run.log",
+          "failures": [],
+          "exit_diagnostics": []
+        }
+      ]
+    }
+  }
+}

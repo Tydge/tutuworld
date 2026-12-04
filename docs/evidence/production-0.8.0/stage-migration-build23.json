@@ -1,0 +1,86 @@
+{
+  "ok": true,
+  "checks": {
+    "accounts_and_sessions": true,
+    "characters_including_wallet_inventory_equipment_stats": true,
+    "clock": true,
+    "existing_house_layouts": true,
+    "parcels": true,
+    "existing_farm_plots": true,
+    "existing_resources": true,
+    "care_history": true,
+    "old_doors": true,
+    "other_world": true,
+    "new_aegean": true,
+    "five_existing_spas": true,
+    "each_spa_field_unchanged": true,
+    "spa_full_records": true,
+    "all_saved_wallets": true,
+    "tip_receipts_and_wallets": true
+  },
+  "spa_fields_unchanged": {
+    "city": {
+      "elements": true,
+      "stock": true,
+      "revision": true,
+      "visits": true,
+      "tips": true
+    },
+    "valley": {
+      "elements": true,
+      "stock": true,
+      "revision": true,
+      "visits": true,
+      "tips": true
+    },
+    "icefield": {
+      "elements": true,
+      "stock": true,
+      "revision": true,
+      "visits": true,
+      "tips": true
+    },
+    "jade": {
+      "elements": true,
+      "stock": true,
+      "revision": true,
+      "visits": true,
+      "tips": true
+    },
+    "aegean": {
+      "elements": true,
+      "stock": true,
+      "revision": true,
+      "visits": true,
+      "tips": true
+    }
+  },
+  "accounts": 2,
+  "characters": 2,
+  "existing_plots": 336,
+  "existing_resources": 134,
+  "spa_sites": 5,
+  "saved_tip_receipts": 2,
+  "six_shell_recipients": 0,
+  "version": "0.8.0",
+  "previous_build": 22,
+  "build": 23,
+  "environment": "Isolated build 22 account/world pair actually operated via two clients before upgrading to the final signed build 23; no production accounts included.",
+  "build23_old_pool_migration": "Each existing pool without a recorded temperature preserves its original water and receives the new default, cold for soda and hot for the other seven waters.",
+  "economy_after_migration": {
+    "checks": 24,
+    "all_passed": true,
+    "old_jar_claimed_by_one_player": 5,
+    "old_wallets_before_purchases": [
+      725,
+      389
+    ],
+    "legacy_receipts": 2,
+    "new_natural_tip_after_visit": 6,
+    "prior_visits": 5,
+    "observed_visits": 6,
+    "observed_original_residents": 4,
+    "motion_packets_two_clients_combined": 1423,
+    "verified_remote_server_sha256": "ce0aa48d72876776206bd070edde2dc52f4c4644ffde031ca4f7c55108f7449b"
+  }
+}

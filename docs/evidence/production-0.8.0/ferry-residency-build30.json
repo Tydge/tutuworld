@@ -1,0 +1,323 @@
+{
+  "version": "0.8.0",
+  "build": 30,
+  "public_client_sha256": "a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8",
+  "test_display": "macOS 15.6.1, Apple M1 Pro, OpenGL compatibility, 960×600. Ordinary scene preparation and fare processing enabled. All in-scope test games and Windows VM were stopped before the 24 ferries began.",
+  "route": "Each crossing starts at the current island’s actual ferry stand with the active avatar and resident recorded. The test invokes the boat travel action, waits for normal loading and checks the old scene, avatar and original resident on arrival; it follows each normal ten-shell out / free return transaction. Repeat the home shore, icefield, valley, Jade and Aegean route three times in one process.",
+  "measurement_scope": "RenderingServer texture, render buffer and video counters are engine-reported. The settled home view is matched for position, time and camera across circuits. Wall-clock passage time includes loading and camera preparation.",
+  "runs": [
+    {
+      "log": ".qa-artifacts/20261204-120700-220436/spa_gl_crossmap_memory/run.log",
+      "samples": ".qa-artifacts/20261204-120700-220436/spa_gl_crossmap_memory/screenshots/crossmap-residency.json",
+      "actual_engine": "OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M1 Pro",
+      "result": "PASS",
+      "elapsed_passages_s": {
+        "minimum": 3.7343640000000002,
+        "median": 6.72174,
+        "maximum": 12.400672
+      },
+      "initial_live_city_warmup_s": 29.479,
+      "from_1000_shells_to": 880,
+      "paid_voyages": 12,
+      "return_voyages": 12,
+      "all_old_worlds_avatars_and_residents_released": true,
+      "same_shore_after_three_circuits": {
+        "texture_bytes": [
+          91822270,
+          91778580,
+          91778580
+        ],
+        "render_buffer_bytes": [
+          157752010,
+          157771254,
+          157786094
+        ],
+        "video_bytes": [
+          249574280,
+          249549834,
+          249564674
+        ],
+        "resources": [
+          2459,
+          2459,
+          2459
+        ],
+        "nodes": [
+          4998,
+          4998,
+          4998
+        ],
+        "unparented_nodes": [
+          0,
+          0,
+          0
+        ]
+      },
+      "spread_from_min_to_max": {
+        "texture_bytes": 43690,
+        "render_buffer_bytes": 34084,
+        "video_bytes": 24446,
+        "resources": 0,
+        "nodes": 0,
+        "unparented_nodes": 0
+      },
+      "runtime_errors": [],
+      "diagnostics_after_last_test_frame": [],
+      "full": {
+        "after_disposal": {
+          "circuit": 0,
+          "drawn_objects": 0,
+          "nodes": 3,
+          "render_buffer_bytes": 65797610,
+          "resources": 789,
+          "texture_bytes": 86855788,
+          "unparented_nodes": 0,
+          "video_bytes": 152653398
+        },
+        "after_unloading_each_circuit": [],
+        "city_after_each_circuit": [
+          {
+            "circuit": 1,
+            "drawn_objects": 1657,
+            "nodes": 4998,
+            "render_buffer_bytes": 157752010,
+            "resources": 2459,
+            "texture_bytes": 91822270,
+            "unparented_nodes": 0,
+            "video_bytes": 249574280
+          },
+          {
+            "circuit": 2,
+            "drawn_objects": 1697,
+            "nodes": 4998,
+            "render_buffer_bytes": 157771254,
+            "resources": 2459,
+            "texture_bytes": 91778580,
+            "unparented_nodes": 0,
+            "video_bytes": 249549834
+          },
+          {
+            "circuit": 3,
+            "drawn_objects": 1662,
+            "nodes": 4998,
+            "render_buffer_bytes": 157786094,
+            "resources": 2459,
+            "texture_bytes": 91778580,
+            "unparented_nodes": 0,
+            "video_bytes": 249564674
+          }
+        ],
+        "disposal_ms": [
+          338.753
+        ],
+        "ferries": [
+          {
+            "fare_paid": 10,
+            "from": "city",
+            "ms": 12400.672,
+            "old_map_player_and_original_resident_released": true,
+            "to": "icefield",
+            "wallet_after": 990
+          },
+          {
+            "fare_paid": 0,
+            "from": "icefield",
+            "ms": 7388.472,
+            "old_map_player_and_original_resident_released": true,
+            "to": "city",
+            "wallet_after": 990
+          },
+          {
+            "fare_paid": 10,
+            "from": "city",
+            "ms": 8494.433,
+            "old_map_player_and_original_resident_released": true,
+            "to": "valley",
+            "wallet_after": 980
+          },
+          {
+            "fare_paid": 0,
+            "from": "valley",
+            "ms": 6690.381,
+            "old_map_player_and_original_resident_released": true,
+            "to": "city",
+            "wallet_after": 980
+          },
+          {
+            "fare_paid": 10,
+            "from": "city",
+            "ms": 8576.432,
+            "old_map_player_and_original_resident_released": true,
+            "to": "jade",
+            "wallet_after": 970
+          },
+          {
+            "fare_paid": 0,
+            "from": "jade",
+            "ms": 7537.073,
+            "old_map_player_and_original_resident_released": true,
+            "to": "city",
+            "wallet_after": 970
+          },
+          {
+            "fare_paid": 10,
+            "from": "city",
+            "ms": 5884.223,
+            "old_map_player_and_original_resident_released": true,
+            "to": "aegean",
+            "wallet_after": 960
+          },
+          {
+            "fare_paid": 0,
+            "from": "aegean",
+            "ms": 7567.651,
+            "old_map_player_and_original_resident_released": true,
+            "to": "city",
+            "wallet_after": 960
+          },
+          {
+            "fare_paid": 10,
+            "from": "city",
+            "ms": 4770.88,
+            "old_map_player_and_original_resident_released": true,
+            "to": "icefield",
+            "wallet_after": 950
+          },
+          {
+            "fare_paid": 0,
+            "from": "icefield",
+            "ms": 7144.627,
+            "old_map_player_and_original_resident_released": true,
+            "to": "city",
+            "wallet_after": 950
+          },
+          {
+            "fare_paid": 10,
+            "from": "city",
+            "ms": 3857.217,
+            "old_map_player_and_original_resident_released": true,
+            "to": "valley",
+            "wallet_after": 940
+          },
+          {
+            "fare_paid": 0,
+            "from": "valley",
+            "ms": 6537.724,
+            "old_map_player_and_original_resident_released": true,
+            "to": "city",
+            "wallet_after": 940
+          },
+          {
+            "fare_paid": 10,
+            "from": "city",
+            "ms": 4912.815,
+            "old_map_player_and_original_resident_released": true,
+            "to": "jade",
+            "wallet_after": 930
+          },
+          {
+            "fare_paid": 0,
+            "from": "jade",
+            "ms": 7239.849,
+            "old_map_player_and_original_resident_released": true,
+            "to": "city",
+            "wallet_after": 930
+          },
+          {
+            "fare_paid": 10,
+            "from": "city",
+            "ms": 4739.982,
+            "old_map_player_and_original_resident_released": true,
+            "to": "aegean",
+            "wallet_after": 920
+          },
+          {
+            "fare_paid": 0,
+            "from": "aegean",
+            "ms": 7483.288,
+            "old_map_player_and_original_resident_released": true,
+            "to": "city",
+            "wallet_after": 920
+          },
+          {
+            "fare_paid": 10,
+            "from": "city",
+            "ms": 4759.122,
+            "old_map_player_and_original_resident_released": true,
+            "to": "icefield",
+            "wallet_after": 910
+          },
+          {
+            "fare_paid": 0,
+            "from": "icefield",
+            "ms": 6753.099,
+            "old_map_player_and_original_resident_released": true,
+            "to": "city",
+            "wallet_after": 910
+          },
+          {
+            "fare_paid": 10,
+            "from": "city",
+            "ms": 3734.364,
+            "old_map_player_and_original_resident_released": true,
+            "to": "valley",
+            "wallet_after": 900
+          },
+          {
+            "fare_paid": 0,
+            "from": "valley",
+            "ms": 6605.396,
+            "old_map_player_and_original_resident_released": true,
+            "to": "city",
+            "wallet_after": 900
+          },
+          {
+            "fare_paid": 10,
+            "from": "city",
+            "ms": 5447.739,
+            "old_map_player_and_original_resident_released": true,
+            "to": "jade",
+            "wallet_after": 890
+          },
+          {
+            "fare_paid": 0,
+            "from": "jade",
+            "ms": 7264.364,
+            "old_map_player_and_original_resident_released": true,
+            "to": "city",
+            "wallet_after": 890
+          },
+          {
+            "fare_paid": 10,
+            "from": "city",
+            "ms": 4338.092,
+            "old_map_player_and_original_resident_released": true,
+            "to": "aegean",
+            "wallet_after": 880
+          },
+          {
+            "fare_paid": 0,
+            "from": "aegean",
+            "ms": 7442.417,
+            "old_map_player_and_original_resident_released": true,
+            "to": "city",
+            "wallet_after": 880
+          }
+        ],
+        "gpu": "Apple M1 Pro",
+        "maps_per_circuit": [
+          "city",
+          "icefield",
+          "city",
+          "valley",
+          "city",
+          "jade",
+          "city",
+          "aegean",
+          "city"
+        ],
+        "rendering_method": "gl_compatibility"
+      }
+    }
+  ]
+}

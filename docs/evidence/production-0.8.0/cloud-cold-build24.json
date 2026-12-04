@@ -1,0 +1,384 @@
+{
+  "raw": {
+    "instrumented": false,
+    "world_properties": {
+      "CPUWeight": "160",
+      "Nice": "0"
+    },
+    "auth_properties": {
+      "CPUWeight": "40",
+      "Nice": "0"
+    },
+    "server_ready_after_s": 9.554,
+    "map_scenes_constructed_before_listener": 5,
+    "first_join_after_hello_ms": 407.2,
+    "second_authentication_ms": 370.2,
+    "second_join_request_ms": 12.3,
+    "second_connect_to_playable_ms": 419.1,
+    "first_island": "city",
+    "second_island": "aegean",
+    "timestamps": {
+      "first_ready": 1796292547.5502727,
+      "second_connect": 1796292553.556947,
+      "second_auth_start": 1796292553.5935662,
+      "second_auth_return": 1796292553.963758,
+      "second_ready": 1796292553.9760683
+    },
+    "first_client": {
+      "during_second_entry_with_200ms_margin": {
+        "movement_broadcasts": 7,
+        "walked_m": 2.342,
+        "largest_packet_gap_ms": 138.901,
+        "distinct_acks": 7
+      },
+      "before": {
+        "movement_broadcasts": 50,
+        "walked_m": 17.44,
+        "largest_packet_gap_ms": 136.476,
+        "distinct_acks": 50
+      },
+      "after": {
+        "movement_broadcasts": 223,
+        "walked_m": 75.512,
+        "largest_packet_gap_ms": 139.958,
+        "distinct_acks": 223
+      }
+    },
+    "official_30s_windows": [
+      {
+        "end": 1796292577.06607,
+        "message": "NET_SERVER players=2 queued_inputs=0 frame_ms_avg=33.3 frame_ms_max=86.6"
+      }
+    ]
+  },
+  "instrumented": {
+    "instrumented": true,
+    "world_properties": {
+      "CPUWeight": "160",
+      "Nice": "0"
+    },
+    "auth_properties": {
+      "CPUWeight": "40",
+      "Nice": "0"
+    },
+    "server_ready_after_s": 9.986,
+    "map_scenes_constructed_before_listener": 5,
+    "first_join_after_hello_ms": 424.5,
+    "second_authentication_ms": 336.4,
+    "second_join_request_ms": 41.2,
+    "second_connect_to_playable_ms": 418.2,
+    "first_island": "city",
+    "second_island": "aegean",
+    "timestamps": {
+      "first_ready": 1796292592.134481,
+      "second_connect": 1796292598.141106,
+      "second_auth_start": 1796292598.181727,
+      "second_auth_return": 1796292598.518086,
+      "second_ready": 1796292598.559271
+    },
+    "first_client": {
+      "during_second_entry_with_200ms_margin": {
+        "movement_broadcasts": 7,
+        "walked_m": 2.167,
+        "largest_packet_gap_ms": 141.129,
+        "distinct_acks": 7
+      },
+      "before": {
+        "movement_broadcasts": 49,
+        "walked_m": 17.496,
+        "largest_packet_gap_ms": 141.36,
+        "distinct_acks": 49
+      },
+      "after": {
+        "movement_broadcasts": 221,
+        "walked_m": 74.982,
+        "largest_packet_gap_ms": 140.818,
+        "distinct_acks": 221
+      }
+    },
+    "official_30s_windows": [
+      {
+        "end": 1796292621.584084,
+        "message": "NET_SERVER players=2 queued_inputs=0 frame_ms_avg=33.3 frame_ms_max=87.1"
+      }
+    ],
+    "minimum_players_after_both_joined": 2,
+    "frames_during_second_entry": [
+      {
+        "end": 1796292597.94813,
+        "main_cpu_ms": 4.745,
+        "main_runnable_ms": 0.268,
+        "ms": 35.748,
+        "players": 1,
+        "segments": {}
+      },
+      {
+        "end": 1796292597.98025,
+        "main_cpu_ms": 4.766,
+        "main_runnable_ms": 0.092,
+        "ms": 32.108,
+        "players": 1,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.01252,
+        "main_cpu_ms": 3.365,
+        "main_runnable_ms": 0.104,
+        "ms": 32.1,
+        "players": 1,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.04799,
+        "main_cpu_ms": 6.507,
+        "main_runnable_ms": 0.136,
+        "ms": 35.631,
+        "players": 1,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.08047,
+        "main_cpu_ms": 4.625,
+        "main_runnable_ms": 0.179,
+        "ms": 32.386,
+        "players": 1,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.11254,
+        "main_cpu_ms": 2.976,
+        "main_runnable_ms": 0.144,
+        "ms": 32.003,
+        "players": 1,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.14823,
+        "main_cpu_ms": 6.872,
+        "main_runnable_ms": 0.144,
+        "ms": 35.807,
+        "players": 1,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.18028,
+        "main_cpu_ms": 4.991,
+        "main_runnable_ms": 0.106,
+        "ms": 32.085,
+        "players": 1,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.21258,
+        "main_cpu_ms": 4.123,
+        "main_runnable_ms": 0.312,
+        "ms": 32.225,
+        "players": 1,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.25245,
+        "main_cpu_ms": 18.527,
+        "main_runnable_ms": 9.813,
+        "ms": 39.802,
+        "players": 1,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.28452,
+        "main_cpu_ms": 6.236,
+        "main_runnable_ms": 5.217,
+        "ms": 32.078,
+        "players": 1,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.31439,
+        "main_cpu_ms": 4.384,
+        "main_runnable_ms": 2.099,
+        "ms": 29.908,
+        "players": 1,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.35292,
+        "main_cpu_ms": 8.833,
+        "main_runnable_ms": 5.678,
+        "ms": 38.535,
+        "players": 1,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.38327,
+        "main_cpu_ms": 5.75,
+        "main_runnable_ms": 2.28,
+        "ms": 30.368,
+        "players": 1,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.41277,
+        "main_cpu_ms": 4.908,
+        "main_runnable_ms": 5.364,
+        "ms": 29.502,
+        "players": 1,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.45433,
+        "main_cpu_ms": 7.803,
+        "main_runnable_ms": 4.821,
+        "ms": 41.539,
+        "players": 1,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.48287,
+        "main_cpu_ms": 8.313,
+        "main_runnable_ms": 3.623,
+        "ms": 28.542,
+        "players": 1,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.51286,
+        "main_cpu_ms": 4.613,
+        "main_runnable_ms": 1.805,
+        "ms": 29.952,
+        "players": 1,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.54813,
+        "main_cpu_ms": 7.144,
+        "main_runnable_ms": 0.928,
+        "ms": 35.41,
+        "players": 1,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.58475,
+        "main_cpu_ms": 21.37,
+        "main_runnable_ms": 2.52,
+        "ms": 36.603,
+        "players": 2,
+        "segments": {
+          "first_snapshot_encode_and_send_ms": 4.289,
+          "first_snapshot_total_ms": 4.531,
+          "join_ms": 3.29
+        }
+      },
+      {
+        "end": 1796292598.61667,
+        "main_cpu_ms": 11.927,
+        "main_runnable_ms": 0.393,
+        "ms": 31.765,
+        "players": 2,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.65316,
+        "main_cpu_ms": 15.316,
+        "main_runnable_ms": 0.32,
+        "ms": 36.615,
+        "players": 2,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.68356,
+        "main_cpu_ms": 8.581,
+        "main_runnable_ms": 0.206,
+        "ms": 30.264,
+        "players": 2,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.7174,
+        "main_cpu_ms": 10.992,
+        "main_runnable_ms": 0.197,
+        "ms": 33.915,
+        "players": 2,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.75324,
+        "main_cpu_ms": 11.289,
+        "main_runnable_ms": 0.122,
+        "ms": 35.895,
+        "players": 2,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.78398,
+        "main_cpu_ms": 8.891,
+        "main_runnable_ms": 0.036,
+        "ms": 30.721,
+        "players": 2,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.81718,
+        "main_cpu_ms": 8.447,
+        "main_runnable_ms": 0.064,
+        "ms": 33.18,
+        "players": 2,
+        "segments": {}
+      },
+      {
+        "end": 1796292598.85313,
+        "main_cpu_ms": 14.428,
+        "main_runnable_ms": 0.16,
+        "ms": 35.996,
+        "players": 2,
+        "segments": {}
+      }
+    ],
+    "startup_and_first_entry_slowest": [
+      {
+        "end": 1796292592.46392,
+        "main_cpu_ms": 20.809,
+        "main_runnable_ms": 0.366,
+        "ms": 40.893,
+        "players": 1,
+        "segments": {}
+      },
+      {
+        "end": 1796292592.1585,
+        "main_cpu_ms": 26.167,
+        "main_runnable_ms": 0.262,
+        "ms": 36.349,
+        "players": 1,
+        "segments": {
+          "first_snapshot_encode_and_send_ms": 4.254,
+          "first_snapshot_total_ms": 4.427,
+          "join_ms": 4.223
+        }
+      },
+      {
+        "end": 1796292595.14852,
+        "main_cpu_ms": 6.031,
+        "main_runnable_ms": 0.0,
+        "ms": 36.147,
+        "players": 1,
+        "segments": {}
+      },
+      {
+        "end": 1796292594.94845,
+        "main_cpu_ms": 8.252,
+        "main_runnable_ms": 0.385,
+        "ms": 36.052,
+        "players": 1,
+        "segments": {}
+      }
+    ],
+    "second_entry_slowest": {
+      "end": 1796292598.45433,
+      "main_cpu_ms": 7.803,
+      "main_runnable_ms": 4.821,
+      "ms": 41.539,
+      "players": 1,
+      "segments": {}
+    },
+    "above_100ms_after_both_admitted": 0
+  }
+}

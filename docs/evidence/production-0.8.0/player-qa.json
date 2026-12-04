@@ -1,1463 +1,2867 @@
 {
   "version": "0.8.0",
-  "build": 22,
-  "client_update_sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b",
-  "server_sha256": "ce3b84790c321947543d604190fcb5d074a3a3a78e2d1706de8f4dfda3a973e1",
-  "environment": {
-    "engine": "Godot 4.6.3.stable",
-    "os": "macOS 15.6.1 arm64",
-    "renderer": "Metal Forward+ / Apple M1 Pro",
-    "frame_budget_resolution": [
-      1280,
-      800
+  "build": 30,
+  "shipping_client": {
+    "sha256": "a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8",
+    "bytes": 260347996
+  },
+  "shipping_server": {
+    "sha256": "f045d4313da9fa31acf32952179b2583579deac21b8cfe44e83bb487f7657416",
+    "bytes": 224273376
+  },
+  "environment": "Godot 4.6.3 stable, Apple M1 Pro, 16 GiB unified memory, macOS 15.6.1. Movement replay uses 60 Hz physics and two separate loopback WebSocket accounts; the filmed participant is a real rendered game client. GPU times label the specific run and any co-running Windows/servers.",
+  "currently_downloaded_from_public_entry": ".qa-artifacts/release-080-build30/public-30-city.pck",
+  "previous26_confirmed_failure": {
+    "path": ".qa-artifacts/release-080-build26/ice-controls/two26-original.ndjson",
+    "official_sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6",
+    "tracked_and_second": [
+      "SnowPanda",
+      "SnowBunny1"
     ],
-    "screenshot_resolution": [
-      2304,
-      1440
+    "walk_metres": 11,
+    "destination_tick": -1,
+    "last_stopped_physics_frames": 600,
+    "player": "(-51.39502, 2.769937, -9.36706)",
+    "real_hit": [
+      [
+        "HeadCollision",
+        "/root/FrostlightIsland/SnowBunny1",
+        "(-53.0, 2.880548, -9.953032)"
+      ]
     ],
-    "screenshot_render_scale": 1.0,
-    "authority": "two independent WebSocket sessions and isolated test users; single-player interaction run through engine keyboard/mouse input in a real GPU client",
-    "cpu_cores": 8,
-    "unified_memory_gib": 16,
-    "windows_native_comparison": {
-      "environment": "Windows 11 Pro ARM64, x86-64 release, Parallels WDDM",
-      "evidence": "windows-native.json"
+    "ordinary_input_after_a_1_8m_sidestep": {
+      "final": "(-58.30661, 3.208402, -9.211543)",
+      "outgoing_waypoint": "(-58.00483, 3.215954, -7.700368)",
+      "reached_original_goal": true,
+      "side_waypoint": "(-51.43142, 2.803822, -7.567428)",
+      "start": "(-51.39502, 2.769937, -9.36706)"
     }
   },
-  "local_client": {
-    "island_walk": {
-      "log": ".qa-artifacts/20261203-032022-508101/spa_island_walk/run.log",
-      "first_full_run_frame_exceptions": [
-        "valley playable camera pan P95 ≤25 ms and all frames ≤50 ms",
-        "aegean playable camera pan P95 ≤25 ms and all frames ≤50 ms"
-      ],
-      "independent_remeasurements": [
-        {
-          "map": "valley",
-          "first": {
-            "entry_40m": {
-              "current_and_next_ms": [
-                18.367,
-                16.123,
-                12.303
-              ],
-              "previous_ms": [
-                17.814,
-                14.985
-              ]
-            },
-            "fps": 59.4399638413535,
-            "guest_arrivals_on_approach": [
-              {
-                "current_and_next_ms": [
-                  18.698,
-                  13.411,
-                  15.077
-                ],
-                "previous_ms": [
-                  14.089,
-                  17.859
-                ],
-                "visible": 1
-              }
-            ],
-            "location": "(-120.5627, 48.001, -8.001466)",
-            "max_ms": 69.626,
-            "over_50ms": 1,
-            "p95_ms": 23.428,
-            "samples": 149,
-            "scale_3d": 1.0
+  "discarded_initial_overlap_and_replacement_controls": {
+    "diagnostic_only": true,
+    "release_affected": "unpackaged candidate; this run placed the stationary peer directly inside the other resident",
+    "source": ".qa-artifacts/20261204-023308-877608/spa_online_two_resident_view/screenshots/street-meeting.json",
+    "setup_stationary_player": "(-52.99279, 2.900257, -7.05)",
+    "second_original_already_there": "(-53.0, 2.859202, -6.791271)",
+    "initial_horizontal_separation_m": 0.25883,
+    "horizontal_correction_m": 1.45414423942566,
+    "second_resident_largest_step_m": 0.0,
+    "replacement_validation": "Both real collision shapes must find an empty saved position; wait 20 physics frames for the second player to settle before dispatching either original actor. Sample dynamic contacts and both approach distances from that moment."
+  },
+  "signed_pair_cases": {
+    "spa_two_resident_north_corner": [
+      {
+        "log": ".qa-artifacts/20261204-104437-382694/spa_two_resident_north_corner/run.log",
+        "failures": [],
+        "cleanup": [],
+        "assertions_passed": 23,
+        "terminal_summary": "SPA_STREET_MEETINGS_RESULT PASS",
+        "source_of_layout_and_actor_data_before_test_mount": "PACK_GAME_RESOURCES_BEFORE_TEST_MOUNT {\"res://scenes/aegean.tscn\":true,\"res://scenes/title.tscn\":true,\"res://scripts/services/session.gd\":true,\"res://scripts/spa/world.gd\":true} version=0.8.0",
+        "only_tests_mounted": true,
+        "real_resident_origins": {
+          "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+          "SnowPanda": "(-85.0, 4.109588, 61.0)"
+        },
+        "real_resident_positions_when_input_started": {
+          "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+          "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+        },
+        "two_residents_rejoined": {
+          "SnowBunny1": {
+            "arc_beyond_intersection_m": 10.5070838928223,
+            "at": "(-42.49292, 2.181047, -9.5)",
+            "offset_to_next_original_segment_m": 0.0,
+            "ordinary_id": "SnowBunny1",
+            "same_original": true,
+            "tick": 491
           },
-          "retest": {
-            "entry_40m": {
-              "current_and_next_ms": [
-                15.103,
-                24.26,
-                13.854
-              ],
-              "previous_ms": [
-                17.489,
-                12.195
-              ]
+          "SnowPanda": {
+            "arc_beyond_intersection_m": 10.5229263305664,
+            "at": "(-42.47707, 2.179895, -9.5)",
+            "offset_to_next_original_segment_m": 0.0,
+            "ordinary_id": "SnowPanda",
+            "same_original": true,
+            "tick": 300
+          }
+        },
+        "closest_to_active_player_m": {
+          "SnowBunny1": 1.7177962064743,
+          "SnowPanda": 1.70055770874023
+        },
+        "maximum_step_m": {
+          "SnowBunny1": 0.0616675689816475,
+          "SnowPanda": 0.0616666749119759
+        },
+        "actual_scenery_contacts": {},
+        "authority_maximum_step_and_time": {
+          "SnowBunny1": {
+            "after": "(-54.03516, 2.952736, -7.946091)",
+            "authoritative_velocity": "(-1.725311, 0.124583, 3.270807)",
+            "before": "(-54.0064, 2.95066, -8.000605)",
+            "engine_physics_tick": 111,
+            "engine_process_frame": 110,
+            "metres": 0.0616675689816475,
+            "physics_ticks_since_last_motion": 1,
+            "tick": 96,
+            "wall_ms_since_last_motion": 2.556
+          },
+          "SnowPanda": {
+            "after": "(-51.68077, 2.810094, -9.561666)",
+            "authoritative_velocity": "(0.0, 0.022488, -3.699932)",
+            "before": "(-51.68077, 2.809719, -9.5)",
+            "engine_physics_tick": 23,
+            "engine_process_frame": 22,
+            "metres": 0.0616666749119759,
+            "physics_ticks_since_last_motion": 1,
+            "tick": 8,
+            "wall_ms_since_last_motion": 2.824
+          }
+        },
+        "floor_warnings": {},
+        "walking_species": "bunny",
+        "standing_species": "",
+        "walk_11m": {
+          "completed_tick": 142,
+          "passed_first_actor_tick": 67,
+          "maximum_backwards_m": 0.0,
+          "side_steer_needed": false,
+          "sampled_stalls": 0
+        }
+      }
+    ],
+    "spa_online_two_resident_north_corner": [
+      {
+        "log": ".qa-artifacts/20261204-104443-600845/spa_online_two_resident_north_corner/run.log",
+        "failures": [],
+        "cleanup": [],
+        "assertions_passed": 41,
+        "terminal_summary": "SPA_ONLINE_STREET_MEETINGS_RESULT failures=0",
+        "source_of_layout_and_actor_data_before_test_mount": "PACK_GAME_RESOURCES_BEFORE_TEST_MOUNT {\"res://scenes/aegean.tscn\":true,\"res://scenes/title.tscn\":true,\"res://scripts/services/session.gd\":true,\"res://scripts/spa/world.gd\":true} version=0.8.0",
+        "only_tests_mounted": true,
+        "real_resident_origins": {
+          "SnowBunny1": "(-47.67508, 2.412022, 15.32488)",
+          "SnowPanda": "(-84.72749, 4.065215, 60.72753)"
+        },
+        "real_resident_positions_when_input_started": {
+          "SnowBunny1": "(-53.0, 2.865208, -7.658794)",
+          "SnowPanda": "(-51.90215, 2.824924, -9.5)"
+        },
+        "two_residents_rejoined": {
+          "SnowBunny1": {
+            "arc_beyond_intersection_m": 10.5294609069824,
+            "at": "(-42.47054, 2.179485, -9.5)",
+            "offset_to_next_original_segment_m": 0.0,
+            "ordinary_id": "SnowBunny1",
+            "same_original": true,
+            "tick": 491
+          },
+          "SnowPanda": {
+            "arc_beyond_intersection_m": 10.5329666137695,
+            "at": "(-42.46703, 2.179258, -9.5)",
+            "offset_to_next_original_segment_m": 0.0,
+            "ordinary_id": "SnowPanda",
+            "same_original": true,
+            "tick": 300
+          }
+        },
+        "closest_to_active_player_m": {
+          "SnowBunny1": 1.71636199951172,
+          "SnowPanda": 1.70868396759033
+        },
+        "maximum_step_m": {
+          "SnowBunny1": 0.106597706675529,
+          "SnowPanda": 0.113956123590469
+        },
+        "actual_scenery_contacts": {},
+        "authority_maximum_step_and_time": {
+          "SnowBunny1": {
+            "after": "(-53.0, 2.873715, -9.157315)",
+            "authoritative_velocity": "(0.0, 0.013124, -2.311926)",
+            "before": "(-53.0, 2.87311, -9.050719)",
+            "engine_physics_tick": 95,
+            "engine_process_frame": 58,
+            "metres": 0.106597706675529,
+            "physics_ticks_since_last_motion": 3,
+            "tick": 40,
+            "wall_ms_since_last_motion": 12.989
+          },
+          "SnowPanda": {
+            "after": "(-51.42721, 2.802548, -11.2)",
+            "authoritative_velocity": "(2.465691, -0.170198, 0.0)",
+            "before": "(-51.5409, 2.810396, -11.2)",
+            "engine_physics_tick": 95,
+            "engine_process_frame": 58,
+            "metres": 0.113956123590469,
+            "physics_ticks_since_last_motion": 3,
+            "tick": 40,
+            "wall_ms_since_last_motion": 13.097
+          }
+        },
+        "floor_warnings": {},
+        "walking_species": "bunny",
+        "standing_species": "panda",
+        "walk_11m": {
+          "completed_tick": 144,
+          "passed_first_actor_tick": 67,
+          "maximum_backwards_m": 0.0,
+          "side_steer_needed": false,
+          "sampled_stalls": 0
+        },
+        "second_connected_player": {
+          "at_input_start": {
+            "SnowBunny1": {
+              "at": "(-53.0, 2.86496, -7.614987)",
+              "xz_metres": 6.76041030883789
             },
-            "fps": 60.1096805988329,
-            "guest_arrivals_on_approach": [
-              {
-                "current_and_next_ms": [
-                  19.463,
-                  14.701,
-                  12.421
-                ],
-                "previous_ms": [
-                  15.855,
-                  16.825
-                ],
-                "visible": 1
+            "SnowPanda": {
+              "at": "(-51.94887, 2.828133, -9.5)",
+              "xz_metres": 7.03500509262085
+            }
+          },
+          "closest_original_m": {
+            "SnowBunny1": 2.51225662231445,
+            "SnowPanda": 5.62075853347778
+          },
+          "engine_body_and_head_clear": true,
+          "feet_after_settling": "(-47.0, 2.472125, -4.5)",
+          "frames": 492,
+          "frames_with_live_body_contact": 0,
+          "original_distances_before_departures": {
+            "SnowBunny1": {
+              "at": "(-47.67508, 2.412022, 15.32488)",
+              "xz_metres": 19.8363723754883
+            },
+            "SnowPanda": {
+              "at": "(-84.72749, 4.065215, 60.72753)",
+              "xz_metres": 75.3524703979492
+            }
+          },
+          "saved_setup": "(-47.0, 2.510875, -4.5)",
+          "walker_start": "(-107.0, 0.920626, 116.0)",
+          "horizontal_drift_m": 0.0,
+          "vertical_settling_m": 0.0
+        },
+        "two_peers_have_both_original_ids": true
+      }
+    ],
+    "spa_online_two_resident_north_view": [],
+    "spa_online_two_resident_north_observer": []
+  },
+  "signed_pair_accepted": true,
+  "public_download_player_cases": {
+    "spa_playthrough": [
+      {
+        "log": ".qa-artifacts/20261204-113401-175771/spa_playthrough/run.log",
+        "failures": [
+          "FAIL 自然产生的小费点击后当次全数进入领取者钱包并清空"
+        ],
+        "cleanup": [],
+        "assertions_passed": 194,
+        "summary": "SPA_PLAYTHROUGH_RESULT FAIL passed=194 failures=[\"自然产生的小费点击后当次全数进入领取者钱包并清空\"]",
+        "passing_terminal_measurement": false,
+        "rendered_waterline": {
+          "pools": [
+            "pool_cedar",
+            "pool_rock",
+            "pool_tile",
+            "pool_moon",
+            "pool_lotus",
+            "pool_terrace",
+            "pool_obsidian",
+            "pool_marble"
+          ],
+          "four_breathing_phase_measurements_per_pool": true,
+          "species": "bunny",
+          "neck_above_water_m": [
+            0.0147087574005127,
+            0.0318057537078857
+          ],
+          "minimum_eye_clearance_m": 0.802744626998901,
+          "maximum_body_center_above_m": -0.212680339813232
+        },
+        "earned_and_collected": {
+          "before_wallet": 8013,
+          "box_now": 0,
+          "observed": {
+            "after_box": 0,
+            "after_wallet": 8028,
+            "due": 8,
+            "pressed": true,
+            "settled": true
+          },
+          "wallet_now": 8028
+        }
+      },
+      {
+        "log": ".qa-artifacts/20261204-120031-550363/spa_playthrough/run.log",
+        "failures": [],
+        "cleanup": [],
+        "assertions_passed": 195,
+        "summary": "SPA_PLAYTHROUGH_RESULT PASS passed=195 failures=[]",
+        "passing_terminal_measurement": true,
+        "rendered_waterline": {
+          "pools": [
+            "pool_cedar",
+            "pool_rock",
+            "pool_tile",
+            "pool_moon",
+            "pool_lotus",
+            "pool_terrace",
+            "pool_obsidian",
+            "pool_marble"
+          ],
+          "four_breathing_phase_measurements_per_pool": true,
+          "species": "bunny",
+          "neck_above_water_m": [
+            0.0144565105438232,
+            0.032893180847168
+          ],
+          "minimum_eye_clearance_m": 0.802434921264648,
+          "maximum_body_center_above_m": -0.21159303188324
+        },
+        "earned_and_collected": {
+          "before_wallet": 8013,
+          "box_now": 0,
+          "observed": {
+            "actual_receipt": "已收取 11 贝壳币，小费箱已清空。",
+            "at_open": {
+              "box": 11,
+              "displayed_tip_label": "营业中   ·   到访 1 人次   ·   入口小费 11 贝",
+              "notice": "已取出一瓶冰牛奶（3 贝壳币）。",
+              "originals": {
+                "SnowBunny1": "exit",
+                "SnowBunny2": "return",
+                "SnowCat": "exit"
+              },
+              "physics_frame": 7139,
+              "visits": 1,
+              "wallet": 8013
+            },
+            "deposits": [],
+            "held_for_next_visitor": false,
+            "input_edges": {
+              "after_down": {
+                "box": 11,
+                "displayed_tip_label": "营业中   ·   到访 1 人次   ·   入口小费 11 贝",
+                "notice": "已取出一瓶冰牛奶（3 贝壳币）。",
+                "originals": {
+                  "SnowBunny1": "exit",
+                  "SnowBunny2": "return",
+                  "SnowCat": "exit"
+                },
+                "physics_frame": 7140,
+                "visits": 1,
+                "wallet": 8013
+              },
+              "after_up": {
+                "box": 0,
+                "displayed_tip_label": "营业中   ·   到访 1 人次   ·   入口小费 0 贝",
+                "notice": "已收取 11 贝壳币，小费箱已清空。",
+                "originals": {
+                  "SnowBunny1": "exit",
+                  "SnowBunny2": "return",
+                  "SnowCat": "exit"
+                },
+                "physics_frame": 7141,
+                "visits": 1,
+                "wallet": 8024
+              },
+              "before_down": {
+                "box": 11,
+                "displayed_tip_label": "营业中   ·   到访 1 人次   ·   入口小费 11 贝",
+                "notice": "已取出一瓶冰牛奶（3 贝壳币）。",
+                "originals": {
+                  "SnowBunny1": "exit",
+                  "SnowBunny2": "return",
+                  "SnowCat": "exit"
+                },
+                "physics_frame": 7140,
+                "visits": 1,
+                "wallet": 8013
+              },
+              "before_up": {
+                "box": 11,
+                "displayed_tip_label": "营业中   ·   到访 1 人次   ·   入口小费 11 贝",
+                "notice": "已取出一瓶冰牛奶（3 贝壳币）。",
+                "originals": {
+                  "SnowBunny1": "exit",
+                  "SnowBunny2": "return",
+                  "SnowCat": "exit"
+                },
+                "physics_frame": 7141,
+                "visits": 1,
+                "wallet": 8013
               }
-            ],
-            "location": "(-120.5728, 48.001, -8.001654)",
-            "max_ms": 37.216,
-            "over_50ms": 0,
-            "p95_ms": 21.523,
-            "p99_ms": 23.502,
-            "samples": 599,
-            "scale_3d": 1.0,
-            "slow_frames": [
+            },
+            "pressed_count": 1,
+            "wallet_events": [
               {
-                "engine_physics_ms": 3.614,
-                "engine_process_ms": 8.82,
-                "guests": 1,
-                "pending_spa_models": 0,
-                "render_cpu_ms": 0.628000020980835,
-                "render_gpu_ms": 0.0,
-                "sample": 588,
-                "wall_ms": 37.216
+                "box": 0,
+                "displayed_tip_label": "营业中   ·   到访 1 人次   ·   入口小费 11 贝",
+                "notice": "已取出一瓶冰牛奶（3 贝壳币）。",
+                "originals": {
+                  "SnowBunny1": "exit",
+                  "SnowBunny2": "return",
+                  "SnowCat": "exit"
+                },
+                "physics_frame": 7141,
+                "visits": 1,
+                "wallet": 8024
               }
             ]
           },
-          "retest_log": ".qa-artifacts/20261203-034158-277639/spa_island_walk/run.log"
-        },
-        {
-          "map": "aegean",
-          "first": {
-            "entry_40m": {
-              "current_and_next_ms": [
-                18.893,
-                17.83,
-                13.47
-              ],
-              "previous_ms": [
-                15.147,
-                15.439
-              ]
-            },
-            "fps": 35.4577186932141,
-            "guest_arrivals_on_approach": [
-              {
-                "current_and_next_ms": [
-                  20.718,
-                  15.194,
-                  18.668
-                ],
-                "previous_ms": [
-                  17.302,
-                  15.386
-                ],
-                "visible": 1
-              }
-            ],
-            "location": "(19.50761, 43.00101, -147.5843)",
-            "max_ms": 206.554,
-            "over_50ms": 16,
-            "p95_ms": 94.928,
-            "samples": 149,
-            "scale_3d": 1.0
-          },
-          "retest": {
-            "entry_40m": {
-              "current_and_next_ms": [
-                18.305,
-                15.483,
-                17.172
-              ],
-              "previous_ms": [
-                21.215,
-                14.096
-              ]
-            },
-            "fps": 60.1328765911747,
-            "guest_arrivals_on_approach": [
-              {
-                "current_and_next_ms": [
-                  15.968,
-                  14.595,
-                  19.905
-                ],
-                "previous_ms": [
-                  16.87,
-                  19.381
-                ],
-                "visible": 1
-              }
-            ],
-            "location": "(19.50761, 43.00101, -147.5843)",
-            "max_ms": 23.048,
-            "over_50ms": 0,
-            "p95_ms": 21.324,
-            "p99_ms": 22.406,
-            "samples": 599,
-            "scale_3d": 1.0,
-            "slow_frames": []
-          },
-          "retest_log": ".qa-artifacts/20261203-034158-277639/spa_island_walk/run.log"
+          "wallet_now": 8024
         }
-      ],
-      "editable_size_m": [
-        40,
-        40
-      ],
-      "terrain_probe_count": {
-        "city": 355,
-        "valley": 347,
-        "icefield": 345,
-        "jade": 347,
-        "aegean": 351
-      },
-      "five_original_landmark_roundtrips": 5,
-      "views": {
+      }
+    ],
+    "spa_cat_wardrobe": [
+      {
+        "log": ".qa-artifacts/20261204-113730-532426/spa_cat_wardrobe/run.log",
+        "failures": [],
+        "cleanup": [],
+        "assertions_passed": 84,
+        "summary": "SPA_PLAYTHROUGH_RESULT PASS passed=84 failures=[]",
+        "passing_terminal_measurement": true,
+        "rendered_waterline": {
+          "pools": [
+            "pool_cedar",
+            "pool_rock",
+            "pool_tile",
+            "pool_moon",
+            "pool_lotus",
+            "pool_terrace",
+            "pool_obsidian",
+            "pool_marble"
+          ],
+          "four_breathing_phase_measurements_per_pool": true,
+          "species": "cat_teacher",
+          "neck_above_water_m": [
+            0.0361285209655762,
+            0.0530567169189453
+          ],
+          "minimum_eye_clearance_m": 0.452927827835083,
+          "maximum_body_center_above_m": -0.262036442756653
+        }
+      }
+    ],
+    "spa_panda_wardrobe": [
+      {
+        "log": ".qa-artifacts/20261204-113730-532426/spa_panda_wardrobe/run.log",
+        "failures": [],
+        "cleanup": [],
+        "assertions_passed": 84,
+        "summary": "SPA_PLAYTHROUGH_RESULT PASS passed=84 failures=[]",
+        "passing_terminal_measurement": true,
+        "rendered_waterline": {
+          "pools": [
+            "pool_cedar",
+            "pool_rock",
+            "pool_tile",
+            "pool_moon",
+            "pool_lotus",
+            "pool_terrace",
+            "pool_obsidian",
+            "pool_marble"
+          ],
+          "four_breathing_phase_measurements_per_pool": true,
+          "species": "panda",
+          "neck_above_water_m": [
+            0.0100727081298828,
+            0.0315351486206055
+          ],
+          "minimum_eye_clearance_m": 0.673873424530029,
+          "maximum_body_center_above_m": -0.248039484024048
+        }
+      }
+    ],
+    "spa_temperature": [
+      {
+        "log": ".qa-artifacts/20261204-113730-532426/spa_temperature/run.log",
+        "failures": [],
+        "cleanup": [],
+        "assertions_passed": 21,
+        "summary": "SPA_PLAYTHROUGH_RESULT PASS passed=21 failures=[]",
+        "passing_terminal_measurement": true,
+        "pixels": {
+          "cold": {
+            "changed": 0,
+            "eye_mean_delta": 0.0,
+            "eye_samples": 0,
+            "wave_changes": 1115
+          },
+          "hot": {
+            "changed": 6670,
+            "eye_mean_delta": 0.0409411744773388,
+            "eye_samples": 200,
+            "wave_changes": 1070
+          }
+        }
+      }
+    ],
+    "spa_guestbook": [
+      {
+        "log": ".qa-artifacts/20261204-113730-532426/spa_guestbook/run.log",
+        "failures": [],
+        "cleanup": [],
+        "assertions_passed": 10,
+        "summary": "SPA_PLAYTHROUGH_RESULT PASS passed=10 failures=[]",
+        "passing_terminal_measurement": true
+      }
+    ],
+    "spa_catalog_review": [
+      {
+        "log": ".qa-artifacts/20261204-113730-532426/spa_catalog_review/run.log",
+        "failures": [],
+        "cleanup": [],
+        "assertions_passed": 0,
+        "summary": "SPA_CATALOG_REVIEW_RESULT PASS []",
+        "passing_terminal_measurement": true,
+        "compared_models": [
+          "SPA_CATALOG_GALLERY pool rendered=8 distinct=8",
+          "SPA_CATALOG_GALLERY water rendered=8 distinct=8",
+          "SPA_CATALOG_GALLERY facility rendered=12 distinct=12",
+          "SPA_CATALOG_GALLERY decor rendered=12 distinct=12"
+        ]
+      }
+    ],
+    "spa_camera_review": [
+      {
+        "log": ".qa-artifacts/20261204-113730-532426/spa_camera_review/run.log",
+        "failures": [],
+        "cleanup": [],
+        "assertions_passed": 0,
+        "summary": "SPA_CAMERA_REVIEW_RESULT PASS scenes=21 failures=[]",
+        "passing_terminal_measurement": true,
+        "observed": {
+          "angles": 21,
+          "max_stationary_step_m": 0.000753969885408878,
+          "joints": 10,
+          "pixels": 83200,
+          "strong_changes": 0,
+          "return_residuals": 0
+        }
+      }
+    ],
+    "aegean_paving": [
+      {
+        "log": ".qa-artifacts/20261204-105035-072676/aegean_paving/run.log",
+        "failures": [],
+        "cleanup": [],
+        "assertions_passed": 0,
+        "summary": "AEGEAN_PAVING meshes=871 horizontal_faces=57705 stair_joints=396 failures=0",
+        "passing_terminal_measurement": true,
+        "geometry": {
+          "meshes": 871,
+          "horizontal_faces": 57705,
+          "stair_joints": 396,
+          "failures": 0
+        }
+      }
+    ],
+    "icefield_sky_seam": [
+      {
+        "log": ".qa-artifacts/20261204-113730-532426/icefield_sky_seam/run.log",
+        "failures": [],
+        "cleanup": [],
+        "assertions_passed": 0,
+        "summary": "POLAR_SKY_SEAM edge_pixels=0 visible_mountain_samples=17890 renderer=gl_compatibility",
+        "passing_terminal_measurement": true,
+        "skyline": {
+          "edge_pixels": 0,
+          "visible_mountain_samples": 17890
+        }
+      }
+    ]
+  },
+  "public_download_pair_cases": {
+    "spa_two_resident_north_corner": [
+      {
+        "log": ".qa-artifacts/20261204-105028-580019/spa_two_resident_north_corner/run.log",
+        "failures": [],
+        "cleanup": [],
+        "assertions_passed": 23,
+        "terminal_summary": "SPA_STREET_MEETINGS_RESULT PASS",
+        "source_of_layout_and_actor_data_before_test_mount": "PACK_GAME_RESOURCES_BEFORE_TEST_MOUNT {\"res://scenes/aegean.tscn\":true,\"res://scenes/title.tscn\":true,\"res://scripts/services/session.gd\":true,\"res://scripts/spa/world.gd\":true} version=0.8.0",
+        "only_tests_mounted": true,
+        "real_resident_origins": {
+          "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+          "SnowPanda": "(-85.0, 4.109588, 61.0)"
+        },
+        "real_resident_positions_when_input_started": {
+          "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+          "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+        },
+        "two_residents_rejoined": {
+          "SnowBunny1": {
+            "arc_beyond_intersection_m": 10.5070838928223,
+            "at": "(-42.49292, 2.181047, -9.5)",
+            "offset_to_next_original_segment_m": 0.0,
+            "ordinary_id": "SnowBunny1",
+            "same_original": true,
+            "tick": 491
+          },
+          "SnowPanda": {
+            "arc_beyond_intersection_m": 10.5229263305664,
+            "at": "(-42.47707, 2.179895, -9.5)",
+            "offset_to_next_original_segment_m": 0.0,
+            "ordinary_id": "SnowPanda",
+            "same_original": true,
+            "tick": 300
+          }
+        },
+        "closest_to_active_player_m": {
+          "SnowBunny1": 1.7177962064743,
+          "SnowPanda": 1.70055770874023
+        },
+        "maximum_step_m": {
+          "SnowBunny1": 0.0616675689816475,
+          "SnowPanda": 0.0616666749119759
+        },
+        "actual_scenery_contacts": {},
+        "authority_maximum_step_and_time": {
+          "SnowBunny1": {
+            "after": "(-54.03516, 2.952736, -7.946091)",
+            "authoritative_velocity": "(-1.725311, 0.124583, 3.270807)",
+            "before": "(-54.0064, 2.95066, -8.000605)",
+            "engine_physics_tick": 117,
+            "engine_process_frame": 116,
+            "metres": 0.0616675689816475,
+            "physics_ticks_since_last_motion": 1,
+            "tick": 96,
+            "wall_ms_since_last_motion": 4.429
+          },
+          "SnowPanda": {
+            "after": "(-51.68077, 2.810094, -9.561666)",
+            "authoritative_velocity": "(0.0, 0.022488, -3.699932)",
+            "before": "(-51.68077, 2.809719, -9.5)",
+            "engine_physics_tick": 29,
+            "engine_process_frame": 28,
+            "metres": 0.0616666749119759,
+            "physics_ticks_since_last_motion": 1,
+            "tick": 8,
+            "wall_ms_since_last_motion": 3.322
+          }
+        },
+        "floor_warnings": {},
+        "walking_species": "bunny",
+        "standing_species": "",
+        "walk_11m": {
+          "completed_tick": 142,
+          "passed_first_actor_tick": 67,
+          "maximum_backwards_m": 0.0,
+          "side_steer_needed": false,
+          "sampled_stalls": 0
+        }
+      }
+    ],
+    "spa_online_two_resident_north_corner": [
+      {
+        "log": ".qa-artifacts/20261204-105254-742180/spa_online_two_resident_north_corner/run.log",
+        "failures": [],
+        "cleanup": [],
+        "assertions_passed": 41,
+        "terminal_summary": "SPA_ONLINE_STREET_MEETINGS_RESULT failures=0",
+        "source_of_layout_and_actor_data_before_test_mount": "PACK_GAME_RESOURCES_BEFORE_TEST_MOUNT {\"res://scenes/aegean.tscn\":true,\"res://scenes/title.tscn\":true,\"res://scripts/services/session.gd\":true,\"res://scripts/spa/world.gd\":true} version=0.8.0",
+        "only_tests_mounted": true,
+        "real_resident_origins": {
+          "SnowBunny1": "(-47.76061, 2.416085, 15.23937)",
+          "SnowPanda": "(-85.23499, 4.096727, 61.23502)"
+        },
+        "real_resident_positions_when_input_started": {
+          "SnowBunny1": "(-53.0, 2.865236, -7.663556)",
+          "SnowPanda": "(-51.89706, 2.824575, -9.5)"
+        },
+        "two_residents_rejoined": {
+          "SnowBunny1": {
+            "arc_beyond_intersection_m": 10.5372619628906,
+            "at": "(-42.46274, 2.178939, -9.5)",
+            "offset_to_next_original_segment_m": 0.0,
+            "ordinary_id": "SnowBunny1",
+            "same_original": true,
+            "tick": 492
+          },
+          "SnowPanda": {
+            "arc_beyond_intersection_m": 10.5429611206055,
+            "at": "(-42.45704, 2.178566, -9.5)",
+            "offset_to_next_original_segment_m": 0.0,
+            "ordinary_id": "SnowPanda",
+            "same_original": true,
+            "tick": 300
+          }
+        },
+        "closest_to_active_player_m": {
+          "SnowBunny1": 1.71145308017731,
+          "SnowPanda": 1.70679223537445
+        },
+        "maximum_step_m": {
+          "SnowBunny1": 0.135225757956505,
+          "SnowPanda": 0.14114511013031
+        },
+        "actual_scenery_contacts": {},
+        "authority_maximum_step_and_time": {
+          "SnowBunny1": {
+            "after": "(-46.00863, 2.425837, -9.5)",
+            "authoritative_velocity": "(2.306362, -0.160591, 0.0)",
+            "before": "(-46.14352, 2.43523, -9.5)",
+            "engine_physics_tick": 462,
+            "engine_process_frame": 330,
+            "metres": 0.135225757956505,
+            "physics_ticks_since_last_motion": 4,
+            "tick": 400,
+            "wall_ms_since_last_motion": 12.262
+          },
+          "SnowPanda": {
+            "after": "(-51.62821, 2.816421, -11.2)",
+            "authoritative_velocity": "(1.048326, -0.056264, -2.649136)",
+            "before": "(-51.68014, 2.819208, -11.06878)",
+            "engine_physics_tick": 97,
+            "engine_process_frame": 57,
+            "metres": 0.14114511013031,
+            "physics_ticks_since_last_motion": 3,
+            "tick": 35,
+            "wall_ms_since_last_motion": 20.744
+          }
+        },
+        "floor_warnings": {},
+        "walking_species": "bunny",
+        "standing_species": "panda",
+        "walk_11m": {
+          "completed_tick": 143,
+          "passed_first_actor_tick": 67,
+          "maximum_backwards_m": 0.0,
+          "side_steer_needed": false,
+          "sampled_stalls": 0
+        },
+        "second_connected_player": {
+          "at_input_start": {
+            "SnowBunny1": {
+              "at": "(-53.0, 2.864976, -7.617896)",
+              "xz_metres": 6.7617506980896
+            },
+            "SnowPanda": {
+              "at": "(-51.94576, 2.82792, -9.5)",
+              "xz_metres": 7.03282070159912
+            }
+          },
+          "closest_original_m": {
+            "SnowBunny1": 2.5126039981842,
+            "SnowPanda": 5.62217569351196
+          },
+          "engine_body_and_head_clear": true,
+          "feet_after_settling": "(-47.0, 2.472125, -4.5)",
+          "frames": 493,
+          "frames_with_live_body_contact": 0,
+          "original_distances_before_departures": {
+            "SnowBunny1": {
+              "at": "(-47.76061, 2.416085, 15.23937)",
+              "xz_metres": 19.7540225982666
+            },
+            "SnowPanda": {
+              "at": "(-85.23499, 4.096727, 61.23502)",
+              "xz_metres": 76.0460891723633
+            }
+          },
+          "saved_setup": "(-47.0, 2.510875, -4.5)",
+          "walker_start": "(-107.0, 0.920626, 116.0)",
+          "horizontal_drift_m": 0.0,
+          "vertical_settling_m": 0.0
+        },
+        "two_peers_have_both_original_ids": true
+      }
+    ],
+    "spa_online_two_resident_north_view": [
+      {
+        "log": ".qa-artifacts/20261204-112316-007622/spa_online_two_resident_north_view/run.log",
+        "failures": [],
+        "cleanup": [],
+        "assertions_passed": 43,
+        "terminal_summary": "SPA_ONLINE_STREET_MEETINGS_RESULT failures=0",
+        "source_of_layout_and_actor_data_before_test_mount": "PACK_GAME_RESOURCES_BEFORE_TEST_MOUNT {\"res://scenes/aegean.tscn\":true,\"res://scenes/title.tscn\":true,\"res://scripts/services/session.gd\":true,\"res://scripts/spa/world.gd\":true} version=0.8.0",
+        "only_tests_mounted": true,
+        "real_resident_origins": {
+          "SnowBunny1": "(-48.60846, 2.44951, 15.60847)",
+          "SnowPanda": "(-84.99999, 4.07113, 60.25038)"
+        },
+        "real_resident_positions_when_input_started": {
+          "SnowBunny1": "(-53.0, 2.865077, -7.635557)",
+          "SnowPanda": "(-51.92693, 2.826626, -9.5)"
+        },
+        "two_residents_rejoined": {
+          "SnowBunny1": {
+            "arc_beyond_intersection_m": 10.5275421142578,
+            "at": "(-42.47246, 2.179614, -9.5)",
+            "offset_to_next_original_segment_m": 0.0,
+            "ordinary_id": "SnowBunny1",
+            "same_original": true,
+            "tick": 487
+          },
+          "SnowPanda": {
+            "arc_beyond_intersection_m": 10.5210342407227,
+            "at": "(-42.47897, 2.180069, -9.5)",
+            "offset_to_next_original_segment_m": 0.0,
+            "ordinary_id": "SnowPanda",
+            "same_original": true,
+            "tick": 296
+          }
+        },
+        "closest_to_active_player_m": {
+          "SnowBunny1": 1.61173784732819,
+          "SnowPanda": 1.59950625896454
+        },
+        "maximum_step_m": {
+          "SnowBunny1": 0.0948873534798622,
+          "SnowPanda": 0.12056490778923
+        },
+        "actual_scenery_contacts": {},
+        "authority_maximum_step_and_time": {
+          "SnowBunny1": {
+            "after": "(-53.0, 2.865964, -7.791854)",
+            "authoritative_velocity": "(0.0, 0.013123, -2.311926)",
+            "before": "(-53.0, 2.865425, -7.696969)",
+            "engine_physics_tick": 76,
+            "engine_process_frame": 38,
+            "metres": 0.0948873534798622,
+            "physics_ticks_since_last_motion": 2,
+            "tick": 5,
+            "wall_ms_since_last_motion": 20.384
+          },
+          "SnowPanda": {
+            "after": "(-51.65899, 2.812442, -10.17562)",
+            "authoritative_velocity": "(0.0, 0.023107, -3.69994)",
+            "before": "(-51.65899, 2.811689, -10.05506)",
+            "engine_physics_tick": 90,
+            "engine_process_frame": 51,
+            "metres": 0.12056490778923,
+            "physics_ticks_since_last_motion": 2,
+            "tick": 19,
+            "wall_ms_since_last_motion": 11.592
+          }
+        },
+        "floor_warnings": {},
+        "walking_species": "panda",
+        "standing_species": "bunny",
+        "walk_11m": {
+          "completed_tick": 143,
+          "passed_first_actor_tick": 65,
+          "maximum_backwards_m": 0.0,
+          "side_steer_needed": false,
+          "sampled_stalls": 0
+        },
+        "second_connected_player": {
+          "at_input_start": {
+            "SnowBunny1": {
+              "at": "(-53.0, 2.864858, -7.597044)",
+              "xz_metres": 6.75216150283813
+            },
+            "SnowPanda": {
+              "at": "(-51.968, 2.829447, -9.5)",
+              "xz_metres": 7.04847812652588
+            }
+          },
+          "closest_original_m": {
+            "SnowBunny1": 2.61506819725037,
+            "SnowPanda": 5.61208295822144
+          },
+          "engine_body_and_head_clear": true,
+          "feet_after_settling": "(-47.0, 2.472125, -4.5)",
+          "frames": 488,
+          "frames_with_live_body_contact": 0,
+          "original_distances_before_departures": {
+            "SnowBunny1": {
+              "at": "(-48.60846, 2.44951, 15.60847)",
+              "xz_metres": 20.1726970672607
+            },
+            "SnowPanda": {
+              "at": "(-84.99999, 4.07113, 60.25038)",
+              "xz_metres": 75.0773696899414
+            }
+          },
+          "saved_setup": "(-47.0, 2.510875, -4.5)",
+          "walker_start": "(-107.0, 0.920626, 116.0)",
+          "horizontal_drift_m": 0.0,
+          "vertical_settling_m": 0.0
+        },
+        "two_peers_have_both_original_ids": true,
+        "rendered": {
+          "applied_frame_trace": {
+            "over_35ms": [
+              {
+                "event": {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 868,
+                  "i": 17,
+                  "idle_to_first_physics_ms": 28.07,
+                  "live_context": {
+                    "next_motion_slot": 2,
+                    "originals": {
+                      "SnowBunny1": {
+                        "phase": "approach",
+                        "position": [
+                          -53.0,
+                          2.86889886856079,
+                          -8.30894088745117
+                        ]
+                      },
+                      "SnowPanda": {
+                        "phase": "approach",
+                        "position": [
+                          -51.658992767334,
+                          2.81244230270386,
+                          -10.1756210327148
+                        ]
+                      }
+                    },
+                    "save_timer": 1.488989,
+                    "snapshot_timer": 0.00968633333333335
+                  },
+                  "pending_spa_models": 0,
+                  "physics_ticks": 2,
+                  "physics_to_process_signal_ms": 3.01,
+                  "process_to_render_signal_ms": 5.934,
+                  "render_signal_to_present_ms": 2.408,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {},
+                  "wall_ms": 39.422
+                },
+                "following": [
+                  {
+                    "completed_pipeline_compilations": 0,
+                    "completed_routine_repaths": 0,
+                    "draws": 864,
+                    "i": 18,
+                    "idle_to_first_physics_ms": 0.24,
+                    "live_context": {
+                      "next_motion_slot": 2,
+                      "originals": {
+                        "SnowBunny1": {
+                          "phase": "approach",
+                          "position": [
+                            -53.0,
+                            2.86905121803284,
+                            -8.33578205108643
+                          ]
+                        },
+                        "SnowPanda": {
+                          "phase": "approach",
+                          "position": [
+                            -51.658992767334,
+                            2.81271052360535,
+                            -10.2185773849487
+                          ]
+                        }
+                      },
+                      "save_timer": 1.500599,
+                      "snapshot_timer": 0.0212963333333334
+                    },
+                    "pending_spa_models": 0,
+                    "physics_ticks": 1,
+                    "physics_to_process_signal_ms": 1.882,
+                    "process_to_render_signal_ms": 1.833,
+                    "render_signal_to_present_ms": 8.858,
+                    "video_memory_delta_bytes": 0,
+                    "visitor_state": {},
+                    "wall_ms": 12.813
+                  },
+                  {
+                    "completed_pipeline_compilations": 0,
+                    "completed_routine_repaths": 0,
+                    "draws": 863,
+                    "i": 19,
+                    "idle_to_first_physics_ms": 0.0,
+                    "live_context": {
+                      "next_motion_slot": 2,
+                      "originals": {
+                        "SnowBunny1": {
+                          "phase": "approach",
+                          "position": [
+                            -53.0,
+                            2.86921977996826,
+                            -8.3654899597168
+                          ]
+                        },
+                        "SnowPanda": {
+                          "phase": "approach",
+                          "position": [
+                            -51.658992767334,
+                            2.81300735473633,
+                            -10.2661218643188
+                          ]
+                        }
+                      },
+                      "save_timer": 1.513449,
+                      "snapshot_timer": 0.0341463333333334
+                    },
+                    "pending_spa_models": 0,
+                    "physics_ticks": 0,
+                    "physics_to_process_signal_ms": 0.32,
+                    "process_to_render_signal_ms": 1.97,
+                    "render_signal_to_present_ms": 8.297,
+                    "video_memory_delta_bytes": 0,
+                    "visitor_state": {},
+                    "wall_ms": 10.587
+                  }
+                ],
+                "preceding": [
+                  {
+                    "completed_pipeline_compilations": 0,
+                    "completed_routine_repaths": 0,
+                    "draws": 863,
+                    "i": 15,
+                    "idle_to_first_physics_ms": 10.621,
+                    "live_context": {
+                      "next_motion_slot": 0,
+                      "originals": {
+                        "SnowBunny1": {
+                          "phase": "approach",
+                          "position": [
+                            -53.0,
+                            2.86825203895569,
+                            -8.1950216293335
+                          ]
+                        },
+                        "SnowPanda": {
+                          "phase": "approach",
+                          "position": [
+                            -51.658992767334,
+                            2.81130385398865,
+                            -9.99330711364746
+                          ]
+                        }
+                      },
+                      "save_timer": 1.439714,
+                      "snapshot_timer": 0.335411333333333
+                    },
+                    "pending_spa_models": 0,
+                    "physics_ticks": 1,
+                    "physics_to_process_signal_ms": 1.606,
+                    "process_to_render_signal_ms": 1.379,
+                    "render_signal_to_present_ms": 1.79,
+                    "video_memory_delta_bytes": 0,
+                    "visitor_state": {},
+                    "wall_ms": 15.396
+                  },
+                  {
+                    "completed_pipeline_compilations": 0,
+                    "completed_routine_repaths": 0,
+                    "draws": 863,
+                    "i": 16,
+                    "idle_to_first_physics_ms": 11.938,
+                    "live_context": {
+                      "next_motion_slot": 1,
+                      "originals": {
+                        "SnowBunny1": {
+                          "phase": "approach",
+                          "position": [
+                            -53.0,
+                            2.86847114562988,
+                            -8.23360729217529
+                          ]
+                        },
+                        "SnowPanda": {
+                          "phase": "approach",
+                          "position": [
+                            -51.658992767334,
+                            2.81168937683105,
+                            -10.0550584793091
+                          ]
+                        }
+                      },
+                      "save_timer": 1.456404,
+                      "snapshot_timer": 0.352101333333333
+                    },
+                    "pending_spa_models": 0,
+                    "physics_ticks": 1,
+                    "physics_to_process_signal_ms": 1.21,
+                    "process_to_render_signal_ms": 1.511,
+                    "render_signal_to_present_ms": 1.797,
+                    "video_memory_delta_bytes": 0,
+                    "visitor_state": {},
+                    "wall_ms": 16.456
+                  }
+                ],
+                "unix_seconds": 1796354608.69566
+              }
+            ],
+            "over_50ms_excluding_photo_intervals": 0,
+            "photo_readbacks": [
+              {
+                "frame": 16,
+                "readback_ms": 27.797
+              }
+            ]
+          },
+          "camera_player_species": "panda",
+          "camera_role": "moving_player",
+          "closest_projected_heads_in_summed_radii": 1.19518874021103,
+          "displayed_frames": 486,
+          "frames_all_four_visible": 100,
+          "frames_four_heads_and_feet_uncropped": 70,
+          "hard_corrections_after_initial_test_spawn": 0,
+          "largest_displayed_backwards_m": 0.0016632080078125,
+          "largest_displayed_player_step_m": 0.252683579921722,
+          "largest_displayed_resident_step_m": 0.0981277674436569,
+          "largest_second_resident_step_m": 0.0896783024072647,
+          "maximum_local_vs_authoritative_m": 0.938973844051361,
+          "native_display": {
+            "adapter": "Apple M1 Pro (Apple7)",
+            "focus_frames": 486,
+            "method": "forward_plus",
+            "mode": "native_window",
+            "size": "(1440.0, 900.0)"
+          },
+          "native_intervals": 474,
+          "native_max_ms": 20.933,
+          "native_p95_ms": 18.536,
+          "peak_steps_and_display_intervals": {
+            "first": {
+              "engine_physics_tick": 89,
+              "frame": 17,
+              "from": "(-51.69341, 2.810907, -9.551189)",
+              "interval_ms": 39.422,
+              "metres": 0.0981277674436569,
+              "to": "(-51.65899, 2.809117, -9.643066)"
+            },
+            "player": {
+              "engine_physics_tick": 181,
+              "frame": 110,
+              "from": "(-53.53244, 2.914622, -9.670029)",
+              "interval_ms": 16.232,
+              "metres": 0.252683579921722,
+              "to": "(-53.78333, 2.930497, -9.644536)"
+            },
+            "second": {
+              "engine_physics_tick": 89,
+              "frame": 17,
+              "from": "(-53.0, 2.866501, -7.886494)",
+              "interval_ms": 39.422,
+              "metres": 0.0896783024072647,
+              "to": "(-53.0, 2.86701, -7.976171)"
+            }
+          },
+          "screen_capture_frame": 16,
+          "second_original_id": "SnowBunny1",
+          "simultaneous_visible_frames": 100
+        },
+        "raw_screenshot": ".qa-artifacts/20261204-112316-007622/spa_online_two_resident_north_view/screenshots/two-players-pass-two-original-residents.png"
+      }
+    ],
+    "spa_online_two_resident_north_observer": [
+      {
+        "log": ".qa-artifacts/20261204-112339-632884/spa_online_two_resident_north_observer/run.log",
+        "failures": [],
+        "cleanup": [],
+        "assertions_passed": 43,
+        "terminal_summary": "SPA_ONLINE_STREET_MEETINGS_RESULT failures=0",
+        "source_of_layout_and_actor_data_before_test_mount": "PACK_GAME_RESOURCES_BEFORE_TEST_MOUNT {\"res://scenes/aegean.tscn\":true,\"res://scenes/title.tscn\":true,\"res://scripts/services/session.gd\":true,\"res://scripts/spa/world.gd\":true} version=0.8.0",
+        "only_tests_mounted": true,
+        "real_resident_origins": {
+          "SnowBunny1": "(-47.24718, 2.392481, 15.75281)",
+          "SnowPanda": "(-84.31985, 4.040654, 60.31985)"
+        },
+        "real_resident_positions_when_input_started": {
+          "SnowBunny1": "(-53.0, 2.865077, -7.635582)",
+          "SnowPanda": "(-51.9269, 2.826624, -9.5)"
+        },
+        "two_residents_rejoined": {
+          "SnowBunny1": {
+            "arc_beyond_intersection_m": 10.5118827819824,
+            "at": "(-42.48812, 2.180704, -9.5)",
+            "offset_to_next_original_segment_m": 0.0,
+            "ordinary_id": "SnowBunny1",
+            "same_original": true,
+            "tick": 485
+          },
+          "SnowPanda": {
+            "arc_beyond_intersection_m": 10.5202484130859,
+            "at": "(-42.47975, 2.180089, -9.5)",
+            "offset_to_next_original_segment_m": 0.0,
+            "ordinary_id": "SnowPanda",
+            "same_original": true,
+            "tick": 295
+          }
+        },
+        "closest_to_active_player_m": {
+          "SnowBunny1": 1.60347807407379,
+          "SnowPanda": 1.59436798095703
+        },
+        "maximum_step_m": {
+          "SnowBunny1": 0.0987002104520798,
+          "SnowPanda": 0.15795636177063
+        },
+        "actual_scenery_contacts": {},
+        "authority_maximum_step_and_time": {
+          "SnowBunny1": {
+            "after": "(-53.0, 2.868262, -8.196761)",
+            "authoritative_velocity": "(0.0, 0.013113, -2.311953)",
+            "before": "(-53.0, 2.867702, -8.098063)",
+            "engine_physics_tick": 98,
+            "engine_process_frame": 55,
+            "metres": 0.0987002104520798,
+            "physics_ticks_since_last_motion": 2,
+            "tick": 15,
+            "wall_ms_since_last_motion": 21.356
+          },
+          "SnowPanda": {
+            "after": "(-51.6816, 2.813095, -10.03)",
+            "authoritative_velocity": "(0.0, 0.02316, -3.699901)",
+            "before": "(-51.6816, 2.812106, -9.872049)",
+            "engine_physics_tick": 98,
+            "engine_process_frame": 55,
+            "metres": 0.15795636177063,
+            "physics_ticks_since_last_motion": 2,
+            "tick": 15,
+            "wall_ms_since_last_motion": 21.386
+          }
+        },
+        "floor_warnings": {},
+        "walking_species": "panda",
+        "standing_species": "bunny",
+        "walk_11m": {
+          "completed_tick": 143,
+          "passed_first_actor_tick": 64,
+          "maximum_backwards_m": 0.0,
+          "side_steer_needed": false,
+          "sampled_stalls": 0
+        },
+        "second_connected_player": {
+          "at_input_start": {
+            "SnowBunny1": {
+              "at": "(-53.0, 2.864858, -7.597061)",
+              "xz_metres": 6.75216913223267
+            },
+            "SnowPanda": {
+              "at": "(-51.96799, 2.829446, -9.5)",
+              "xz_metres": 7.0484676361084
+            }
+          },
+          "closest_original_m": {
+            "SnowBunny1": 2.61767029762268,
+            "SnowPanda": 5.57489538192749
+          },
+          "engine_body_and_head_clear": true,
+          "feet_after_settling": "(-47.0, 2.472594, -4.5)",
+          "frames": 486,
+          "frames_with_live_body_contact": 0,
+          "original_distances_before_departures": {
+            "SnowBunny1": {
+              "at": "(-47.24718, 2.392481, 15.75281)",
+              "xz_metres": 20.2543144226074
+            },
+            "SnowPanda": {
+              "at": "(-84.31985, 4.040654, 60.31985)",
+              "xz_metres": 74.7956161499023
+            }
+          },
+          "saved_setup": "(-47.0, 2.510875, -4.5)",
+          "walker_start": "(-104.45, 0.920626, 116.0)",
+          "horizontal_drift_m": 0.0,
+          "vertical_settling_m": 0.0
+        },
+        "two_peers_have_both_original_ids": true,
+        "rendered": {
+          "applied_frame_trace": {
+            "over_35ms": [
+              {
+                "event": {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 870,
+                  "i": 149,
+                  "idle_to_first_physics_ms": 26.827,
+                  "live_context": {
+                    "next_motion_slot": 0,
+                    "originals": {
+                      "SnowBunny1": {
+                        "phase": "approach",
+                        "position": [
+                          -52.9838218688965,
+                          2.88617730140686,
+                          -7.11580657958984
+                        ]
+                      },
+                      "SnowPanda": {
+                        "phase": "approach",
+                        "position": [
+                          -46.8485145568848,
+                          2.48050928115845,
+                          -11.0900001525879
+                        ]
+                      }
+                    },
+                    "save_timer": 3.87368333333333,
+                    "snapshot_timer": 0.150502666666667
+                  },
+                  "pending_spa_models": 0,
+                  "physics_ticks": 2,
+                  "physics_to_process_signal_ms": 2.903,
+                  "process_to_render_signal_ms": 3.184,
+                  "render_signal_to_present_ms": 2.589,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {},
+                  "wall_ms": 35.503
+                },
+                "following": [
+                  {
+                    "completed_pipeline_compilations": 0,
+                    "completed_routine_repaths": 0,
+                    "draws": 870,
+                    "i": 150,
+                    "idle_to_first_physics_ms": 0.0,
+                    "live_context": {
+                      "next_motion_slot": 0,
+                      "originals": {
+                        "SnowBunny1": {
+                          "phase": "approach",
+                          "position": [
+                            -52.9631881713867,
+                            2.88486433029175,
+                            -7.11580657958984
+                          ]
+                        },
+                        "SnowPanda": {
+                          "phase": "approach",
+                          "position": [
+                            -46.8264694213867,
+                            2.47894406318665,
+                            -11.0900001525879
+                          ]
+                        }
+                      },
+                      "save_timer": 3.88262533333333,
+                      "snapshot_timer": 0.159444666666667
+                    },
+                    "pending_spa_models": 0,
+                    "physics_ticks": 0,
+                    "physics_to_process_signal_ms": 0.238,
+                    "process_to_render_signal_ms": 1.759,
+                    "render_signal_to_present_ms": 11.659,
+                    "video_memory_delta_bytes": 0,
+                    "visitor_state": {},
+                    "wall_ms": 13.656
+                  },
+                  {
+                    "completed_pipeline_compilations": 0,
+                    "completed_routine_repaths": 0,
+                    "draws": 872,
+                    "i": 151,
+                    "idle_to_first_physics_ms": 0.206,
+                    "live_context": {
+                      "next_motion_slot": 0,
+                      "originals": {
+                        "SnowBunny1": {
+                          "phase": "approach",
+                          "position": [
+                            -52.9317169189453,
+                            2.88286137580872,
+                            -7.11580657958984
+                          ]
+                        },
+                        "SnowPanda": {
+                          "phase": "approach",
+                          "position": [
+                            -46.7928428649902,
+                            2.47655630111694,
+                            -11.0900001525879
+                          ]
+                        }
+                      },
+                      "save_timer": 3.89626533333333,
+                      "snapshot_timer": 0.173084666666667
+                    },
+                    "pending_spa_models": 0,
+                    "physics_ticks": 1,
+                    "physics_to_process_signal_ms": 1.566,
+                    "process_to_render_signal_ms": 1.736,
+                    "render_signal_to_present_ms": 7.704,
+                    "video_memory_delta_bytes": 0,
+                    "visitor_state": {},
+                    "wall_ms": 11.212
+                  }
+                ],
+                "preceding": [
+                  {
+                    "completed_pipeline_compilations": 0,
+                    "completed_routine_repaths": 0,
+                    "draws": 869,
+                    "i": 147,
+                    "idle_to_first_physics_ms": 10.229,
+                    "live_context": {
+                      "next_motion_slot": 1,
+                      "originals": {
+                        "SnowBunny1": {
+                          "phase": "approach",
+                          "position": [
+                            -53.0,
+                            2.88794469833374,
+                            -7.21552848815918
+                          ]
+                        },
+                        "SnowPanda": {
+                          "phase": "approach",
+                          "position": [
+                            -46.9721412658691,
+                            2.48928737640381,
+                            -11.0900001525879
+                          ]
+                        }
+                      },
+                      "save_timer": 3.82353733333333,
+                      "snapshot_timer": 0.100356666666667
+                    },
+                    "pending_spa_models": 0,
+                    "physics_ticks": 1,
+                    "physics_to_process_signal_ms": 1.672,
+                    "process_to_render_signal_ms": 1.717,
+                    "render_signal_to_present_ms": 2.896,
+                    "video_memory_delta_bytes": 0,
+                    "visitor_state": {},
+                    "wall_ms": 16.514
+                  },
+                  {
+                    "completed_pipeline_compilations": 0,
+                    "completed_routine_repaths": 0,
+                    "draws": 870,
+                    "i": 148,
+                    "idle_to_first_physics_ms": 10.328,
+                    "live_context": {
+                      "next_motion_slot": 2,
+                      "originals": {
+                        "SnowBunny1": {
+                          "phase": "approach",
+                          "position": [
+                            -53.0,
+                            2.88766050338745,
+                            -7.17713022232056
+                          ]
+                        },
+                        "SnowPanda": {
+                          "phase": "approach",
+                          "position": [
+                            -46.9311943054199,
+                            2.48637986183167,
+                            -11.0900001525879
+                          ]
+                        }
+                      },
+                      "save_timer": 3.84014633333333,
+                      "snapshot_timer": 0.116965666666667
+                    },
+                    "pending_spa_models": 0,
+                    "physics_ticks": 1,
+                    "physics_to_process_signal_ms": 1.735,
+                    "process_to_render_signal_ms": 2.183,
+                    "render_signal_to_present_ms": 2.8,
+                    "video_memory_delta_bytes": 0,
+                    "visitor_state": {},
+                    "wall_ms": 17.046
+                  }
+                ],
+                "unix_seconds": 1796354633.82894
+              }
+            ],
+            "over_50ms_excluding_photo_intervals": 0,
+            "photo_readbacks": [
+              {
+                "frame": 13,
+                "readback_ms": 26.017
+              },
+              {
+                "frame": 148,
+                "readback_ms": 26.474
+              },
+              {
+                "frame": 157,
+                "readback_ms": 21.607
+              },
+              {
+                "frame": 182,
+                "readback_ms": 22.497
+              }
+            ]
+          },
+          "camera_player_species": "bunny",
+          "camera_role": "standing_roadside_observer",
+          "closest_projected_heads_in_summed_radii": 2.24932903276321,
+          "displayed_frames": 485,
+          "frames_all_four_visible": 365,
+          "frames_four_heads_and_feet_uncropped": 320,
+          "hard_corrections_after_initial_test_spawn": 0,
+          "largest_displayed_backwards_m": 0.0,
+          "largest_displayed_player_step_m": 0.0,
+          "largest_displayed_resident_step_m": 0.08980643004179,
+          "largest_second_resident_step_m": 0.0840081349015236,
+          "maximum_local_vs_authoritative_m": 0.0,
+          "native_display": {
+            "adapter": "Apple M1 Pro (Apple7)",
+            "focus_frames": 485,
+            "method": "forward_plus",
+            "mode": "native_window",
+            "size": "(1440.0, 900.0)"
+          },
+          "native_intervals": 467,
+          "native_max_ms": 30.154,
+          "native_p95_ms": 18.744,
+          "peak_steps_and_display_intervals": {
+            "first": {
+              "engine_physics_tick": 232,
+              "frame": 149,
+              "from": "(-47.29419, 2.512169, -11.09)",
+              "interval_ms": 35.503,
+              "metres": 0.08980643004179,
+              "to": "(-47.20461, 2.505803, -11.09)"
+            },
+            "second": {
+              "engine_physics_tick": 232,
+              "frame": 149,
+              "from": "(-53.0, 2.89018, -7.517535)",
+              "interval_ms": 35.503,
+              "metres": 0.0840081349015236,
+              "to": "(-53.0, 2.889558, -7.433529)"
+            }
+          },
+          "screen_capture_frame": 182,
+          "second_original_id": "SnowBunny1",
+          "simultaneous_visible_frames": 365
+        },
+        "raw_screenshot": ".qa-artifacts/20261204-112339-632884/spa_online_two_resident_north_observer/screenshots/two-players-pass-two-original-residents.png"
+      }
+    ]
+  },
+  "public_download_three_gl_ferry_circuits": [
+    {
+      "log": ".qa-artifacts/20261204-120700-220436/spa_gl_crossmap_memory/run.log",
+      "failures": [],
+      "cleanup": [],
+      "assertions_passed": 0,
+      "summary": "SPA_RETURN_MEMORY_RESULT PASS",
+      "passing_terminal_measurement": true,
+      "ferry_measurements": {
+        "after_disposal": {
+          "circuit": 0,
+          "drawn_objects": 0,
+          "nodes": 3,
+          "render_buffer_bytes": 65797610,
+          "resources": 789,
+          "texture_bytes": 86855788,
+          "unparented_nodes": 0,
+          "video_bytes": 152653398
+        },
+        "after_unloading_each_circuit": [],
+        "city_after_each_circuit": [
+          {
+            "circuit": 1,
+            "drawn_objects": 1657,
+            "nodes": 4998,
+            "render_buffer_bytes": 157752010,
+            "resources": 2459,
+            "texture_bytes": 91822270,
+            "unparented_nodes": 0,
+            "video_bytes": 249574280
+          },
+          {
+            "circuit": 2,
+            "drawn_objects": 1697,
+            "nodes": 4998,
+            "render_buffer_bytes": 157771254,
+            "resources": 2459,
+            "texture_bytes": 91778580,
+            "unparented_nodes": 0,
+            "video_bytes": 249549834
+          },
+          {
+            "circuit": 3,
+            "drawn_objects": 1662,
+            "nodes": 4998,
+            "render_buffer_bytes": 157786094,
+            "resources": 2459,
+            "texture_bytes": 91778580,
+            "unparented_nodes": 0,
+            "video_bytes": 249564674
+          }
+        ],
+        "disposal_ms": [
+          338.753
+        ],
+        "ferries": [
+          {
+            "fare_paid": 10,
+            "from": "city",
+            "ms": 12400.672,
+            "old_map_player_and_original_resident_released": true,
+            "to": "icefield",
+            "wallet_after": 990
+          },
+          {
+            "fare_paid": 0,
+            "from": "icefield",
+            "ms": 7388.472,
+            "old_map_player_and_original_resident_released": true,
+            "to": "city",
+            "wallet_after": 990
+          },
+          {
+            "fare_paid": 10,
+            "from": "city",
+            "ms": 8494.433,
+            "old_map_player_and_original_resident_released": true,
+            "to": "valley",
+            "wallet_after": 980
+          },
+          {
+            "fare_paid": 0,
+            "from": "valley",
+            "ms": 6690.381,
+            "old_map_player_and_original_resident_released": true,
+            "to": "city",
+            "wallet_after": 980
+          },
+          {
+            "fare_paid": 10,
+            "from": "city",
+            "ms": 8576.432,
+            "old_map_player_and_original_resident_released": true,
+            "to": "jade",
+            "wallet_after": 970
+          },
+          {
+            "fare_paid": 0,
+            "from": "jade",
+            "ms": 7537.073,
+            "old_map_player_and_original_resident_released": true,
+            "to": "city",
+            "wallet_after": 970
+          },
+          {
+            "fare_paid": 10,
+            "from": "city",
+            "ms": 5884.223,
+            "old_map_player_and_original_resident_released": true,
+            "to": "aegean",
+            "wallet_after": 960
+          },
+          {
+            "fare_paid": 0,
+            "from": "aegean",
+            "ms": 7567.651,
+            "old_map_player_and_original_resident_released": true,
+            "to": "city",
+            "wallet_after": 960
+          },
+          {
+            "fare_paid": 10,
+            "from": "city",
+            "ms": 4770.88,
+            "old_map_player_and_original_resident_released": true,
+            "to": "icefield",
+            "wallet_after": 950
+          },
+          {
+            "fare_paid": 0,
+            "from": "icefield",
+            "ms": 7144.627,
+            "old_map_player_and_original_resident_released": true,
+            "to": "city",
+            "wallet_after": 950
+          },
+          {
+            "fare_paid": 10,
+            "from": "city",
+            "ms": 3857.217,
+            "old_map_player_and_original_resident_released": true,
+            "to": "valley",
+            "wallet_after": 940
+          },
+          {
+            "fare_paid": 0,
+            "from": "valley",
+            "ms": 6537.724,
+            "old_map_player_and_original_resident_released": true,
+            "to": "city",
+            "wallet_after": 940
+          },
+          {
+            "fare_paid": 10,
+            "from": "city",
+            "ms": 4912.815,
+            "old_map_player_and_original_resident_released": true,
+            "to": "jade",
+            "wallet_after": 930
+          },
+          {
+            "fare_paid": 0,
+            "from": "jade",
+            "ms": 7239.849,
+            "old_map_player_and_original_resident_released": true,
+            "to": "city",
+            "wallet_after": 930
+          },
+          {
+            "fare_paid": 10,
+            "from": "city",
+            "ms": 4739.982,
+            "old_map_player_and_original_resident_released": true,
+            "to": "aegean",
+            "wallet_after": 920
+          },
+          {
+            "fare_paid": 0,
+            "from": "aegean",
+            "ms": 7483.288,
+            "old_map_player_and_original_resident_released": true,
+            "to": "city",
+            "wallet_after": 920
+          },
+          {
+            "fare_paid": 10,
+            "from": "city",
+            "ms": 4759.122,
+            "old_map_player_and_original_resident_released": true,
+            "to": "icefield",
+            "wallet_after": 910
+          },
+          {
+            "fare_paid": 0,
+            "from": "icefield",
+            "ms": 6753.099,
+            "old_map_player_and_original_resident_released": true,
+            "to": "city",
+            "wallet_after": 910
+          },
+          {
+            "fare_paid": 10,
+            "from": "city",
+            "ms": 3734.364,
+            "old_map_player_and_original_resident_released": true,
+            "to": "valley",
+            "wallet_after": 900
+          },
+          {
+            "fare_paid": 0,
+            "from": "valley",
+            "ms": 6605.396,
+            "old_map_player_and_original_resident_released": true,
+            "to": "city",
+            "wallet_after": 900
+          },
+          {
+            "fare_paid": 10,
+            "from": "city",
+            "ms": 5447.739,
+            "old_map_player_and_original_resident_released": true,
+            "to": "jade",
+            "wallet_after": 890
+          },
+          {
+            "fare_paid": 0,
+            "from": "jade",
+            "ms": 7264.364,
+            "old_map_player_and_original_resident_released": true,
+            "to": "city",
+            "wallet_after": 890
+          },
+          {
+            "fare_paid": 10,
+            "from": "city",
+            "ms": 4338.092,
+            "old_map_player_and_original_resident_released": true,
+            "to": "aegean",
+            "wallet_after": 880
+          },
+          {
+            "fare_paid": 0,
+            "from": "aegean",
+            "ms": 7442.417,
+            "old_map_player_and_original_resident_released": true,
+            "to": "city",
+            "wallet_after": 880
+          }
+        ],
+        "gpu": "Apple M1 Pro",
+        "maps_per_circuit": [
+          "city",
+          "icefield",
+          "city",
+          "valley",
+          "city",
+          "jade",
+          "city",
+          "aegean",
+          "city"
+        ],
+        "rendering_method": "gl_compatibility"
+      }
+    }
+  ],
+  "public_40_by_40_landmark_routes_and_performance": [
+    {
+      "log": ".qa-artifacts/20261204-114404-588148/spa_island_walk/run.log",
+      "actual_viewport": "(3024, 1890)",
+      "client_frame_measurements": {
         "aegean": {
+          "samples": 599,
+          "fps": 60.1250359846835,
+          "p95_ms": 16.958,
+          "p99_ms": 18.015,
+          "max_ms": 26.096,
+          "over_50ms": 0,
           "entry_40m": {
             "current_and_next_ms": [
-              18.305,
-              15.483,
-              17.172
+              16.772,
+              16.926,
+              17.698
             ],
             "previous_ms": [
-              21.215,
-              14.096
+              16.355,
+              16.106
             ]
           },
-          "fps": 60.1328765911747,
-          "guest_arrivals_on_approach": [
-            {
-              "current_and_next_ms": [
-                15.968,
-                14.595,
-                19.905
-              ],
-              "previous_ms": [
-                16.87,
-                19.381
-              ],
-              "visible": 1
-            }
-          ],
-          "location": "(19.50761, 43.00101, -147.5843)",
-          "max_ms": 23.048,
-          "over_50ms": 0,
-          "p95_ms": 21.324,
-          "p99_ms": 22.406,
-          "samples": 599,
-          "scale_3d": 1.0,
-          "slow_frames": []
+          "guest_arrivals_on_approach": [],
+          "scale_3d": 0.591552376747131,
+          "original_landmark_returned": true,
+          "grounded_25_points": true,
+          "actual_rendered_tree_geometry_clear": true,
+          "top_down_editable_deck": "PASS aegean top-down rays on empty tiles 351; buried or obstructed: []"
         },
         "city": {
+          "samples": 599,
+          "fps": 60.1328403712013,
+          "p95_ms": 20.661,
+          "p99_ms": 22.23,
+          "max_ms": 39.127,
+          "over_50ms": 0,
           "entry_40m": {
             "current_and_next_ms": [
-              18.743,
-              13.561,
-              14.909
+              16.318,
+              20.988,
+              12.914
             ],
             "previous_ms": [
-              15.85,
-              15.793
+              13.675,
+              16.909
             ]
           },
-          "fps": 60.508253082063,
           "guest_arrivals_on_approach": [
             {
               "current_and_next_ms": [
-                20.319,
-                13.985,
-                13.168
+                19.504,
+                17.975,
+                17.951
               ],
               "previous_ms": [
-                17.081,
-                17.191
+                14.182,
+                15.768
               ],
               "visible": 1
             }
           ],
-          "location": "(-18.00158, 0.191, 64.59944)",
-          "max_ms": 24.969,
-          "over_50ms": 0,
-          "p95_ms": 20.246,
-          "samples": 149,
-          "scale_3d": 1.0
+          "scale_3d": 0.591552376747131,
+          "original_landmark_returned": true,
+          "grounded_25_points": true,
+          "actual_rendered_tree_geometry_clear": true,
+          "top_down_editable_deck": "PASS city top-down rays on empty tiles 355; buried or obstructed: []"
         },
         "icefield": {
+          "samples": 599,
+          "fps": 60.0407475203372,
+          "p95_ms": 16.963,
+          "p99_ms": 17.217,
+          "max_ms": 32.911,
+          "over_50ms": 0,
           "entry_40m": {
             "current_and_next_ms": [
-              18.182,
-              16.082,
-              17.14
+              16.474,
+              16.667,
+              16.809
             ],
             "previous_ms": [
-              18.158,
-              15.033
+              16.667,
+              16.829
             ]
           },
-          "fps": 60.5981731074255,
           "guest_arrivals_on_approach": [
             {
               "current_and_next_ms": [
-                14.825,
-                18.6,
-                15.399
+                16.478,
+                16.74,
+                16.468
               ],
               "previous_ms": [
-                16.468,
-                17.481
+                16.695,
+                16.546
               ],
               "visible": 1
             }
           ],
-          "location": "(-10.47879, 1.101, -11.99963)",
-          "max_ms": 21.709,
-          "over_50ms": 0,
-          "p95_ms": 20.656,
-          "samples": 149,
-          "scale_3d": 1.0
+          "scale_3d": 0.591552376747131,
+          "original_landmark_returned": true,
+          "grounded_25_points": true,
+          "actual_rendered_tree_geometry_clear": true,
+          "top_down_editable_deck": "PASS icefield top-down rays on empty tiles 345; buried or obstructed: []"
         },
         "jade": {
+          "samples": 599,
+          "fps": 60.0126497448361,
+          "p95_ms": 18.002,
+          "p99_ms": 18.878,
+          "max_ms": 33.283,
+          "over_50ms": 0,
           "entry_40m": {
             "current_and_next_ms": [
-              16.661,
-              16.636,
-              17.652
+              16.445,
+              16.788,
+              16.516
             ],
             "previous_ms": [
-              18.551,
-              14.198
+              16.449,
+              16.91
             ]
           },
-          "fps": 60.4516672691547,
           "guest_arrivals_on_approach": [
             {
               "current_and_next_ms": [
-                18.639,
-                13.57,
-                18.211
+                16.622,
+                16.597,
+                16.816
               ],
               "previous_ms": [
-                16.966,
-                16.791
+                16.647,
+                16.796
               ],
               "visible": 1
             }
           ],
-          "location": "(128.9981, 8.201, -68.6167)",
-          "max_ms": 21.714,
-          "over_50ms": 0,
-          "p95_ms": 19.769,
-          "samples": 149,
-          "scale_3d": 1.0
+          "scale_3d": 0.591552376747131,
+          "original_landmark_returned": true,
+          "grounded_25_points": true,
+          "actual_rendered_tree_geometry_clear": true,
+          "top_down_editable_deck": "PASS jade top-down rays on empty tiles 347; buried or obstructed: []"
         },
         "valley": {
+          "samples": 599,
+          "fps": 60.1078047024172,
+          "p95_ms": 20.747,
+          "p99_ms": 22.404,
+          "max_ms": 24.176,
+          "over_50ms": 0,
           "entry_40m": {
             "current_and_next_ms": [
-              15.103,
-              24.26,
-              13.854
+              15.619,
+              15.715,
+              17.337
             ],
             "previous_ms": [
-              17.489,
-              12.195
+              16.87,
+              20.095
             ]
           },
-          "fps": 60.1096805988329,
           "guest_arrivals_on_approach": [
             {
               "current_and_next_ms": [
-                19.463,
-                14.701,
-                12.421
+                19.199,
+                16.459,
+                14.536
               ],
               "previous_ms": [
-                15.855,
-                16.825
+                17.995,
+                13.097
               ],
               "visible": 1
             }
           ],
-          "location": "(-120.5728, 48.001, -8.001654)",
-          "max_ms": 37.216,
-          "over_50ms": 0,
-          "p95_ms": 21.523,
-          "p99_ms": 23.502,
-          "samples": 599,
-          "scale_3d": 1.0,
-          "slow_frames": [
-            {
-              "engine_physics_ms": 3.614,
-              "engine_process_ms": 8.82,
-              "guests": 1,
-              "pending_spa_models": 0,
-              "render_cpu_ms": 0.628000020980835,
-              "render_gpu_ms": 0.0,
-              "sample": 588,
-              "wall_ms": 37.216
-            }
-          ]
+          "scale_3d": 0.591552376747131,
+          "original_landmark_returned": true,
+          "grounded_25_points": true,
+          "actual_rendered_tree_geometry_clear": true,
+          "top_down_editable_deck": "PASS valley top-down rays on empty tiles 347; buried or obstructed: []"
         }
-      }
+      },
+      "fails": [
+        "aegean 采到真实地图居民走进40米庭院当帧"
+      ],
+      "observed_native_launch_log": null,
+      "complete_five_in_native_foreground_guard": false,
+      "focus_sampling_method": null
     },
-    "fully_operating_garden": {
-      "log": ".qa-artifacts/20261203-032009-088574/spa_occupied_performance/run.log",
-      "fps": 59.9978100799321,
-      "frames": 240,
-      "gpu": "Apple M1 Pro (Apple7)",
-      "max_draw_calls": 1377,
-      "max_ms": 21.633,
+    {
+      "log": ".qa-artifacts/20261204-121252-499943/spa_island_walk/run.log",
+      "actual_viewport": "(3024, 1890)",
+      "client_frame_measurements": {
+        "aegean": {
+          "samples": 599,
+          "fps": 60.1424099977369,
+          "p95_ms": 16.976,
+          "p99_ms": 20.023,
+          "max_ms": 29.445,
+          "over_50ms": 0,
+          "entry_40m": {
+            "current_and_next_ms": [
+              16.741,
+              16.743,
+              16.568
+            ],
+            "previous_ms": [
+              16.787,
+              15.677
+            ]
+          },
+          "guest_arrivals_on_approach": [
+            {
+              "arrivals": [
+                {
+                  "from_route_start_seconds": 73.189,
+                  "id": "CalderaCitizen20",
+                  "name": "珂琳",
+                  "position": "(19.5, 43.0, -143.0012)",
+                  "visit": "CalderaCitizen20/4657204184723/1",
+                  "wait_seconds": 59.072
+                }
+              ],
+              "current_and_next_ms": [
+                16.74,
+                16.711,
+                16.522
+              ],
+              "previous_ms": [
+                16.231,
+                16.577
+              ],
+              "visible": 1
+            }
+          ],
+          "scale_3d": 0.591552376747131,
+          "original_landmark_returned": true,
+          "grounded_25_points": true,
+          "actual_rendered_tree_geometry_clear": true,
+          "top_down_editable_deck": "PASS aegean top-down rays on empty tiles 351; buried or obstructed: []"
+        },
+        "city": {
+          "samples": 599,
+          "fps": 60.1261042149001,
+          "p95_ms": 20.705,
+          "p99_ms": 23.062,
+          "max_ms": 25.549,
+          "over_50ms": 0,
+          "entry_40m": {
+            "current_and_next_ms": [
+              17.297,
+              14.301,
+              18.48
+            ],
+            "previous_ms": [
+              19.215,
+              15.79
+            ]
+          },
+          "guest_arrivals_on_approach": [
+            {
+              "arrivals": [
+                {
+                  "from_route_start_seconds": 28.722,
+                  "id": "Passerby3",
+                  "name": "团子",
+                  "position": "(-18.0, 0.19, 60.05742)",
+                  "visit": "Passerby3/357287600703/1",
+                  "wait_seconds": 22.022
+                }
+              ],
+              "current_and_next_ms": [
+                15.336,
+                14.792,
+                19.04
+              ],
+              "previous_ms": [
+                18.594,
+                17.793
+              ],
+              "visible": 1
+            }
+          ],
+          "scale_3d": 0.591552376747131,
+          "original_landmark_returned": true,
+          "grounded_25_points": true,
+          "actual_rendered_tree_geometry_clear": true,
+          "top_down_editable_deck": "PASS city top-down rays on empty tiles 355; buried or obstructed: []"
+        },
+        "icefield": {
+          "samples": 599,
+          "fps": 60.1322065287313,
+          "p95_ms": 16.962,
+          "p99_ms": 17.421,
+          "max_ms": 20.544,
+          "over_50ms": 0,
+          "entry_40m": {
+            "current_and_next_ms": [
+              16.551,
+              16.598,
+              16.714
+            ],
+            "previous_ms": [
+              16.82,
+              16.709
+            ]
+          },
+          "guest_arrivals_on_approach": [
+            {
+              "arrivals": [
+                {
+                  "from_route_start_seconds": 48.913,
+                  "id": "SnowCat",
+                  "name": "米霜",
+                  "position": "(-14.98255, 1.1, -12.0)",
+                  "visit": "SnowCat/1972765731083/1",
+                  "wait_seconds": 37.146
+                }
+              ],
+              "current_and_next_ms": [
+                16.747,
+                16.806,
+                16.667
+              ],
+              "previous_ms": [
+                16.645,
+                16.672
+              ],
+              "visible": 1
+            }
+          ],
+          "scale_3d": 0.591552376747131,
+          "original_landmark_returned": true,
+          "grounded_25_points": true,
+          "actual_rendered_tree_geometry_clear": true,
+          "top_down_editable_deck": "PASS icefield top-down rays on empty tiles 345; buried or obstructed: []"
+        },
+        "jade": {
+          "samples": 599,
+          "fps": 59.9318777657836,
+          "p95_ms": 17.011,
+          "p99_ms": 17.434,
+          "max_ms": 46.383,
+          "over_50ms": 0,
+          "entry_40m": {
+            "current_and_next_ms": [
+              16.667,
+              16.552,
+              16.844
+            ],
+            "previous_ms": [
+              16.646,
+              16.371
+            ]
+          },
+          "guest_arrivals_on_approach": [
+            {
+              "arrivals": [
+                {
+                  "from_route_start_seconds": 88.608,
+                  "id": "JadeCitizen_28",
+                  "name": "砾儿",
+                  "position": "(129.0, 8.2, -64.04645)",
+                  "visit": "JadeCitizen_28/3351433470489/1",
+                  "wait_seconds": 77.159
+                }
+              ],
+              "current_and_next_ms": [
+                16.557,
+                16.889,
+                16.504
+              ],
+              "previous_ms": [
+                16.619,
+                16.648
+              ],
+              "visible": 1
+            }
+          ],
+          "scale_3d": 0.591552376747131,
+          "original_landmark_returned": true,
+          "grounded_25_points": true,
+          "actual_rendered_tree_geometry_clear": true,
+          "top_down_editable_deck": "PASS jade top-down rays on empty tiles 347; buried or obstructed: []"
+        },
+        "valley": {
+          "samples": 599,
+          "fps": 60.1113153178684,
+          "p95_ms": 19.591,
+          "p99_ms": 21.076,
+          "max_ms": 25.44,
+          "over_50ms": 0,
+          "entry_40m": {
+            "current_and_next_ms": [
+              16.575,
+              16.664,
+              17.423
+            ],
+            "previous_ms": [
+              16.306,
+              17.048
+            ]
+          },
+          "guest_arrivals_on_approach": [
+            {
+              "arrivals": [
+                {
+                  "from_route_start_seconds": 47.629,
+                  "id": "ValleyVisitor0",
+                  "name": "叶芽",
+                  "position": "(-116.0531, 48.0, -8.0)",
+                  "visit": "ValleyVisitor0/1073473395621/1",
+                  "wait_seconds": 21.596
+                }
+              ],
+              "current_and_next_ms": [
+                16.773,
+                16.638,
+                16.556
+              ],
+              "previous_ms": [
+                16.53,
+                16.674
+              ],
+              "visible": 1
+            }
+          ],
+          "scale_3d": 0.591552376747131,
+          "original_landmark_returned": true,
+          "grounded_25_points": true,
+          "actual_rendered_tree_geometry_clear": true,
+          "top_down_editable_deck": "PASS valley top-down rays on empty tiles 347; buried or obstructed: []"
+        }
+      },
+      "fails": [],
+      "observed_native_launch_log": ".qa-artifacts/release-080-build30/foreground-repeat-walk-20261204-121252.log",
+      "complete_five_in_native_foreground_guard": true,
+      "focus_sampling_method": "The ordinary game window is checked against its actual PID approximately every 1.2 s by the OS helper. Per-render focus counters are available only when explicitly present in the measured map row."
+    }
+  ],
+  "public_32_58_180_gardens": [
+    {
+      "log": ".qa-artifacts/20261204-115237-377947/spa_occupied_performance/run.log",
+      "failures": [],
+      "cleanup": [],
+      "assertions_passed": 20,
       "models": 32,
-      "over_50ms": 0,
-      "p95_ms": 19.851,
-      "resolution": "(1280, 800)",
-      "scale_3d": 1.0,
-      "visible_guests": 1
-    },
-    "mature_caldera_garden": {
-      "log": ".qa-artifacts/20261203-031916-782450/spa_mature_garden/run.log",
-      "decorations": 24,
-      "facilities": 4,
-      "first_guest": {
-        "current_and_next_ms": [
-          19.446,
-          14.079,
-          15.322
-        ],
-        "previous_ms": [
-          20.151,
-          14.041
-        ]
-      },
-      "fps": 60.0079360495426,
       "frames": 240,
-      "gpu": "Apple M1 Pro (Apple7)",
-      "instance_shaders": {
-        "lamplight.gdshader": 76,
-        "spring_water.gdshader": 30
-      },
-      "instances_using_shader_parameters": 106,
-      "map": "aegean",
-      "max_draw_calls": 529,
-      "max_ms": 22.293,
-      "models": 58,
+      "fps": 59.8047524344895,
+      "p95_ms": 18.443,
+      "max_ms": 25.612,
       "over_50ms": 0,
-      "p95_ms": 20.168,
-      "pool_water_instances": 30,
+      "paid_commit_to_all_models_ms": 552.742,
+      "window": {
+        "actual_size": "(1280, 800)",
+        "display": "native_window",
+        "focused_frames": 240,
+        "frames": 240,
+        "mode": 0,
+        "os_pixels": "(1280, 800)"
+      },
+      "resolution": "(1280, 800)",
+      "all_rendered_frames_had_native_focus": true,
+      "meets_foreground_frame_requirements": true
+    },
+    {
+      "log": ".qa-artifacts/20261204-115237-377947/spa_mature_garden/run.log",
+      "failures": [
+        "FAIL 普通原生游戏窗口在营业转镜期间实际持有焦点"
+      ],
+      "cleanup": [],
+      "assertions_passed": 37,
+      "models": 58,
+      "frames": 240,
+      "fps": 60.0106819013784,
+      "p95_ms": 18.371,
+      "max_ms": 19.268,
+      "over_50ms": 0,
       "price_paid": 3327,
       "reachable_pools": 30,
-      "rendering_method": "forward_plus",
-      "resolution": "(1280, 800)",
-      "scale_3d": 1.0,
-      "scene_mesh_instances": 3384,
-      "visible_guests": 1
-    },
-    "gl_ferry_residency": {
-      "log": ".qa-artifacts/20261203-031206-684749/spa_gl_crossmap_memory/run.log",
-      "after_disposal": {
-        "circuit": 0,
-        "drawn_objects": 0,
-        "nodes": 3,
-        "render_buffer_bytes": 39469138,
-        "resources": 787,
-        "texture_bytes": 87644939,
-        "unparented_nodes": 0,
-        "video_bytes": 127114077
+      "facilities": 4,
+      "decorations": 24,
+      "first_guest": {
+        "current_and_next_ms": [
+          16.47,
+          16.258,
+          17.129
+        ],
+        "previous_ms": [
+          16.458,
+          17.221
+        ],
+        "trigger": "visible_resident_enters_40m_garden"
       },
-      "after_unloading_each_circuit": [],
-      "city_after_each_circuit": [
-        {
-          "circuit": 1,
-          "drawn_objects": 1683,
-          "nodes": 4792,
-          "render_buffer_bytes": 131074010,
-          "resources": 2457,
-          "texture_bytes": 87855829,
-          "unparented_nodes": 0,
-          "video_bytes": 218929839
+      "paid_commit_to_all_models_ms": 996.781,
+      "window": {
+        "actual_size": "(1280, 800)",
+        "display": "native_window",
+        "focused_frames": 0,
+        "frames": 240,
+        "mode": 0,
+        "os_pixels": "(1280, 800)"
+      },
+      "resolution": "(1280, 800)",
+      "all_rendered_frames_had_native_focus": false,
+      "meets_foreground_frame_requirements": false
+    },
+    {
+      "log": ".qa-artifacts/20261204-121022-436364/spa_mature_garden/run.log",
+      "failures": [],
+      "cleanup": [
+        "WARNING: ObjectDB instances leaked at exit (run with --verbose for details)."
+      ],
+      "assertions_passed": 38,
+      "models": 58,
+      "frames": 240,
+      "fps": 60.0299699625038,
+      "p95_ms": 18.699,
+      "max_ms": 25.216,
+      "over_50ms": 0,
+      "price_paid": 3327,
+      "reachable_pools": 30,
+      "facilities": 4,
+      "decorations": 24,
+      "first_guest": {
+        "current_and_next_ms": [
+          17.822,
+          15.146,
+          18.324
+        ],
+        "previous_ms": [
+          18.29,
+          15.426
+        ],
+        "trigger": "visible_resident_enters_40m_garden"
+      },
+      "paid_commit_to_all_models_ms": 1000.16,
+      "window": {
+        "actual_size": "(1280, 800)",
+        "display": "native_window",
+        "focused_frames": 240,
+        "frames": 240,
+        "mode": 0,
+        "os_pixels": "(1280, 800)"
+      },
+      "resolution": "(1280, 800)",
+      "all_rendered_frames_had_native_focus": true,
+      "meets_foreground_frame_requirements": true
+    },
+    {
+      "log": ".qa-artifacts/20261204-115633-920178/spa_full_garden/run.log",
+      "failures": [],
+      "cleanup": [],
+      "assertions_passed": 177,
+      "models": 180,
+      "frames": 240,
+      "fps": 60.0061656335188,
+      "p95_ms": 18.818,
+      "max_ms": 21.574,
+      "over_50ms": 0,
+      "price_paid": 6443,
+      "reachable_pools": 30,
+      "facilities": 4,
+      "decorations": 146,
+      "first_guest": {
+        "current_and_next_ms": [
+          16.657,
+          16.807,
+          16.384
+        ],
+        "previous_ms": [
+          16.342,
+          16.837
+        ],
+        "trigger": "visible_resident_enters_40m_garden"
+      },
+      "paid_commit_to_all_models_ms": 3097.707,
+      "window": {
+        "actual_size": "(1280, 800)",
+        "display": "native_window",
+        "focused_frames": 240,
+        "frames": 240,
+        "mode": 0,
+        "os_pixels": "(1280, 800)"
+      },
+      "resolution": "(1280, 800)",
+      "all_rendered_frames_had_native_focus": true,
+      "meets_foreground_frame_requirements": true
+    }
+  ],
+  "public_nine_complete": true,
+  "crossmap_ferries_complete": true,
+  "connected_reports": {
+    "north-corner-build30.json": "north-corner-build30.json",
+    "north-corner-build29.json": "north-corner-build29.json",
+    "residents-merge-build28.json": "residents-merge-build28.json",
+    "residents-merge-build30.json": "residents-merge-build30.json",
+    "artifacts-build30.json": "artifacts-build30.json",
+    "post-public-solo-build30.json": "post-public-solo-build30.json",
+    "public-session-build30.json": "public-session-build30.json",
+    "windows-native-build30.json": "windows-native-build30.json",
+    "six-session-authority-build30.json": "six-session-authority-build30.json",
+    "multiplayer-rules-build30.json": "multiplayer-rules-build30.json",
+    "native-distribution-build30.json": "native-distribution-build30.json",
+    "two-resident-linux-build30.json": "two-resident-linux-build30.json",
+    "five-island-porch-build30.json": "five-island-porch-build30.json",
+    "valley-resident-journey-build30.json": "valley-resident-journey-build30.json",
+    "native-north-frame-timing-build30.json": "native-north-frame-timing-build30.json",
+    "natural-tip-receipts-build30.json": "natural-tip-receipts-build30.json",
+    "public-frame-followup-build30.json": "public-frame-followup-build30.json",
+    "aegean-distant-arrival-build30.json": "aegean-distant-arrival-build30.json",
+    "macos-native-install-build30.json": "macos-native-install-build30.json",
+    "macos-public-update-build30.json": "macos-public-update-build30.json",
+    "macos-title-shutdown-build30.json": "macos-title-shutdown-build30.json",
+    "ferry-residency-build30.json": "ferry-residency-build30.json"
+  },
+  "previous_signed_candidate": "player-qa-build29.json",
+  "previous_street_crossing_evidence": "player-qa-build27.json",
+  "prior_full_release_evidence": "player-qa-build26.json",
+  "prior_native_mac_keyboard_test_scope": "player-native-performance-build26.json",
+  "public_uncropped_player_screenshot": "冰原商街四人会车-公网30.png",
+  "public_stationary_camera_screenshot": "冰原商街路旁视角-公网30.png",
+  "raw_diagnostics_archive": "player-diagnostics-build30.zip",
+  "verified_foreground_performance": {
+    "native_58_item_garden": {
+      "log": ".qa-artifacts/20261204-121022-436364/spa_mature_garden/run.log",
+      "failures": [],
+      "cleanup": [
+        "WARNING: ObjectDB instances leaked at exit (run with --verbose for details)."
+      ],
+      "assertions_passed": 38,
+      "models": 58,
+      "frames": 240,
+      "fps": 60.0299699625038,
+      "p95_ms": 18.699,
+      "max_ms": 25.216,
+      "over_50ms": 0,
+      "price_paid": 3327,
+      "reachable_pools": 30,
+      "facilities": 4,
+      "decorations": 24,
+      "first_guest": {
+        "current_and_next_ms": [
+          17.822,
+          15.146,
+          18.324
+        ],
+        "previous_ms": [
+          18.29,
+          15.426
+        ],
+        "trigger": "visible_resident_enters_40m_garden"
+      },
+      "paid_commit_to_all_models_ms": 1000.16,
+      "window": {
+        "actual_size": "(1280, 800)",
+        "display": "native_window",
+        "focused_frames": 240,
+        "frames": 240,
+        "mode": 0,
+        "os_pixels": "(1280, 800)"
+      },
+      "resolution": "(1280, 800)",
+      "all_rendered_frames_had_native_focus": true,
+      "meets_foreground_frame_requirements": true
+    },
+    "native_five_island_routes_and_camera": {
+      "log": ".qa-artifacts/20261204-121252-499943/spa_island_walk/run.log",
+      "actual_viewport": "(3024, 1890)",
+      "client_frame_measurements": {
+        "aegean": {
+          "samples": 599,
+          "fps": 60.1424099977369,
+          "p95_ms": 16.976,
+          "p99_ms": 20.023,
+          "max_ms": 29.445,
+          "over_50ms": 0,
+          "entry_40m": {
+            "current_and_next_ms": [
+              16.741,
+              16.743,
+              16.568
+            ],
+            "previous_ms": [
+              16.787,
+              15.677
+            ]
+          },
+          "guest_arrivals_on_approach": [
+            {
+              "arrivals": [
+                {
+                  "from_route_start_seconds": 73.189,
+                  "id": "CalderaCitizen20",
+                  "name": "珂琳",
+                  "position": "(19.5, 43.0, -143.0012)",
+                  "visit": "CalderaCitizen20/4657204184723/1",
+                  "wait_seconds": 59.072
+                }
+              ],
+              "current_and_next_ms": [
+                16.74,
+                16.711,
+                16.522
+              ],
+              "previous_ms": [
+                16.231,
+                16.577
+              ],
+              "visible": 1
+            }
+          ],
+          "scale_3d": 0.591552376747131,
+          "original_landmark_returned": true,
+          "grounded_25_points": true,
+          "actual_rendered_tree_geometry_clear": true,
+          "top_down_editable_deck": "PASS aegean top-down rays on empty tiles 351; buried or obstructed: []"
         },
-        {
-          "circuit": 2,
-          "drawn_objects": 1683,
-          "nodes": 4871,
-          "render_buffer_bytes": 131210234,
-          "resources": 2458,
-          "texture_bytes": 88079731,
-          "unparented_nodes": 0,
-          "video_bytes": 219289965
+        "city": {
+          "samples": 599,
+          "fps": 60.1261042149001,
+          "p95_ms": 20.705,
+          "p99_ms": 23.062,
+          "max_ms": 25.549,
+          "over_50ms": 0,
+          "entry_40m": {
+            "current_and_next_ms": [
+              17.297,
+              14.301,
+              18.48
+            ],
+            "previous_ms": [
+              19.215,
+              15.79
+            ]
+          },
+          "guest_arrivals_on_approach": [
+            {
+              "arrivals": [
+                {
+                  "from_route_start_seconds": 28.722,
+                  "id": "Passerby3",
+                  "name": "团子",
+                  "position": "(-18.0, 0.19, 60.05742)",
+                  "visit": "Passerby3/357287600703/1",
+                  "wait_seconds": 22.022
+                }
+              ],
+              "current_and_next_ms": [
+                15.336,
+                14.792,
+                19.04
+              ],
+              "previous_ms": [
+                18.594,
+                17.793
+              ],
+              "visible": 1
+            }
+          ],
+          "scale_3d": 0.591552376747131,
+          "original_landmark_returned": true,
+          "grounded_25_points": true,
+          "actual_rendered_tree_geometry_clear": true,
+          "top_down_editable_deck": "PASS city top-down rays on empty tiles 355; buried or obstructed: []"
         },
-        {
-          "circuit": 3,
-          "drawn_objects": 1683,
-          "nodes": 4871,
-          "render_buffer_bytes": 131220670,
-          "resources": 2457,
-          "texture_bytes": 88079731,
-          "unparented_nodes": 0,
-          "video_bytes": 219300401
+        "icefield": {
+          "samples": 599,
+          "fps": 60.1322065287313,
+          "p95_ms": 16.962,
+          "p99_ms": 17.421,
+          "max_ms": 20.544,
+          "over_50ms": 0,
+          "entry_40m": {
+            "current_and_next_ms": [
+              16.551,
+              16.598,
+              16.714
+            ],
+            "previous_ms": [
+              16.82,
+              16.709
+            ]
+          },
+          "guest_arrivals_on_approach": [
+            {
+              "arrivals": [
+                {
+                  "from_route_start_seconds": 48.913,
+                  "id": "SnowCat",
+                  "name": "米霜",
+                  "position": "(-14.98255, 1.1, -12.0)",
+                  "visit": "SnowCat/1972765731083/1",
+                  "wait_seconds": 37.146
+                }
+              ],
+              "current_and_next_ms": [
+                16.747,
+                16.806,
+                16.667
+              ],
+              "previous_ms": [
+                16.645,
+                16.672
+              ],
+              "visible": 1
+            }
+          ],
+          "scale_3d": 0.591552376747131,
+          "original_landmark_returned": true,
+          "grounded_25_points": true,
+          "actual_rendered_tree_geometry_clear": true,
+          "top_down_editable_deck": "PASS icefield top-down rays on empty tiles 345; buried or obstructed: []"
+        },
+        "jade": {
+          "samples": 599,
+          "fps": 59.9318777657836,
+          "p95_ms": 17.011,
+          "p99_ms": 17.434,
+          "max_ms": 46.383,
+          "over_50ms": 0,
+          "entry_40m": {
+            "current_and_next_ms": [
+              16.667,
+              16.552,
+              16.844
+            ],
+            "previous_ms": [
+              16.646,
+              16.371
+            ]
+          },
+          "guest_arrivals_on_approach": [
+            {
+              "arrivals": [
+                {
+                  "from_route_start_seconds": 88.608,
+                  "id": "JadeCitizen_28",
+                  "name": "砾儿",
+                  "position": "(129.0, 8.2, -64.04645)",
+                  "visit": "JadeCitizen_28/3351433470489/1",
+                  "wait_seconds": 77.159
+                }
+              ],
+              "current_and_next_ms": [
+                16.557,
+                16.889,
+                16.504
+              ],
+              "previous_ms": [
+                16.619,
+                16.648
+              ],
+              "visible": 1
+            }
+          ],
+          "scale_3d": 0.591552376747131,
+          "original_landmark_returned": true,
+          "grounded_25_points": true,
+          "actual_rendered_tree_geometry_clear": true,
+          "top_down_editable_deck": "PASS jade top-down rays on empty tiles 347; buried or obstructed: []"
+        },
+        "valley": {
+          "samples": 599,
+          "fps": 60.1113153178684,
+          "p95_ms": 19.591,
+          "p99_ms": 21.076,
+          "max_ms": 25.44,
+          "over_50ms": 0,
+          "entry_40m": {
+            "current_and_next_ms": [
+              16.575,
+              16.664,
+              17.423
+            ],
+            "previous_ms": [
+              16.306,
+              17.048
+            ]
+          },
+          "guest_arrivals_on_approach": [
+            {
+              "arrivals": [
+                {
+                  "from_route_start_seconds": 47.629,
+                  "id": "ValleyVisitor0",
+                  "name": "叶芽",
+                  "position": "(-116.0531, 48.0, -8.0)",
+                  "visit": "ValleyVisitor0/1073473395621/1",
+                  "wait_seconds": 21.596
+                }
+              ],
+              "current_and_next_ms": [
+                16.773,
+                16.638,
+                16.556
+              ],
+              "previous_ms": [
+                16.53,
+                16.674
+              ],
+              "visible": 1
+            }
+          ],
+          "scale_3d": 0.591552376747131,
+          "original_landmark_returned": true,
+          "grounded_25_points": true,
+          "actual_rendered_tree_geometry_clear": true,
+          "top_down_editable_deck": "PASS valley top-down rays on empty tiles 347; buried or obstructed: []"
         }
-      ],
-      "disposal_ms": [
-        747.275
-      ],
-      "ferries": [
-        {
-          "from": "city",
-          "ms": 1619.243,
-          "to": "icefield"
-        },
-        {
-          "from": "icefield",
-          "ms": 701.682,
-          "to": "city"
-        },
-        {
-          "from": "city",
-          "ms": 690.784,
-          "to": "valley"
-        },
-        {
-          "from": "valley",
-          "ms": 951.0,
-          "to": "city"
-        },
-        {
-          "from": "city",
-          "ms": 2161.729,
-          "to": "jade"
-        },
-        {
-          "from": "jade",
-          "ms": 865.097,
-          "to": "city"
-        },
-        {
-          "from": "city",
-          "ms": 1785.347,
-          "to": "aegean"
-        },
-        {
-          "from": "aegean",
-          "ms": 806.467,
-          "to": "city"
-        },
-        {
-          "from": "city",
-          "ms": 496.638,
-          "to": "icefield"
-        },
-        {
-          "from": "icefield",
-          "ms": 643.443,
-          "to": "city"
-        },
-        {
-          "from": "city",
-          "ms": 665.12,
-          "to": "valley"
-        },
-        {
-          "from": "valley",
-          "ms": 489.811,
-          "to": "city"
-        },
-        {
-          "from": "city",
-          "ms": 1321.768,
-          "to": "jade"
-        },
-        {
-          "from": "jade",
-          "ms": 789.708,
-          "to": "city"
-        },
-        {
-          "from": "city",
-          "ms": 2148.497,
-          "to": "aegean"
-        },
-        {
-          "from": "aegean",
-          "ms": 1290.04,
-          "to": "city"
-        },
-        {
-          "from": "city",
-          "ms": 1142.626,
-          "to": "icefield"
-        },
-        {
-          "from": "icefield",
-          "ms": 1176.321,
-          "to": "city"
-        },
-        {
-          "from": "city",
-          "ms": 788.448,
-          "to": "valley"
-        },
-        {
-          "from": "valley",
-          "ms": 830.535,
-          "to": "city"
-        },
-        {
-          "from": "city",
-          "ms": 3390.133,
-          "to": "jade"
-        },
-        {
-          "from": "jade",
-          "ms": 1581.317,
-          "to": "city"
-        },
-        {
-          "from": "city",
-          "ms": 2848.33,
-          "to": "aegean"
-        },
-        {
-          "from": "aegean",
-          "ms": 2231.916,
-          "to": "city"
-        }
-      ],
-      "gpu": "Apple M1 Pro",
-      "maps_per_circuit": [
-        "city",
-        "icefield",
-        "city",
-        "valley",
-        "city",
-        "jade",
-        "city",
-        "aegean",
-        "city"
-      ],
-      "rendering_method": "gl_compatibility"
+      },
+      "fails": [],
+      "observed_native_launch_log": ".qa-artifacts/release-080-build30/foreground-repeat-walk-20261204-121252.log",
+      "complete_five_in_native_foreground_guard": true,
+      "focus_sampling_method": "The ordinary game window is checked against its actual PID approximately every 1.2 s by the OS helper. Per-render focus counters are available only when explicitly present in the measured map row."
     },
-    "controlled_sky_lifecycle": "gles-sky-residency.json",
-    "polar_sky": {
-      "log": ".qa-artifacts/20261203-031006-721413/icefield_sky_seam/run.log",
-      "edge_pixels": 0,
-      "visible_mountain_samples": 17890,
-      "renderer": "GL compatibility"
+    "earlier_attempts_retained_in_lists": true
+  },
+  "independent_public_visual_review": {
+    "signed_public_build": 30,
+    "sha256": "a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8",
+    "kind": "Player QA visually inspected camera pixels from the shipped game, including the six contact sheets below. Each sheet only scales whole game frames or gallery images and puts names below. The original complete PNGs are indexed in the diagnostics ZIP.",
+    "where_images_came_from": {
+      "rabbit_and_facilities": ".qa-artifacts/20261204-120031-550363/spa_playthrough",
+      "cat_panda_catalog_camera_temperatures_guestbook": ".qa-artifacts/20261204-113730-532426",
+      "moving_player": ".qa-artifacts/20261204-112316-007622/spa_online_two_resident_north_view",
+      "stationary_observer": ".qa-artifacts/20261204-112339-632884/spa_online_two_resident_north_observer"
     },
-    "camera": {
-      "log": ".qa-artifacts/20261203-031039-996190/spa_camera_review/run.log",
-      "seam_pixels": [
-        {
-          "camera_travel_cm": 7.5,
-          "map": "icefield",
-          "pixels": 8320,
-          "return_changes": 0,
-          "seam_metres": 20.4,
-          "strong_changes": 0
-        },
-        {
-          "camera_travel_cm": 7.5,
-          "map": "icefield",
-          "pixels": 8320,
-          "return_changes": 0,
-          "seam_metres": 25.5,
-          "strong_changes": 0
-        },
-        {
-          "camera_travel_cm": 7.5,
-          "map": "aegean",
-          "pixels": 8320,
-          "return_changes": 0,
-          "seam_metres": 20.4,
-          "strong_changes": 0
-        },
-        {
-          "camera_travel_cm": 7.5,
-          "map": "aegean",
-          "pixels": 8320,
-          "return_changes": 0,
-          "seam_metres": 25.5,
-          "strong_changes": 0
-        },
-        {
-          "camera_travel_cm": 7.5,
-          "map": "city",
-          "pixels": 8320,
-          "return_changes": 0,
-          "seam_metres": 20.4,
-          "strong_changes": 0
-        },
-        {
-          "camera_travel_cm": 7.5,
-          "map": "city",
-          "pixels": 8320,
-          "return_changes": 0,
-          "seam_metres": 25.5,
-          "strong_changes": 0
-        },
-        {
-          "camera_travel_cm": 7.5,
-          "map": "jade",
-          "pixels": 8320,
-          "return_changes": 0,
-          "seam_metres": 20.4,
-          "strong_changes": 0
-        },
-        {
-          "camera_travel_cm": 7.5,
-          "map": "jade",
-          "pixels": 8320,
-          "return_changes": 0,
-          "seam_metres": 25.5,
-          "strong_changes": 0
-        },
-        {
-          "camera_travel_cm": 7.5,
-          "map": "valley",
-          "pixels": 8320,
-          "return_changes": 0,
-          "seam_metres": 20.4,
-          "strong_changes": 0
-        },
-        {
-          "camera_travel_cm": 7.5,
-          "map": "valley",
-          "pixels": 8320,
-          "return_changes": 0,
-          "seam_metres": 25.5,
-          "strong_changes": 0
-        }
-      ],
-      "viewpoints_tested": 21,
-      "largest_stationary_step_m": 0.000560659915208817,
-      "allowed_step_m": 0.015,
-      "maps": [
-        "aegean",
-        "city",
-        "icefield",
-        "jade",
-        "valley"
-      ]
+    "visual_review": {
+      "three_species_in_eight_pools": "三种体型共24幅实际落座画面。水面落在颈部，兔耳和头巾、花猫两侧脸纹、熊猫黑耳和眼圈均可辨。黄果、浮叶与薰衣草花穗出现在对应水面。",
+      "facilities": "逐幅看完十二种设施。淋浴、冷淋和肩瀑有水流，足汤靠椅，桑拿能坐入木屋，沐洗身朝木盆。按摩椅有软垫，躺椅使角色后仰；两类饮品设施旁的角色仍穿自定义服装和黄色原帽。",
+      "water": "同池同泉质实图中，冷池保留水波，热池能看到蒸汽但人物眼和嘴仍清楚；另有同画面的冷热并池截图和关闭蒸汽的像素对照。",
+      "catalog": "桧木桶、天然石边、蓝色矩形和花瓣池的边与平面轮廓可辨；另四个有月牙、分层落水、深色石壁和白色回廊。石灯、竹丛、红枫、低矮盆松、风铃、石庭和灯串有不同的模型。",
+      "site_cameras": "五岛各有不同远景：港湾亮水、林地斜坡、雪村冰湖、树园和瓦亭、白色海岸建筑。初始庭院保留大块可建设空间，营业示例在午后到傍晚能看到新铺装、树影和点灯。刻意放低镜头时实物木栏会遮挡部分下半身，白廊反向机位能看到廊柱挡住部分角色；正常侧拍池边可见面部。",
+      "interface": "入口客簿的长清单可滚动，底部公共建造和收取按钮仍可见。建造俯视网格保留款项、数量、八池实物卡与冷热两项。",
+      "two_native_camera_views": "两个前台原生窗口的原片均完整看过。主玩家和路旁伙伴各自的观察角度都有四个完整头身，并能看到原场景的雪人和街铺。"
     },
-    "spa_geometry": {
-      "log": ".qa-artifacts/20261203-031039-996190/spa_material_seams/run.log",
-      "terrace_junctions": 10,
-      "pools": 8,
-      "actual_game_horizontal_faces": 5080,
-      "actual_game_material_conflicts": 0,
-      "checker_rejects_known_overlap": true
-    },
-    "aegean_masonry": {
-      "log": ".qa-artifacts/20261203-031039-996190/aegean_paving/run.log",
-      "mesh_surfaces": 871,
-      "horizontal_faces": 57705,
-      "stair_junctions": 396,
-      "failures": 0
-    },
-    "spa_playthrough": {
-      "log": ".qa-artifacts/20261203-031039-996190/spa_playthrough/run.log",
-      "assertions": 125,
-      "failures": 0
-    },
-    "spa_guestbook": {
-      "log": ".qa-artifacts/20261203-031039-996190/spa_guestbook/run.log",
-      "assertions": 10,
-      "failures": 0
-    },
-    "spa_cat_wardrobe": {
-      "log": ".qa-artifacts/20261203-031039-996190/spa_cat_wardrobe/run.log",
-      "assertions": 7,
-      "failures": 0
-    },
-    "spa_panda_wardrobe": {
-      "log": ".qa-artifacts/20261203-031039-996190/spa_panda_wardrobe/run.log",
-      "assertions": 7,
-      "failures": 0
-    },
-    "catalog": {
-      "log": ".qa-artifacts/20261203-031039-996190/spa_catalog_review/run.log",
+    "catalog_rendered_distinct": {
       "pools": 8,
       "waters": 8,
-      "usable_facilities": 12,
-      "decorations": 12,
-      "individual_gallery_images_inspected": 4
+      "usable_spa_facilities": 12,
+      "decorations": 12
     },
-    "two_rendered_bathers": {
-      "log": ".qa-artifacts/20261203-014727-132850/spa_online_view/run.log",
-      "environment": "local source client and isolated WebSocket authority",
-      "separate_seats": true,
-      "outfit_restored": true,
-      "largest_step_m": 0.197998046875,
-      "max_backward_m": 0.0,
-      "meters": 9.48009014129639,
-      "rendered_frames": 134,
-      "viewer_prediction_hard_corrections": 0,
-      "wire_intervals": 26,
-      "wire_max_ms": 119.698,
-      "wire_p95_ms": 116.015
-    }
-  },
-  "local_server": {
-    "rules": {
-      "log": ".qa-artifacts/20261203-031131-370996/spa_authority_rules/run.log",
-      "assertions": 694,
-      "failures": 0
-    },
-    "shared_wallet": {
-      "log": ".qa-artifacts/20261203-031131-370996/spa_multiplayer_acceptance/run.log",
-      "clients": 2,
-      "tip_box_before": 100,
-      "tip_box_after_both_clients": [
-        0,
-        0
-      ],
-      "wallet_changes_sorted": [
-        0,
-        100
-      ],
-      "builder_disconnect_reopens": true,
-      "failures": 0
-    },
-    "five_map_load": {
-      "log": ".qa-artifacts/20261203-031934-638151/multimap_movement_cadence/run.log",
-      "simulated_clients": 6,
-      "physics_hz": 60.0,
-      "server_process_p95_ms": 47.8,
-      "server_process_max_ms": 51.3,
-      "largest_input_queue": 0,
-      "unacknowledged_at_finish": 2,
-      "resident_movement_on_all_maps": true,
-      "spa_guest_movement_on": [
-        "icefield",
-        "aegean"
-      ],
-      "all_runs": [
+    "known_short_ui_update": {
+      "gesture": "实际点击发布温泉后，营业提示已出现，底部互动文本随后刷新。",
+      "stale_rendered_frames": 7,
+      "time_to_first_correct_frame_ms": 98.471,
+      "frames": [
         {
-          "log": ".qa-artifacts/20261203-031131-370996/multimap_movement_cadence/run.log",
-          "metrics": "MULTIMAP_METRICS five maps+six players+spa guests fps=19.3 hz=53.0 p95_ms=139.3 max_ms=442.2 max_buffer=21 pending=22"
+          "cached_builder": "char_903f0a97d7d0980454acf0d9",
+          "prompt": "E   霜灯雪汤 · 正在施工",
+          "rendered_frame": 69,
+          "toast": "温泉重新开放，客人可以入场了。",
+          "usec": 10841854
         },
         {
-          "log": ".qa-artifacts/20261203-031934-638151/multimap_movement_cadence/run.log",
-          "metrics": "MULTIMAP_METRICS five maps+six players+spa guests fps=30.0 hz=60.0 p95_ms=47.8 max_ms=51.3 max_buffer=0 pending=2"
+          "cached_builder": "char_903f0a97d7d0980454acf0d9",
+          "prompt": "E   霜灯雪汤 · 正在施工",
+          "rendered_frame": 70,
+          "toast": "温泉重新开放，客人可以入场了。",
+          "usec": 10860030
+        },
+        {
+          "cached_builder": "char_903f0a97d7d0980454acf0d9",
+          "prompt": "E   霜灯雪汤 · 正在施工",
+          "rendered_frame": 71,
+          "toast": "温泉重新开放，客人可以入场了。",
+          "usec": 10871047
+        },
+        {
+          "cached_builder": "char_903f0a97d7d0980454acf0d9",
+          "prompt": "E   霜灯雪汤 · 正在施工",
+          "rendered_frame": 72,
+          "toast": "温泉重新开放，客人可以入场了。",
+          "usec": 10883532
+        },
+        {
+          "cached_builder": "char_903f0a97d7d0980454acf0d9",
+          "prompt": "E   霜灯雪汤 · 正在施工",
+          "rendered_frame": 73,
+          "toast": "温泉重新开放，客人可以入场了。",
+          "usec": 10897567
+        },
+        {
+          "cached_builder": "",
+          "prompt": "E   霜灯雪汤 · 正在施工",
+          "rendered_frame": 74,
+          "toast": "温泉重新开放，客人可以入场了。",
+          "usec": 10910518
+        },
+        {
+          "cached_builder": "",
+          "prompt": "E   霜灯雪汤 · 正在施工",
+          "rendered_frame": 75,
+          "toast": "温泉重新开放，客人可以入场了。",
+          "usec": 10919577
+        },
+        {
+          "cached_builder": "",
+          "prompt": "E   霜灯雪汤 · 入园与公共建造",
+          "rendered_frame": 76,
+          "toast": "温泉重新开放，客人可以入场了。",
+          "usec": 10940325
         }
-      ]
-    }
-  },
-  "public_download": {
-    "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b",
-    "matches_release_pack": true,
-    "verified_after_deployment": {
-      "spa_catalog_review": {
-        "log": ".qa-artifacts/20261203-032949-488509/spa_catalog_review/run.log",
-        "result": "pass"
+      ],
+      "original_log": ".qa-artifacts/20261204-120031-550363/spa_playthrough/run.log"
+    },
+    "contact_sheets": {
+      "pools": {
+        "source": ".qa-artifacts/release-080-build30/public30-pools-review.jpg",
+        "bytes": 666094,
+        "sha256": "9b7358b96d328b5a6aecae5b129d9cbe33d46ed4cbcebc44cdd6592566523ccd",
+        "public_report_image": "三种角色八池-公网30.jpg"
       },
-      "spa_playthrough": {
-        "log": ".qa-artifacts/20261203-032949-488509/spa_playthrough/run.log",
-        "result": "pass",
-        "assertions": 125
+      "facilities": {
+        "source": ".qa-artifacts/release-080-build30/public30-facilities-review.jpg",
+        "bytes": 318258,
+        "sha256": "911ee36b0781d8224ef71a791f5debda8e77f719e18f505876304e482818772f",
+        "public_report_image": "十二种设施实景-公网30.jpg"
       },
-      "spa_material_seams": {
-        "log": ".qa-artifacts/20261203-032255-667091/spa_material_seams/run.log",
-        "result": "pass"
+      "temperature": {
+        "source": ".qa-artifacts/release-080-build30/public30-temperature-review.jpg",
+        "bytes": 77327,
+        "sha256": "5f96251d7ce0cd743f22ee4da2f8705cfc246f199227fac5a44ee450504bb90a"
       },
-      "aegean_paving": {
-        "log": ".qa-artifacts/20261203-032255-667091/aegean_paving/run.log",
-        "result": "pass"
+      "catalog": {
+        "source": ".qa-artifacts/release-080-build30/public30-catalog-review.jpg",
+        "bytes": 132602,
+        "sha256": "769e43a2b7a8b308a54185808e7c922b503be6f619b10ab04fe2263cbc180a6e"
       },
-      "spa_guestbook": {
-        "log": ".qa-artifacts/20261203-032949-488509/spa_guestbook/run.log",
-        "result": "pass",
-        "assertions": 10
+      "camera": {
+        "source": ".qa-artifacts/release-080-build30/public30-camera-review.jpg",
+        "bytes": 311451,
+        "sha256": "7904c18b693f0070ec46bccb8ecfb7576c57c8a286c7e0687fb4dcb37882b96e",
+        "public_report_image": "五岛温泉机位-公网30.jpg"
       },
-      "spa_cat_wardrobe": {
-        "log": ".qa-artifacts/20261203-032949-488509/spa_cat_wardrobe/run.log",
-        "result": "pass",
-        "assertions": 7
-      },
-      "spa_panda_wardrobe": {
-        "log": ".qa-artifacts/20261203-032949-488509/spa_panda_wardrobe/run.log",
-        "result": "pass",
-        "assertions": 7
-      },
-      "spa_camera_review": {
-        "log": ".qa-artifacts/20261203-032949-488509/spa_camera_review/run.log",
-        "result": "pass",
-        "seam_pixels": [
-          {
-            "camera_travel_cm": 7.5,
-            "map": "icefield",
-            "pixels": 8320,
-            "return_changes": 0,
-            "seam_metres": 20.4,
-            "strong_changes": 0
-          },
-          {
-            "camera_travel_cm": 7.5,
-            "map": "icefield",
-            "pixels": 8320,
-            "return_changes": 0,
-            "seam_metres": 25.5,
-            "strong_changes": 0
-          },
-          {
-            "camera_travel_cm": 7.5,
-            "map": "aegean",
-            "pixels": 8320,
-            "return_changes": 0,
-            "seam_metres": 20.4,
-            "strong_changes": 0
-          },
-          {
-            "camera_travel_cm": 7.5,
-            "map": "aegean",
-            "pixels": 8320,
-            "return_changes": 0,
-            "seam_metres": 25.5,
-            "strong_changes": 0
-          },
-          {
-            "camera_travel_cm": 7.5,
-            "map": "city",
-            "pixels": 8320,
-            "return_changes": 0,
-            "seam_metres": 20.4,
-            "strong_changes": 0
-          },
-          {
-            "camera_travel_cm": 7.5,
-            "map": "city",
-            "pixels": 8320,
-            "return_changes": 0,
-            "seam_metres": 25.5,
-            "strong_changes": 0
-          },
-          {
-            "camera_travel_cm": 7.5,
-            "map": "jade",
-            "pixels": 8320,
-            "return_changes": 0,
-            "seam_metres": 20.4,
-            "strong_changes": 0
-          },
-          {
-            "camera_travel_cm": 7.5,
-            "map": "jade",
-            "pixels": 8320,
-            "return_changes": 0,
-            "seam_metres": 25.5,
-            "strong_changes": 0
-          },
-          {
-            "camera_travel_cm": 7.5,
-            "map": "valley",
-            "pixels": 8320,
-            "return_changes": 0,
-            "seam_metres": 20.4,
-            "strong_changes": 0
-          },
-          {
-            "camera_travel_cm": 7.5,
-            "map": "valley",
-            "pixels": 8320,
-            "return_changes": 0,
-            "seam_metres": 25.5,
-            "strong_changes": 0
-          }
-        ],
-        "viewpoints_tested": 21,
-        "largest_stationary_step_m": 0.000609026930760592
-      },
-      "regular_house_building": {
-        "log": ".qa-artifacts/20261203-033258-930261/building_controls/run.log",
-        "checks": 34
-      },
-      "polar_sky": {
-        "log": ".qa-artifacts/20261203-033058-903972/icefield_sky_seam/run.log",
-        "edge_pixels": 0,
-        "visible_mountain_samples": 17890,
-        "renderer": "GL compatibility"
-      },
-      "island_walk": {
-        "log": ".qa-artifacts/20261203-033801-993289/spa_island_walk/run.log",
-        "first_full_run_frame_exceptions": [
-          "icefield playable camera pan P95 ≤25 ms and all frames ≤50 ms",
-          "aegean playable camera pan P95 ≤25 ms and all frames ≤50 ms"
-        ],
-        "independent_remeasurements": [
-          {
-            "map": "icefield",
-            "first": {
-              "entry_40m": {
-                "current_and_next_ms": [
-                  21.57,
-                  14.105,
-                  17.455
-                ],
-                "previous_ms": [
-                  15.265,
-                  14.424
-                ]
-              },
-              "fps": 59.8484166496896,
-              "guest_arrivals_on_approach": [
-                {
-                  "current_and_next_ms": [
-                    16.306,
-                    17.326,
-                    16.588
-                  ],
-                  "previous_ms": [
-                    16.485,
-                    16.767
-                  ],
-                  "visible": 1
-                }
-              ],
-              "location": "(-10.47879, 1.101, -11.99963)",
-              "max_ms": 72.648,
-              "over_50ms": 1,
-              "p95_ms": 20.538,
-              "p99_ms": 23.003,
-              "samples": 599,
-              "scale_3d": 1.0,
-              "slow_frames": [
-                {
-                  "engine_physics_ms": 3.929,
-                  "engine_process_ms": 4.451,
-                  "guests": 1,
-                  "pending_spa_models": 0,
-                  "render_cpu_ms": 0.894999980926514,
-                  "render_gpu_ms": 0.0,
-                  "sample": 318,
-                  "wall_ms": 72.648
-                }
-              ]
-            },
-            "retest": {
-              "entry_40m": {
-                "current_and_next_ms": [
-                  16.009,
-                  15.051,
-                  19.54
-                ],
-                "previous_ms": [
-                  15.816,
-                  17.755
-                ]
-              },
-              "fps": 60.1489202917352,
-              "guest_arrivals_on_approach": [
-                {
-                  "current_and_next_ms": [
-                    24.729,
-                    10.723,
-                    14.314
-                  ],
-                  "previous_ms": [
-                    12.71,
-                    16.721
-                  ],
-                  "visible": 1
-                }
-              ],
-              "location": "(-10.47879, 1.101, -11.99963)",
-              "max_ms": 23.786,
-              "over_50ms": 0,
-              "p95_ms": 20.631,
-              "p99_ms": 21.589,
-              "samples": 599,
-              "scale_3d": 1.0,
-              "slow_frames": []
-            },
-            "retest_log": ".qa-artifacts/20261203-034349-874904/spa_island_walk/run.log"
-          },
-          {
-            "map": "aegean",
-            "first": {
-              "entry_40m": {
-                "current_and_next_ms": [
-                  14.165,
-                  15.604,
-                  19.997
-                ],
-                "previous_ms": [
-                  15.087,
-                  18.37
-                ]
-              },
-              "fps": 59.605008850697,
-              "guest_arrivals_on_approach": [
-                {
-                  "current_and_next_ms": [
-                    19.709,
-                    13.599,
-                    18.321
-                  ],
-                  "previous_ms": [
-                    16.696,
-                    15.949
-                  ],
-                  "visible": 1
-                }
-              ],
-              "location": "(19.50761, 43.00101, -147.5843)",
-              "max_ms": 119.753,
-              "over_50ms": 1,
-              "p95_ms": 22.576,
-              "p99_ms": 25.404,
-              "samples": 599,
-              "scale_3d": 1.0,
-              "slow_frames": [
-                {
-                  "engine_physics_ms": 6.741,
-                  "engine_process_ms": 3.313,
-                  "guests": 2,
-                  "pending_spa_models": 0,
-                  "render_cpu_ms": 0.505999982357025,
-                  "render_gpu_ms": 0.0,
-                  "sample": 502,
-                  "wall_ms": 119.753
-                }
-              ]
-            },
-            "retest": {
-              "entry_40m": {
-                "current_and_next_ms": [
-                  17.934,
-                  14.923,
-                  15.602
-                ],
-                "previous_ms": [
-                  21.272,
-                  14.757
-                ]
-              },
-              "fps": 60.1427421214765,
-              "guest_arrivals_on_approach": [
-                {
-                  "current_and_next_ms": [
-                    25.807,
-                    8.588,
-                    18.876
-                  ],
-                  "previous_ms": [
-                    20.633,
-                    12.087
-                  ],
-                  "visible": 1
-                }
-              ],
-              "location": "(19.50761, 43.00101, -147.5843)",
-              "max_ms": 22.924,
-              "over_50ms": 0,
-              "p95_ms": 20.853,
-              "p99_ms": 22.217,
-              "samples": 599,
-              "scale_3d": 1.0,
-              "slow_frames": []
-            },
-            "retest_log": ".qa-artifacts/20261203-034430-000884/spa_island_walk/run.log"
-          }
-        ],
-        "editable_size_m": [
-          40,
-          40
-        ],
-        "terrain_probe_count": {
-          "city": 355,
-          "valley": 347,
-          "icefield": 345,
-          "jade": 347,
-          "aegean": 351
-        },
-        "five_original_landmark_roundtrips": 5,
-        "views": {
-          "aegean": {
-            "entry_40m": {
-              "current_and_next_ms": [
-                17.934,
-                14.923,
-                15.602
-              ],
-              "previous_ms": [
-                21.272,
-                14.757
-              ]
-            },
-            "fps": 60.1427421214765,
-            "guest_arrivals_on_approach": [
-              {
-                "current_and_next_ms": [
-                  25.807,
-                  8.588,
-                  18.876
-                ],
-                "previous_ms": [
-                  20.633,
-                  12.087
-                ],
-                "visible": 1
-              }
-            ],
-            "location": "(19.50761, 43.00101, -147.5843)",
-            "max_ms": 22.924,
-            "over_50ms": 0,
-            "p95_ms": 20.853,
-            "p99_ms": 22.217,
-            "samples": 599,
-            "scale_3d": 1.0,
-            "slow_frames": []
-          },
-          "city": {
-            "entry_40m": {
-              "current_and_next_ms": [
-                15.248,
-                18.819,
-                15.651
-              ],
-              "previous_ms": [
-                14.428,
-                19.149
-              ]
-            },
-            "fps": 60.1325445763857,
-            "guest_arrivals_on_approach": [
-              {
-                "current_and_next_ms": [
-                  26.801,
-                  10.457,
-                  17.157
-                ],
-                "previous_ms": [
-                  16.975,
-                  12.005
-                ],
-                "visible": 1
-              }
-            ],
-            "location": "(-18.00158, 0.191, 64.59944)",
-            "max_ms": 24.791,
-            "over_50ms": 0,
-            "p95_ms": 21.681,
-            "p99_ms": 23.386,
-            "samples": 599,
-            "scale_3d": 1.0,
-            "slow_frames": []
-          },
-          "icefield": {
-            "entry_40m": {
-              "current_and_next_ms": [
-                16.009,
-                15.051,
-                19.54
-              ],
-              "previous_ms": [
-                15.816,
-                17.755
-              ]
-            },
-            "fps": 60.1489202917352,
-            "guest_arrivals_on_approach": [
-              {
-                "current_and_next_ms": [
-                  24.729,
-                  10.723,
-                  14.314
-                ],
-                "previous_ms": [
-                  12.71,
-                  16.721
-                ],
-                "visible": 1
-              }
-            ],
-            "location": "(-10.47879, 1.101, -11.99963)",
-            "max_ms": 23.786,
-            "over_50ms": 0,
-            "p95_ms": 20.631,
-            "p99_ms": 21.589,
-            "samples": 599,
-            "scale_3d": 1.0,
-            "slow_frames": []
-          },
-          "jade": {
-            "entry_40m": {
-              "current_and_next_ms": [
-                14.34,
-                18.004,
-                16.257
-              ],
-              "previous_ms": [
-                16.088,
-                18.489
-              ]
-            },
-            "fps": 60.072202977054,
-            "guest_arrivals_on_approach": [
-              {
-                "current_and_next_ms": [
-                  19.165,
-                  13.565,
-                  18.159
-                ],
-                "previous_ms": [
-                  17.162,
-                  16.345
-                ],
-                "visible": 1
-              }
-            ],
-            "location": "(128.9981, 8.201, -68.6167)",
-            "max_ms": 33.354,
-            "over_50ms": 0,
-            "p95_ms": 18.536,
-            "p99_ms": 19.864,
-            "samples": 599,
-            "scale_3d": 1.0,
-            "slow_frames": []
-          },
-          "valley": {
-            "entry_40m": {
-              "current_and_next_ms": [
-                14.98,
-                18.278,
-                19.089
-              ],
-              "previous_ms": [
-                13.634,
-                14.896
-              ]
-            },
-            "fps": 60.1108990894554,
-            "guest_arrivals_on_approach": [
-              {
-                "current_and_next_ms": [
-                  18.564,
-                  16.168,
-                  17.554
-                ],
-                "previous_ms": [
-                  18.474,
-                  14.141
-                ],
-                "visible": 1
-              }
-            ],
-            "location": "(-120.5627, 48.001, -8.001466)",
-            "max_ms": 34.246,
-            "over_50ms": 0,
-            "p95_ms": 21.97,
-            "p99_ms": 24.153,
-            "samples": 599,
-            "scale_3d": 1.0,
-            "slow_frames": []
-          }
-        },
-        "first_run_over_50ms_host_observations": [
-          {
-            "map": "icefield",
-            "sample": 318,
-            "observed_frame_interval_ms": 72.648,
-            "engine_process_ms": 4.451,
-            "engine_physics_ms": 3.929,
-            "renderer_cpu_ms": 0.894999980926514,
-            "visible_visitors": 1,
-            "pending_spa_models": 0,
-            "nearest_host_observation_utc": "2026-12-02T19:39:54+00:00",
-            "maximum_other_single_process_cpu_percent": 204.9,
-            "timing_note": "The host observation is within a two-second sampling window. A simultaneous load spike does not establish cause. Metal reported no available per-frame GPU duration here."
-          },
-          {
-            "map": "aegean",
-            "sample": 502,
-            "observed_frame_interval_ms": 119.753,
-            "engine_process_ms": 3.313,
-            "engine_physics_ms": 6.741,
-            "renderer_cpu_ms": 0.505999982357025,
-            "visible_visitors": 2,
-            "pending_spa_models": 0,
-            "nearest_host_observation_utc": "2026-12-02T19:41:16+00:00",
-            "maximum_other_single_process_cpu_percent": 191.3,
-            "timing_note": "The host observation is within a two-second sampling window. A simultaneous load spike does not establish cause. Metal reported no available per-frame GPU duration here."
-          }
-        ]
-      },
-      "fully_operating_garden": {
-        "log": ".qa-artifacts/20261203-034132-507235/spa_occupied_performance/run.log",
-        "fps": 60.0224033620549,
-        "frames": 240,
-        "gpu": "Apple M1 Pro (Apple7)",
-        "max_draw_calls": 1377,
-        "max_ms": 28.545,
-        "models": 32,
-        "over_50ms": 0,
-        "p95_ms": 19.967,
-        "resolution": "(1280, 800)",
-        "scale_3d": 1.0,
-        "visible_guests": 1
-      },
-      "mature_caldera_garden": {
-        "log": ".qa-artifacts/20261203-034132-507235/spa_mature_garden/run.log",
-        "decorations": 24,
-        "facilities": 4,
-        "first_guest": {
-          "current_and_next_ms": [
-            22.026,
-            11.351,
-            16.586
-          ],
-          "previous_ms": [
-            15.31,
-            15.43
-          ]
-        },
-        "fps": 59.9747656173665,
-        "frames": 240,
-        "gpu": "Apple M1 Pro (Apple7)",
-        "instance_shaders": {
-          "lamplight.gdshader": 76,
-          "spring_water.gdshader": 30
-        },
-        "instances_using_shader_parameters": 106,
-        "map": "aegean",
-        "max_draw_calls": 529,
-        "max_ms": 22.404,
-        "models": 58,
-        "over_50ms": 0,
-        "p95_ms": 20.691,
-        "pool_water_instances": 30,
-        "price_paid": 3327,
-        "reachable_pools": 30,
-        "rendering_method": "forward_plus",
-        "resolution": "(1280, 800)",
-        "scale_3d": 1.0,
-        "scene_mesh_instances": 3384,
-        "visible_guests": 1
-      },
-      "maximum_garden": {
-        "evidence": "full-garden-build22.json",
-        "screenshot": "蓝穹满额庭院180件.jpg",
-        "items": 180,
-        "next_item_rejected": true,
-        "pools": 30,
-        "facilities": 4,
-        "passable_decorations": 146,
-        "price_paid": 6443,
-        "fps": 60.0,
-        "frames": 240,
-        "p95_ms": 20.528,
-        "max_ms": 23.217,
-        "entry_guest_five_frames_max_ms": 23.618
+      "interface": {
+        "source": ".qa-artifacts/release-080-build30/public30-interface-review.jpg",
+        "bytes": 241202,
+        "sha256": "e83d3e1179cb7da749391072b07835ef9dd701a0384525baaacf64d12d6519d5"
       }
     },
-    "performance_environment": {
-      "mac_process_sample_interval_seconds": 2,
-      "process_roles_seen": [
-        "Godot",
-        "spa_island_walk.gd",
-        "spa_playthrough.gd"
-      ],
-      "samples": 210,
-      "first_utc": "2026-12-02T19:38:02+00:00",
-      "last_utc": "2026-12-02T19:45:11+00:00",
-      "windows_vm_samples": 0,
-      "native_game_windows_seen": 0,
-      "other_observed_processes": "Existing idle Godot launcher and short headless cold-login diagnostic clients; the Windows virtual machine was explicitly suspended.",
-      "full_logs": [
-        ".qa-artifacts/release-080/final-public-player-gpu.json",
-        ".qa-artifacts/release-080/final-public-player-remeasure-gpu.json"
-      ]
+    "snow_footprints_observation": {
+      "engine_log": ".qa-artifacts/20261204-120243-559211/spa_tip_receipt_race/run.log",
+      "engine_diagnostic": "[Physics interpolation] MultiMesh interpolation is being triggered from outside physics process, this might lead to issues (possibly benign).",
+      "origin": "res://scripts/icefield/snow_footprints.gd:39",
+      "visible_evidence": "No flickering footprints were apparent in the practical street, pool or facility views reviewed. The 83,200 controlled pixels measure static spa porch joints; walking footprints were outside those pixel crops."
     }
-  }
+  },
+  "coverage_assignment": {
+    "frozen_client_and_server": "Repeat the previously failing 0.48 s clock phase with a real single player and two connected users; preserve the signed 29 seven-phase sweep. Full player and standing observer cameras use the official downloaded 30.",
+    "post_release": "Player, wardrobe, temperature, catalogue and video tests plus 24 ordinary OpenGL ferry crossings use the complete signed bytes downloaded from the public entry."
+  },
+  "signed_candidate_nine_cases": {
+    "spa_playthrough": [],
+    "spa_cat_wardrobe": [],
+    "spa_panda_wardrobe": [],
+    "spa_temperature": [],
+    "spa_guestbook": [],
+    "spa_catalog_review": [],
+    "spa_camera_review": [],
+    "aegean_paving": [],
+    "icefield_sky_seam": []
+  },
+  "signed_candidate_nine_complete": false,
+  "signed_candidate_three_gl_ferry_circuits": [],
+  "signed_candidate_ferries_complete": false,
+  "public_two_camera_complete": true,
+  "individual_wallet_at_actual_mouse_release_verified": true,
+  "final_public_player_validation_complete": true
 }

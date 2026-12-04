@@ -1,0 +1,1187 @@
+{
+  "build": 30,
+  "source_sha256": "a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8",
+  "first_official_two_player_screen": {
+    "renderer": "Apple M1 Pro (Apple7)",
+    "view": "(3024, 1890)",
+    "hard_at_steady_start": 0,
+    "hard_at_steady_end": 0,
+    "total_hard_through_dry_land": 0,
+    "whole_steady": {
+      "frames": 5518,
+      "long_frames": [
+        {
+          "ms": 63.877,
+          "physics_frame": 4796,
+          "walking_guests": 3,
+          "window_focused": true
+        },
+        {
+          "ms": 80.296,
+          "physics_frame": 5196,
+          "walking_guests": 2,
+          "window_focused": true
+        },
+        {
+          "ms": 67.892,
+          "physics_frame": 5685,
+          "walking_guests": 0,
+          "window_focused": true
+        }
+      ],
+      "max_ms": 80.296,
+      "over_50_ms": 3,
+      "p95_ms": 17.171,
+      "p99_ms": 17.684
+    }
+  },
+  "first_steady_utc": [
+    "2026-12-04T03:08:33Z",
+    "2026-12-04T03:10:06Z"
+  ],
+  "first_fixture_host_overlap": "A separate single-process headless five-island verification was active until 03:09:31.696Z of the first window. Windows had been suspended before that window.",
+  "subsequent_public_two_player_runs": [
+    {
+      "log": ".qa-artifacts/20261204-114157-379716/spa_public_view/run.log",
+      "completed": true,
+      "steady_utc": {
+        "BEGIN": "2026-12-04T03:42:26Z",
+        "END": "2026-12-04T03:43:58Z"
+      },
+      "checks": 30,
+      "failures": [],
+      "screen": {
+        "renderer": "Apple M1 Pro (Apple7)",
+        "view": "(3024, 1890)",
+        "hard_at_steady_start": 0,
+        "hard_at_steady_end": 0,
+        "total_hard_through_dry_land": 0,
+        "whole_steady": {
+          "frames": 5545,
+          "long_frames": [
+            {
+              "guests_in_scene": 3,
+              "ms": 50.32,
+              "physics_frame": 2714,
+              "rtt_ms": 616.0,
+              "since_last_motion_ms": 49,
+              "unix_seconds": 1796355775.73769,
+              "window_focused": true
+            },
+            {
+              "guests_in_scene": 2,
+              "ms": 50.914,
+              "physics_frame": 5142,
+              "rtt_ms": 632.0,
+              "since_last_motion_ms": 48,
+              "unix_seconds": 1796355816.19789,
+              "window_focused": true
+            }
+          ],
+          "max_ms": 50.914,
+          "over_50_ms": 2,
+          "p95_ms": 17.127,
+          "p99_ms": 17.881
+        }
+      },
+      "peer": {
+        "direction_z": -1.0,
+        "end_z": 59.011302947998,
+        "in_camera_view": 155,
+        "max_forward_frame_m": 0.364009857177734,
+        "max_reverse_frame_m": 0.0,
+        "metres": 6.56132888793945,
+        "rendered_frames": 155,
+        "start_z": 65.5726318359375,
+        "wire_intervals": 25,
+        "wire_max_ms": 117.544,
+        "wire_p95_ms": 117.147
+      },
+      "visible_movement": {
+        "resident_ids": [
+          "Youmu",
+          "Passerby1",
+          "Passerby0",
+          "Passerby2"
+        ],
+        "seated_residents": [
+          "Youmu",
+          "Passerby1",
+          "Passerby0"
+        ],
+        "metres_in_camera_view": 413.930659215199,
+        "walking_guests": 4,
+        "max_visible_straight_interval_ms": 50.32
+      },
+      "wire": {
+        "intervals": 1206,
+        "max_ms": 7200,
+        "over_250_ms": [
+          {
+            "ms": 7200,
+            "phase": "world_entry",
+            "rtt_ms": 0.0,
+            "server_tick_delta": 6,
+            "utc": "2026-12-04T03:42:10"
+          },
+          {
+            "ms": 1010,
+            "phase": "taking_seat",
+            "rtt_ms": 0.0,
+            "server_tick_delta": 6,
+            "utc": "2026-12-04T03:42:18"
+          },
+          {
+            "ms": 1114,
+            "phase": "friend_arriving",
+            "rtt_ms": 0.0,
+            "server_tick_delta": 6,
+            "utc": "2026-12-04T03:42:19"
+          },
+          {
+            "ms": 998,
+            "phase": "steady_bath",
+            "rtt_ms": 400.0,
+            "server_tick_delta": 6,
+            "utc": "2026-12-04T03:42:26"
+          },
+          {
+            "ms": 1377,
+            "phase": "leaving_pool",
+            "rtt_ms": 393.0,
+            "server_tick_delta": 6,
+            "utc": "2026-12-04T03:44:02"
+          }
+        ],
+        "p95_ms": 116
+      },
+      "traces": [
+        {
+          "event": {
+            "completed_pipeline_compilations": 0,
+            "completed_routine_repaths": 0,
+            "draws": 1703,
+            "i": 1738,
+            "idle_to_first_physics_ms": 0.151,
+            "pending_spa_models": 0,
+            "physics_ticks": 1,
+            "physics_to_process_signal_ms": 0.615,
+            "process_to_render_signal_ms": 3.474,
+            "render_signal_to_present_ms": 46.08,
+            "video_memory_delta_bytes": 0,
+            "visitor_state": {},
+            "wall_ms": 50.32
+          },
+          "following": [
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1703,
+              "i": 1739,
+              "idle_to_first_physics_ms": 0.265,
+              "pending_spa_models": 0,
+              "physics_ticks": 2,
+              "physics_to_process_signal_ms": 1.502,
+              "process_to_render_signal_ms": 3.58,
+              "render_signal_to_present_ms": 10.574,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 15.921
+            },
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1703,
+              "i": 1740,
+              "idle_to_first_physics_ms": 0.472,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 0.858,
+              "process_to_render_signal_ms": 2.743,
+              "render_signal_to_present_ms": 11.032,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 15.105
+            }
+          ],
+          "preceding": [
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1703,
+              "i": 1736,
+              "idle_to_first_physics_ms": 0.136,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 0.891,
+              "process_to_render_signal_ms": 3.415,
+              "render_signal_to_present_ms": 11.432,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 15.874
+            },
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1703,
+              "i": 1737,
+              "idle_to_first_physics_ms": 0.154,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 0.808,
+              "process_to_render_signal_ms": 3.004,
+              "render_signal_to_present_ms": 11.285,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 15.251
+            }
+          ],
+          "unix_seconds": 1796355775.73768,
+          "local_os": {
+            "start_unix": 1796355775.333608,
+            "end_unix": 1796355776.370032,
+            "global_vm_delta": {
+              "Swapins": 16,
+              "Swapouts": 0,
+              "Pageins": 4,
+              "Compressions": 22627,
+              "Decompressions": 3427
+            },
+            "begin_system_load_1m": 4.787109375,
+            "game_process_deltas": {
+              "45513": {
+                "disk_bytes_read": 0,
+                "pageins": 0,
+                "user_time": 16389348,
+                "footprint_bytes": 145637376,
+                "resident_bytes": -13385728,
+                "system_time": 5151761,
+                "disk_bytes_written": 0
+              }
+            }
+          }
+        },
+        {
+          "event": {
+            "completed_pipeline_compilations": 0,
+            "completed_routine_repaths": 0,
+            "draws": 1715,
+            "i": 3386,
+            "idle_to_first_physics_ms": 0.177,
+            "pending_spa_models": 0,
+            "physics_ticks": 1,
+            "physics_to_process_signal_ms": 0.759,
+            "process_to_render_signal_ms": 2.737,
+            "render_signal_to_present_ms": 39.149,
+            "video_memory_delta_bytes": 0,
+            "visitor_state": {},
+            "wall_ms": 42.822
+          },
+          "following": [
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1715,
+              "i": 3387,
+              "idle_to_first_physics_ms": 0.168,
+              "pending_spa_models": 0,
+              "physics_ticks": 2,
+              "physics_to_process_signal_ms": 1.262,
+              "process_to_render_signal_ms": 3.179,
+              "render_signal_to_present_ms": 10.503,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 15.112
+            },
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1719,
+              "i": 3388,
+              "idle_to_first_physics_ms": 0.145,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 0.588,
+              "process_to_render_signal_ms": 2.982,
+              "render_signal_to_present_ms": 11.703,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 15.418
+            }
+          ],
+          "preceding": [
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1715,
+              "i": 3384,
+              "idle_to_first_physics_ms": 0.134,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 0.655,
+              "process_to_render_signal_ms": 3.399,
+              "render_signal_to_present_ms": 11.776,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 15.964
+            },
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1715,
+              "i": 3385,
+              "idle_to_first_physics_ms": 0.185,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 0.799,
+              "process_to_render_signal_ms": 3.143,
+              "render_signal_to_present_ms": 16.422,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 20.549
+            }
+          ],
+          "unix_seconds": 1796355803.21581,
+          "local_os": {
+            "start_unix": 1796355802.135694,
+            "end_unix": 1796355803.216654,
+            "global_vm_delta": {
+              "Swapins": 650,
+              "Swapouts": 0,
+              "Pageins": 18,
+              "Compressions": 4213,
+              "Decompressions": 3841
+            },
+            "begin_system_load_1m": 5.47705078125,
+            "game_process_deltas": {
+              "45513": {
+                "disk_bytes_read": 0,
+                "pageins": 0,
+                "user_time": 17233328,
+                "footprint_bytes": 146472960,
+                "resident_bytes": -819200,
+                "system_time": 5699548,
+                "disk_bytes_written": 0
+              }
+            }
+          }
+        },
+        {
+          "event": {
+            "completed_pipeline_compilations": 0,
+            "completed_routine_repaths": 0,
+            "draws": 1629,
+            "i": 4164,
+            "idle_to_first_physics_ms": 1.297,
+            "pending_spa_models": 0,
+            "physics_ticks": 1,
+            "physics_to_process_signal_ms": 0.588,
+            "process_to_render_signal_ms": 3.446,
+            "render_signal_to_present_ms": 45.583,
+            "video_memory_delta_bytes": 0,
+            "visitor_state": {},
+            "wall_ms": 50.914
+          },
+          "following": [
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1629,
+              "i": 4165,
+              "idle_to_first_physics_ms": 0.258,
+              "pending_spa_models": 0,
+              "physics_ticks": 2,
+              "physics_to_process_signal_ms": 1.316,
+              "process_to_render_signal_ms": 3.53,
+              "render_signal_to_present_ms": 9.851,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 14.955
+            },
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1629,
+              "i": 4166,
+              "idle_to_first_physics_ms": 0.135,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 0.638,
+              "process_to_render_signal_ms": 2.799,
+              "render_signal_to_present_ms": 11.729,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 15.301
+            }
+          ],
+          "preceding": [
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1629,
+              "i": 4162,
+              "idle_to_first_physics_ms": 1.899,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 0.647,
+              "process_to_render_signal_ms": 2.524,
+              "render_signal_to_present_ms": 13.369,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 18.439
+            },
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1629,
+              "i": 4163,
+              "idle_to_first_physics_ms": 0.19,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 0.885,
+              "process_to_render_signal_ms": 3.447,
+              "render_signal_to_present_ms": 10.772,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 15.294
+            }
+          ],
+          "unix_seconds": 1796355816.19788,
+          "local_os": {
+            "start_unix": 1796355815.569212,
+            "end_unix": 1796355816.6049762,
+            "global_vm_delta": {
+              "Swapins": 143,
+              "Swapouts": 0,
+              "Pageins": 1160,
+              "Compressions": 29367,
+              "Decompressions": 2335
+            },
+            "begin_system_load_1m": 5.095703125,
+            "game_process_deltas": {
+              "45513": {
+                "disk_bytes_read": 0,
+                "pageins": 0,
+                "user_time": 16186895,
+                "footprint_bytes": 147193856,
+                "resident_bytes": 442368,
+                "system_time": 5168741,
+                "disk_bytes_written": 0
+              }
+            }
+          }
+        },
+        {
+          "event": {
+            "completed_pipeline_compilations": 0,
+            "completed_routine_repaths": 0,
+            "draws": 1631,
+            "i": 4335,
+            "idle_to_first_physics_ms": 0.958,
+            "pending_spa_models": 0,
+            "physics_ticks": 1,
+            "physics_to_process_signal_ms": 0.756,
+            "process_to_render_signal_ms": 2.995,
+            "render_signal_to_present_ms": 41.178,
+            "video_memory_delta_bytes": 0,
+            "visitor_state": {},
+            "wall_ms": 45.887
+          },
+          "following": [
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1632,
+              "i": 4336,
+              "idle_to_first_physics_ms": 0.161,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 0.727,
+              "process_to_render_signal_ms": 3.872,
+              "render_signal_to_present_ms": 11.381,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 16.141
+            },
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1632,
+              "i": 4337,
+              "idle_to_first_physics_ms": 0.157,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 0.761,
+              "process_to_render_signal_ms": 2.959,
+              "render_signal_to_present_ms": 10.644,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 14.521
+            }
+          ],
+          "preceding": [
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1631,
+              "i": 4333,
+              "idle_to_first_physics_ms": 1.813,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 0.657,
+              "process_to_render_signal_ms": 3.158,
+              "render_signal_to_present_ms": 12.443,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 18.071
+            },
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1631,
+              "i": 4334,
+              "idle_to_first_physics_ms": 0.145,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 0.847,
+              "process_to_render_signal_ms": 3.278,
+              "render_signal_to_present_ms": 11.786,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 16.056
+            }
+          ],
+          "unix_seconds": 1796355819.05968,
+          "local_os": {
+            "start_unix": 1796355818.652668,
+            "end_unix": 1796355819.688928,
+            "global_vm_delta": {
+              "Swapins": 108,
+              "Swapouts": 0,
+              "Pageins": 1335,
+              "Compressions": 25389,
+              "Decompressions": 9779
+            },
+            "begin_system_load_1m": 4.767578125,
+            "game_process_deltas": {
+              "45513": {
+                "disk_bytes_read": 0,
+                "pageins": 0,
+                "user_time": 16300085,
+                "footprint_bytes": 148635648,
+                "resident_bytes": -5668864,
+                "system_time": 5079639,
+                "disk_bytes_written": 0
+              }
+            }
+          }
+        },
+        {
+          "event": {
+            "completed_pipeline_compilations": 0,
+            "completed_routine_repaths": 0,
+            "draws": 1713,
+            "i": 5081,
+            "idle_to_first_physics_ms": 2.359,
+            "pending_spa_models": 0,
+            "physics_ticks": 1,
+            "physics_to_process_signal_ms": 0.805,
+            "process_to_render_signal_ms": 5.423,
+            "render_signal_to_present_ms": 32.682,
+            "video_memory_delta_bytes": 0,
+            "visitor_state": {},
+            "wall_ms": 41.269
+          },
+          "following": [
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1712,
+              "i": 5082,
+              "idle_to_first_physics_ms": 0.282,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 1.12,
+              "process_to_render_signal_ms": 4.707,
+              "render_signal_to_present_ms": 9.792,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 15.901
+            },
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1713,
+              "i": 5083,
+              "idle_to_first_physics_ms": 0.138,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 0.717,
+              "process_to_render_signal_ms": 2.735,
+              "render_signal_to_present_ms": 12.74,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 16.33
+            }
+          ],
+          "preceding": [
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1713,
+              "i": 5079,
+              "idle_to_first_physics_ms": 3.405,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 0.772,
+              "process_to_render_signal_ms": 3.742,
+              "render_signal_to_present_ms": 9.017,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 16.936
+            },
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1713,
+              "i": 5080,
+              "idle_to_first_physics_ms": 3.073,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 0.841,
+              "process_to_render_signal_ms": 2.632,
+              "render_signal_to_present_ms": 10.338,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 16.884
+            }
+          ],
+          "unix_seconds": 1796355831.24269,
+          "local_os": {
+            "start_unix": 1796355830.761632,
+            "end_unix": 1796355831.809261,
+            "global_vm_delta": {
+              "Swapins": 231,
+              "Swapouts": 0,
+              "Pageins": 1225,
+              "Compressions": 11112,
+              "Decompressions": 9496
+            },
+            "begin_system_load_1m": 5.59716796875,
+            "game_process_deltas": {
+              "45513": {
+                "disk_bytes_read": 0,
+                "pageins": 0,
+                "user_time": 17109389,
+                "footprint_bytes": 144752640,
+                "resident_bytes": -10813440,
+                "system_time": 5244884,
+                "disk_bytes_written": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "log": ".qa-artifacts/20261204-122016-058388/spa_public_view/run.log",
+      "completed": true,
+      "steady_utc": {
+        "BEGIN": "2026-12-04T04:20:47Z",
+        "END": "2026-12-04T04:22:20Z"
+      },
+      "checks": 31,
+      "failures": [],
+      "screen": {
+        "renderer": "Apple M1 Pro (Apple7)",
+        "view": "(1280, 800)",
+        "window_mode": 0,
+        "render_scale": 1.0,
+        "hard_at_steady_start": 0,
+        "hard_at_steady_end": 0,
+        "total_hard_through_dry_land": 0,
+        "whole_steady": {
+          "frames": 5520,
+          "long_frames": [
+            {
+              "guests_in_scene": 3,
+              "measured_viewport_cpu_ms": 2.56900000572205,
+              "measured_viewport_gpu_ms": 0.0,
+              "ms": 54.11,
+              "physics_frame": 5188,
+              "rtt_ms": 718.0,
+              "since_last_motion_ms": 103,
+              "unix_seconds": 1796358116.95671,
+              "window_focused": true
+            },
+            {
+              "guests_in_scene": 3,
+              "measured_viewport_cpu_ms": 2.09100008010864,
+              "measured_viewport_gpu_ms": 0.0,
+              "ms": 54.034,
+              "physics_frame": 5677,
+              "rtt_ms": 608.0,
+              "since_last_motion_ms": 53,
+              "unix_seconds": 1796358125.10689,
+              "window_focused": true
+            }
+          ],
+          "max_ms": 54.11,
+          "over_50_ms": 2,
+          "p95_ms": 18.05,
+          "p99_ms": 24.796
+        }
+      },
+      "peer": {
+        "direction_z": 1.0,
+        "end_z": 64.6511993408203,
+        "in_camera_view": 155,
+        "max_forward_frame_m": 0.199497222900391,
+        "max_reverse_frame_m": 0.0,
+        "metres": 6.72757720947266,
+        "rendered_frames": 155,
+        "start_z": 57.9236221313477,
+        "wire_intervals": 25,
+        "wire_max_ms": 112.029,
+        "wire_p95_ms": 109.296
+      },
+      "visible_movement": {
+        "resident_ids": [
+          "Passerby0",
+          "Passerby2",
+          "Passerby3",
+          "Passerby1"
+        ],
+        "seated_residents": [
+          "Passerby2",
+          "Passerby3"
+        ],
+        "metres_in_camera_view": 525.704427165445,
+        "walking_guests": 4,
+        "max_visible_straight_interval_ms": 54.11
+      },
+      "wire": {
+        "intervals": 1208,
+        "max_ms": 8558,
+        "over_250_ms": [
+          {
+            "ms": 1087,
+            "phase": "world_entry",
+            "rtt_ms": 0.0,
+            "server_tick_delta": 6,
+            "utc": "2026-12-04T04:20:24"
+          },
+          {
+            "ms": 899,
+            "phase": "world_entry",
+            "rtt_ms": 0.0,
+            "server_tick_delta": 6,
+            "utc": "2026-12-04T04:20:25"
+          },
+          {
+            "ms": 8558,
+            "phase": "world_entry",
+            "rtt_ms": 0.0,
+            "server_tick_delta": 6,
+            "utc": "2026-12-04T04:20:33"
+          },
+          {
+            "ms": 340,
+            "phase": "taking_seat",
+            "rtt_ms": 0.0,
+            "server_tick_delta": 6,
+            "utc": "2026-12-04T04:20:40"
+          },
+          {
+            "ms": 268,
+            "phase": "friend_arriving",
+            "rtt_ms": 0.0,
+            "server_tick_delta": 6,
+            "utc": "2026-12-04T04:20:41"
+          },
+          {
+            "ms": 275,
+            "phase": "steady_bath",
+            "rtt_ms": 416.0,
+            "server_tick_delta": 6,
+            "utc": "2026-12-04T04:20:47"
+          },
+          {
+            "ms": 501,
+            "phase": "leaving_pool",
+            "rtt_ms": 387.0,
+            "server_tick_delta": 6,
+            "utc": "2026-12-04T04:22:23"
+          }
+        ],
+        "p95_ms": 116
+      },
+      "traces": [
+        {
+          "event": {
+            "completed_pipeline_compilations": 0,
+            "completed_routine_repaths": 0,
+            "draws": 1852,
+            "i": 1184,
+            "idle_to_first_physics_ms": 0.156,
+            "pending_spa_models": 0,
+            "physics_ticks": 1,
+            "physics_to_process_signal_ms": 0.546,
+            "process_to_render_signal_ms": 7.299,
+            "render_signal_to_present_ms": 27.92,
+            "video_memory_delta_bytes": 0,
+            "visitor_state": {},
+            "wall_ms": 35.921
+          },
+          "following": [
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1853,
+              "i": 1185,
+              "idle_to_first_physics_ms": 0.192,
+              "pending_spa_models": 0,
+              "physics_ticks": 2,
+              "physics_to_process_signal_ms": 4.036,
+              "process_to_render_signal_ms": 3.577,
+              "render_signal_to_present_ms": 9.904,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 17.709
+            },
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1853,
+              "i": 1186,
+              "idle_to_first_physics_ms": 0.168,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 0.736,
+              "process_to_render_signal_ms": 2.579,
+              "render_signal_to_present_ms": 11.3,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 14.783
+            }
+          ],
+          "preceding": [
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1852,
+              "i": 1182,
+              "idle_to_first_physics_ms": 0.176,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 0.796,
+              "process_to_render_signal_ms": 3.83,
+              "render_signal_to_present_ms": 8.46,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 13.262
+            },
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1852,
+              "i": 1183,
+              "idle_to_first_physics_ms": 0.211,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 0.925,
+              "process_to_render_signal_ms": 3.339,
+              "render_signal_to_present_ms": 9.716,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 14.191
+            }
+          ],
+          "unix_seconds": 1796358067.81266,
+          "local_os": {
+            "start_unix": 1796358067.062795,
+            "end_unix": 1796358068.100117,
+            "global_vm_delta": {
+              "Swapins": 8,
+              "Swapouts": 2072,
+              "Pageins": 1451,
+              "Compressions": 19560,
+              "Decompressions": 18897
+            },
+            "begin_system_load_1m": 7.0810546875,
+            "game_process_deltas": {
+              "52320": {
+                "disk_bytes_read": 131072,
+                "pageins": 6,
+                "user_time": 17020190,
+                "footprint_bytes": 507904,
+                "resident_bytes": -8126464,
+                "system_time": 4116784,
+                "disk_bytes_written": 0
+              }
+            }
+          }
+        },
+        {
+          "event": {
+            "completed_pipeline_compilations": 0,
+            "completed_routine_repaths": 0,
+            "draws": 1813,
+            "i": 4117,
+            "idle_to_first_physics_ms": 0.149,
+            "pending_spa_models": 0,
+            "physics_ticks": 1,
+            "physics_to_process_signal_ms": 0.652,
+            "process_to_render_signal_ms": 3.035,
+            "render_signal_to_present_ms": 50.274,
+            "video_memory_delta_bytes": 0,
+            "visitor_state": {},
+            "wall_ms": 54.11
+          },
+          "following": [
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1813,
+              "i": 4118,
+              "idle_to_first_physics_ms": 0.291,
+              "pending_spa_models": 0,
+              "physics_ticks": 3,
+              "physics_to_process_signal_ms": 1.823,
+              "process_to_render_signal_ms": 4.508,
+              "render_signal_to_present_ms": 8.366,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 14.988
+            },
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1813,
+              "i": 4119,
+              "idle_to_first_physics_ms": 0.172,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 0.61,
+              "process_to_render_signal_ms": 2.921,
+              "render_signal_to_present_ms": 15.321,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 19.024
+            }
+          ],
+          "preceding": [
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1813,
+              "i": 4115,
+              "idle_to_first_physics_ms": 0.23,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 1.635,
+              "process_to_render_signal_ms": 4.76,
+              "render_signal_to_present_ms": 8.555,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 15.18
+            },
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1813,
+              "i": 4116,
+              "idle_to_first_physics_ms": 0.201,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 0.778,
+              "process_to_render_signal_ms": 6.354,
+              "render_signal_to_present_ms": 7.652,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 14.985
+            }
+          ],
+          "unix_seconds": 1796358116.9567,
+          "local_os": {
+            "start_unix": 1796358116.783444,
+            "end_unix": 1796358117.835228,
+            "global_vm_delta": {
+              "Swapins": 40,
+              "Swapouts": 5424,
+              "Pageins": 33,
+              "Compressions": 54105,
+              "Decompressions": 41192
+            },
+            "begin_system_load_1m": 7.962890625,
+            "game_process_deltas": {
+              "52320": {
+                "disk_bytes_read": 0,
+                "pageins": 0,
+                "user_time": 17938313,
+                "footprint_bytes": 143474688,
+                "resident_bytes": -38993920,
+                "system_time": 5336909,
+                "disk_bytes_written": 0
+              }
+            }
+          }
+        },
+        {
+          "event": {
+            "completed_pipeline_compilations": 0,
+            "completed_routine_repaths": 0,
+            "draws": 1794,
+            "i": 4602,
+            "idle_to_first_physics_ms": 0.164,
+            "pending_spa_models": 0,
+            "physics_ticks": 1,
+            "physics_to_process_signal_ms": 0.678,
+            "process_to_render_signal_ms": 3.262,
+            "render_signal_to_present_ms": 49.93,
+            "video_memory_delta_bytes": 0,
+            "visitor_state": {},
+            "wall_ms": 54.034
+          },
+          "following": [
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1794,
+              "i": 4603,
+              "idle_to_first_physics_ms": 0.434,
+              "pending_spa_models": 0,
+              "physics_ticks": 3,
+              "physics_to_process_signal_ms": 1.884,
+              "process_to_render_signal_ms": 4.402,
+              "render_signal_to_present_ms": 7.613,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 14.333
+            },
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1794,
+              "i": 4604,
+              "idle_to_first_physics_ms": 0.149,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 0.773,
+              "process_to_render_signal_ms": 2.866,
+              "render_signal_to_present_ms": 11.222,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 15.01
+            }
+          ],
+          "preceding": [
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1794,
+              "i": 4600,
+              "idle_to_first_physics_ms": 0.222,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 0.68,
+              "process_to_render_signal_ms": 3.075,
+              "render_signal_to_present_ms": 10.032,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 14.009
+            },
+            {
+              "completed_pipeline_compilations": 0,
+              "completed_routine_repaths": 0,
+              "draws": 1794,
+              "i": 4601,
+              "idle_to_first_physics_ms": 0.23,
+              "pending_spa_models": 0,
+              "physics_ticks": 1,
+              "physics_to_process_signal_ms": 0.761,
+              "process_to_render_signal_ms": 3.055,
+              "render_signal_to_present_ms": 8.689,
+              "video_memory_delta_bytes": 0,
+              "visitor_state": {},
+              "wall_ms": 12.735
+            }
+          ],
+          "unix_seconds": 1796358125.10687,
+          "local_os": {
+            "start_unix": 1796358125.100252,
+            "end_unix": 1796358126.132108,
+            "global_vm_delta": {
+              "Swapins": 4,
+              "Swapouts": 6512,
+              "Pageins": 116,
+              "Compressions": 15362,
+              "Decompressions": 11134
+            },
+            "begin_system_load_1m": 7.82763671875,
+            "game_process_deltas": {
+              "52320": {
+                "disk_bytes_read": 0,
+                "pageins": 0,
+                "user_time": 16895249,
+                "footprint_bytes": -327680,
+                "resident_bytes": 1851392,
+                "system_time": 4174318,
+                "disk_bytes_written": 0
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "followup_complete_production_world_windows": [
+    {
+      "end_utc_unix": 1796355792.675125,
+      "players": 2,
+      "queued_inputs": 0,
+      "mean_ms": 33.5,
+      "max_ms": 89.0
+    },
+    {
+      "end_utc_unix": 1796355822.709327,
+      "players": 2,
+      "queued_inputs": 0,
+      "mean_ms": 33.3,
+      "max_ms": 43.1
+    },
+    {
+      "end_utc_unix": 1796358105.186096,
+      "players": 2,
+      "queued_inputs": 0,
+      "mean_ms": 33.3,
+      "max_ms": 41.3
+    },
+    {
+      "end_utc_unix": 1796358135.188565,
+      "players": 2,
+      "queued_inputs": 0,
+      "mean_ms": 33.3,
+      "max_ms": 49.4
+    }
+  ],
+  "scope": "Display intervals measured between native Metal post-draw signals during the entire bath. OS counters include every process on the Mac except the explicit per-process rows. Engine subintervals, local OS sampling and network message arrival are separate measurements; overlap alone cannot establish causality.",
+  "all_completed_public_foreground_sessions": {
+    "sessions": 3,
+    "frames": 16583,
+    "frames_over_50_ms": 7,
+    "maximum_ms": 80.296,
+    "hard_reconciliations_through_return_to_dry_land": 0,
+    "per_session_frame_p95_ms": [
+      17.171,
+      17.127,
+      18.05
+    ],
+    "per_session_frame_p99_ms": [
+      17.684,
+      17.881,
+      24.796
+    ]
+  },
+  "profiling_notes": "For both traced runs each interval above 50 ms had zero completed resident repaths, zero new render pipelines and zero pending spa models. Their longest subinterval was between the rendering pre-draw and post-draw signals. Metal reported 0.0 for the GPU timer in the ordinary 1280x800 window. That counter cannot distinguish time doing GPU work from presentation or scheduling."
+}

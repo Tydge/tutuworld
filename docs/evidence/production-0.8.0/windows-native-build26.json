@@ -1,0 +1,158 @@
+{
+  "version": "0.8.0",
+  "build": 26,
+  "windows_installation_pck_sha256": "3884e34a496c491775dff2de4aa5eb7e53543ef13eaef647ec5228cd9661c5c2",
+  "environment": {
+    "os": "Windows 11 ARM64",
+    "game": "x86-64 official Windows executable and complete release PCK",
+    "display_adapter": "Parallels using Apple M1 Pro (Compat)",
+    "backend": "Native WGL, OpenGL 4.1",
+    "scope": "Gameplay and graphical correctness on a virtual WDDM adapter.",
+    "native_default_backend": {
+      "d3d12_sm6_available": false,
+      "automatic_fallback_to_opengl_wgl": true,
+      "adapter": "Parallels using Apple M1 Pro (Compat)"
+    }
+  },
+  "gameplay": {
+    "dried_after_shower": true,
+    "pass": true,
+    "rose_in_water": true,
+    "run_in": true,
+    "seated": true,
+    "used_wet_shower": true,
+    "walked_ashore": true,
+    "wallet": 2144
+  },
+  "same_frame_rendering": {
+    "cold": {
+      "changed": 0,
+      "eye_mean_delta": 0.0,
+      "eye_samples": 0,
+      "wave_changes": 1197
+    },
+    "gpu": "Parallels using Apple M1 Pro (Compat)",
+    "hot": {
+      "changed": 9757,
+      "eye_mean_delta": 0.00272384799759963,
+      "eye_samples": 203,
+      "wave_changes": 1190
+    },
+    "renderer": "gl_compatibility",
+    "ring": true,
+    "water": {
+      "body_center_above_m": -0.229396820068359,
+      "chin_above_m": 0.0093536376953125,
+      "eyes_above_m": 0.803367614746094,
+      "neck_above_m": 0.0150680541992188,
+      "water_y": 44.0100059509277
+    }
+  },
+  "game_shader_errors": 0,
+  "drawing_evidence": "Windows温泉颈深与冷热实测-build26.jpg",
+  "windows_version_information": {
+    "game_version": "0.8.0",
+    "build": 26,
+    "file_version": "0.8.0.26",
+    "product_version": "0.8.0.0",
+    "exe_sha256": "dd8203c671e269dbc8c830b74057cec8b1eed3382d84fd125b99a9f42b159f9c",
+    "pck_sha256": "3884e34a496c491775dff2de4aa5eb7e53543ef13eaef647ec5228cd9661c5c2",
+    "zip_sha256": "bf434aa44be4584a77039663ab29b8e4080409f4c1d7969b6669e876f6027b4c",
+    "verified_zip_files": 6
+  },
+  "native_bath_evidence": {
+    "game_stdout_pass": true,
+    "real_images": 7,
+    "stderr_empty": true,
+    "world_unloaded": true,
+    "process": {
+      "verified_pck": "3884e34a496c491775dff2de4aa5eb7e53543ef13eaef647ec5228cd9661c5c2",
+      "probe": "bath",
+      "finished": true,
+      "native_exit": 0,
+      "running_exe_file_version": "0.8.0.26"
+    }
+  },
+  "desktop_landmarks": {
+    "icefield_sky": {
+      "gpu": "Parallels using Apple M1 Pro (Compat)",
+      "map": "icefield",
+      "panorama": true,
+      "pass": true,
+      "rendered_pixels": [
+        1024,
+        640
+      ],
+      "shader": "res://assets/shaders/polar_sky.gdshader"
+    },
+    "aegean_local_lights_by_hour": {
+      "12": [
+        0.0,
+        0.0
+      ],
+      "20": [
+        1.0,
+        1.0
+      ]
+    },
+    "image": "Windows海城昼夜与冰原天空实测-build26.jpg"
+  },
+  "native_title": {
+    "pck": "3884e34a496c491775dff2de4aa5eb7e53543ef13eaef647ec5228cd9661c5c2",
+    "windows_file_version": "0.8.0.26",
+    "ready": true,
+    "map": "aegean",
+    "scene_prepared": true,
+    "scene_prepared_ms": 23478,
+    "enabled_title_used": true,
+    "roster_visual_match": true,
+    "stock_movement_steps": 2,
+    "saved_distance_m": 6.811,
+    "wallet_preserved": true,
+    "outfit_preserved": true,
+    "closed_normally": true
+  },
+  "signed_update": {
+    "old": 22,
+    "new": 26,
+    "active": 26,
+    "previous": 22,
+    "verified_game_boot": true,
+    "signed_update_pck_sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  "public_update": {
+    "old_launcher_file_version": "0.8.0.22",
+    "original_22": true,
+    "active": 26,
+    "previous_22_verbatim": true,
+    "target_sha": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6",
+    "observed_partial_bytes": 260342844,
+    "launch_to_restarted_window_s": 113.28,
+    "total_bytes": 260342844,
+    "public_url": "https://47.119.37.251/tutuworld/releases/0.8.0-build26/city.pck",
+    "pending_gone": true,
+    "real_restart_26": true,
+    "prepared": true,
+    "prepared_ms": 27514,
+    "original_profile": true,
+    "outfit": true,
+    "wallet": 650,
+    "title_and_roster_controls_recognized": true,
+    "saved_movement_samples": 2,
+    "movement_m": 7.189,
+    "input_walks": 8,
+    "observed_transfer_samples": [
+      {
+        "elapsed_s": 92,
+        "temporary_file_bytes": 219021312
+      },
+      {
+        "elapsed_s": 108,
+        "temporary_file_bytes": 260342844
+      }
+    ],
+    "normal_window_close_and_process_exit": true,
+    "launcher_to_test_completion_s": 268,
+    "image": "Windows公网26更新后进入海城.jpg"
+  }
+}

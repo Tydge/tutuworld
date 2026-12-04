@@ -1,0 +1,44 @@
+{
+  "version": "0.8.0",
+  "build": 30,
+  "official_macos_installer_sha256": "a15bb730dfea9c49744a243a5bf9bccd2b1e3ea50903f59fc9c85fed2caa14e5",
+  "release_manifest_sha256": "eba5492d82cfe58275ad78c8770ab75d7c9f702aee156a24545efa90a2ac43a3",
+  "original_native_executable_sha256": "49a2d1df2094b1069d0a2607da697e30f1c46b464138e7c54c10427cd24ddb09",
+  "original_installer_content_sha256": "b1d5b00dfa537823cc28fed02b3f1062533480b7775534136f480840fc597a32",
+  "extracted_pck_matches_archive": true,
+  "bundle_signature_verified": true,
+  "native_universal_architectures": [
+    "arm64",
+    "x86_64"
+  ],
+  "visible_actual_title": true,
+  "checked_game_ready": true,
+  "first_reported_build": 30,
+  "clean_install_no_downloaded_active": true,
+  "actual_renderer": [
+    "Metal 3.2 - Forward+ - Using Device #0: Apple - Apple M1 Pro (Apple7)"
+  ],
+  "verified_title_pixels": {
+    "pixels": [
+      960,
+      656
+    ],
+    "title_panel_ratio": 0.801,
+    "sky_ratio": 0.507,
+    "variation": [
+      49.43732115876366,
+      35.44525037805275,
+      49.29304493594344
+    ]
+  },
+  "window_visible_after_s": 39.97,
+  "normal_appkit_exit": true,
+  "photo": "macOS完整安装包30原生标题.jpg",
+  "engine_exit_diagnostics": [
+    "WARNING: 1 RID of type \"Texture\" was leaked.",
+    "WARNING: ObjectDB instances leaked at exit (run with --verbose for details).",
+    "ERROR: 1 resources still in use at exit (run with --verbose for details).",
+    "ERROR: 1 RID allocations of type 'N10RendererRD14TextureStorage7TextureE' were leaked at exit.",
+    "ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit."
+  ]
+}

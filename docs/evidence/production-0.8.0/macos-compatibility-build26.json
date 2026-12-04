@@ -1,0 +1,79 @@
+{
+  "stage": "Isolated native executables, paired archive CRC checks; ordinary public auto-update is measured separately.",
+  "version": "0.8.0",
+  "build": 26,
+  "app_architectures": [
+    "arm64",
+    "x86_64"
+  ],
+  "native_verification": "codesign --verify --deep --strict for every installed app",
+  "signature_sha256": "24555f84b12336b70fbfad75caa8bca86ea614295c5413cdbb11651a6b06e0e6",
+  "final_content_sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6",
+  "launchers": [
+    {
+      "installed_build": 20,
+      "old_signed_content_sha256": "b45687d4ade50ff892eaa57e8e04ff850bb2ea8b22c20d27ed23525ecf231ffa",
+      "final_build": 26,
+      "base_manifest_or_fresh_start": "isolated signed pending pack and normal native boot",
+      "old_active_marker_retained_as_previous": false,
+      "ready": "TUTU_CLIENT_READY version=0.8.0 build=26",
+      "log_sha256": "9c6347228cb49f07944bc3d8cfb973bcaad28cc226809a3f929fb8044fef7dce"
+    },
+    {
+      "installed_build": 21,
+      "old_signed_content_sha256": "475389f49e733f8e52a7d218df7bbda5a3c9912777a2653515577aea491dacfb",
+      "final_build": 26,
+      "base_manifest_or_fresh_start": "isolated signed pending pack and normal native boot",
+      "old_active_marker_retained_as_previous": true,
+      "ready": "TUTU_CLIENT_READY version=0.8.0 build=26",
+      "log_sha256": "9c6347228cb49f07944bc3d8cfb973bcaad28cc226809a3f929fb8044fef7dce"
+    },
+    {
+      "installed_build": 22,
+      "old_signed_content_sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b",
+      "final_build": 26,
+      "base_manifest_or_fresh_start": "isolated signed pending pack and normal native boot",
+      "old_active_marker_retained_as_previous": true,
+      "ready": "TUTU_CLIENT_READY version=0.8.0 build=26",
+      "log_sha256": "9c6347228cb49f07944bc3d8cfb973bcaad28cc226809a3f929fb8044fef7dce"
+    },
+    {
+      "installed_build": 23,
+      "old_signed_content_sha256": "3e3100a164dcdf0f0bb321c4758752fd718616365df6d5054b1da98d6c631cbc",
+      "final_build": 26,
+      "base_manifest_or_fresh_start": "isolated signed pending pack and normal native boot",
+      "old_active_marker_retained_as_previous": true,
+      "ready": "TUTU_CLIENT_READY version=0.8.0 build=26",
+      "log_sha256": "9c6347228cb49f07944bc3d8cfb973bcaad28cc226809a3f929fb8044fef7dce"
+    },
+    {
+      "installed_build": 24,
+      "old_signed_content_sha256": "fa1d1971d903bdd5f0648017a8095a3d9dd44583c4655406fc4a252d8930a7ae",
+      "final_build": 26,
+      "base_manifest_or_fresh_start": "isolated signed pending pack and normal native boot",
+      "old_active_marker_retained_as_previous": true,
+      "ready": "TUTU_CLIENT_READY version=0.8.0 build=26",
+      "log_sha256": "9c6347228cb49f07944bc3d8cfb973bcaad28cc226809a3f929fb8044fef7dce"
+    },
+    {
+      "installed_build": 25,
+      "old_signed_content_sha256": "21d62ca7a910958656801275df1e8b4275f1d04e3f3bf0d3ea1dfd51cd48bc39",
+      "final_build": 26,
+      "base_manifest_or_fresh_start": "isolated signed pending pack and normal native boot",
+      "old_active_marker_retained_as_previous": true,
+      "ready": "TUTU_CLIENT_READY version=0.8.0 build=26",
+      "log_sha256": "9c6347228cb49f07944bc3d8cfb973bcaad28cc226809a3f929fb8044fef7dce"
+    },
+    {
+      "installed_build": 26,
+      "old_signed_content_sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6",
+      "final_build": 26,
+      "base_manifest_or_fresh_start": "clean embedded package",
+      "old_active_marker_retained_as_previous": false,
+      "ready": "TUTU_CLIENT_READY version=0.8.0 build=26",
+      "log_sha256": "9c6347228cb49f07944bc3d8cfb973bcaad28cc226809a3f929fb8044fef7dce"
+    }
+  ],
+  "windows_archive_verified_all_member_crcs": true,
+  "embedded_windows_pck_equals_frozen_raw_pck": true
+}

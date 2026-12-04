@@ -1,0 +1,109 @@
+{
+  "build": 30,
+  "scope": "Native installers and verified Windows extraction of unreleased candidates 28 and 29 only. Signed content, dedicated servers, evidence and published native distributions retained locally.",
+  "archived": {
+    "28": {
+      "TutuWorld-Windows.zip": {
+        "bytes": 333021565,
+        "sha256": "86b8c1dde48e438c0eac49110059a0a57fb463443b9109ab8ca46e566cce7424",
+        "url": "https://47.119.37.251/tutuworld/releases/0.8.0-build28/TutuWorld-Windows.zip"
+      },
+      "TutuWorld-macOS.zip": {
+        "bytes": 345283022,
+        "sha256": "ad5545f884f33a23e7e06506966d5e26510f0fbd28ddf372216d7be78aa550bb",
+        "url": "https://47.119.37.251/tutuworld/releases/0.8.0-build28/TutuWorld-macOS.zip"
+      },
+      "windows/TutuWorld.exe": {
+        "bytes": 104569856,
+        "sha256": "e68d06168093342ee2f97d35c2691474a91245dde0b051126c28b3a303cceb1b",
+        "archive": "TutuWorld-Windows.zip",
+        "entry": "TutuWorld-0.8.0/TutuWorld.exe"
+      },
+      "windows/TutuWorld.pck": {
+        "bytes": 327628572,
+        "sha256": "819d6064d48eee010b4ac3c3fe07ea2290dea015c52a588fc2ed513754b82716",
+        "archive": "TutuWorld-Windows.zip",
+        "entry": "TutuWorld-0.8.0/TutuWorld.pck"
+      },
+      "windows/x86_64/D3D12Core.dll": {
+        "bytes": 4821064,
+        "sha256": "560f9574372a52ab66ad95ee1222f1eb4c9f6161d8f6b7b025d89f684b07246c",
+        "archive": "TutuWorld-Windows.zip",
+        "entry": "TutuWorld-0.8.0/x86_64/D3D12Core.dll"
+      },
+      "windows/x86_64/LICENSE-CODE.txt": {
+        "bytes": 1093,
+        "sha256": "903df5512f7d02609fed0c780a9b704f5a3eeb6e4d84ebe42a29845c81899a3c",
+        "archive": "TutuWorld-Windows.zip",
+        "entry": "TutuWorld-0.8.0/x86_64/LICENSE-CODE.txt"
+      },
+      "windows/x86_64/LICENSE.txt": {
+        "bytes": 13147,
+        "sha256": "5239850894610071566f7ecee0b751fde43c862032d92b99d7d0f596b3433ebd",
+        "archive": "TutuWorld-Windows.zip",
+        "entry": "TutuWorld-0.8.0/x86_64/LICENSE.txt"
+      },
+      "windows/使用说明.txt": {
+        "bytes": 214,
+        "sha256": "d1d43a3f39086606e0e0221cdfdabb98b973f088e4885ee8e5a6eeae3234b30a",
+        "archive": "TutuWorld-Windows.zip",
+        "entry": "TutuWorld-0.8.0/使用说明.txt"
+      }
+    },
+    "29": {
+      "TutuWorld-Windows.zip": {
+        "bytes": 333032740,
+        "sha256": "0d920cf7fdce7068965c7970e205346929329d0f5a3447fdff2dd6a517a98732",
+        "url": "https://47.119.37.251/tutuworld/releases/0.8.0-build29/TutuWorld-Windows.zip"
+      },
+      "TutuWorld-macOS.zip": {
+        "bytes": 345282562,
+        "sha256": "6a291319989871233dccc5ef3e99bc102bb15a1955d6c10212fa183ef16d41d4",
+        "url": "https://47.119.37.251/tutuworld/releases/0.8.0-build29/TutuWorld-macOS.zip"
+      },
+      "windows/TutuWorld.exe": {
+        "bytes": 104569856,
+        "sha256": "1a0b6c4cba5e44d0d669f2cac0dd737b797bd71835e312c3d1cc81b50389dac2",
+        "archive": "TutuWorld-Windows.zip",
+        "entry": "TutuWorld-0.8.0/TutuWorld.exe"
+      },
+      "windows/TutuWorld.pck": {
+        "bytes": 327629116,
+        "sha256": "f331a6b771255e4fb958787de7a14ff25ce2aeb41e35ed477dcbdd8642f79113",
+        "archive": "TutuWorld-Windows.zip",
+        "entry": "TutuWorld-0.8.0/TutuWorld.pck"
+      },
+      "windows/x86_64/D3D12Core.dll": {
+        "bytes": 4821064,
+        "sha256": "560f9574372a52ab66ad95ee1222f1eb4c9f6161d8f6b7b025d89f684b07246c",
+        "archive": "TutuWorld-Windows.zip",
+        "entry": "TutuWorld-0.8.0/x86_64/D3D12Core.dll"
+      },
+      "windows/x86_64/LICENSE-CODE.txt": {
+        "bytes": 1093,
+        "sha256": "903df5512f7d02609fed0c780a9b704f5a3eeb6e4d84ebe42a29845c81899a3c",
+        "archive": "TutuWorld-Windows.zip",
+        "entry": "TutuWorld-0.8.0/x86_64/LICENSE-CODE.txt"
+      },
+      "windows/x86_64/LICENSE.txt": {
+        "bytes": 13147,
+        "sha256": "5239850894610071566f7ecee0b751fde43c862032d92b99d7d0f596b3433ebd",
+        "archive": "TutuWorld-Windows.zip",
+        "entry": "TutuWorld-0.8.0/x86_64/LICENSE.txt"
+      },
+      "windows/使用说明.txt": {
+        "bytes": 214,
+        "sha256": "d1d43a3f39086606e0e0221cdfdabb98b973f088e4885ee8e5a6eeae3234b30a",
+        "archive": "TutuWorld-Windows.zip",
+        "entry": "TutuWorld-0.8.0/使用说明.txt"
+      }
+    }
+  },
+  "count": 16,
+  "removed_file_lengths_bytes": 2230688325,
+  "before_allocated_project_bytes": 32844328960,
+  "filesystem_available_before": 23034191872,
+  "verified_utc": "2026-12-04T03:35:15+00:00",
+  "after_allocated_project_bytes": 30600818688,
+  "filesystem_available_after": 24391290880
+}

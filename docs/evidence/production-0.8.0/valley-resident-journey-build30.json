@@ -1,0 +1,2314 @@
+{
+  "build": 30,
+  "verified_public_client": {
+    "bytes": 260347996,
+    "sha256": "a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8"
+  },
+  "failed_historical_first_run": {
+    "ids_chosen_in_order": [
+      "ValleyVisitor0",
+      "ValleyVisitor1"
+    ],
+    "simulated_seconds": 440.017,
+    "finished": [],
+    "10s_stationary_witnesses": null,
+    "clock_replay": null,
+    "departures": null,
+    "test_scripts_mounted_for_this_run": {
+      "tests/spa_resident_journey.gd": "db9ce895d3fbce82867bdce002a65be48b28565f83881afefc6260e8152d7606"
+    },
+    "source_data_sha256": "ec675868a6d2479356aa86936506ebd74fb04a6a5e0fa1e3f88d97550443c652",
+    "raw_log_sha256": "07932b1d6c5f6364f60d979458ad39decfb16f83719d756bf43d387648a3a6a6",
+    "failures": [
+      "valley 追踪同一居民从真实原点走到场内使用设施并沿路回原点，途中无跳位"
+    ]
+  },
+  "interpretation": "The original full-order run saw both real valley residents and no finished journey at 440 seconds. That test did not save unfinished actor phases, route steps, physical blockers, seed, or driver states. This specific failure cannot be assigned to a resident collision, a clock stop, or a map handoff from the available record. The follow-ups exercise those conditions and preserve new evidence.",
+  "followup_conditions": "Real original residents; a fresh, headless official public 30 city pack with normal physics, default valley garden and a stationary player at the public porch. Only independent tests and read-only diagnostic scripts are mounted; no game runtime overrides.",
+  "seeded_valley_only_complete_runs": [
+    {
+      "ids_chosen_in_order": [
+        "ValleyVisitor1",
+        "ValleyVisitor0"
+      ],
+      "simulated_seconds": 179.633,
+      "finished": [
+        {
+          "complete": true,
+          "distance_from_departure_after_return_m": 0.0,
+          "id": "ValleyVisitor0",
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "used": true,
+          "walk_back_m": 128.276376979426,
+          "walk_in_m": 131.830344544724,
+          "was_inside": true
+        }
+      ],
+      "10s_stationary_witnesses": [],
+      "clock_replay": {
+        "player_on_entry": {
+          "intent": "(0.0, 0.0)",
+          "position": "(-112.25, 48.0, -8.0)",
+          "seated": false,
+          "talking_to": "",
+          "velocity": "(0.0, -1.2, 0.0)"
+        },
+        "residents_on_entry": {
+          "ValleyVisitor0": {
+            "id": "ValleyVisitor0",
+            "layer": 0,
+            "position": "(-36.0, 13.50089, 40.0)",
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "ValleyVisitor1": {
+            "id": "ValleyVisitor1",
+            "layer": 0,
+            "position": "(44.0, 21.44363, -32.0)",
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          }
+        },
+        "rng_state_before_binding": "-1966449618399012673",
+        "saved_player_position": "(-112.25, 48.055, -8.0)",
+        "seed_before_binding": "1",
+        "world_seconds_before_binding": 2137.5
+      },
+      "departures": [
+        {
+          "actor_position": "(43.99518, 21.25695, -31.99575)",
+          "id": "ValleyVisitor1",
+          "origin": "(43.9816, 21.29457, -31.98377)",
+          "resident_clock": 1.66666666666667,
+          "rng_state_after_departure": "-1472948210019650105",
+          "simulated_seconds": 1.66666666666667,
+          "world_seconds": 2139.23333333336
+        },
+        {
+          "actor_position": "(-52.27361, 19.44346, 20.7264)",
+          "id": "ValleyVisitor0",
+          "origin": "(-52.29968, 19.45221, 20.70033)",
+          "resident_clock": 18.6166666666669,
+          "rng_state_after_departure": "-5234540103586539211",
+          "simulated_seconds": 18.6166666666669,
+          "world_seconds": 2156.18333333357
+        }
+      ],
+      "test_scripts_mounted_for_this_run": {
+        "tests/spa_resident_journey.gd": "53e8facfd55b74984a1d0707c9c8438d974cac04ed2381dd5246834ae4cbd2b5",
+        "tests/fixtures/spa_journey_trace.gd": "c774b39549a049f87cb1e55e06fe4cb4485dcbb569a840676bfdd99d87135ddf"
+      },
+      "source_data_sha256": "d64a4f896e69b4fa1ce2c1db6ac5c7a639a8c75f648c8b6ccf15df40dbb0c9ac",
+      "raw_log_sha256": "ab6b61970fb1131ef8629f6a2b98c8df8295bf6be284303402b2b6b27a3e16d3",
+      "failures": [],
+      "label": "valley-full-1"
+    },
+    {
+      "ids_chosen_in_order": [
+        "ValleyVisitor1",
+        "ValleyVisitor0"
+      ],
+      "simulated_seconds": 156.25,
+      "finished": [
+        {
+          "complete": true,
+          "distance_from_departure_after_return_m": 0.0,
+          "id": "ValleyVisitor0",
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "used": true,
+          "walk_back_m": 117.112210882828,
+          "walk_in_m": 120.763049008325,
+          "was_inside": true
+        }
+      ],
+      "10s_stationary_witnesses": [],
+      "clock_replay": {
+        "player_on_entry": {
+          "intent": "(0.0, 0.0)",
+          "position": "(-112.25, 48.0, -8.0)",
+          "seated": false,
+          "talking_to": "",
+          "velocity": "(0.0, 0.0, 0.0)"
+        },
+        "residents_on_entry": {
+          "ValleyVisitor0": {
+            "id": "ValleyVisitor0",
+            "layer": 0,
+            "position": "(-36.0, 13.50089, 40.0)",
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "ValleyVisitor1": {
+            "id": "ValleyVisitor1",
+            "layer": 0,
+            "position": "(44.0, 21.44363, -32.0)",
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          }
+        },
+        "rng_state_before_binding": "6980344996771089928",
+        "saved_player_position": "(-112.25, 48.055, -8.0)",
+        "seed_before_binding": "14",
+        "world_seconds_before_binding": 2137.5
+      },
+      "departures": [
+        {
+          "actor_position": "(43.86124, 21.21543, -31.86774)",
+          "id": "ValleyVisitor1",
+          "origin": "(43.83219, 21.20953, -31.84005)",
+          "resident_clock": 1.66666666666667,
+          "rng_state_after_departure": "-8111503271191070416",
+          "simulated_seconds": 1.66666666666667,
+          "world_seconds": 2139.26666666669
+        },
+        {
+          "actor_position": "(-23.99383, 7.789207, 28.10804)",
+          "id": "ValleyVisitor0",
+          "origin": "(-23.99142, 7.797394, 28.15017)",
+          "resident_clock": 16.6000000000003,
+          "rng_state_after_departure": "245456196335452118",
+          "simulated_seconds": 16.6000000000003,
+          "world_seconds": 2154.20000000021
+        }
+      ],
+      "test_scripts_mounted_for_this_run": {
+        "tests/spa_resident_journey.gd": "53e8facfd55b74984a1d0707c9c8438d974cac04ed2381dd5246834ae4cbd2b5",
+        "tests/fixtures/spa_journey_trace.gd": "c774b39549a049f87cb1e55e06fe4cb4485dcbb569a840676bfdd99d87135ddf"
+      },
+      "source_data_sha256": "d69f331436d2009ef76c3ab7a73cf22b648a673d966dba9b38a1c921039862a7",
+      "raw_log_sha256": "974bb40a144582e06d4dbd9acb421399265dc115c960e77296334a4476754c56",
+      "failures": [],
+      "label": "valley-full-14"
+    },
+    {
+      "ids_chosen_in_order": [
+        "ValleyVisitor1",
+        "ValleyVisitor0"
+      ],
+      "simulated_seconds": 159.133,
+      "finished": [
+        {
+          "complete": true,
+          "distance_from_departure_after_return_m": 0.0,
+          "id": "ValleyVisitor0",
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "used": true,
+          "walk_back_m": 126.07980184257,
+          "walk_in_m": 127.167935172096,
+          "was_inside": true
+        }
+      ],
+      "10s_stationary_witnesses": [],
+      "clock_replay": {
+        "player_on_entry": {
+          "intent": "(0.0, 0.0)",
+          "position": "(-112.25, 48.0, -8.0)",
+          "seated": false,
+          "talking_to": "",
+          "velocity": "(0.0, 0.0, 0.0)"
+        },
+        "residents_on_entry": {
+          "ValleyVisitor0": {
+            "id": "ValleyVisitor0",
+            "layer": 0,
+            "position": "(-36.0, 13.50089, 40.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "1729199152404783330",
+              "speed": 1.45,
+              "state": "-8427862477574013108",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "ValleyVisitor1": {
+            "id": "ValleyVisitor1",
+            "layer": 0,
+            "position": "(44.0, 21.44363, -32.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "7861887463340015799",
+              "speed": 1.45,
+              "state": "6774023554933506749",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          }
+        },
+        "rng_state_before_binding": "-5102262853091668683",
+        "saved_player_position": "(-112.25, 48.055, -8.0)",
+        "seed_before_binding": "15",
+        "world_seconds_before_binding": 2137.5
+      },
+      "departures": [
+        {
+          "actor_position": "(43.80249, 21.18433, -31.81053)",
+          "id": "ValleyVisitor1",
+          "origin": "(43.77211, 21.17521, -31.78138)",
+          "resident_clock": 1.66666666666667,
+          "rng_state_after_departure": "-1527259786008275203",
+          "simulated_seconds": 1.66666666666667,
+          "world_seconds": 2139.28333333336
+        },
+        {
+          "actor_position": "(-32.72086, 11.42789, 14.72138)",
+          "id": "ValleyVisitor0",
+          "origin": "(-32.69168, 11.41667, 14.69226)",
+          "resident_clock": 17.4833333333336,
+          "rng_state_after_departure": "6342915626701621179",
+          "simulated_seconds": 17.4833333333336,
+          "world_seconds": 2155.10000000022
+        }
+      ],
+      "test_scripts_mounted_for_this_run": {
+        "tests/spa_resident_journey.gd": "0e8355cd2477bc7c22040b8ef7b601f8328627609e7fc60c106abfe63fe1cd43",
+        "tests/fixtures/spa_journey_trace.gd": "b8d12b8facc8e30e409b6a4698d16858e802a9ac9df4048d85e6d22755c8576a"
+      },
+      "source_data_sha256": "a08b246ea5d71ad2ceac572eaac9a72e3184c34c72522d277f7cc02e91766c71",
+      "raw_log_sha256": "11448d23ffa37c4f90a0842344b949a5a2f5ab45f196cdeea4e901c1ad6dc048",
+      "failures": [],
+      "label": "valley-full-15"
+    },
+    {
+      "ids_chosen_in_order": [
+        "ValleyVisitor1",
+        "ValleyVisitor0"
+      ],
+      "simulated_seconds": 154.417,
+      "finished": [
+        {
+          "complete": true,
+          "distance_from_departure_after_return_m": 0.0,
+          "id": "ValleyVisitor0",
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "used": true,
+          "walk_back_m": 123.42794485949,
+          "walk_in_m": 124.493361825123,
+          "was_inside": true
+        }
+      ],
+      "10s_stationary_witnesses": [],
+      "clock_replay": {
+        "player_on_entry": {
+          "intent": "(0.0, 0.0)",
+          "position": "(-112.25, 48.0, -8.0)",
+          "seated": false,
+          "talking_to": "",
+          "velocity": "(0.0, -1.2, 0.0)"
+        },
+        "residents_on_entry": {
+          "ValleyVisitor0": {
+            "id": "ValleyVisitor0",
+            "layer": 0,
+            "position": "(-36.0, 13.50089, 40.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "210200417587486991",
+              "speed": 1.45,
+              "state": "2959546527078636085",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "ValleyVisitor1": {
+            "id": "ValleyVisitor1",
+            "layer": 0,
+            "position": "(44.0, 21.44363, -32.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "3404233776588517199",
+              "speed": 1.45,
+              "state": "5159576987182078837",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          }
+        },
+        "rng_state_before_binding": "1907537968585951721",
+        "saved_player_position": "(-112.25, 48.055, -8.0)",
+        "seed_before_binding": "19",
+        "world_seconds_before_binding": 2137.5
+      },
+      "departures": [
+        {
+          "actor_position": "(43.91021, 21.23824, -31.91488)",
+          "id": "ValleyVisitor1",
+          "origin": "(43.87943, 21.23641, -31.88571)",
+          "resident_clock": 1.66666666666667,
+          "rng_state_after_departure": "6362970081013354033",
+          "simulated_seconds": 1.66666666666667,
+          "world_seconds": 2139.23333333336
+        },
+        {
+          "actor_position": "(-18.88621, 5.607113, 24.88624)",
+          "id": "ValleyVisitor0",
+          "origin": "(-18.85594, 5.601027, 24.85598)",
+          "resident_clock": 18.1333333333336,
+          "rng_state_after_departure": "-6160734799252805809",
+          "simulated_seconds": 18.1333333333336,
+          "world_seconds": 2155.70000000023
+        }
+      ],
+      "test_scripts_mounted_for_this_run": {
+        "tests/spa_resident_journey.gd": "0e8355cd2477bc7c22040b8ef7b601f8328627609e7fc60c106abfe63fe1cd43",
+        "tests/fixtures/spa_journey_trace.gd": "b8d12b8facc8e30e409b6a4698d16858e802a9ac9df4048d85e6d22755c8576a"
+      },
+      "source_data_sha256": "db76457500bff5603deb593517bc30015cf1a4d96fa1b22d97f9f7948ec331c0",
+      "raw_log_sha256": "8a6609e29d33bc05a23483c8c3f5773fd41061d097bfad8fb362d3f2a60b33df",
+      "failures": [],
+      "label": "valley-full-19"
+    },
+    {
+      "ids_chosen_in_order": [
+        "ValleyVisitor1",
+        "ValleyVisitor0"
+      ],
+      "simulated_seconds": 165.2,
+      "finished": [
+        {
+          "complete": true,
+          "distance_from_departure_after_return_m": 0.0,
+          "id": "ValleyVisitor0",
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "used": true,
+          "walk_back_m": 118.441617102362,
+          "walk_in_m": 121.765285057947,
+          "was_inside": true
+        }
+      ],
+      "10s_stationary_witnesses": [],
+      "clock_replay": {
+        "player_on_entry": {
+          "intent": "(0.0, 0.0)",
+          "position": "(-112.25, 48.0, -8.0)",
+          "seated": false,
+          "talking_to": "",
+          "velocity": "(0.0, -1.2, 0.0)"
+        },
+        "residents_on_entry": {
+          "ValleyVisitor0": {
+            "id": "ValleyVisitor0",
+            "layer": 0,
+            "position": "(-36.0, 13.50089, 40.0)",
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "ValleyVisitor1": {
+            "id": "ValleyVisitor1",
+            "layer": 0,
+            "position": "(44.0, 21.44363, -32.0)",
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          }
+        },
+        "rng_state_before_binding": "-3165269059599186486",
+        "saved_player_position": "(-112.25, 48.055, -8.0)",
+        "seed_before_binding": "24",
+        "world_seconds_before_binding": 2137.5
+      },
+      "departures": [
+        {
+          "actor_position": "(43.93899, 21.25031, -31.94268)",
+          "id": "ValleyVisitor1",
+          "origin": "(43.90957, 21.25354, -31.91505)",
+          "resident_clock": 1.66666666666667,
+          "rng_state_after_departure": "2390699359508226866",
+          "simulated_seconds": 1.66666666666667,
+          "world_seconds": 2139.23333333336
+        },
+        {
+          "actor_position": "(-32.00003, 11.4493, 22.65741)",
+          "id": "ValleyVisitor0",
+          "origin": "(-32.00003, 11.45163, 22.61731)",
+          "resident_clock": 16.9500000000003,
+          "rng_state_after_departure": "5879818278868487880",
+          "simulated_seconds": 16.9500000000003,
+          "world_seconds": 2154.51666666688
+        }
+      ],
+      "test_scripts_mounted_for_this_run": {
+        "tests/spa_resident_journey.gd": "53e8facfd55b74984a1d0707c9c8438d974cac04ed2381dd5246834ae4cbd2b5",
+        "tests/fixtures/spa_journey_trace.gd": "c774b39549a049f87cb1e55e06fe4cb4485dcbb569a840676bfdd99d87135ddf"
+      },
+      "source_data_sha256": "a26648f00e057f00449182fc42933050c1f31d294d151e0f7f2739e66bb765f9",
+      "raw_log_sha256": "72b03e94fc6db4ca46dde1867322c5feca84ed314e3f646ef715bea45e272fae",
+      "failures": [],
+      "label": "valley-full-24"
+    },
+    {
+      "ids_chosen_in_order": [
+        "ValleyVisitor0",
+        "ValleyVisitor1"
+      ],
+      "simulated_seconds": 137.333,
+      "finished": [
+        {
+          "complete": true,
+          "distance_from_departure_after_return_m": 0.0,
+          "id": "ValleyVisitor0",
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "used": true,
+          "walk_back_m": 106.191317775287,
+          "walk_in_m": 109.526225132868,
+          "was_inside": true
+        }
+      ],
+      "10s_stationary_witnesses": [],
+      "clock_replay": {
+        "player_on_entry": {
+          "intent": "(0.0, 0.0)",
+          "position": "(-112.25, 48.0, -8.0)",
+          "seated": false,
+          "talking_to": "",
+          "velocity": "(0.0, 0.0, 0.0)"
+        },
+        "residents_on_entry": {
+          "ValleyVisitor0": {
+            "id": "ValleyVisitor0",
+            "layer": 0,
+            "position": "(-36.0, 13.50089, 40.0)",
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "ValleyVisitor1": {
+            "id": "ValleyVisitor1",
+            "layer": 0,
+            "position": "(44.0, 21.44363, -32.0)",
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          }
+        },
+        "rng_state_before_binding": "4490196359909261317",
+        "saved_player_position": "(-112.25, 48.055, -8.0)",
+        "seed_before_binding": "31",
+        "world_seconds_before_binding": 2137.5
+      },
+      "departures": [
+        {
+          "actor_position": "(-35.99988, 13.35943, 39.09669)",
+          "id": "ValleyVisitor0",
+          "origin": "(-35.99984, 13.36903, 39.13375)",
+          "resident_clock": 1.66666666666667,
+          "rng_state_after_departure": "-6859828465340861491",
+          "simulated_seconds": 1.66666666666667,
+          "world_seconds": 2139.30000000002
+        },
+        {
+          "actor_position": "(54.37191, 28.54078, -21.62806)",
+          "id": "ValleyVisitor1",
+          "origin": "(54.39689, 28.56057, -21.60308)",
+          "resident_clock": 13.4666666666669,
+          "rng_state_after_departure": "-6778197929696983541",
+          "simulated_seconds": 13.4666666666669,
+          "world_seconds": 2151.10000000017
+        }
+      ],
+      "test_scripts_mounted_for_this_run": {
+        "tests/spa_resident_journey.gd": "53e8facfd55b74984a1d0707c9c8438d974cac04ed2381dd5246834ae4cbd2b5",
+        "tests/fixtures/spa_journey_trace.gd": "c774b39549a049f87cb1e55e06fe4cb4485dcbb569a840676bfdd99d87135ddf"
+      },
+      "source_data_sha256": "4c804def14096cb557c88d92158787353aa4ae4e88386a1ab20db78440ee55fd",
+      "raw_log_sha256": "dfdfc57ae5344ef211f0e4cdd3e0c9bbb987aead3bfbd28332d5eb0a041d89a1",
+      "failures": [],
+      "label": "valley-full-31"
+    },
+    {
+      "ids_chosen_in_order": [
+        "ValleyVisitor0",
+        "ValleyVisitor1"
+      ],
+      "simulated_seconds": 134.8,
+      "finished": [
+        {
+          "complete": true,
+          "distance_from_departure_after_return_m": 0.0,
+          "id": "ValleyVisitor0",
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "used": true,
+          "walk_back_m": 107.737804198638,
+          "walk_in_m": 111.107524518389,
+          "was_inside": true
+        }
+      ],
+      "10s_stationary_witnesses": [],
+      "clock_replay": {
+        "player_on_entry": {
+          "intent": "(0.0, 0.0)",
+          "position": "(-112.25, 48.0, -8.0)",
+          "seated": false,
+          "talking_to": "",
+          "velocity": "(0.0, 0.0, 0.0)"
+        },
+        "residents_on_entry": {
+          "ValleyVisitor0": {
+            "id": "ValleyVisitor0",
+            "layer": 0,
+            "position": "(-36.0, 13.50089, 40.0)",
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "ValleyVisitor1": {
+            "id": "ValleyVisitor1",
+            "layer": 0,
+            "position": "(44.0, 21.44363, -32.0)",
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          }
+        },
+        "rng_state_before_binding": "708718527385777908",
+        "saved_player_position": "(-112.25, 48.055, -8.0)",
+        "seed_before_binding": "42",
+        "world_seconds_before_binding": 2137.5
+      },
+      "departures": [
+        {
+          "actor_position": "(-36.54753, 13.62084, 39.45247)",
+          "id": "ValleyVisitor0",
+          "origin": "(-36.5205, 13.60908, 39.4795)",
+          "resident_clock": 1.66666666666667,
+          "rng_state_after_departure": "-8220126423168320612",
+          "simulated_seconds": 1.66666666666667,
+          "world_seconds": 2139.25000000002
+        },
+        {
+          "actor_position": "(44.0, 22.2357, -19.43844)",
+          "id": "ValleyVisitor1",
+          "origin": "(44.0, 22.23853, -19.47717)",
+          "resident_clock": 12.9833333333336,
+          "rng_state_after_departure": "4953623583202221282",
+          "simulated_seconds": 12.9833333333336,
+          "world_seconds": 2150.56666666683
+        }
+      ],
+      "test_scripts_mounted_for_this_run": {
+        "tests/spa_resident_journey.gd": "53e8facfd55b74984a1d0707c9c8438d974cac04ed2381dd5246834ae4cbd2b5",
+        "tests/fixtures/spa_journey_trace.gd": "b8d12b8facc8e30e409b6a4698d16858e802a9ac9df4048d85e6d22755c8576a"
+      },
+      "source_data_sha256": "e933fb017f561686f3d12f04e250fb27c7aab2c182a4d531af228461c5f17ffc",
+      "raw_log_sha256": "16316bc5ffc4e3409ab78a9ab83cae0e4766b894c99a37ec6e2792cbfbeab90e",
+      "failures": [],
+      "label": "valley-full-42"
+    },
+    {
+      "ids_chosen_in_order": [
+        "ValleyVisitor1",
+        "ValleyVisitor0"
+      ],
+      "simulated_seconds": 154.783,
+      "finished": [
+        {
+          "complete": true,
+          "distance_from_departure_after_return_m": 0.0,
+          "id": "ValleyVisitor0",
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "used": true,
+          "walk_back_m": 125.505525827408,
+          "walk_in_m": 126.660876551643,
+          "was_inside": true
+        }
+      ],
+      "10s_stationary_witnesses": [],
+      "clock_replay": {
+        "player_on_entry": {
+          "intent": "(0.0, 0.0)",
+          "position": "(-112.25, 48.0, -8.0)",
+          "seated": false,
+          "talking_to": "",
+          "velocity": "(0.0, -1.2, 0.0)"
+        },
+        "residents_on_entry": {
+          "ValleyVisitor0": {
+            "id": "ValleyVisitor0",
+            "layer": 0,
+            "position": "(-36.0, 13.50089, 40.0)",
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "ValleyVisitor1": {
+            "id": "ValleyVisitor1",
+            "layer": 0,
+            "position": "(44.0, 21.44363, -32.0)",
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          }
+        },
+        "rng_state_before_binding": "-3072759305137705501",
+        "saved_player_position": "(-112.25, 48.055, -8.0)",
+        "seed_before_binding": "53",
+        "world_seconds_before_binding": 2137.5
+      },
+      "departures": [
+        {
+          "actor_position": "(43.97626, 21.25758, -31.9781)",
+          "id": "ValleyVisitor1",
+          "origin": "(43.94699, 21.27483, -31.95108)",
+          "resident_clock": 1.66666666666667,
+          "rng_state_after_departure": "8866319692713771883",
+          "simulated_seconds": 1.66666666666667,
+          "world_seconds": 2139.23333333336
+        },
+        {
+          "actor_position": "(-37.0, 13.34179, 15.98876)",
+          "id": "ValleyVisitor0",
+          "origin": "(-36.99998, 13.36334, 15.95092)",
+          "resident_clock": 17.2000000000003,
+          "rng_state_after_departure": "-1761298977608125511",
+          "simulated_seconds": 17.2000000000003,
+          "world_seconds": 2154.76666666689
+        }
+      ],
+      "test_scripts_mounted_for_this_run": {
+        "tests/spa_resident_journey.gd": "53e8facfd55b74984a1d0707c9c8438d974cac04ed2381dd5246834ae4cbd2b5",
+        "tests/fixtures/spa_journey_trace.gd": "c774b39549a049f87cb1e55e06fe4cb4485dcbb569a840676bfdd99d87135ddf"
+      },
+      "source_data_sha256": "00df37e2bc0521fc14fb0896bbe784cee2edafc10b4a010e5cc3b173dea07a32",
+      "raw_log_sha256": "296b0586e4d784247e940dcc1343afb19869e9b6562e4abbbc3b563008f8ba6c",
+      "failures": [],
+      "label": "valley-full-53"
+    },
+    {
+      "ids_chosen_in_order": [
+        "ValleyVisitor1",
+        "ValleyVisitor0"
+      ],
+      "simulated_seconds": 154.75,
+      "finished": [
+        {
+          "complete": true,
+          "distance_from_departure_after_return_m": 0.0,
+          "id": "ValleyVisitor0",
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "used": true,
+          "walk_back_m": 121.383245863952,
+          "walk_in_m": 122.577711764723,
+          "was_inside": true
+        }
+      ],
+      "10s_stationary_witnesses": [],
+      "clock_replay": {
+        "player_on_entry": {
+          "intent": "(0.0, 0.0)",
+          "position": "(-112.25, 48.0, -8.0)",
+          "seated": false,
+          "talking_to": "",
+          "velocity": "(0.0, -1.2, 0.0)"
+        },
+        "residents_on_entry": {
+          "ValleyVisitor0": {
+            "id": "ValleyVisitor0",
+            "layer": 0,
+            "position": "(-36.0, 13.50089, 40.0)",
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "ValleyVisitor1": {
+            "id": "ValleyVisitor1",
+            "layer": 0,
+            "position": "(44.0, 21.44363, -32.0)",
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          }
+        },
+        "rng_state_before_binding": "-7499901735492016309",
+        "saved_player_position": "(-112.25, 48.055, -8.0)",
+        "seed_before_binding": "61",
+        "world_seconds_before_binding": 2137.5
+      },
+      "departures": [
+        {
+          "actor_position": "(43.84025, 21.20424, -31.84674)",
+          "id": "ValleyVisitor1",
+          "origin": "(43.80932, 21.19662, -31.81707)",
+          "resident_clock": 1.66666666666667,
+          "rng_state_after_departure": "6200035353047478739",
+          "simulated_seconds": 1.66666666666667,
+          "world_seconds": 2139.23333333336
+        },
+        {
+          "actor_position": "(-20.87715, 6.429623, 25.0904)",
+          "id": "ValleyVisitor0",
+          "origin": "(-20.84328, 6.421691, 25.11532)",
+          "resident_clock": 17.4000000000003,
+          "rng_state_after_departure": "-8321855755807427871",
+          "simulated_seconds": 17.4000000000003,
+          "world_seconds": 2154.96666666689
+        }
+      ],
+      "test_scripts_mounted_for_this_run": {
+        "tests/spa_resident_journey.gd": "53e8facfd55b74984a1d0707c9c8438d974cac04ed2381dd5246834ae4cbd2b5",
+        "tests/fixtures/spa_journey_trace.gd": "c774b39549a049f87cb1e55e06fe4cb4485dcbb569a840676bfdd99d87135ddf"
+      },
+      "source_data_sha256": "f280be5dc6564e2912a709dffbe2e45ae2692f3ebbebb352a8739fdda61aa2f2",
+      "raw_log_sha256": "789726d9e0e8d0cc4e2ab2f7499b79f7bbd00f33938d451bd497f521e45e2b41",
+      "failures": [],
+      "label": "valley-full-61"
+    },
+    {
+      "ids_chosen_in_order": [
+        "ValleyVisitor0",
+        "ValleyVisitor1"
+      ],
+      "simulated_seconds": 124.067,
+      "finished": [
+        {
+          "complete": true,
+          "distance_from_departure_after_return_m": 0.0,
+          "id": "ValleyVisitor0",
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "used": true,
+          "walk_back_m": 106.166556561366,
+          "walk_in_m": 109.373981028795,
+          "was_inside": true
+        }
+      ],
+      "10s_stationary_witnesses": [],
+      "clock_replay": {
+        "player_on_entry": {
+          "intent": "(0.0, 0.0)",
+          "position": "(-112.25, 48.0, -8.0)",
+          "seated": false,
+          "talking_to": "",
+          "velocity": "(0.0, -1.2, 0.0)"
+        },
+        "residents_on_entry": {
+          "ValleyVisitor0": {
+            "id": "ValleyVisitor0",
+            "layer": 0,
+            "position": "(-36.0, 13.50089, 40.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "7156410494770893718",
+              "speed": 1.45,
+              "state": "4170029436175414512",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "ValleyVisitor1": {
+            "id": "ValleyVisitor1",
+            "layer": 0,
+            "position": "(44.0, 21.44363, -32.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "-4608332040793871197",
+              "speed": 1.45,
+              "state": "-3301193055475069127",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          }
+        },
+        "rng_state_before_binding": "-675120422737357875",
+        "saved_player_position": "(-112.25, 48.055, -8.0)",
+        "seed_before_binding": "7",
+        "world_seconds_before_binding": 2137.5
+      },
+      "departures": [
+        {
+          "actor_position": "(-35.32721, 13.03128, 39.33177)",
+          "id": "ValleyVisitor0",
+          "origin": "(-35.35659, 13.04786, 39.36156)",
+          "resident_clock": 1.66666666666667,
+          "rng_state_after_departure": "1139024553658017941",
+          "simulated_seconds": 1.66666666666667,
+          "world_seconds": 2139.23333333336
+        },
+        {
+          "actor_position": "(56.80587, 30.08606, -19.19413)",
+          "id": "ValleyVisitor1",
+          "origin": "(56.77614, 30.07377, -19.22385)",
+          "resident_clock": 18.0333333333336,
+          "rng_state_after_departure": "-5543271668808628077",
+          "simulated_seconds": 18.0333333333336,
+          "world_seconds": 2155.60000000023
+        }
+      ],
+      "test_scripts_mounted_for_this_run": {
+        "tests/spa_resident_journey.gd": "0e8355cd2477bc7c22040b8ef7b601f8328627609e7fc60c106abfe63fe1cd43",
+        "tests/fixtures/spa_journey_trace.gd": "b8d12b8facc8e30e409b6a4698d16858e802a9ac9df4048d85e6d22755c8576a"
+      },
+      "source_data_sha256": "6d839a0d3defaa866d924971adab7a47d3aa1d31e4414c5099c4ebf00ff1534b",
+      "raw_log_sha256": "4e5c289cf6043dd734fed6b649df8bdf7358e6a84a3af0b4db1d77b9ed4ea8d5",
+      "failures": [],
+      "label": "valley-full-7"
+    },
+    {
+      "ids_chosen_in_order": [
+        "ValleyVisitor0",
+        "ValleyVisitor1"
+      ],
+      "simulated_seconds": 143.0,
+      "finished": [
+        {
+          "complete": true,
+          "distance_from_departure_after_return_m": 0.0,
+          "id": "ValleyVisitor0",
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "used": true,
+          "walk_back_m": 106.470315274782,
+          "walk_in_m": 109.468082197011,
+          "was_inside": true
+        }
+      ],
+      "10s_stationary_witnesses": [],
+      "clock_replay": {
+        "player_on_entry": {
+          "intent": "(0.0, 0.0)",
+          "position": "(-112.25, 48.0, -8.0)",
+          "seated": false,
+          "talking_to": "",
+          "velocity": "(0.0, 0.0, 0.0)"
+        },
+        "residents_on_entry": {
+          "ValleyVisitor0": {
+            "id": "ValleyVisitor0",
+            "layer": 0,
+            "position": "(-36.0, 13.50089, 40.0)",
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "ValleyVisitor1": {
+            "id": "ValleyVisitor1",
+            "layer": 0,
+            "position": "(44.0, 21.44363, -32.0)",
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          }
+        },
+        "rng_state_before_binding": "5689015801109435130",
+        "saved_player_position": "(-112.25, 48.055, -8.0)",
+        "seed_before_binding": "8",
+        "world_seconds_before_binding": 2137.5
+      },
+      "departures": [
+        {
+          "actor_position": "(-35.39247, 13.06172, 39.39758)",
+          "id": "ValleyVisitor0",
+          "origin": "(-35.4183, 13.07589, 39.42375)",
+          "resident_clock": 1.66666666666667,
+          "rng_state_after_departure": "7723268038840813154",
+          "simulated_seconds": 1.66666666666667,
+          "world_seconds": 2139.25000000002
+        },
+        {
+          "actor_position": "(31.77174, 13.99254, -25.78871)",
+          "id": "ValleyVisitor1",
+          "origin": "(31.74048, 13.98115, -25.75977)",
+          "resident_clock": 13.9666666666669,
+          "rng_state_after_departure": "554187761557540984",
+          "simulated_seconds": 13.9666666666669,
+          "world_seconds": 2151.55000000018
+        }
+      ],
+      "test_scripts_mounted_for_this_run": {
+        "tests/spa_resident_journey.gd": "53e8facfd55b74984a1d0707c9c8438d974cac04ed2381dd5246834ae4cbd2b5",
+        "tests/fixtures/spa_journey_trace.gd": "c774b39549a049f87cb1e55e06fe4cb4485dcbb569a840676bfdd99d87135ddf"
+      },
+      "source_data_sha256": "b3b8835bf9b6ecc4168747b7b53a664e290ad83e87104db1fd4ba8b008a51f6c",
+      "raw_log_sha256": "de6431ace7e45d5f483e9cefadd80b31e9b257fdd79cbbf277874ed46775de9f",
+      "failures": [],
+      "label": "valley-full-8"
+    },
+    {
+      "ids_chosen_in_order": [
+        "ValleyVisitor0",
+        "ValleyVisitor1"
+      ],
+      "simulated_seconds": 135.083,
+      "finished": [
+        {
+          "complete": true,
+          "distance_from_departure_after_return_m": 0.0,
+          "id": "ValleyVisitor0",
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "used": true,
+          "walk_back_m": 106.91516804602,
+          "walk_in_m": 110.299297556281,
+          "was_inside": true
+        }
+      ],
+      "10s_stationary_witnesses": [],
+      "clock_replay": {
+        "player_on_entry": {
+          "intent": "(0.0, 0.0)",
+          "position": "(-112.25, 48.0, -8.0)",
+          "seated": false,
+          "talking_to": "",
+          "velocity": "(0.0, -1.2, 0.0)"
+        },
+        "residents_on_entry": {
+          "ValleyVisitor0": {
+            "id": "ValleyVisitor0",
+            "layer": 0,
+            "position": "(-36.0, 13.50089, 40.0)",
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "ValleyVisitor1": {
+            "id": "ValleyVisitor1",
+            "layer": 0,
+            "position": "(44.0, 21.44363, -32.0)",
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          }
+        },
+        "rng_state_before_binding": "4029551271001395888",
+        "saved_player_position": "(-112.25, 48.055, -8.0)",
+        "seed_before_binding": "86",
+        "world_seconds_before_binding": 2137.5
+      },
+      "departures": [
+        {
+          "actor_position": "(-35.2215, 12.95291, 40.00028)",
+          "id": "ValleyVisitor0",
+          "origin": "(-35.25573, 12.97489, 40.00032)",
+          "resident_clock": 1.66666666666667,
+          "rng_state_after_departure": "4785425819231394520",
+          "simulated_seconds": 1.66666666666667,
+          "world_seconds": 2139.23333333336
+        },
+        {
+          "actor_position": "(26.89166, 11.64963, -46.10764)",
+          "id": "ValleyVisitor1",
+          "origin": "(26.85972, 11.64377, -46.13937)",
+          "resident_clock": 16.966666666667,
+          "rng_state_after_departure": "-3459322586329614274",
+          "simulated_seconds": 16.966666666667,
+          "world_seconds": 2154.53333333355
+        }
+      ],
+      "test_scripts_mounted_for_this_run": {
+        "tests/spa_resident_journey.gd": "53e8facfd55b74984a1d0707c9c8438d974cac04ed2381dd5246834ae4cbd2b5",
+        "tests/fixtures/spa_journey_trace.gd": "c774b39549a049f87cb1e55e06fe4cb4485dcbb569a840676bfdd99d87135ddf"
+      },
+      "source_data_sha256": "870083f5864132cf3e6ae37e545240a3b866e69544bcb13f82739cced3dcad31",
+      "raw_log_sha256": "999c20a21246242082600c19a2641aa85d68e8a1e782b2c006593058328e716f",
+      "failures": [],
+      "label": "valley-full-86"
+    },
+    {
+      "ids_chosen_in_order": [
+        "ValleyVisitor1",
+        "ValleyVisitor0"
+      ],
+      "simulated_seconds": 152.733,
+      "finished": [
+        {
+          "complete": true,
+          "distance_from_departure_after_return_m": 0.0,
+          "id": "ValleyVisitor0",
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "used": true,
+          "walk_back_m": 116.675741164014,
+          "walk_in_m": 120.09625968209,
+          "was_inside": true
+        }
+      ],
+      "10s_stationary_witnesses": [],
+      "clock_replay": {
+        "player_on_entry": {
+          "intent": "(0.0, 0.0)",
+          "position": "(-112.25, 48.0, -8.0)",
+          "seated": false,
+          "talking_to": "",
+          "velocity": "(0.0, 0.0, 0.0)"
+        },
+        "residents_on_entry": {
+          "ValleyVisitor0": {
+            "id": "ValleyVisitor0",
+            "layer": 0,
+            "position": "(-36.0, 13.50089, 40.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "7386003947462544982",
+              "speed": 1.45,
+              "state": "-8465429441736488784",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "ValleyVisitor1": {
+            "id": "ValleyVisitor1",
+            "layer": 0,
+            "position": "(44.0, 21.44363, -32.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "-3116282989708747835",
+              "speed": 1.45,
+              "state": "7018270322512574003",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          }
+        },
+        "rng_state_before_binding": "-5470398187538053127",
+        "saved_player_position": "(-112.25, 48.055, -8.0)",
+        "seed_before_binding": "99",
+        "world_seconds_before_binding": 2137.5
+      },
+      "departures": [
+        {
+          "actor_position": "(44.04013, 21.31358, -31.95987)",
+          "id": "ValleyVisitor1",
+          "origin": "(44.05835, 21.34535, -31.94164)",
+          "resident_clock": 1.66666666666667,
+          "rng_state_after_departure": "-1853129241940025791",
+          "simulated_seconds": 1.66666666666667,
+          "world_seconds": 2139.25000000002
+        },
+        {
+          "actor_position": "(-20.62387, 6.026114, 37.00003)",
+          "id": "ValleyVisitor0",
+          "origin": "(-20.58377, 6.011724, 37.00003)",
+          "resident_clock": 15.166666666667,
+          "rng_state_after_departure": "2020673713592377055",
+          "simulated_seconds": 15.166666666667,
+          "world_seconds": 2152.75000000019
+        }
+      ],
+      "test_scripts_mounted_for_this_run": {
+        "tests/spa_resident_journey.gd": "0e8355cd2477bc7c22040b8ef7b601f8328627609e7fc60c106abfe63fe1cd43",
+        "tests/fixtures/spa_journey_trace.gd": "b8d12b8facc8e30e409b6a4698d16858e802a9ac9df4048d85e6d22755c8576a"
+      },
+      "source_data_sha256": "8eac8f4360586cb2b911b65805d121cce2a07604093dcb844ac5717e75581d0a",
+      "raw_log_sha256": "5c67a6871dc4d6536b855afd48470a42a57a4c729d91e1637eb2a0e70b2713a1",
+      "failures": [],
+      "label": "valley-full-99"
+    }
+  ],
+  "two_additional_observation_runs": {
+    "valley-natural-719": {
+      "raw_sha256": "107e3940a5c3a7504d6e96796a4604e7b3addc6c7b4b7f6a4ed9cd2fa8a274e2",
+      "confirmed_return_assertion": true,
+      "limit": "Original short-lived observer reached the success assertion; its frame budget ended during the final empty-tree cleanup before the final JSON report. These two are separate from the fully retained runs."
+    },
+    "valley-unseeded": {
+      "raw_sha256": "1e39c544d95a13c8a9521c2bf5649bde05ad161b4da2e35ff1e2166084312a24",
+      "confirmed_return_assertion": true,
+      "limit": "Original short-lived observer reached the success assertion; its frame budget ended during the final empty-tree cleanup before the final JSON report. These two are separate from the fully retained runs."
+    }
+  },
+  "ordered_complete_map_runs": {
+    "sequence-city-valley-a": {
+      "raw_log_sha256": "18272b04aab1568f7b50a7d4830281138cf5cada11306d1f8ddf248eac34a030",
+      "valley_transition": [
+        {
+          "active": true,
+          "actual_player": "(-18.0, 0.19, 56.25)",
+          "actual_scene": 198122145230,
+          "expect_map": "valley",
+          "observed_map": "city",
+          "player_can_move": true,
+          "preparing": false,
+          "real_valley_residents": {},
+          "resident_binding": {
+            "city": {
+              "elapsed": 98.6499999999957,
+              "host_instance": 198122145230,
+              "host_map": "city",
+              "registered_guests": 2
+            }
+          },
+          "saved_player": "[-18.0, 0.18999999761581, 56.25]",
+          "session_map": "city",
+          "simulated_seconds": 0.0,
+          "stage": "before_switch",
+          "talking": "",
+          "world_clock_running": false,
+          "world_seconds": 2236.18333333459
+        },
+        {
+          "active": true,
+          "actual_player": "(-18.0, 0.19, 56.25)",
+          "actual_scene": 198122145230,
+          "expect_map": "valley",
+          "observed_map": "city",
+          "player_can_move": true,
+          "preparing": false,
+          "real_valley_residents": {},
+          "resident_binding": {
+            "city": {
+              "elapsed": 98.6499999999957,
+              "host_instance": 198122145230,
+              "host_map": "city",
+              "registered_guests": 2
+            }
+          },
+          "saved_player": "[-18.0, 0.18999999761581, 56.25]",
+          "session_map": "valley",
+          "simulated_seconds": 0.0,
+          "stage": "after_map_and_time",
+          "talking": "",
+          "world_clock_running": false,
+          "world_seconds": 2137.5
+        },
+        {
+          "active": true,
+          "actual_player": "(-18.0, 0.19, 56.25)",
+          "actual_scene": 198122145230,
+          "expect_map": "valley",
+          "observed_map": "city",
+          "player_can_move": true,
+          "preparing": false,
+          "real_valley_residents": {},
+          "resident_binding": {
+            "city": {
+              "elapsed": 98.6499999999957,
+              "host_instance": 198122145230,
+              "host_map": "city",
+              "registered_guests": 2
+            },
+            "valley": {
+              "elapsed": 0.0,
+              "host_instance": 0,
+              "host_map": "",
+              "registered_guests": 0
+            }
+          },
+          "saved_player": "[-112.25, 48.0550003051758, -8.0]",
+          "session_map": "valley",
+          "simulated_seconds": 0.0,
+          "stage": "requested_gate",
+          "talking": "",
+          "world_clock_running": false,
+          "world_seconds": 2137.5
+        },
+        {
+          "active": false,
+          "actual_player": "(inf, inf, inf)",
+          "actual_scene": 0,
+          "expect_map": "valley",
+          "observed_map": "",
+          "player_can_move": false,
+          "preparing": true,
+          "real_valley_residents": {},
+          "resident_binding": {
+            "valley": {
+              "elapsed": 0.0,
+              "host_instance": 0,
+              "host_map": "",
+              "registered_guests": 0
+            }
+          },
+          "saved_player": "[-112.25, 48.0550003051758, -8.0]",
+          "session_map": "valley",
+          "simulated_seconds": 0.0,
+          "stage": "after_old_scene_removed",
+          "talking": "",
+          "world_clock_running": false,
+          "world_seconds": 2137.5
+        },
+        {
+          "active": true,
+          "actual_player": "(-112.25, 48.05, -8.0)",
+          "actual_scene": 560493240471,
+          "expect_map": "valley",
+          "observed_map": "valley",
+          "player_can_move": true,
+          "preparing": false,
+          "real_valley_residents": {
+            "Panda": {
+              "action": "",
+              "at": "(24.0, 8.208365, -65.5)",
+              "drivers": [
+                {
+                  "name": "PandaRoutine",
+                  "processing": true
+                }
+              ],
+              "interactable": true,
+              "layer": 2,
+              "presence": 1.0,
+              "spa_visit": false,
+              "velocity": "(0.0, 0.0, 0.0)"
+            },
+            "ValleyVisitor0": {
+              "action": "",
+              "at": "(-36.0, 13.50089, 40.0)",
+              "drivers": [
+                {
+                  "name": "VisitorRoutine",
+                  "processing": true
+                }
+              ],
+              "interactable": false,
+              "layer": 0,
+              "presence": 0.0,
+              "spa_visit": false,
+              "velocity": "(0.0, 0.0, 0.0)"
+            },
+            "ValleyVisitor1": {
+              "action": "",
+              "at": "(44.0, 21.44363, -32.0)",
+              "drivers": [
+                {
+                  "name": "VisitorRoutine",
+                  "processing": true
+                }
+              ],
+              "interactable": false,
+              "layer": 0,
+              "presence": 0.0,
+              "spa_visit": false,
+              "velocity": "(0.0, 0.0, 0.0)"
+            }
+          },
+          "resident_binding": {
+            "valley": {
+              "elapsed": 0.0,
+              "host_instance": 560493240471,
+              "host_map": "valley",
+              "registered_guests": 0
+            }
+          },
+          "saved_player": "[-112.25, 48.0550003051758, -8.0]",
+          "session_map": "valley",
+          "simulated_seconds": 0.0,
+          "stage": "new_scene_entered",
+          "talking": "",
+          "world_clock_running": false,
+          "world_seconds": 2137.5
+        },
+        {
+          "active": true,
+          "actual_player": "(-112.25, 48.0, -8.0)",
+          "actual_scene": 560493240471,
+          "expect_map": "valley",
+          "observed_map": "valley",
+          "player_can_move": true,
+          "preparing": false,
+          "real_valley_residents": {
+            "Panda": {
+              "action": "",
+              "at": "(24.0, 8.208365, -65.5)",
+              "drivers": [
+                {
+                  "name": "PandaRoutine",
+                  "processing": true
+                }
+              ],
+              "interactable": true,
+              "layer": 2,
+              "presence": 1.0,
+              "spa_visit": false,
+              "velocity": "(0.0, 0.0, 0.0)"
+            },
+            "ValleyVisitor0": {
+              "action": "",
+              "at": "(-36.0, 13.50089, 40.0)",
+              "drivers": [
+                {
+                  "name": "VisitorRoutine",
+                  "processing": true
+                }
+              ],
+              "interactable": false,
+              "layer": 0,
+              "presence": 0.1,
+              "spa_visit": false,
+              "velocity": "(0.0, 0.0, 0.0)"
+            },
+            "ValleyVisitor1": {
+              "action": "",
+              "at": "(44.0, 21.44363, -32.0)",
+              "drivers": [
+                {
+                  "name": "VisitorRoutine",
+                  "processing": true
+                }
+              ],
+              "interactable": false,
+              "layer": 0,
+              "presence": 0.1,
+              "spa_visit": false,
+              "velocity": "(0.0, 0.0, 0.0)"
+            }
+          },
+          "resident_binding": {
+            "valley": {
+              "elapsed": 0.0,
+              "host_instance": 560493240471,
+              "host_map": "valley",
+              "registered_guests": 0
+            }
+          },
+          "saved_player": "[-112.25, 48.0, -8.0]",
+          "session_map": "valley",
+          "simulated_seconds": 0.0,
+          "stage": "new_scene_prepared",
+          "talking": "",
+          "world_clock_running": false,
+          "world_seconds": 2137.6
+        },
+        {
+          "active": true,
+          "actual_player": "(-112.25, 48.0, -8.0)",
+          "actual_scene": 560493240471,
+          "expect_map": "valley",
+          "observed_map": "valley",
+          "player_can_move": true,
+          "preparing": false,
+          "real_valley_residents": {
+            "Panda": {
+              "action": "",
+              "at": "(61.99997, 32.07834, -22.83107)",
+              "drivers": [
+                {
+                  "name": "PandaRoutine",
+                  "processing": true
+                }
+              ],
+              "interactable": true,
+              "layer": 2,
+              "presence": 1.0,
+              "spa_visit": false,
+              "velocity": "(0.000032, 0.0, -1.441139)"
+            },
+            "ValleyVisitor0": {
+              "action": "",
+              "at": "(-35.20478, 12.94991, 40.00034)",
+              "drivers": [
+                {
+                  "name": "VisitorRoutine",
+                  "processing": true
+                }
+              ],
+              "interactable": true,
+              "layer": 2,
+              "presence": 1.0,
+              "spa_visit": false,
+              "velocity": "(0.0, 0.0, 0.0)"
+            },
+            "ValleyVisitor1": {
+              "action": "",
+              "at": "(-125.9462, 48.025, -7.0)",
+              "drivers": [
+                {
+                  "name": "VisitorRoutine",
+                  "processing": false
+                }
+              ],
+              "interactable": true,
+              "layer": 2,
+              "presence": 1.0,
+              "spa_visit": true,
+              "velocity": "(-2.51358, 0.0, 0.0)"
+            }
+          },
+          "resident_binding": {
+            "valley": {
+              "elapsed": 126.283333333327,
+              "host_instance": 560493240471,
+              "host_map": "valley",
+              "registered_guests": 1
+            }
+          },
+          "saved_player": "[-112.25, 48.0, -8.0]",
+          "session_map": "valley",
+          "simulated_seconds": 126.283333333327,
+          "stage": "journey_finished",
+          "talking": "",
+          "world_clock_running": false,
+          "world_seconds": 2263.88333333494
+        }
+      ],
+      "limits": {
+        "physics_hz": 60,
+        "journey_timeout_seconds": 440
+      },
+      "present_maps": {
+        "city": {
+          "seconds": 98.65,
+          "finished_ids": [
+            "Youmu"
+          ],
+          "ten_second_stops": 0
+        },
+        "valley": {
+          "seconds": 126.283,
+          "finished_ids": [
+            "ValleyVisitor0"
+          ],
+          "ten_second_stops": 0
+        }
+      },
+      "test_failures": [],
+      "valley_gameplay": {
+        "ids_chosen_in_order": [
+          "ValleyVisitor0",
+          "ValleyVisitor1"
+        ],
+        "simulated_seconds": 126.283,
+        "finished": [
+          {
+            "complete": true,
+            "distance_from_departure_after_return_m": 0.0,
+            "id": "ValleyVisitor0",
+            "phases": [
+              "approach",
+              "walk",
+              "use",
+              "exit",
+              "return"
+            ],
+            "used": true,
+            "walk_back_m": 106.864120507613,
+            "walk_in_m": 110.395522043109,
+            "was_inside": true
+          }
+        ],
+        "10s_stationary_witnesses": [],
+        "clock_replay": {
+          "player_on_entry": {
+            "intent": "(0.0, 0.0)",
+            "position": "(-112.25, 48.0, -8.0)",
+            "seated": false,
+            "talking_to": "",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "residents_on_entry": {
+            "ValleyVisitor0": {
+              "id": "ValleyVisitor0",
+              "layer": 0,
+              "position": "(-36.0, 13.50089, 40.0)",
+              "routine": {
+                "cursor": 0,
+                "path": "[]",
+                "repaths": 0,
+                "seed": "6884393005188701977",
+                "speed": 1.45,
+                "state": "7594033208997443575",
+                "wait": 0.0
+              },
+              "seated": false,
+              "species": "bunny",
+              "velocity": "(0.0, 0.0, 0.0)"
+            },
+            "ValleyVisitor1": {
+              "id": "ValleyVisitor1",
+              "layer": 0,
+              "position": "(44.0, 21.44363, -32.0)",
+              "routine": {
+                "cursor": 0,
+                "path": "[]",
+                "repaths": 0,
+                "seed": "-5344836345986181879",
+                "speed": 1.45,
+                "state": "-6294051354590444761",
+                "wait": 0.0
+              },
+              "seated": false,
+              "species": "bunny",
+              "velocity": "(0.0, 0.0, 0.0)"
+            }
+          },
+          "rng_state_before_binding": "9166196366638857189",
+          "saved_player_position": "(-112.25, 48.055, -8.0)",
+          "seed_before_binding": "1978405393218262911",
+          "world_seconds_before_binding": 2137.5
+        },
+        "departures": [
+          {
+            "actor_position": "(-35.16868, 12.92537, 40.00028)",
+            "id": "ValleyVisitor0",
+            "origin": "(-35.20478, 12.94991, 40.00034)",
+            "resident_clock": 1.66666666666667,
+            "rng_state_after_departure": "-3289563123972174931",
+            "simulated_seconds": 1.66666666666667,
+            "world_seconds": 2139.26666666669
+          },
+          {
+            "actor_position": "(33.81544, 15.35204, -20.70786)",
+            "id": "ValleyVisitor1",
+            "origin": "(33.79333, 15.34559, -20.67286)",
+            "resident_clock": 14.166666666667,
+            "rng_state_after_departure": "8550494080488754923",
+            "simulated_seconds": 14.166666666667,
+            "world_seconds": 2151.76666666685
+          }
+        ],
+        "test_scripts_mounted_for_this_run": {
+          "tests/spa_resident_journey.gd": "c841732c93ecb405bc0e81cdeb3ee25f2e6153a1fd72def9563c45ee6611910e",
+          "tests/fixtures/spa_journey_trace.gd": "b8d12b8facc8e30e409b6a4698d16858e802a9ac9df4048d85e6d22755c8576a"
+        },
+        "source_data_sha256": "17e015d07f31f50eb3c1b8dc2d996f30e8c32fa16f7aaac554a3b3e4d58529d5",
+        "raw_log_sha256": "18272b04aab1568f7b50a7d4830281138cf5cada11306d1f8ddf248eac34a030",
+        "failures": []
+      },
+      "complete_process_result": [
+        "SPA_RESIDENT_JOURNEY_RESULT",
+        "PASS"
+      ]
+    },
+    "sequence-full-public": {
+      "raw_log_sha256": "5956e835da96a9a15bc4f63b1f6a5eaae52be477537442102b215ab1b316421a",
+      "valley_transition": [
+        {
+          "active": true,
+          "actual_player": "(-18.0, 0.19, 56.25)",
+          "actual_scene": 198122145230,
+          "expect_map": "valley",
+          "observed_map": "city",
+          "player_can_move": true,
+          "preparing": false,
+          "real_valley_residents": {},
+          "resident_binding": {
+            "city": {
+              "elapsed": 79.5499999999968,
+              "host_instance": 198122145230,
+              "host_map": "city",
+              "registered_guests": 2
+            }
+          },
+          "saved_player": "[-18.0, 0.18999999761581, 56.25]",
+          "session_map": "city",
+          "simulated_seconds": 0.0,
+          "stage": "before_switch",
+          "talking": "",
+          "world_clock_running": false,
+          "world_seconds": 2217.08333333435
+        },
+        {
+          "active": true,
+          "actual_player": "(-18.0, 0.19, 56.25)",
+          "actual_scene": 198122145230,
+          "expect_map": "valley",
+          "observed_map": "city",
+          "player_can_move": true,
+          "preparing": false,
+          "real_valley_residents": {},
+          "resident_binding": {
+            "city": {
+              "elapsed": 79.5499999999968,
+              "host_instance": 198122145230,
+              "host_map": "city",
+              "registered_guests": 2
+            }
+          },
+          "saved_player": "[-18.0, 0.18999999761581, 56.25]",
+          "session_map": "valley",
+          "simulated_seconds": 0.0,
+          "stage": "after_map_and_time",
+          "talking": "",
+          "world_clock_running": false,
+          "world_seconds": 2137.5
+        },
+        {
+          "active": true,
+          "actual_player": "(-18.0, 0.19, 56.25)",
+          "actual_scene": 198122145230,
+          "expect_map": "valley",
+          "observed_map": "city",
+          "player_can_move": true,
+          "preparing": false,
+          "real_valley_residents": {},
+          "resident_binding": {
+            "city": {
+              "elapsed": 79.5499999999968,
+              "host_instance": 198122145230,
+              "host_map": "city",
+              "registered_guests": 2
+            },
+            "valley": {
+              "elapsed": 0.0,
+              "host_instance": 0,
+              "host_map": "",
+              "registered_guests": 0
+            }
+          },
+          "saved_player": "[-112.25, 48.0550003051758, -8.0]",
+          "session_map": "valley",
+          "simulated_seconds": 0.0,
+          "stage": "requested_gate",
+          "talking": "",
+          "world_clock_running": false,
+          "world_seconds": 2137.5
+        },
+        {
+          "active": false,
+          "actual_player": "(inf, inf, inf)",
+          "actual_scene": 0,
+          "expect_map": "valley",
+          "observed_map": "",
+          "player_can_move": false,
+          "preparing": true,
+          "real_valley_residents": {},
+          "resident_binding": {
+            "valley": {
+              "elapsed": 0.0,
+              "host_instance": 0,
+              "host_map": "",
+              "registered_guests": 0
+            }
+          },
+          "saved_player": "[-112.25, 48.0550003051758, -8.0]",
+          "session_map": "valley",
+          "simulated_seconds": 0.0,
+          "stage": "after_old_scene_removed",
+          "talking": "",
+          "world_clock_running": false,
+          "world_seconds": 2137.5
+        },
+        {
+          "active": true,
+          "actual_player": "(-112.25, 48.05, -8.0)",
+          "actual_scene": 542558396652,
+          "expect_map": "valley",
+          "observed_map": "valley",
+          "player_can_move": true,
+          "preparing": false,
+          "real_valley_residents": {
+            "Panda": {
+              "action": "",
+              "at": "(24.0, 8.208365, -65.5)",
+              "drivers": [
+                {
+                  "name": "PandaRoutine",
+                  "processing": true
+                }
+              ],
+              "interactable": true,
+              "layer": 2,
+              "presence": 1.0,
+              "spa_visit": false,
+              "velocity": "(0.0, 0.0, 0.0)"
+            },
+            "ValleyVisitor0": {
+              "action": "",
+              "at": "(-36.0, 13.50089, 40.0)",
+              "drivers": [
+                {
+                  "name": "VisitorRoutine",
+                  "processing": true
+                }
+              ],
+              "interactable": false,
+              "layer": 0,
+              "presence": 0.0,
+              "spa_visit": false,
+              "velocity": "(0.0, 0.0, 0.0)"
+            },
+            "ValleyVisitor1": {
+              "action": "",
+              "at": "(44.0, 21.44363, -32.0)",
+              "drivers": [
+                {
+                  "name": "VisitorRoutine",
+                  "processing": true
+                }
+              ],
+              "interactable": false,
+              "layer": 0,
+              "presence": 0.0,
+              "spa_visit": false,
+              "velocity": "(0.0, 0.0, 0.0)"
+            }
+          },
+          "resident_binding": {
+            "valley": {
+              "elapsed": 0.0,
+              "host_instance": 542558396652,
+              "host_map": "valley",
+              "registered_guests": 0
+            }
+          },
+          "saved_player": "[-112.25, 48.0550003051758, -8.0]",
+          "session_map": "valley",
+          "simulated_seconds": 0.0,
+          "stage": "new_scene_entered",
+          "talking": "",
+          "world_clock_running": false,
+          "world_seconds": 2137.5
+        },
+        {
+          "active": true,
+          "actual_player": "(-112.25, 48.02, -8.0)",
+          "actual_scene": 542558396652,
+          "expect_map": "valley",
+          "observed_map": "valley",
+          "player_can_move": true,
+          "preparing": false,
+          "real_valley_residents": {
+            "Panda": {
+              "action": "",
+              "at": "(24.0, 8.208365, -65.5)",
+              "drivers": [
+                {
+                  "name": "PandaRoutine",
+                  "processing": true
+                }
+              ],
+              "interactable": true,
+              "layer": 2,
+              "presence": 1.0,
+              "spa_visit": false,
+              "velocity": "(0.0, 0.0, 0.0)"
+            },
+            "ValleyVisitor0": {
+              "action": "",
+              "at": "(-36.0, 13.50089, 40.0)",
+              "drivers": [
+                {
+                  "name": "VisitorRoutine",
+                  "processing": true
+                }
+              ],
+              "interactable": false,
+              "layer": 0,
+              "presence": 0.05,
+              "spa_visit": false,
+              "velocity": "(0.0, 0.0, 0.0)"
+            },
+            "ValleyVisitor1": {
+              "action": "",
+              "at": "(44.0, 21.44363, -32.0)",
+              "drivers": [
+                {
+                  "name": "VisitorRoutine",
+                  "processing": true
+                }
+              ],
+              "interactable": false,
+              "layer": 0,
+              "presence": 0.05,
+              "spa_visit": false,
+              "velocity": "(0.0, 0.0, 0.0)"
+            }
+          },
+          "resident_binding": {
+            "valley": {
+              "elapsed": 0.0,
+              "host_instance": 542558396652,
+              "host_map": "valley",
+              "registered_guests": 0
+            }
+          },
+          "saved_player": "[-112.25, 48.0200004577637, -8.0]",
+          "session_map": "valley",
+          "simulated_seconds": 0.0,
+          "stage": "new_scene_prepared",
+          "talking": "",
+          "world_clock_running": false,
+          "world_seconds": 2137.55
+        },
+        {
+          "active": true,
+          "actual_player": "(-112.25, 48.0, -8.0)",
+          "actual_scene": 542558396652,
+          "expect_map": "valley",
+          "observed_map": "valley",
+          "player_can_move": true,
+          "preparing": false,
+          "real_valley_residents": {
+            "Panda": {
+              "action": "",
+              "at": "(4.009208, 3.516676, 11.00001)",
+              "drivers": [
+                {
+                  "name": "PandaRoutine",
+                  "processing": true
+                }
+              ],
+              "interactable": true,
+              "layer": 2,
+              "presence": 1.0,
+              "spa_visit": false,
+              "velocity": "(-1.141777, 0.0, -0.000008)"
+            },
+            "ValleyVisitor0": {
+              "action": "",
+              "at": "(-35.33558, 13.03834, 39.34006)",
+              "drivers": [
+                {
+                  "name": "VisitorRoutine",
+                  "processing": true
+                }
+              ],
+              "interactable": true,
+              "layer": 2,
+              "presence": 1.0,
+              "spa_visit": false,
+              "velocity": "(0.0, 0.0, 0.0)"
+            },
+            "ValleyVisitor1": {
+              "action": "spa_footbath",
+              "at": "(-120.27, 48.173, 6.37)",
+              "drivers": [
+                {
+                  "name": "VisitorRoutine",
+                  "processing": false
+                }
+              ],
+              "interactable": true,
+              "layer": 2,
+              "presence": 1.0,
+              "spa_visit": true,
+              "velocity": "(0.0, 0.0, 0.0)"
+            }
+          },
+          "resident_binding": {
+            "valley": {
+              "elapsed": 123.749999999994,
+              "host_instance": 542558396652,
+              "host_map": "valley",
+              "registered_guests": 1
+            }
+          },
+          "saved_player": "[-112.25, 48.0, -8.0]",
+          "session_map": "valley",
+          "simulated_seconds": 123.749999999994,
+          "stage": "journey_finished",
+          "talking": "",
+          "world_clock_running": false,
+          "world_seconds": 2261.30000000158
+        }
+      ],
+      "limits": {
+        "physics_hz": 60,
+        "journey_timeout_seconds": 440
+      },
+      "present_maps": {
+        "aegean": {
+          "seconds": 195.9,
+          "finished_ids": [
+            "CalderaCitizen12"
+          ],
+          "ten_second_stops": 0
+        },
+        "city": {
+          "seconds": 79.55,
+          "finished_ids": [
+            "Passerby1"
+          ],
+          "ten_second_stops": 0
+        },
+        "icefield": {
+          "seconds": 97.55,
+          "finished_ids": [
+            "SnowBunny1"
+          ],
+          "ten_second_stops": 0
+        },
+        "jade": {
+          "seconds": 163.017,
+          "finished_ids": [
+            "JadeCitizen_17"
+          ],
+          "ten_second_stops": 0
+        },
+        "valley": {
+          "seconds": 123.75,
+          "finished_ids": [
+            "ValleyVisitor0"
+          ],
+          "ten_second_stops": 0
+        }
+      },
+      "test_failures": [],
+      "valley_gameplay": {
+        "ids_chosen_in_order": [
+          "ValleyVisitor0",
+          "ValleyVisitor1"
+        ],
+        "simulated_seconds": 123.75,
+        "finished": [
+          {
+            "complete": true,
+            "distance_from_departure_after_return_m": 0.0,
+            "id": "ValleyVisitor0",
+            "phases": [
+              "approach",
+              "walk",
+              "use",
+              "exit",
+              "return"
+            ],
+            "used": true,
+            "walk_back_m": 106.124637423083,
+            "walk_in_m": 107.298598349094,
+            "was_inside": true
+          }
+        ],
+        "10s_stationary_witnesses": [],
+        "clock_replay": {
+          "player_on_entry": {
+            "intent": "(0.0, 0.0)",
+            "position": "(-112.25, 48.02, -8.0)",
+            "seated": false,
+            "talking_to": "",
+            "velocity": "(0.0, -0.9, 0.0)"
+          },
+          "residents_on_entry": {
+            "ValleyVisitor0": {
+              "id": "ValleyVisitor0",
+              "layer": 0,
+              "position": "(-36.0, 13.50089, 40.0)",
+              "routine": {
+                "cursor": 0,
+                "path": "[]",
+                "repaths": 0,
+                "seed": "-6310978057141808136",
+                "speed": 1.45,
+                "state": "-103134789811772374",
+                "wait": 0.0
+              },
+              "seated": false,
+              "species": "bunny",
+              "velocity": "(0.0, 0.0, 0.0)"
+            },
+            "ValleyVisitor1": {
+              "id": "ValleyVisitor1",
+              "layer": 0,
+              "position": "(44.0, 21.44363, -32.0)",
+              "routine": {
+                "cursor": 0,
+                "path": "[]",
+                "repaths": 0,
+                "seed": "3909633219528176459",
+                "speed": 1.45,
+                "state": "-4633699594514230591",
+                "wait": 0.0
+              },
+              "seated": false,
+              "species": "bunny",
+              "velocity": "(0.0, 0.0, 0.0)"
+            }
+          },
+          "rng_state_before_binding": "-3999661830929295395",
+          "saved_player_position": "(-112.25, 48.055, -8.0)",
+          "seed_before_binding": "1445727391015738967",
+          "world_seconds_before_binding": 2137.5
+        },
+        "departures": [
+          {
+            "actor_position": "(-35.30711, 13.02207, 39.31121)",
+            "id": "ValleyVisitor0",
+            "origin": "(-35.33558, 13.03834, 39.34006)",
+            "resident_clock": 1.66666666666667,
+            "rng_state_after_departure": "8816331499654135461",
+            "simulated_seconds": 1.66666666666667,
+            "world_seconds": 2139.21666666669
+          },
+          {
+            "actor_position": "(29.8214, 12.87403, -16.83575)",
+            "id": "ValleyVisitor1",
+            "origin": "(29.78962, 12.86323, -16.80653)",
+            "resident_clock": 16.4333333333337,
+            "rng_state_after_departure": "3727806545524790819",
+            "simulated_seconds": 16.4333333333337,
+            "world_seconds": 2153.98333333354
+          }
+        ],
+        "test_scripts_mounted_for_this_run": {
+          "tests/spa_resident_journey.gd": "c841732c93ecb405bc0e81cdeb3ee25f2e6153a1fd72def9563c45ee6611910e",
+          "tests/fixtures/spa_journey_trace.gd": "b8d12b8facc8e30e409b6a4698d16858e802a9ac9df4048d85e6d22755c8576a"
+        },
+        "source_data_sha256": "d86a74627179799f5816733c7f6de5a079b20b2e18804327f2e18f03ca4c7c7d",
+        "raw_log_sha256": "5956e835da96a9a15bc4f63b1f6a5eaae52be477537442102b215ab1b316421a",
+        "failures": []
+      },
+      "complete_process_result": [
+        "SPA_RESIDENT_JOURNEY_RESULT",
+        "PASS"
+      ],
+      "deliberate_host_pause": {
+        "map": "aegean",
+        "stage": "physics",
+        "utc": "2026-12-04T03:09:31.696239+00:00",
+        "reason": "The later Aegean island was paused to yield the desktop to independent graphical acceptance. The valley and the first four island completion records predate this pause. The engine subsequently wrote its final five-island JSON and its explicit PASS marker. The external 290-second wall-clock wrapper expired during the intentional pause and was released after this marker. Its exit code was 1; no test failure appeared in the engine result."
+      }
+    }
+  },
+  "dedicated_witness_fixture_sha256": "2568cc1852f949fffe2ddeab526572cc86640fa2de9729a2f9add3ff5e5cb880",
+  "signed_pack_test": "spa_resident_journey",
+  "initial_saved_position_and_stage_tracking_added": true,
+  "standard_public_full_five_island_rerun": {
+    "command": "python3 tools/dev.py test --pack .qa-artifacts/release-080-build30/public-30-city.pck spa_resident_journey --timeout 660",
+    "runner_completed": true,
+    "engine_result": [
+      "SPA_RESIDENT_JOURNEY_RESULT",
+      "PASS"
+    ],
+    "assertions": 34,
+    "failures": [],
+    "scenario_order": [
+      "city",
+      "valley",
+      "icefield",
+      "jade",
+      "aegean"
+    ],
+    "maps": {
+      "city": {
+        "ids_chosen_in_order": [
+          "Passerby2",
+          "Passerby0",
+          "Passerby3"
+        ],
+        "simulated_seconds": 109.633,
+        "finished": [
+          {
+            "complete": true,
+            "distance_from_departure_after_return_m": 0.0,
+            "id": "Passerby2",
+            "phases": [
+              "approach",
+              "walk",
+              "use",
+              "exit",
+              "return"
+            ],
+            "used": true,
+            "walk_back_m": 94.6558762025088,
+            "walk_in_m": 96.8147729150951,
+            "was_inside": true
+          }
+        ],
+        "10s_stationary_witnesses": []
+      },
+      "valley": {
+        "ids_chosen_in_order": [
+          "ValleyVisitor0",
+          "ValleyVisitor1"
+        ],
+        "simulated_seconds": 120.317,
+        "finished": [
+          {
+            "complete": true,
+            "distance_from_departure_after_return_m": 0.0,
+            "id": "ValleyVisitor0",
+            "phases": [
+              "approach",
+              "walk",
+              "use",
+              "exit",
+              "return"
+            ],
+            "used": true,
+            "walk_back_m": 106.315627619624,
+            "walk_in_m": 109.616478826851,
+            "was_inside": true
+          }
+        ],
+        "10s_stationary_witnesses": []
+      },
+      "icefield": {
+        "ids_chosen_in_order": [
+          "SnowBunny1",
+          "SnowCat",
+          "SnowBunny2"
+        ],
+        "simulated_seconds": 93.133,
+        "finished": [
+          {
+            "complete": true,
+            "distance_from_departure_after_return_m": 0.0,
+            "id": "SnowBunny1",
+            "phases": [
+              "approach",
+              "walk",
+              "use",
+              "exit",
+              "return"
+            ],
+            "used": true,
+            "walk_back_m": 71.8887951071374,
+            "walk_in_m": 74.0923397224396,
+            "was_inside": true
+          }
+        ],
+        "10s_stationary_witnesses": []
+      },
+      "jade": {
+        "ids_chosen_in_order": [
+          "JadeCitizen_16",
+          "JadeCitizen_32",
+          "JadeCitizen_33"
+        ],
+        "simulated_seconds": 216.45,
+        "finished": [
+          {
+            "complete": true,
+            "distance_from_departure_after_return_m": 0.0,
+            "id": "JadeCitizen_16",
+            "phases": [
+              "approach",
+              "walk",
+              "use",
+              "exit",
+              "return"
+            ],
+            "used": true,
+            "walk_back_m": 201.518299863674,
+            "walk_in_m": 203.104447246529,
+            "was_inside": true
+          }
+        ],
+        "10s_stationary_witnesses": []
+      },
+      "aegean": {
+        "ids_chosen_in_order": [
+          "CalderaCitizen16",
+          "CalderaCitizen20",
+          "CalderaCitizen14"
+        ],
+        "simulated_seconds": 156.533,
+        "finished": [
+          {
+            "complete": true,
+            "distance_from_departure_after_return_m": 0.0,
+            "id": "CalderaCitizen20",
+            "phases": [
+              "approach",
+              "walk",
+              "use",
+              "exit",
+              "return"
+            ],
+            "used": true,
+            "walk_back_m": 121.421529968269,
+            "walk_in_m": 123.753811042756,
+            "was_inside": true
+          }
+        ],
+        "10s_stationary_witnesses": []
+      }
+    },
+    "engine_log_relative_path": ".qa-artifacts/20261204-113459-395872/spa_resident_journey/run.log",
+    "engine_log_sha256": "9ec82b1029e12e7eceb946e0660c6313325c23a9f5d9c84661e91a8fe58c1e3d",
+    "measurement_sha256": "1cdacf33a4b1a8a0be409927ed9553ba38fcff56f0bd29795d48867b46904e8c",
+    "runner_output_sha256": "a60e936db812081330612b41ae3fa46da5a5ef338c556732498412f22e6015fc",
+    "mounted_fixture_hashes": {
+      "tests/spa_resident_journey.gd": "a0cf9c67260dfc4c39d7d3d0da201e842c1377a9485d0d8a1c6983fa9688b506",
+      "tests/fixtures/spa_journey_trace.gd": "2568cc1852f949fffe2ddeab526572cc86640fa2de9729a2f9add3ff5e5cb880"
+    }
+  }
+}

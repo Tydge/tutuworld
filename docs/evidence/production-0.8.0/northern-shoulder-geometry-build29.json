@@ -1,0 +1,236 @@
+{
+  "build": 29,
+  "observed_signed28_client": "3c83f0c927025d36019383adf95b6a896bfbff622e962f9bec70fb602a88baa2",
+  "candidate_runtime_script_sha256": "27498484e67d2a592b634da1c4805c805508c8a8af2b02bf9d1903e95fcbeb2f",
+  "script_source": "scripts/spa/resident_passing.gd",
+  "testing_subjects": [
+    "The original SnowBunny1, at the northern half-metre turn",
+    "The original SnowPanda, on the other shoulder",
+    "An active player, holding the same 11-metre westbound movement input"
+  ],
+  "initial_contact_replay": {
+    "player": "(-51.36395, 2.768788, -9.485237)",
+    "SnowBunny1": "(-53, 2.878407, -9.985626)",
+    "other_resident_shoulder_z": -11.2
+  },
+  "test_method": "For four witnessed positions of the original panda moving east, cast the actual body and head shapes along both candidate shoulders on the signed build 28 map. Test the player, both neighboring bodies, every supported segment, and landing on the walkable slope. The candidates use the original street after the entry turn. The final signed 29 package independently repeats actual movement and both residents travel back to their routes.",
+  "four_world_states": [
+    {
+      "other_real_resident_x_m": -45.45,
+      "player_and_neighbor_both_in_collision_query": true,
+      "build28_current_plan_empty": true,
+      "build28_straight_plan_available_if_the_other_resident_is_removed_for_diagnosis": true,
+      "player_resident_clearance_plus_margin_m": 1.98999994754791,
+      "surveyed_centerline_points": "[(-53.0, 2.878407, -9.985626), (-53.0, 2.900321, -9.5), (-51.45364, 2.794115, -9.5), (-49.90729, 2.687908, -9.5), (-48.36093, 2.581702, -9.5), (-47.00026, 2.488249, -9.5)]",
+      "selected_29_first_bend_metres": 1.3134,
+      "sides": [
+        {
+          "curve": 0.0,
+          "reject": {
+            "from": "(-48.35651, 2.587739, -11.47889)",
+            "i": 5,
+            "reason": [
+              "SnowPanda"
+            ],
+            "to": "(-46.99583, 2.49052, -11.47889)"
+          },
+          "width": 1.97889367904514
+        },
+        {
+          "curve": 1.31339996538162,
+          "reject": {
+            "from": "(-48.35651, 2.587739, -11.47889)",
+            "i": 5,
+            "reason": [
+              "SnowPanda"
+            ],
+            "to": "(-46.99583, 2.49052, -11.47889)"
+          },
+          "width": 1.97889367904514
+        },
+        {
+          "curve": 0.0,
+          "reject": {
+            "from": "(-53.0, 2.878407, -9.985626)",
+            "i": 0,
+            "reason": [
+              "Player"
+            ],
+            "to": "(-53.00556, 2.890399, -7.498901)"
+          },
+          "width": -2.48673122882843
+        },
+        {
+          "curve": 1.31339996538162,
+          "path": "[(-54.31895, 2.973786, -7.501837), (-53.00556, 2.886805, -7.013275), (-51.4592, 2.788597, -7.013275), (-49.91285, 2.689234, -7.013275), (-48.36649, 2.58769, -7.013275), (-47.00581, 2.497153, -7.013275), (-47.00026, 2.494868, -9.5)]",
+          "reject": {},
+          "width": -2.48673122882843
+        }
+      ]
+    },
+    {
+      "other_real_resident_x_m": -47.91,
+      "player_and_neighbor_both_in_collision_query": true,
+      "build28_current_plan_empty": true,
+      "build28_straight_plan_available_if_the_other_resident_is_removed_for_diagnosis": true,
+      "player_resident_clearance_plus_margin_m": 1.98999994754791,
+      "surveyed_centerline_points": "[(-53.0, 2.878407, -9.985626), (-53.0, 2.900321, -9.5), (-51.45364, 2.794115, -9.5), (-49.90729, 2.687908, -9.5), (-48.36093, 2.581702, -9.5), (-47.00026, 2.488249, -9.5)]",
+      "selected_29_first_bend_metres": 1.3134,
+      "sides": [
+        {
+          "curve": 0.0,
+          "reject": {
+            "from": "(-49.90287, 2.697623, -11.47889)",
+            "i": 4,
+            "reason": [
+              "SnowPanda"
+            ],
+            "to": "(-48.35651, 2.587739, -11.47889)"
+          },
+          "width": 1.97889367904514
+        },
+        {
+          "curve": 1.31339996538162,
+          "reject": {
+            "from": "(-49.90287, 2.697623, -11.47889)",
+            "i": 4,
+            "reason": [
+              "SnowPanda"
+            ],
+            "to": "(-48.35651, 2.587739, -11.47889)"
+          },
+          "width": 1.97889367904514
+        },
+        {
+          "curve": 0.0,
+          "reject": {
+            "from": "(-53.0, 2.878407, -9.985626)",
+            "i": 0,
+            "reason": [
+              "Player"
+            ],
+            "to": "(-53.00556, 2.890399, -7.498901)"
+          },
+          "width": -2.48673122882843
+        },
+        {
+          "curve": 1.31339996538162,
+          "path": "[(-54.31895, 2.973786, -7.501837), (-53.00556, 2.886805, -7.013275), (-51.4592, 2.788597, -7.013275), (-49.91285, 2.689234, -7.013275), (-48.36649, 2.58769, -7.013275), (-47.00581, 2.497153, -7.013275), (-47.00026, 2.494868, -9.5)]",
+          "reject": {},
+          "width": -2.48673122882843
+        }
+      ]
+    },
+    {
+      "other_real_resident_x_m": -49.96,
+      "player_and_neighbor_both_in_collision_query": true,
+      "build28_current_plan_empty": true,
+      "build28_straight_plan_available_if_the_other_resident_is_removed_for_diagnosis": true,
+      "player_resident_clearance_plus_margin_m": 1.98999994754791,
+      "surveyed_centerline_points": "[(-53.0, 2.878407, -9.985626), (-53.0, 2.900321, -9.5), (-51.45364, 2.794115, -9.5), (-49.90729, 2.687908, -9.5), (-48.36093, 2.581702, -9.5), (-47.00026, 2.488249, -9.5)]",
+      "selected_29_first_bend_metres": 1.3134,
+      "sides": [
+        {
+          "curve": 0.0,
+          "reject": {
+            "from": "(-52.99558, 2.910113, -11.47889)",
+            "i": 2,
+            "reason": [
+              "SnowPanda"
+            ],
+            "to": "(-51.44922, 2.804801, -11.47889)"
+          },
+          "width": 1.97889367904514
+        },
+        {
+          "curve": 1.31339996538162,
+          "reject": {
+            "from": "(-52.99558, 2.910113, -11.47889)",
+            "i": 2,
+            "reason": [
+              "SnowPanda"
+            ],
+            "to": "(-51.44922, 2.804801, -11.47889)"
+          },
+          "width": 1.97889367904514
+        },
+        {
+          "curve": 0.0,
+          "reject": {
+            "from": "(-53.0, 2.878407, -9.985626)",
+            "i": 0,
+            "reason": [
+              "Player"
+            ],
+            "to": "(-53.00556, 2.890399, -7.498901)"
+          },
+          "width": -2.48673122882843
+        },
+        {
+          "curve": 1.31339996538162,
+          "path": "[(-54.31895, 2.973786, -7.501837), (-53.00556, 2.886805, -7.013275), (-51.4592, 2.788597, -7.013275), (-49.91285, 2.689234, -7.013275), (-48.36649, 2.58769, -7.013275), (-47.00581, 2.497153, -7.013275), (-47.00026, 2.494868, -9.5)]",
+          "reject": {},
+          "width": -2.48673122882843
+        }
+      ]
+    },
+    {
+      "other_real_resident_x_m": -50.4,
+      "player_and_neighbor_both_in_collision_query": true,
+      "build28_current_plan_empty": true,
+      "build28_straight_plan_available_if_the_other_resident_is_removed_for_diagnosis": true,
+      "player_resident_clearance_plus_margin_m": 1.98999994754791,
+      "surveyed_centerline_points": "[(-53.0, 2.878407, -9.985626), (-53.0, 2.900321, -9.5), (-51.45364, 2.794115, -9.5), (-49.90729, 2.687908, -9.5), (-48.36093, 2.581702, -9.5), (-47.00026, 2.488249, -9.5)]",
+      "selected_29_first_bend_metres": 1.3134,
+      "sides": [
+        {
+          "curve": 0.0,
+          "reject": {
+            "from": "(-52.99558, 2.910113, -11.47889)",
+            "i": 2,
+            "reason": [
+              "SnowPanda"
+            ],
+            "to": "(-51.44922, 2.804801, -11.47889)"
+          },
+          "width": 1.97889367904514
+        },
+        {
+          "curve": 1.31339996538162,
+          "reject": {
+            "from": "(-52.99558, 2.910113, -11.47889)",
+            "i": 2,
+            "reason": [
+              "SnowPanda"
+            ],
+            "to": "(-51.44922, 2.804801, -11.47889)"
+          },
+          "width": 1.97889367904514
+        },
+        {
+          "curve": 0.0,
+          "reject": {
+            "from": "(-53.0, 2.878407, -9.985626)",
+            "i": 0,
+            "reason": [
+              "Player"
+            ],
+            "to": "(-53.00556, 2.890399, -7.498901)"
+          },
+          "width": -2.48673122882843
+        },
+        {
+          "curve": 1.31339996538162,
+          "path": "[(-54.31895, 2.973786, -7.501837), (-53.00556, 2.886805, -7.013275), (-51.4592, 2.788597, -7.013275), (-49.91285, 2.689234, -7.013275), (-48.36649, 2.58769, -7.013275), (-47.00581, 2.497153, -7.013275), (-47.00026, 2.494868, -9.5)]",
+          "reject": {},
+          "width": -2.48673122882843
+        }
+      ]
+    }
+  ],
+  "raw_geometry_log_sha256": "b3167d1a0e0372bf37d6a12aa2f2e3549cdc44151e7f1932d360023003191e7d",
+  "raw_test_data_sha256": "37229b3a8d5117b0c56129e268a4cdce3acf3259d1e55112ef47f5b610c4f07c",
+  "geometry_fixture_sha256": "2ea848475ad9ab212c67cb9651a8838306b32fc4afef92694ffcb66b200d6439",
+  "normal_input_phase_sweep": "north-corner-build29.json",
+  "linux_signed_release_comparison": "two-resident-linux-build29.json"
+}

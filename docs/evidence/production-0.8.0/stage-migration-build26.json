@@ -1,0 +1,217 @@
+{
+  "ok": true,
+  "checks": {
+    "accounts_and_sessions": true,
+    "characters_including_wallet_inventory_equipment_stats": true,
+    "clock": true,
+    "existing_house_layouts": true,
+    "parcels": true,
+    "existing_farm_plots": true,
+    "existing_resources": true,
+    "care_history": true,
+    "old_doors": true,
+    "other_world": true,
+    "new_aegean": true,
+    "five_existing_spas": true,
+    "each_spa_field_unchanged": true,
+    "spa_full_records": true,
+    "all_saved_wallets": true,
+    "tip_receipts_and_wallets": true
+  },
+  "spa_fields_unchanged": {
+    "city": {
+      "elements": true,
+      "stock": true,
+      "revision": true,
+      "visits": true,
+      "tips": true
+    },
+    "valley": {
+      "elements": true,
+      "stock": true,
+      "revision": true,
+      "visits": true,
+      "tips": true
+    },
+    "icefield": {
+      "elements": true,
+      "stock": true,
+      "revision": true,
+      "visits": true,
+      "tips": true
+    },
+    "jade": {
+      "elements": true,
+      "stock": true,
+      "revision": true,
+      "visits": true,
+      "tips": true
+    },
+    "aegean": {
+      "elements": true,
+      "stock": true,
+      "revision": true,
+      "visits": true,
+      "tips": true
+    }
+  },
+  "accounts": 2,
+  "characters": 2,
+  "existing_plots": 336,
+  "existing_resources": 134,
+  "spa_sites": 5,
+  "saved_tip_receipts": 2,
+  "six_shell_recipients": 0,
+  "paired_archive_recovery": {
+    "restored_both_files_from_release_backup": true,
+    "source_build": 26,
+    "world_bytes_equal": true,
+    "world_records_equal": true,
+    "account_session_and_attempt_rows_equal": true,
+    "sqlite_integrity": "ok",
+    "mode": "0600",
+    "islands": 5,
+    "characters": 2,
+    "accounts": 2,
+    "backup_target": "temporary private mount",
+    "production_writes": 0
+  },
+  "version": "0.8.0",
+  "build": 26,
+  "previous_public_build": 22,
+  "official_artifacts": {
+    "macos": {
+      "bytes": 345277067,
+      "sha256": "e2189b83e09e12faa851df766fbb22852d5b485ff91e08373df65473d2747ecf"
+    },
+    "windows": {
+      "bytes": 333026348,
+      "sha256": "bf434aa44be4584a77039663ab29b8e4080409f4c1d7969b6669e876f6027b4c"
+    },
+    "windows_raw": {
+      "bytes": 327624060,
+      "sha256": "3884e34a496c491775dff2de4aa5eb7e53543ef13eaef647ec5228cd9661c5c2"
+    },
+    "city": {
+      "bytes": 260342844,
+      "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+    },
+    "server": {
+      "bytes": 224268208,
+      "sha256": "e529d21319849e83f759d42d21db0dc0c9bc99d02f47d8d3dcb42b393ac51317"
+    },
+    "manifest": {
+      "bytes": 1760,
+      "sha256": "24555f84b12336b70fbfad75caa8bca86ea614295c5413cdbb11651a6b06e0e6"
+    }
+  },
+  "pool_temperature_migration": "old soda defaults cold; other seven waters default hot. Public receipt and pre-existing stock preserved.",
+  "two_release_clients": {
+    "checks": 24,
+    "signature_matches_build26": true,
+    "public_wallet_single_winner_and_idempotent_retry": true,
+    "same_packet_resident_and_guest_positions_identical": true,
+    "visible_simulation": {
+      "resident_ids": 3,
+      "motion_packets": 1490,
+      "initial_visits": 5,
+      "visits": 7.0,
+      "tips": 9.0,
+      "both_connected": true
+    }
+  },
+  "live_outing_during_build23_to_26_restart": {
+    "former_server": 23,
+    "resident_id": "Merchant_farm",
+    "guest_phase_when_stopped": "approach",
+    "room_anchor_build22_xz": [
+      -18.0,
+      -28.72
+    ],
+    "position_at_stop": [
+      -18.0,
+      0.120153114199638,
+      -20.7183723449707
+    ],
+    "distance_from_original_counter_m": 8.0,
+    "motion_packets": 150,
+    "phase_confirmed_before_quiescent_backup": true,
+    "after_build": 26,
+    "former_merchant_first_position": [
+      -18.0,
+      0.180000007152557,
+      -28.7199993133545
+    ],
+    "former_merchant_last_position": [
+      -18.0,
+      0.180000007152557,
+      -28.7199993133545
+    ],
+    "all_three_merchants_kept_build22_anchors": true,
+    "ordinary_guest_ids": [
+      "Passerby0",
+      "Passerby1",
+      "Youmu"
+    ],
+    "after_motion_packets": 401,
+    "test_world_only": true
+  },
+  "first_control_tunnel_interruption": {
+    "utc": "2026-12-03T16:53:33.416819+00:00",
+    "before_diagnostic_connections": 0,
+    "tiers": {
+      "tutuworld-stage-world": {
+        "MainPID": "237331",
+        "NRestarts": "0",
+        "MemoryPeak": "902373376",
+        "ActiveState": "active",
+        "InvocationID": "763484f5b0b84856b8b5218f2999ca23",
+        "events": []
+      },
+      "tutuworld-stage-auth": {
+        "MainPID": "237329",
+        "NRestarts": "0",
+        "MemoryPeak": "45215744",
+        "ActiveState": "active",
+        "InvocationID": "77bd276d58764339ac7c3bf1e0f007b9",
+        "events": []
+      }
+    },
+    "pre_probe_saved": {
+      "revision": 4,
+      "tips": 5,
+      "visits": 5
+    },
+    "saved_players_xyz": [
+      [
+        -19.200000762939453,
+        0.19062493741512299,
+        57.29999923706055
+      ],
+      [
+        -16.799999237060547,
+        0.19062493741512299,
+        57.29999923706055
+      ]
+    ],
+    "wallets_and_public_rows_match_baseline": true,
+    "builder_after_disconnect": false,
+    "loopback_repeating_same_open": {
+      "ok": true,
+      "response_seconds": 0.032,
+      "message": "温泉进入施工状态。"
+    },
+    "client_observation": "The SSH control bridge broke during spa_begin. No 30-second server sample covered it, so the exact in-flight frame time is unknown. Repeating the same ordinary action on the original server over loopback took 32 ms."
+  },
+  "fresh_signed_clients_used_loopback": true,
+  "trusted_wss_build_gate": {
+    "update_required": [
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "welcome": 26
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "build": 30,
+  "city_sha256": "a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8",
+  "server_sha256": "f045d4313da9fa31acf32952179b2583579deac21b8cfe44e83bb487f7657416",
+  "runs": {
+    "frozen": {
+      "spa_authority_rules": {
+        "result": "SPA_AUTHORITY_RULES_RESULT checks=740 failures=0",
+        "log": ".qa-artifacts/20261204-104410-437662/spa_authority_rules/run.log",
+        "exit_warnings": [],
+        "checks": []
+      },
+      "server_snapshot_spacing": {
+        "result": "SERVER_SNAPSHOT_SPACING_RESULT PASS",
+        "log": ".qa-artifacts/20261204-104410-437662/server_snapshot_spacing/run.log",
+        "exit_warnings": [],
+        "checks": [],
+        "measured": [
+          "SNAPSHOT_SPACING players=1 max_in_one_frame=1 passed=true",
+          "SNAPSHOT_SPACING players=6 max_in_one_frame=1 passed=true",
+          "SNAPSHOT_SPACING players=32 max_in_one_frame=2 passed=true",
+          "MOTION_SPACING islands=1 packets_per_island={ \"city\": 60 } peak=1 passed=true",
+          "MOTION_SPACING islands=5 packets_per_island={ \"city\": 60, \"valley\": 60, \"icefield\": 60, \"jade\": 60, \"aegean\": 60 } peak=2 passed=true",
+          "IMMEDIATE_JOIN_AND_ECONOMY_SNAPSHOT passed=true"
+        ]
+      },
+      "spa_multiplayer_acceptance": {
+        "result": "SPA_MULTIPLAYER_RESULT failures=0",
+        "log": ".qa-artifacts/20261204-104410-437662/spa_multiplayer_acceptance/run.log",
+        "exit_warnings": [],
+        "checks": [
+          "Reserve an isolated game port",
+          "真实温泉客户端 0 建立本机连接",
+          "两位玩家各自带着独立的钱包进入同一世界",
+          "真实温泉客户端 1 建立本机连接",
+          "两位玩家各自带着独立的钱包进入同一世界",
+          "没有私人地皮的玩家可从公共温泉门厅开始施工",
+          "施工立刻移出场内另一位玩家",
+          "施工立刻移出范围内的原地图居民",
+          "第二位客户端收到公共封场状态",
+          "同一片温泉同时只有一位施工者",
+          "发现可购买的温泉专用庭院陈设",
+          "首位玩家确认购买并发布陈设",
+          "旁观客户端在场地重新开放后看到购买的陈设",
+          "购买金额精确扣入首位玩家的钱包",
+          "另一个玩家也可以改建同一座温泉",
+          "第二位玩家可免费移动、旋转已经购入的公用陈设",
+          "第一次施工的玩家收到第二人的重新布局",
+          "两个客户端看到同一个待领余额 100",
+          "同时领取的两个真实网络请求均得到答复",
+          "同时收取时只有一人获得完整 100 贝，另一个钱包不变",
+          "双方界面的公共余额同时归零",
+          "两位在线玩家分别在原柜台找到春芽、问候、实际买到种子和支付",
+          "两位在线玩家分别在原柜台找到春芽、问候、实际买到种子和支付",
+          "联机商店经营及第二次购买后，原店主始终守着同一个柜台",
+          "领取后客户端 0 的个人钱包与服务器一致",
+          "领取后客户端 1 的个人钱包与服务器一致",
+          "再次施工可正常开始",
+          "施工者断线后其他玩家收到重新开放状态",
+          "掉线后另一玩家可以接续施工",
+          "放弃草稿重新开放场地"
+        ]
+      }
+    },
+    "public": {
+      "spa_authority_rules": {
+        "result": "SPA_AUTHORITY_RULES_RESULT checks=740 failures=0",
+        "log": ".qa-artifacts/20261204-105911-364561/spa_authority_rules/run.log",
+        "exit_warnings": [],
+        "checks": []
+      },
+      "server_snapshot_spacing": {
+        "result": "SERVER_SNAPSHOT_SPACING_RESULT PASS",
+        "log": ".qa-artifacts/20261204-105911-364561/server_snapshot_spacing/run.log",
+        "exit_warnings": [],
+        "checks": [],
+        "measured": [
+          "SNAPSHOT_SPACING players=1 max_in_one_frame=1 passed=true",
+          "SNAPSHOT_SPACING players=6 max_in_one_frame=1 passed=true",
+          "SNAPSHOT_SPACING players=32 max_in_one_frame=2 passed=true",
+          "MOTION_SPACING islands=1 packets_per_island={ \"city\": 60 } peak=1 passed=true",
+          "MOTION_SPACING islands=5 packets_per_island={ \"city\": 60, \"valley\": 60, \"icefield\": 60, \"jade\": 60, \"aegean\": 60 } peak=2 passed=true",
+          "IMMEDIATE_JOIN_AND_ECONOMY_SNAPSHOT passed=true"
+        ]
+      },
+      "spa_multiplayer_acceptance": {
+        "result": "SPA_MULTIPLAYER_RESULT failures=0",
+        "log": ".qa-artifacts/20261204-105911-364561/spa_multiplayer_acceptance/run.log",
+        "exit_warnings": [],
+        "checks": [
+          "Reserve an isolated game port",
+          "真实温泉客户端 0 建立本机连接",
+          "两位玩家各自带着独立的钱包进入同一世界",
+          "真实温泉客户端 1 建立本机连接",
+          "两位玩家各自带着独立的钱包进入同一世界",
+          "没有私人地皮的玩家可从公共温泉门厅开始施工",
+          "施工立刻移出场内另一位玩家",
+          "施工立刻移出范围内的原地图居民",
+          "第二位客户端收到公共封场状态",
+          "同一片温泉同时只有一位施工者",
+          "发现可购买的温泉专用庭院陈设",
+          "首位玩家确认购买并发布陈设",
+          "旁观客户端在场地重新开放后看到购买的陈设",
+          "购买金额精确扣入首位玩家的钱包",
+          "另一个玩家也可以改建同一座温泉",
+          "第二位玩家可免费移动、旋转已经购入的公用陈设",
+          "第一次施工的玩家收到第二人的重新布局",
+          "两个客户端看到同一个待领余额 100",
+          "同时领取的两个真实网络请求均得到答复",
+          "同时收取时只有一人获得完整 100 贝，另一个钱包不变",
+          "双方界面的公共余额同时归零",
+          "两位在线玩家分别在原柜台找到春芽、问候、实际买到种子和支付",
+          "两位在线玩家分别在原柜台找到春芽、问候、实际买到种子和支付",
+          "联机商店经营及第二次购买后，原店主始终守着同一个柜台",
+          "领取后客户端 0 的个人钱包与服务器一致",
+          "领取后客户端 1 的个人钱包与服务器一致",
+          "再次施工可正常开始",
+          "施工者断线后其他玩家收到重新开放状态",
+          "掉线后另一玩家可以接续施工",
+          "放弃草稿重新开放场地"
+        ]
+      }
+    }
+  }
+}

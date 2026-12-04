@@ -1,0 +1,252 @@
+{
+  "client_sha256": "a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8",
+  "first_run_limitation": "The original observer read the eight-shell balance before moving the pointer. It updated that reading only on Session.changed, which is not emitted by every natural NPC tip. That run recorded the wallet increasing by 15 and the box becoming zero. It did not capture the intervening resident IDs or the exact release-time balance.",
+  "new_measurement": "Observe the same real button before and after each delivered press and release, synchronously with Input.flush_buffered_events. Math compares the live public box immediately before release, the amount in the actual HUD receipt, the resulting zero box and the sole wallet delta. The separate held-click trial waits for a real original resident to begin its return trip and increase both visits and tips while the pointer stays down.",
+  "ordinary_run_verified": true,
+  "natural_deposit_while_button_held_verified": true,
+  "runs": [
+    {
+      "case": "spa_playthrough",
+      "source": ".qa-artifacts/20261204-113401-175771/spa_playthrough/run.log",
+      "mounted": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/.qa-artifacts/release-080-build30/public-30-city.pck sha256=a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8 unpacked_game_files=0",
+      "raw_observation": {
+        "before_wallet": 8013,
+        "box_now": 0,
+        "observed": {
+          "after_box": 0,
+          "after_wallet": 8028,
+          "due": 8,
+          "pressed": true,
+          "settled": true
+        },
+        "wallet_now": 8028
+      },
+      "game_completed": false,
+      "checks_failed": [
+        "FAIL 自然产生的小费点击后当次全数进入领取者钱包并清空"
+      ],
+      "captured_actual_input_edges": false
+    },
+    {
+      "case": "spa_playthrough",
+      "source": ".qa-artifacts/20261204-120031-550363/spa_playthrough/run.log",
+      "mounted": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/.qa-artifacts/release-080-build30/public-30-city.pck sha256=a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8 unpacked_game_files=0",
+      "raw_observation": {
+        "before_wallet": 8013,
+        "box_now": 0,
+        "observed": {
+          "actual_receipt": "已收取 11 贝壳币，小费箱已清空。",
+          "at_open": {
+            "box": 11,
+            "displayed_tip_label": "营业中   ·   到访 1 人次   ·   入口小费 11 贝",
+            "notice": "已取出一瓶冰牛奶（3 贝壳币）。",
+            "originals": {
+              "SnowBunny1": "exit",
+              "SnowBunny2": "return",
+              "SnowCat": "exit"
+            },
+            "physics_frame": 7139,
+            "visits": 1,
+            "wallet": 8013
+          },
+          "deposits": [],
+          "held_for_next_visitor": false,
+          "input_edges": {
+            "after_down": {
+              "box": 11,
+              "displayed_tip_label": "营业中   ·   到访 1 人次   ·   入口小费 11 贝",
+              "notice": "已取出一瓶冰牛奶（3 贝壳币）。",
+              "originals": {
+                "SnowBunny1": "exit",
+                "SnowBunny2": "return",
+                "SnowCat": "exit"
+              },
+              "physics_frame": 7140,
+              "visits": 1,
+              "wallet": 8013
+            },
+            "after_up": {
+              "box": 0,
+              "displayed_tip_label": "营业中   ·   到访 1 人次   ·   入口小费 0 贝",
+              "notice": "已收取 11 贝壳币，小费箱已清空。",
+              "originals": {
+                "SnowBunny1": "exit",
+                "SnowBunny2": "return",
+                "SnowCat": "exit"
+              },
+              "physics_frame": 7141,
+              "visits": 1,
+              "wallet": 8024
+            },
+            "before_down": {
+              "box": 11,
+              "displayed_tip_label": "营业中   ·   到访 1 人次   ·   入口小费 11 贝",
+              "notice": "已取出一瓶冰牛奶（3 贝壳币）。",
+              "originals": {
+                "SnowBunny1": "exit",
+                "SnowBunny2": "return",
+                "SnowCat": "exit"
+              },
+              "physics_frame": 7140,
+              "visits": 1,
+              "wallet": 8013
+            },
+            "before_up": {
+              "box": 11,
+              "displayed_tip_label": "营业中   ·   到访 1 人次   ·   入口小费 11 贝",
+              "notice": "已取出一瓶冰牛奶（3 贝壳币）。",
+              "originals": {
+                "SnowBunny1": "exit",
+                "SnowBunny2": "return",
+                "SnowCat": "exit"
+              },
+              "physics_frame": 7141,
+              "visits": 1,
+              "wallet": 8013
+            }
+          },
+          "pressed_count": 1,
+          "wallet_events": [
+            {
+              "box": 0,
+              "displayed_tip_label": "营业中   ·   到访 1 人次   ·   入口小费 11 贝",
+              "notice": "已取出一瓶冰牛奶（3 贝壳币）。",
+              "originals": {
+                "SnowBunny1": "exit",
+                "SnowBunny2": "return",
+                "SnowCat": "exit"
+              },
+              "physics_frame": 7141,
+              "visits": 1,
+              "wallet": 8024
+            }
+          ]
+        },
+        "wallet_now": 8024
+      },
+      "game_completed": true,
+      "checks_failed": [],
+      "captured_actual_input_edges": true
+    },
+    {
+      "case": "spa_tip_receipt_race",
+      "source": ".qa-artifacts/20261204-120243-559211/spa_tip_receipt_race/run.log",
+      "mounted": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/.qa-artifacts/release-080-build30/public-30-city.pck sha256=a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8 unpacked_game_files=0",
+      "raw_observation": {
+        "before_wallet": 10000,
+        "box_now": 0,
+        "observed": {
+          "actual_receipt": "已收取 20 贝壳币，小费箱已清空。",
+          "at_open": {
+            "box": 11,
+            "displayed_tip_label": "营业中   ·   到访 2 人次   ·   入口小费 11 贝",
+            "notice": "",
+            "originals": {
+              "SnowBunny1": "return",
+              "SnowBunny3": "use",
+              "SnowPanda": "return"
+            },
+            "physics_frame": 6029,
+            "visits": 2,
+            "wallet": 10000
+          },
+          "deposits": [
+            {
+              "added": 9,
+              "box": 20,
+              "displayed_tip_label": "营业中   ·   到访 3 人次   ·   入口小费 11 贝",
+              "notice": "",
+              "originals": {
+                "SnowBunny2": "return",
+                "SnowBunny3": "walk",
+                "SnowCat": "walk"
+              },
+              "originals_finishing_facilities": [
+                "SnowBunny2"
+              ],
+              "physics_frame": 14019,
+              "visits": 4,
+              "visits_added": 1,
+              "wallet": 10000
+            }
+          ],
+          "held_for_next_visitor": true,
+          "input_edges": {
+            "after_down": {
+              "box": 11,
+              "displayed_tip_label": "营业中   ·   到访 2 人次   ·   入口小费 11 贝",
+              "notice": "",
+              "originals": {
+                "SnowBunny1": "return",
+                "SnowBunny3": "use",
+                "SnowPanda": "return"
+              },
+              "physics_frame": 6030,
+              "visits": 2,
+              "wallet": 10000
+            },
+            "after_up": {
+              "box": 0,
+              "displayed_tip_label": "营业中   ·   到访 4 人次   ·   入口小费 0 贝",
+              "notice": "已收取 20 贝壳币，小费箱已清空。",
+              "originals": {
+                "SnowBunny2": "return",
+                "SnowBunny3": "walk",
+                "SnowCat": "walk"
+              },
+              "physics_frame": 14019,
+              "visits": 4,
+              "wallet": 10020
+            },
+            "before_down": {
+              "box": 11,
+              "displayed_tip_label": "营业中   ·   到访 2 人次   ·   入口小费 11 贝",
+              "notice": "",
+              "originals": {
+                "SnowBunny1": "return",
+                "SnowBunny3": "use",
+                "SnowPanda": "return"
+              },
+              "physics_frame": 6030,
+              "visits": 2,
+              "wallet": 10000
+            },
+            "before_up": {
+              "box": 20,
+              "displayed_tip_label": "营业中   ·   到访 3 人次   ·   入口小费 11 贝",
+              "notice": "",
+              "originals": {
+                "SnowBunny2": "return",
+                "SnowBunny3": "walk",
+                "SnowCat": "walk"
+              },
+              "physics_frame": 14019,
+              "visits": 4,
+              "wallet": 10000
+            }
+          },
+          "pressed_count": 1,
+          "wallet_events": [
+            {
+              "box": 0,
+              "displayed_tip_label": "营业中   ·   到访 3 人次   ·   入口小费 11 贝",
+              "notice": "",
+              "originals": {
+                "SnowBunny2": "return",
+                "SnowBunny3": "walk",
+                "SnowCat": "walk"
+              },
+              "physics_frame": 14019,
+              "visits": 4,
+              "wallet": 10020
+            }
+          ]
+        },
+        "wallet_now": 10020
+      },
+      "game_completed": true,
+      "checks_failed": [],
+      "captured_actual_input_edges": true
+    }
+  ]
+}

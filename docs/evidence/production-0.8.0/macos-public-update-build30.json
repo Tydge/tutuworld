@@ -1,0 +1,100 @@
+{
+  "source_bundle_signature_verified": true,
+  "source_build": 27,
+  "initial_renderer": [
+    "Metal 3.2 - Forward+ - Using Device #0: Apple - Apple M1 Pro (Apple7)"
+  ],
+  "restarted_renderer": [
+    "Metal 3.2 - Forward+ - Using Device #0: Apple - Apple M1 Pro (Apple7)"
+  ],
+  "public_build": 30,
+  "public_pack_bytes": 260347996,
+  "public_pack_sha256": "a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8",
+  "download_progress_seen": true,
+  "max_observed_partial_file_bytes": 260347996,
+  "public_url": "https://47.119.37.251/tutuworld/releases/0.8.0-build30/city.pck",
+  "signed_active_matches_public_manifest": true,
+  "source_and_final_envelope_rsa_verified": true,
+  "native_title_autorestarted": true,
+  "distinct_native_processes": true,
+  "previous_preserved": "build-27.pck",
+  "pending_cleared": true,
+  "source_bundle": "TutuWorld-macOS.zip",
+  "source_bundle_sha256": "fef9871ebe2cf6a0699518c9aa346c22aa43cbeba363e3bbd20253dad1c4a8b3",
+  "initial_title_ready": true,
+  "restarted_title_ready": true,
+  "normal_appkit_quit": true,
+  "restarted_window_seconds": 65.34,
+  "verified_window_image": {
+    "pixels": [
+      1440,
+      956
+    ],
+    "variation": [
+      51.3,
+      37.3,
+      45.7
+    ],
+    "left_light_title_panel_ratio": 0.77,
+    "sky_ratio": 0.373
+  },
+  "image": "macOS公网30更新后标题.jpg",
+  "partial_byte_samples": [
+    327680,
+    23986176,
+    43384832,
+    62521344,
+    81592320,
+    97058816,
+    110952448,
+    127074304,
+    142475264,
+    159318016,
+    175046656,
+    191365120,
+    207618048,
+    223281152,
+    240517120,
+    256835584
+  ],
+  "native_play_after_restart": {
+    "map": "aegean",
+    "original_character_identity": true,
+    "wallet_preserved": true,
+    "wallet": 650,
+    "outfit_preserved": true,
+    "saved_movement_samples": 2,
+    "saved_distance_m": 1.904,
+    "saved_path_distance_m": 24.584,
+    "opposite_key_order": [
+      "D",
+      "A"
+    ],
+    "reverse_segment_cosine": -0.989,
+    "native_key_events": 17,
+    "original_roster_selected": true,
+    "title_and_roster_clicked": true,
+    "verified_key_and_position_writes": [
+      {
+        "key": "D",
+        "position": [
+          30.9072,
+          43.001,
+          -144.5912
+        ],
+        "written_utc": "2026-12-04T03:22:14.365+00:00"
+      },
+      {
+        "key": "A",
+        "position": [
+          19.4231,
+          43.001,
+          -141.1528
+        ],
+        "written_utc": "2026-12-04T03:22:29.378+00:00"
+      }
+    ],
+    "scene_prepared_ms": 3325,
+    "image": "macOS公网27至30更新后进入海城.jpg"
+  }
+}

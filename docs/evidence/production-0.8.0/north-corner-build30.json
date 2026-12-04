@@ -1,0 +1,1704 @@
+{
+  "scenario": "At the naturally observed failed crossing the first street neighbor walks east, the second arrives from the north and rounds a half-metre corner. Bunny-player holds forward for the full 11 m. Scenario keeps the recorded real body positions and velocities, two ordinary residents and their original route geometry. Only the clock phase inside a normal 0.55 s retry period is varied. Initial head/body tests use the actual game collision shapes.",
+  "controls": {
+    "original_max_ticks_for_11_m": 249,
+    "new_max_ticks_stopped_while_holding_forward": 119,
+    "physics_hz": 60
+  },
+  "candidate28_natural_departure": {
+    "player_start": "(-46.96844, 2.506646, -9.5)",
+    "origin": "(-51.96844, 2.829469, -9.5)",
+    "goal": "(-57.96844, 3.230396, -9.5)",
+    "destination_tick": 266,
+    "max_pushback_m": 0.0,
+    "maximum_feet_to_ground_m": 0.0268047237396241,
+    "static_body_head_sweep_hits": 0,
+    "missing_floor_frames": 0,
+    "original_at_input_start": {
+      "SnowBunny1": "(-53.0, 2.86505, -7.635162)",
+      "SnowPanda": "(-51.92734, 2.826647, -9.5)"
+    },
+    "two_originals_downstream": {
+      "SnowBunny1": {
+        "arc_beyond_intersection_m": 10.5357475280762,
+        "at": "(-42.46425, 2.179043, -9.5)",
+        "offset_to_next_original_segment_m": 0.0,
+        "ordinary_id": "SnowBunny1",
+        "same_original": true,
+        "tick": 565
+      },
+      "SnowPanda": {
+        "arc_beyond_intersection_m": 10.5229339599609,
+        "at": "(-42.47707, 2.179894, -9.5)",
+        "offset_to_next_original_segment_m": 0.0,
+        "ordinary_id": "SnowPanda",
+        "same_original": true,
+        "tick": 300
+      }
+    },
+    "stationary_second_player_drift_m": 0.0,
+    "both_npcs_static_head_body_sweeps": {},
+    "initial_ordinary_neighbours": {
+      "SnowBunny1": "(-31.61869, 1.887986, 28.38131)",
+      "SnowPanda": "(-85.0, 4.109588, 61.0)"
+    },
+    "source": ".qa-artifacts/20261204-031635-245920/spa_two_resident_passage/screenshots/resident-journeys.json",
+    "test_failures": [
+      "FAIL icefield 十一米实路在四秒多内正常走完"
+    ],
+    "package": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build28/city.pck sha256=3c83f0c927025d36019383adf95b6a896bfbff622e962f9bec70fb602a88baa2 unpacked_game_files=0"
+  },
+  "default_phase_seconds": 0.48,
+  "same_0_48_phase": {
+    "27": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 267,
+      "longest_continuous_player_stop_ticks": 131,
+      "longest_stop_ended_at_tick": 196,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.0196228027344,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5065727233887,
+        "SnowBunny3": 69.9656982421875,
+        "SnowCat": 61.6268043518066,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5357437133789,
+          "at": "(-42.46426, 2.179043, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 566
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-032332-570768/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [
+        "FAIL icefield 十一米实路在四秒多内正常走完",
+        "FAIL 北支持续前进时不会被停在路口的街坊身体挡住两秒"
+      ],
+      "package": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/.qa-artifacts/release-080-build27/public-27-city.pck sha256=db00071286c97c67ddb8e74f4c6be1f1ca86e88f52c9b43d19aeac78e1a2237a unpacked_game_files=0"
+    },
+    "28": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 267,
+      "longest_continuous_player_stop_ticks": 131,
+      "longest_stop_ended_at_tick": 196,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.019458770752,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5036659240723,
+        "SnowBunny3": 69.9646682739258,
+        "SnowCat": 61.6290054321289,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5357437133789,
+          "at": "(-42.46426, 2.179043, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 566
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-032341-138083/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [
+        "FAIL icefield 十一米实路在四秒多内正常走完",
+        "FAIL 北支持续前进时不会被停在路口的街坊身体挡住两秒"
+      ],
+      "package": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build28/city.pck sha256=3c83f0c927025d36019383adf95b6a896bfbff622e962f9bec70fb602a88baa2 unpacked_game_files=0"
+    }
+  },
+  "signed28_seven_phases": {
+    "0.00": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 272,
+      "longest_continuous_player_stop_ticks": 136,
+      "longest_stop_ended_at_tick": 201,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.0165710449219,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5036659240723,
+        "SnowBunny3": 69.9646682739258,
+        "SnowCat": 61.626651763916,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5357437133789,
+          "at": "(-42.46426, 2.179043, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 571
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-032200-969069/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [
+        "FAIL icefield 十一米实路在四秒多内正常走完"
+      ],
+      "package": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build28/city.pck sha256=3c83f0c927025d36019383adf95b6a896bfbff622e962f9bec70fb602a88baa2 unpacked_game_files=0"
+    },
+    "0.08": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 276,
+      "longest_continuous_player_stop_ticks": 140,
+      "longest_stop_ended_at_tick": 205,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.0171813964844,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5032501220703,
+        "SnowBunny3": 69.9678192138672,
+        "SnowCat": 61.6268043518066,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5357437133789,
+          "at": "(-42.46426, 2.179043, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 575
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-032210-741011/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [
+        "FAIL icefield 十一米实路在四秒多内正常走完"
+      ],
+      "package": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build28/city.pck sha256=3c83f0c927025d36019383adf95b6a896bfbff622e962f9bec70fb602a88baa2 unpacked_game_files=0"
+    },
+    "0.16": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 115,
+      "longest_continuous_player_stop_ticks": 0,
+      "longest_stop_ended_at_tick": -1,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.0196228027344,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5032501220703,
+        "SnowBunny3": 69.9646682739258,
+        "SnowCat": 61.626651763916,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5070533752441,
+          "at": "(-42.49295, 2.181096, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 454
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-032220-977660/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [],
+      "package": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build28/city.pck sha256=3c83f0c927025d36019383adf95b6a896bfbff622e962f9bec70fb602a88baa2 unpacked_game_files=0"
+    },
+    "0.25": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 127,
+      "longest_continuous_player_stop_ticks": 0,
+      "longest_stop_ended_at_tick": -1,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.0164070129395,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5032501220703,
+        "SnowBunny3": 69.9656982421875,
+        "SnowCat": 61.6268043518066,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5070648193359,
+          "at": "(-42.49294, 2.18108, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 454
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-032229-064054/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [],
+      "package": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build28/city.pck sha256=3c83f0c927025d36019383adf95b6a896bfbff622e962f9bec70fb602a88baa2 unpacked_game_files=0"
+    },
+    "0.32": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 134,
+      "longest_continuous_player_stop_ticks": 1,
+      "longest_stop_ended_at_tick": 52,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.0196228027344,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5032501220703,
+        "SnowBunny3": 69.9656982421875,
+        "SnowCat": 61.6268043518066,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5070686340332,
+          "at": "(-42.49293, 2.181079, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 454
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-032235-425431/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [],
+      "package": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build28/city.pck sha256=3c83f0c927025d36019383adf95b6a896bfbff622e962f9bec70fb602a88baa2 unpacked_game_files=0"
+    },
+    "0.40": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 263,
+      "longest_continuous_player_stop_ticks": 127,
+      "longest_stop_ended_at_tick": 192,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.0171813964844,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5038032531738,
+        "SnowBunny3": 69.9646682739258,
+        "SnowCat": 61.6268043518066,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5357437133789,
+          "at": "(-42.46426, 2.179043, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 562
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-032242-171502/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [
+        "FAIL icefield 十一米实路在四秒多内正常走完"
+      ],
+      "package": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build28/city.pck sha256=3c83f0c927025d36019383adf95b6a896bfbff622e962f9bec70fb602a88baa2 unpacked_game_files=0"
+    },
+    "0.48": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 267,
+      "longest_continuous_player_stop_ticks": 131,
+      "longest_stop_ended_at_tick": 196,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.0171813964844,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5038032531738,
+        "SnowBunny3": 69.9656982421875,
+        "SnowCat": 61.6268043518066,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5357437133789,
+          "at": "(-42.46426, 2.179043, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 566
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-032248-948716/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [
+        "FAIL icefield 十一米实路在四秒多内正常走完"
+      ],
+      "package": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build28/city.pck sha256=3c83f0c927025d36019383adf95b6a896bfbff622e962f9bec70fb602a88baa2 unpacked_game_files=0"
+    }
+  },
+  "source29_seven_phases": {
+    "0.00": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 146,
+      "longest_continuous_player_stop_ticks": 1,
+      "longest_stop_ended_at_tick": 52,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.0171813964844,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5038032531738,
+        "SnowBunny3": 69.9646682739258,
+        "SnowCat": 61.626651763916,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5357437133789,
+          "at": "(-42.46426, 2.179043, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 486
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-032523-215890/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [],
+      "package": "working tree"
+    },
+    "0.08": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 152,
+      "longest_continuous_player_stop_ticks": 4,
+      "longest_stop_ended_at_tick": 69,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.0188484191895,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5032501220703,
+        "SnowBunny3": 69.9647445678711,
+        "SnowCat": 61.6268043518066,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5357437133789,
+          "at": "(-42.46426, 2.179043, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 490
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-032529-971540/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [],
+      "package": "working tree"
+    },
+    "0.16": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 115,
+      "longest_continuous_player_stop_ticks": 0,
+      "longest_stop_ended_at_tick": -1,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.0171813964844,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5038032531738,
+        "SnowBunny3": 69.9646682739258,
+        "SnowCat": 61.6268043518066,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5070533752441,
+          "at": "(-42.49295, 2.181096, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 454
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-032536-913857/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [],
+      "package": "working tree"
+    },
+    "0.25": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 127,
+      "longest_continuous_player_stop_ticks": 0,
+      "longest_stop_ended_at_tick": -1,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.0171813964844,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5032501220703,
+        "SnowBunny3": 69.9647445678711,
+        "SnowCat": 61.6262397766113,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5070648193359,
+          "at": "(-42.49294, 2.18108, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 454
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-032546-467805/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [],
+      "package": "working tree"
+    },
+    "0.32": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 134,
+      "longest_continuous_player_stop_ticks": 1,
+      "longest_stop_ended_at_tick": 52,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.0171813964844,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5032501220703,
+        "SnowBunny3": 69.9656982421875,
+        "SnowCat": 61.6268043518066,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5070686340332,
+          "at": "(-42.49293, 2.181079, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 454
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-032552-320061/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [],
+      "package": "working tree"
+    },
+    "0.40": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 135,
+      "longest_continuous_player_stop_ticks": 1,
+      "longest_stop_ended_at_tick": 52,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.0188484191895,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5038032531738,
+        "SnowBunny3": 69.9647445678711,
+        "SnowCat": 61.6290054321289,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5070762634277,
+          "at": "(-42.49292, 2.181063, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 488
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-032557-781473/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [],
+      "package": "working tree"
+    },
+    "0.48": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 142,
+      "longest_continuous_player_stop_ticks": 1,
+      "longest_stop_ended_at_tick": 52,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.0165710449219,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5038032531738,
+        "SnowBunny3": 69.9678192138672,
+        "SnowCat": 61.626651763916,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5070838928223,
+          "at": "(-42.49292, 2.181047, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 491
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-032513-986304/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [],
+      "package": "working tree"
+    }
+  },
+  "signed29_seven_phases": {
+    "0.00": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 146,
+      "longest_continuous_player_stop_ticks": 1,
+      "longest_stop_ended_at_tick": 52,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.0171813964844,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5065727233887,
+        "SnowBunny3": 69.9647445678711,
+        "SnowCat": 61.6262397766113,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5357437133789,
+          "at": "(-42.46426, 2.179043, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 486
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-103441-928847/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [],
+      "package": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build29/city.pck sha256=7b723713fc5ddfb321a0f92de884ea65c7a7231daaaf22122456d5bbae233c8f unpacked_game_files=0"
+    },
+    "0.08": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 152,
+      "longest_continuous_player_stop_ticks": 4,
+      "longest_stop_ended_at_tick": 69,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.0171813964844,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5032501220703,
+        "SnowBunny3": 69.9646682739258,
+        "SnowCat": 61.6268043518066,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5357437133789,
+          "at": "(-42.46426, 2.179043, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 490
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-103447-532065/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [],
+      "package": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build29/city.pck sha256=7b723713fc5ddfb321a0f92de884ea65c7a7231daaaf22122456d5bbae233c8f unpacked_game_files=0"
+    },
+    "0.16": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 115,
+      "longest_continuous_player_stop_ticks": 0,
+      "longest_stop_ended_at_tick": -1,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.0164070129395,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5038032531738,
+        "SnowBunny3": 69.9656982421875,
+        "SnowCat": 61.6290054321289,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5070533752441,
+          "at": "(-42.49295, 2.181096, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 454
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-103452-292712/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [],
+      "package": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build29/city.pck sha256=7b723713fc5ddfb321a0f92de884ea65c7a7231daaaf22122456d5bbae233c8f unpacked_game_files=0"
+    },
+    "0.25": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 127,
+      "longest_continuous_player_stop_ticks": 0,
+      "longest_stop_ended_at_tick": -1,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.0171813964844,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5032501220703,
+        "SnowBunny3": 69.9656982421875,
+        "SnowCat": 61.6290054321289,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5070648193359,
+          "at": "(-42.49294, 2.18108, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 454
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-103457-466540/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [],
+      "package": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build29/city.pck sha256=7b723713fc5ddfb321a0f92de884ea65c7a7231daaaf22122456d5bbae233c8f unpacked_game_files=0"
+    },
+    "0.32": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 134,
+      "longest_continuous_player_stop_ticks": 1,
+      "longest_stop_ended_at_tick": 52,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.0175857543945,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5032501220703,
+        "SnowBunny3": 69.9647445678711,
+        "SnowCat": 61.6268043518066,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5070686340332,
+          "at": "(-42.49293, 2.181079, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 454
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-103502-198073/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [],
+      "package": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build29/city.pck sha256=7b723713fc5ddfb321a0f92de884ea65c7a7231daaaf22122456d5bbae233c8f unpacked_game_files=0"
+    },
+    "0.40": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 135,
+      "longest_continuous_player_stop_ticks": 1,
+      "longest_stop_ended_at_tick": 52,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.0171813964844,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5038032531738,
+        "SnowBunny3": 69.9646682739258,
+        "SnowCat": 61.626651763916,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5070762634277,
+          "at": "(-42.49292, 2.181063, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 488
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-103506-919249/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [],
+      "package": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build29/city.pck sha256=7b723713fc5ddfb321a0f92de884ea65c7a7231daaaf22122456d5bbae233c8f unpacked_game_files=0"
+    },
+    "0.48": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 142,
+      "longest_continuous_player_stop_ticks": 1,
+      "longest_stop_ended_at_tick": 52,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.0188484191895,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5032501220703,
+        "SnowBunny3": 69.9646682739258,
+        "SnowCat": 61.6290054321289,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5070838928223,
+          "at": "(-42.49292, 2.181047, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 491
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-103436-274033/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [],
+      "package": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build29/city.pck sha256=7b723713fc5ddfb321a0f92de884ea65c7a7231daaaf22122456d5bbae233c8f unpacked_game_files=0"
+    }
+  },
+  "signed30_clock_samples": {
+    "0.48": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 142,
+      "longest_continuous_player_stop_ticks": 1,
+      "longest_stop_ended_at_tick": 52,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.0175857543945,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5038032531738,
+        "SnowBunny3": 69.9646682739258,
+        "SnowCat": 61.6268043518066,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5070838928223,
+          "at": "(-42.49292, 2.181047, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 491
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-104437-382694/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [],
+      "package": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build30/city.pck sha256=a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8 unpacked_game_files=0"
+    }
+  },
+  "public30_clock_samples": {
+    "0.48": {
+      "player_start": "(-46.96844, 2.506647, -9.5)",
+      "origin": "(-51.96844, 2.829477, -9.5)",
+      "goal": "(-57.96844, 3.230397, -9.5)",
+      "destination_tick": 142,
+      "longest_continuous_player_stop_ticks": 1,
+      "longest_stop_ended_at_tick": 52,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4505157470703,
+        "FrostMerchant_farm": 57.6628189086914,
+        "FrostMerchant_tools": 37.2506637573242,
+        "SnowBaker": 100.997200012207,
+        "SnowBunny0": 56.0171813964844,
+        "SnowBunny1": 6.32475090026855,
+        "SnowBunny2": 53.5038032531738,
+        "SnowBunny3": 69.9647445678711,
+        "SnowCat": 61.6268043518066,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268052005767823,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865074, -7.635162)",
+        "SnowPanda": "(-51.92735, 2.826655, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5070838928223,
+          "at": "(-42.49292, 2.181047, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 491
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5229263305664,
+          "at": "(-42.47707, 2.179895, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-48.0, 2.455939, 15.0)",
+        "SnowPanda": "(-85.0, 4.109588, 61.0)"
+      },
+      "source": ".qa-artifacts/20261204-105028-580019/spa_two_resident_north_corner/screenshots/resident-journeys.json",
+      "test_failures": [],
+      "package": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/.qa-artifacts/release-080-build30/public-30-city.pck sha256=a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8 unpacked_game_files=0"
+    }
+  },
+  "actual_connected_players": [
+    {
+      "player_start": "(-46.96626, 2.506494, -9.5)",
+      "origin": "(-51.96626, 2.829327, -9.5)",
+      "goal": "(-57.96626, 3.230261, -9.5)",
+      "destination_tick": 147,
+      "longest_continuous_player_stop_ticks": 3,
+      "longest_stop_ended_at_tick": 22,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4516944885254,
+        "FrostMerchant_farm": 57.6649017333984,
+        "FrostMerchant_tools": 37.2526016235352,
+        "SnowBaker": 100.998741149902,
+        "SnowBunny0": 55.590274810791,
+        "SnowBunny1": 6.32621908187866,
+        "SnowBunny2": 53.1661682128906,
+        "SnowBunny3": 69.5353698730469,
+        "SnowCat": 61.3192138671875,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.026802339553833,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865097, -7.639198)",
+        "SnowPanda": "(-51.92305, 2.826359, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5015678405762,
+          "at": "(-42.49843, 2.181424, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 492
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5565719604492,
+          "at": "(-42.44343, 2.177577, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 301
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-47.52052, 2.407341, 15.0)",
+        "SnowPanda": "(-84.68524, 4.062669, 60.68526)"
+      },
+      "source": ".qa-artifacts/20261204-032603-650956/spa_online_two_resident_north_corner/screenshots/street-meeting.json",
+      "test_failures": [],
+      "package": "working tree"
+    },
+    {
+      "player_start": "(-46.94716, 2.50516, -9.5)",
+      "origin": "(-51.94716, 2.828016, -9.5)",
+      "goal": "(-57.94716, 3.229079, -9.5)",
+      "destination_tick": 143,
+      "longest_continuous_player_stop_ticks": 3,
+      "longest_stop_ended_at_tick": 34,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4620037078857,
+        "FrostMerchant_farm": 57.6831283569336,
+        "FrostMerchant_tools": 37.2695388793945,
+        "SnowBaker": 101.012268066406,
+        "SnowBunny0": 55.7167205810547,
+        "SnowBunny1": 6.33909225463867,
+        "SnowBunny2": 53.1518630981445,
+        "SnowBunny3": 69.4788131713867,
+        "SnowCat": 61.3422088623047,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0267956638336182,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.86525, -7.666055)",
+        "SnowPanda": "(-51.8944, 2.824392, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5324401855469,
+          "at": "(-42.46756, 2.179276, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 492
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5182418823242,
+          "at": "(-42.48176, 2.180238, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-47.57037, 2.407048, 15.42961)",
+        "SnowPanda": "(-84.63665, 4.059741, 60.63667)"
+      },
+      "source": ".qa-artifacts/20261204-103615-871737/spa_online_two_resident_north_corner/screenshots/street-meeting.json",
+      "test_failures": [],
+      "package": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build29/city.pck sha256=7b723713fc5ddfb321a0f92de884ea65c7a7231daaaf22122456d5bbae233c8f unpacked_game_files=0"
+    },
+    {
+      "player_start": "(-46.94887, 2.505279, -9.5)",
+      "origin": "(-51.94887, 2.828133, -9.5)",
+      "goal": "(-57.94887, 3.229185, -9.5)",
+      "destination_tick": 144,
+      "longest_continuous_player_stop_ticks": 3,
+      "longest_stop_ended_at_tick": 19,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.4610824584961,
+        "FrostMerchant_farm": 57.6814994812012,
+        "FrostMerchant_tools": 37.2680244445801,
+        "SnowBaker": 101.01106262207,
+        "SnowBunny0": 55.9195747375488,
+        "SnowBunny1": 6.33793926239014,
+        "SnowBunny2": 53.4955406188965,
+        "SnowBunny3": 70.2599182128906,
+        "SnowCat": 61.2981948852539,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0267947101593018,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865208, -7.658794)",
+        "SnowPanda": "(-51.90215, 2.824924, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5294609069824,
+          "at": "(-42.47054, 2.179485, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 491
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5329666137695,
+          "at": "(-42.46703, 2.179258, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-47.67508, 2.412022, 15.32488)",
+        "SnowPanda": "(-84.72749, 4.065215, 60.72753)"
+      },
+      "source": ".qa-artifacts/20261204-104443-600845/spa_online_two_resident_north_corner/screenshots/street-meeting.json",
+      "test_failures": [],
+      "package": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build30/city.pck sha256=a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8 unpacked_game_files=0"
+    },
+    {
+      "player_start": "(-46.94576, 2.505062, -9.5)",
+      "origin": "(-51.94576, 2.82792, -9.5)",
+      "goal": "(-57.94576, 3.228992, -9.5)",
+      "destination_tick": 143,
+      "longest_continuous_player_stop_ticks": 3,
+      "longest_stop_ended_at_tick": 19,
+      "max_pushback_m": 0.0,
+      "initial_distance_to_actual_neighbors_m": {
+        "FrostMerchant_clothes": 20.462760925293,
+        "FrostMerchant_farm": 57.6844635009766,
+        "FrostMerchant_tools": 37.2707824707031,
+        "SnowBaker": 101.013252258301,
+        "SnowBunny0": 56.3667411804199,
+        "SnowBunny1": 6.34003973007202,
+        "SnowBunny2": 53.1730995178223,
+        "SnowBunny3": 69.799674987793,
+        "SnowCat": 61.4238624572754,
+        "SnowPanda": 5.0
+      },
+      "real_initial_collision_shapes": [],
+      "maximum_feet_to_ground_m": 0.0268094921112061,
+      "static_body_head_sweep_hits": 0,
+      "missing_floor_frames": 0,
+      "original_at_input_start": {
+        "SnowBunny1": "(-53.0, 2.865236, -7.663556)",
+        "SnowPanda": "(-51.89706, 2.824575, -9.5)"
+      },
+      "two_originals_downstream": {
+        "SnowBunny1": {
+          "arc_beyond_intersection_m": 10.5372619628906,
+          "at": "(-42.46274, 2.178939, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowBunny1",
+          "same_original": true,
+          "tick": 492
+        },
+        "SnowPanda": {
+          "arc_beyond_intersection_m": 10.5429611206055,
+          "at": "(-42.45704, 2.178566, -9.5)",
+          "offset_to_next_original_segment_m": 0.0,
+          "ordinary_id": "SnowPanda",
+          "same_original": true,
+          "tick": 300
+        }
+      },
+      "stationary_second_player_drift_m": 0.0,
+      "both_npcs_static_head_body_sweeps": {},
+      "initial_ordinary_neighbours": {
+        "SnowBunny1": "(-47.76061, 2.416085, 15.23937)",
+        "SnowPanda": "(-85.23499, 4.096727, 61.23502)"
+      },
+      "source": ".qa-artifacts/20261204-105254-742180/spa_online_two_resident_north_corner/screenshots/street-meeting.json",
+      "test_failures": [],
+      "package": "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/.qa-artifacts/release-080-build30/public-30-city.pck sha256=a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8 unpacked_game_files=0"
+    }
+  ]
+}

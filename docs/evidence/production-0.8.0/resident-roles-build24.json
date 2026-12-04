@@ -1,0 +1,242 @@
+{
+  "version": "0.8.0",
+  "build": 24,
+  "role_contract": "Share one explicit outing permission between local and authoritative sessions. Only a registered NPC target whose node is the actual resident and whose role is neighbor can be selected. Shops, facilities, unclassified targets, and function or story assignments stay on duty.",
+  "total_existing_characters": 98,
+  "eligible_ordinary_residents": 60,
+  "reserved_characters": 38,
+  "original_shops_trade_at_build22_anchors": 19,
+  "registered_dedicated_race_stations": 5,
+  "registration_stations_are_separate_from_character_roster": true,
+  "rules": {
+    "checks": 740,
+    "failures": 0
+  },
+  "roster": {
+    "checks": 237,
+    "failures": [],
+    "maps": {
+      "aegean": {
+        "longest_walk_m": 394.0,
+        "on_duty": {
+          "CalderaSeller_bread": "shop",
+          "CalderaSeller_clothes": "shop",
+          "CalderaSeller_fish": "shop",
+          "CalderaSeller_honey": "shop",
+          "CalderaSeller_oil": "shop",
+          "CalderaSeller_tea": "shop"
+        },
+        "ordinary_ids": [
+          "CalderaCitizen0",
+          "CalderaCitizen1",
+          "CalderaCitizen2",
+          "CalderaCitizen3",
+          "CalderaCitizen4",
+          "CalderaCitizen5",
+          "CalderaCitizen6",
+          "CalderaCitizen7",
+          "CalderaCitizen8",
+          "CalderaCitizen9",
+          "CalderaCitizen10",
+          "CalderaCitizen11",
+          "CalderaCitizen12",
+          "CalderaCitizen13",
+          "CalderaCitizen14",
+          "CalderaCitizen15",
+          "CalderaCitizen16",
+          "CalderaCitizen17",
+          "CalderaCitizen18",
+          "CalderaCitizen19",
+          "CalderaCitizen20",
+          "CalderaCitizen21"
+        ],
+        "reachable": 22,
+        "residents": 28,
+        "shopkeepers": 6,
+        "steepest_sample_rise_per_m": 0.86
+      },
+      "city": {
+        "longest_walk_m": 87.6,
+        "on_duty": {
+          "CatTeacher": "mentor",
+          "Merchant_clothes": "shop",
+          "Merchant_farm": "shop",
+          "Merchant_tools": "shop"
+        },
+        "ordinary_ids": [
+          "Passerby0",
+          "Passerby1",
+          "Passerby2",
+          "Passerby3",
+          "Youmu"
+        ],
+        "reachable": 5,
+        "residents": 9,
+        "shopkeepers": 3,
+        "steepest_sample_rise_per_m": 0.11
+      },
+      "icefield": {
+        "longest_walk_m": 121.2,
+        "on_duty": {
+          "FrostMerchant_clothes": "shop",
+          "FrostMerchant_farm": "shop",
+          "FrostMerchant_tools": "shop",
+          "SnowBaker": "bakery",
+          "SnowBunny0": "race_host"
+        },
+        "ordinary_ids": [
+          "SnowBunny1",
+          "SnowBunny2",
+          "SnowBunny3",
+          "SnowCat",
+          "SnowPanda"
+        ],
+        "reachable": 5,
+        "residents": 10,
+        "shopkeepers": 3,
+        "steepest_sample_rise_per_m": 0.08
+      },
+      "jade": {
+        "longest_walk_m": 387.7,
+        "on_duty": {
+          "JadeCitizen_0": "errand_contact",
+          "JadeCitizen_1": "market_scene",
+          "JadeCitizen_12": "imperial_court",
+          "JadeCitizen_14": "imperial_court",
+          "JadeCitizen_2": "errand_contact",
+          "JadeCitizen_21": "errand_contact",
+          "JadeCitizen_23": "errand_contact",
+          "JadeCitizen_3": "market_delivery",
+          "JadeCitizen_30": "errand_contact",
+          "JadeCitizen_34": "imperial_court",
+          "JadeCitizen_35": "imperial_court",
+          "JadeCitizen_36": "imperial_court",
+          "JadeCitizen_38": "imperial_court",
+          "JadeCitizen_8": "errand_contact",
+          "JadeEmperor": "emperor",
+          "JadeVendor_almond": "shop",
+          "JadeVendor_clothes": "shop",
+          "JadeVendor_farm": "shop",
+          "JadeVendor_furniture": "shop",
+          "JadeVendor_silk": "shop",
+          "JadeVendor_spice": "shop",
+          "JadeVendor_tools": "shop"
+        },
+        "ordinary_ids": [
+          "JadeCitizen_4",
+          "JadeCitizen_5",
+          "JadeCitizen_6",
+          "JadeCitizen_7",
+          "JadeCitizen_9",
+          "JadeCitizen_10",
+          "JadeCitizen_11",
+          "JadeCitizen_13",
+          "JadeCitizen_15",
+          "JadeCitizen_16",
+          "JadeCitizen_17",
+          "JadeCitizen_18",
+          "JadeCitizen_19",
+          "JadeCitizen_20",
+          "JadeCitizen_22",
+          "JadeCitizen_24",
+          "JadeCitizen_25",
+          "JadeCitizen_26",
+          "JadeCitizen_27",
+          "JadeCitizen_28",
+          "JadeCitizen_29",
+          "JadeCitizen_31",
+          "JadeCitizen_32",
+          "JadeCitizen_33",
+          "JadeCitizen_37",
+          "JadeCitizen_39"
+        ],
+        "reachable": 26,
+        "residents": 48,
+        "shopkeepers": 7,
+        "steepest_sample_rise_per_m": 0.66
+      },
+      "valley": {
+        "longest_walk_m": 233.0,
+        "on_duty": {
+          "Panda": "valley_home"
+        },
+        "ordinary_ids": [
+          "ValleyVisitor0",
+          "ValleyVisitor1"
+        ],
+        "reachable": 2,
+        "residents": 3,
+        "shopkeepers": 0,
+        "steepest_sample_rise_per_m": 0.64
+      }
+    }
+  },
+  "terrain_clearance": {
+    "failures": [],
+    "maps": {
+      "aegean": {
+        "blocked_sweeps": 0,
+        "directional_segments": 3344,
+        "residents": 22,
+        "species": [
+          "bunny",
+          "cat_teacher",
+          "panda"
+        ]
+      },
+      "city": {
+        "blocked_sweeps": 0,
+        "directional_segments": 6,
+        "residents": 5,
+        "species": [
+          "bunny",
+          "cat_teacher",
+          "panda"
+        ]
+      },
+      "icefield": {
+        "blocked_sweeps": 0,
+        "closest_to_snowman_m": 3.5,
+        "directional_segments": 12,
+        "residents": 5,
+        "species": [
+          "bunny",
+          "cat_teacher",
+          "panda"
+        ]
+      },
+      "jade": {
+        "blocked_sweeps": 0,
+        "directional_segments": 6,
+        "residents": 26,
+        "species": [
+          "bunny",
+          "cat_teacher",
+          "panda"
+        ]
+      },
+      "valley": {
+        "blocked_sweeps": 0,
+        "directional_segments": 30,
+        "residents": 2,
+        "species": [
+          "bunny",
+          "cat_teacher",
+          "panda"
+        ]
+      }
+    }
+  },
+  "jade_assignment_sources": [
+    "original morning court and audience schedules",
+    "after-work errand and court decree contacts",
+    "programmed market customers and delivery roles"
+  ],
+  "other_reserved_roles": [
+    "city mentor",
+    "valley home and its exclusive bed owner",
+    "winter bakery",
+    "winter race marshal and its namesake on the snowy street"
+  ],
+  "cleared_old_transient_visits": "The world save contains fixed assets and economy, while an outing holds only live references to the original actors. Actual restart test is recorded separately."
+}

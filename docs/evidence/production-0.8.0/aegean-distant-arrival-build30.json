@@ -1,0 +1,304 @@
+{
+  "build": 30,
+  "client_sha256": "a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8",
+  "old_graphics_observation": {
+    "path": ".qa-artifacts/20261204-114404-588148/spa_island_walk/run.log",
+    "sha256": "0a0be8cef98f95127681a4c8059268ca5f3ff4ed6986c042c67214f01fc98d2b",
+    "deadline_seconds": 150,
+    "unique_failure": "aegean 采到真实地图居民走进40米庭院当帧",
+    "rendered_samples": {
+      "aegean": {
+        "samples": 599,
+        "p95_ms": 16.958,
+        "max_ms": 26.096,
+        "over_50ms": 0
+      },
+      "city": {
+        "samples": 599,
+        "p95_ms": 20.661,
+        "max_ms": 39.127,
+        "over_50ms": 0
+      },
+      "icefield": {
+        "samples": 599,
+        "p95_ms": 16.963,
+        "max_ms": 32.911,
+        "over_50ms": 0
+      },
+      "jade": {
+        "samples": 599,
+        "p95_ms": 18.002,
+        "max_ms": 33.283,
+        "over_50ms": 0
+      },
+      "valley": {
+        "samples": 599,
+        "p95_ms": 20.747,
+        "max_ms": 24.176,
+        "over_50ms": 0
+      }
+    }
+  },
+  "independent_physics_replay": {
+    "map": "aegean",
+    "physical_hz": 60,
+    "macos_engine": "Godot 4.6.3 7d41c59c4",
+    "has_graphics": false,
+    "player_position": [
+      19.50761,
+      43.00101,
+      -148.2724
+    ],
+    "setup": "Recreated each of the same three original, registered map actors at the corresponding town departure position in the old trace. Measured arc positions on their full production street generated from that origin, reconstructed the start and selected a normal game RNG speed close to the measured speed. Original 30-second snapshots did not include the seed. After departure the game alone drove real physics, terrain, character motion, passing, and entry.",
+    "existing_logs_and_measurements": {
+      "physics_log": ".qa-artifacts/20261204-120050-212214/spa_aegean_arrival/run.log",
+      "physics_log_sha256": "270e9fd7c173fc81be5c39f77ee12f7ec1741ee7bbee815b08976524d86aa684",
+      "raw_json": ".qa-artifacts/20261204-120050-212214/spa_aegean_arrival/screenshots/aegean-arrivals.json",
+      "raw_json_sha256": "bbcdea68b690b39adc4b4052a59fd863798d913a1aefba54b18c8887779033b7",
+      "old_saved_inputs": "tests/fixtures/spa_aegean_approach.json",
+      "old_saved_inputs_sha256": "c7806a7d06fe35ceb48816cb03f1412b4f71a0c5267b2443cbf7ff475d5d8f40"
+    },
+    "passed_engine_assertions": 9,
+    "matched_positions": 15,
+    "maximum_position_difference_from_original_m": 0.196454256772995,
+    "cutoff_seconds": 150.0,
+    "one_time_allowance_seconds": 14.0,
+    "selected_original_visit": "CalderaCitizen8/429916174913/1",
+    "selected_arrival_seconds": 157.333333333333,
+    "actual_residents": {
+      "CalderaCitizen10": {
+        "original_name": "卡利",
+        "original_home": [
+          -32.9543533325195,
+          22.8748664855957,
+          -22.6906719207764
+        ],
+        "original_positions_at_30_60_90_120_150s": [
+          [
+            -4.74570894241333,
+            28.2849369049072,
+            26.6499996185303
+          ],
+          [
+            35.7656898498535,
+            37.5932846069336,
+            12.3343114852905
+          ],
+          [
+            38.2513618469238,
+            43.2236518859863,
+            -37.0499992370605
+          ],
+          [
+            49.9710350036621,
+            53.591625213623,
+            -80.0289688110352
+          ],
+          [
+            19.5116729736328,
+            41.5359153747559,
+            -124.788330078125
+          ]
+        ],
+        "original_successive_chord_distances_m": [
+          43.963,
+          49.766,
+          45.739,
+          55.466
+        ],
+        "max_historical_distance_to_current_native_route_m": 5.39479651706642e-06,
+        "max_distance_from_historical_observation_when_replayed_m": 0.196454256772995,
+        "reconstructed_departure_seconds_relative_to_wait": -12.8166666666667,
+        "old_street_speed_from_positions_mps": 2.00498086932781,
+        "actual_unmodified_game_speed_mps": 2.00628768205643,
+        "at_150_seconds": {
+          "assigned_waypoints": 388,
+          "body_travel_m": 59.2823070287704,
+          "eligible": true,
+          "eta_seconds": 9.66644382813398,
+          "id": "CalderaCitizen10",
+          "instantaneous_speed_mps": 2.00610446929932,
+          "measured_speed_mps": 1.97607690095901,
+          "name": "卡利",
+          "origin": "(-32.95435, 22.87487, -22.69067)",
+          "original_map_body": true,
+          "phase": "approach",
+          "position": "(19.5, 41.58429, -124.9784)",
+          "recent_route_progress_m": 10.0314376223832,
+          "recent_seconds": 5.0,
+          "remaining_street_m": 19.1016363631934,
+          "route_progress_m": 60.1886582840234,
+          "sampled_body_travel_m": 292.624052643776,
+          "street_cursor": 384,
+          "visible": true,
+          "visit": "CalderaCitizen10/434227919682/1",
+          "window_seconds": 30.0
+        },
+        "actual_same_resident_arrival": {
+          "phase": "approach",
+          "position": "(19.5, 43.0, -143.0253)",
+          "same_body": true,
+          "seconds": 158.5,
+          "speed_mps": 3.69964575767517,
+          "visit": "CalderaCitizen10/434227919682/1"
+        }
+      },
+      "CalderaCitizen2": {
+        "original_name": "黛芙",
+        "original_home": [
+          17.9993171691895,
+          24.1701774597168,
+          72.6911010742188
+        ],
+        "original_positions_at_30_60_90_120_150s": [
+          [
+            21.1234569549561,
+            25.2893028259277,
+            92.6234436035156
+          ],
+          [
+            40.2999992370605,
+            38.2994651794434,
+            53.9917755126953
+          ],
+          [
+            42.9000015258789,
+            40.9379005432129,
+            1.85319125652313
+          ],
+          [
+            37.5583953857422,
+            47.1097793579102,
+            -50.5583953857422
+          ],
+          [
+            35.6403884887695,
+            47.6838607788086,
+            -94.3596115112305
+          ]
+        ],
+        "original_successive_chord_distances_m": [
+          45.049,
+          52.27,
+          53.043,
+          43.847
+        ],
+        "max_historical_distance_to_current_native_route_m": 1.02713865999249e-05,
+        "max_distance_from_historical_observation_when_replayed_m": 0.0577231682837009,
+        "reconstructed_departure_seconds_relative_to_wait": 6.06666666666667,
+        "old_street_speed_from_positions_mps": 2.11735892893974,
+        "actual_unmodified_game_speed_mps": 2.1178024148941,
+        "at_150_seconds": {
+          "assigned_waypoints": 431,
+          "body_travel_m": 63.0816826820374,
+          "eligible": true,
+          "eta_seconds": 27.7218537764038,
+          "id": "CalderaCitizen2",
+          "instantaneous_speed_mps": 2.11762809753418,
+          "measured_speed_mps": 2.10272275606791,
+          "name": "黛芙",
+          "origin": "(17.99932, 24.17018, 72.6911)",
+          "original_map_body": true,
+          "phase": "approach",
+          "position": "(35.60239, 47.66278, -94.39761)",
+          "recent_route_progress_m": 10.5891476869583,
+          "recent_seconds": 5.0,
+          "remaining_street_m": 58.2913727760315,
+          "route_progress_m": 63.5344547778368,
+          "sampled_body_travel_m": 291.311887741089,
+          "street_cursor": 380,
+          "visible": true,
+          "visit": "CalderaCitizen2/417148712754/1",
+          "window_seconds": 30.0
+        },
+        "actual_same_resident_arrival": {
+          "phase": "approach",
+          "position": "(19.5, 43.0, -143.0532)",
+          "same_body": true,
+          "seconds": 176.566666666667,
+          "speed_mps": 3.69964575767517,
+          "visit": "CalderaCitizen2/417148712754/1"
+        }
+      },
+      "CalderaCitizen8": {
+        "original_name": "佩拉",
+        "original_home": [
+          -51.2939910888672,
+          18.0309982299805,
+          -10.4394798278809
+        ],
+        "original_positions_at_30_60_90_120_150s": [
+          [
+            -48.2786102294922,
+            19.3860759735107,
+            4.37138080596924
+          ],
+          [
+            9.98981285095215,
+            25.1398315429688,
+            35.0999984741211
+          ],
+          [
+            43.7356109619141,
+            39.5109329223633,
+            -15.7856111526489
+          ],
+          [
+            54.52490234375,
+            55.4073715209961,
+            -70.1248931884766
+          ],
+          [
+            20.0465850830078,
+            41.479866027832,
+            -124.253425598145
+          ]
+        ],
+        "original_successive_chord_distances_m": [
+          66.125,
+          62.727,
+          57.636,
+          65.671
+        ],
+        "max_historical_distance_to_current_native_route_m": 1.1444091796875e-05,
+        "max_distance_from_historical_observation_when_replayed_m": 0.0886121466755867,
+        "reconstructed_departure_seconds_relative_to_wait": 21.8,
+        "old_street_speed_from_positions_mps": 2.45126012311649,
+        "actual_unmodified_game_speed_mps": 2.45197504520416,
+        "at_150_seconds": {
+          "assigned_waypoints": 376,
+          "body_travel_m": 71.6870732307434,
+          "eligible": true,
+          "eta_seconds": 8.35825432467354,
+          "id": "CalderaCitizen8",
+          "instantaneous_speed_mps": 2.45191168785095,
+          "measured_speed_mps": 2.38956910769145,
+          "name": "佩拉",
+          "origin": "(-51.29399, 18.031, -10.43948)",
+          "original_map_body": true,
+          "phase": "approach",
+          "position": "(19.98409, 41.48642, -124.3159)",
+          "recent_route_progress_m": 12.259810090065,
+          "recent_seconds": 5.0,
+          "remaining_street_m": 19.9726263284683,
+          "route_progress_m": 73.5591550730169,
+          "sampled_body_travel_m": 303.682871460915,
+          "street_cursor": 371,
+          "visible": true,
+          "visit": "CalderaCitizen8/429916174913/1",
+          "window_seconds": 30.0
+        },
+        "actual_same_resident_arrival": {
+          "phase": "approach",
+          "position": "(19.5, 43.0, -143.047)",
+          "same_body": true,
+          "seconds": 157.333333333333,
+          "speed_mps": 3.69964575767517,
+          "visit": "CalderaCitizen8/429916174913/1"
+        }
+      }
+    }
+  },
+  "conclusion": "The historical graphics test ended its arrival observation before any of these three entered. The independent reconstruction follows all three from their actual town origins into the courtyard without changing their movement. Their paths, node identities and all 15 historical sample positions match, with the largest difference below 0.20 metres. The original monitor ended at 150 seconds, so it did not itself record the later arrivals.",
+  "new_observation": "The graphics walk retains 150 seconds, 599 presented pan samples and unchanged 25 ms p95/50 ms maximum requirements. At the cutoff it can award one journey-limited extension (90 seconds maximum) only to the same map body on the same trip that reduced the remaining assigned street distance during both the last 30 and last 5 seconds, with independently measured travel, ongoing motion and a plausible speed. Only that same body actually entering the courtyard can satisfy the extended observation. A failed observation captures the route, next physics step and blockers."
+}

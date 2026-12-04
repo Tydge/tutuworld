@@ -1,0 +1,41 @@
+{
+  "source_bundle_signature_verified": true,
+  "source_build": 22,
+  "initial_renderer": [
+    "Metal 3.2 - Forward+ - Using Device #0: Apple - Apple M1 Pro (Apple7)"
+  ],
+  "restarted_renderer": [
+    "Metal 3.2 - Forward+ - Using Device #0: Apple - Apple M1 Pro (Apple7)"
+  ],
+  "public_build": 26,
+  "public_pack_bytes": 260342844,
+  "public_pack_sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6",
+  "download_progress_seen": true,
+  "max_observed_partial_file_bytes": 260342844,
+  "public_url": "https://47.119.37.251/tutuworld/releases/0.8.0-build26/city.pck",
+  "signed_active_matches_public_manifest": true,
+  "source_and_final_envelope_rsa_verified": true,
+  "native_title_autorestarted": true,
+  "distinct_native_processes": true,
+  "previous_preserved": "build-22.pck",
+  "pending_cleared": true,
+  "source_bundle": "TutuWorld-macOS.zip",
+  "initial_title_ready": true,
+  "restarted_title_ready": true,
+  "normal_appkit_quit": true,
+  "restarted_window_seconds": 10.08,
+  "verified_window_image": {
+    "pixels": [
+      1440,
+      956
+    ],
+    "variation": [
+      51.3,
+      37.3,
+      45.7
+    ],
+    "left_light_title_panel_ratio": 0.77,
+    "sky_ratio": 0.372
+  },
+  "image": "macOS公网26更新后标题.jpg"
+}

@@ -50,7 +50,9 @@ func frame(start:int,end:int,index:int) -> void:
 	if not physics_marks.is_empty():first=maxi(start,physics_marks[0])
 	var process_at:=clampi(process_start,first,end);var draw_at:=clampi(before_draw,process_at,end)
 	var guest_phases:Dictionary={}
-	for row:Dictionary in world.session.local_baths.clock(world.map_id).guests:
+	var local_clock:RefCounted=world.session.local_baths.visits.get(world.map_id)
+	var local_guests:Array=local_clock.guests if local_clock else []
+	for row:Dictionary in local_guests:
 		guest_phases[row.key]=str(row.phase)+"/"+str(row.id)
 	var row:={"i":index,"wall_ms":duration,"idle_to_first_physics_ms":(first-start)/1000.,"physics_to_process_signal_ms":(process_at-first)/1000.,"process_to_render_signal_ms":(draw_at-process_at)/1000.,"render_signal_to_present_ms":(end-draw_at)/1000.,"physics_ticks":physics_marks.size(),"completed_routine_repaths":int(counts.repaths)-int(before_counts.repaths),"completed_pipeline_compilations":int(counts.pipelines)-int(before_counts.pipelines),"video_memory_delta_bytes":int(counts.video_memory)-int(before_counts.video_memory),"draws":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),"pending_spa_models":world.spa.pending_models.size(),"visitor_state":guest_phases}
 	if context.is_valid():row.live_context=context.call()
@@ -67,7 +69,7 @@ func frame(start:int,end:int,index:int) -> void:
 			measured_inputs += 1
 			maximum_command_reversal = maxf(maximum_command_reversal,-local_step.dot(command_direction))
 		var live := {}
-		for guest: Dictionary in world.session.local_baths.clock(world.map_id).guests:
+		for guest: Dictionary in local_guests:
 			var actor: CharacterBody3D = guest.actor
 			var p: Vector3 = actor.get_global_transform_interpolated().origin
 			var prior: Vector3 = previous_positions.get(guest.key,p)

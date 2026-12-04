@@ -1,0 +1,291 @@
+{
+  "unpublished_build": 25,
+  "stage_only": true,
+  "source_sha256": "603a06d058cdb0adda25e4128dc46f6ed3fcdfe3e3be1028e9490752465b4939",
+  "world_sha256": "b920a148ec9398f6502f14c3595f5bfaf2d6e02ceafb30b2cd1e4caa6d06e6ca",
+  "client_sha256": "21d62ca7a910958656801275df1e8b4275f1d04e3f3bf0d3ea1dfd51cd48bc39",
+  "island": "city",
+  "parked_players": [
+    [
+      -19.2,
+      0.191,
+      57.3
+    ],
+    [
+      -16.8,
+      0.191,
+      57.3
+    ]
+  ],
+  "seconds_until_players_walk_away": 98,
+  "seconds_observed": 153.66,
+  "parked_players_distance_to_center_route_m": 1.389,
+  "players_after_walking_away": [
+    [
+      -22.384,
+      0.191,
+      57.3
+    ],
+    [
+      -13.596,
+      0.191,
+      57.145
+    ]
+  ],
+  "residents": {
+    "Passerby1": {
+      "waiting_near_blocked_entrance_s": [
+        67.25,
+        97.35
+      ],
+      "minimum_observed_wait_s": 30.1,
+      "chronological_phase_changes": [
+        [
+          30.25,
+          "approach",
+          [
+            36.027,
+            0.047,
+            11.973
+          ]
+        ],
+        [
+          99.36,
+          "walk",
+          [
+            -18.0,
+            0.197,
+            58.847
+          ]
+        ],
+        [
+          108.45,
+          "use",
+          [
+            -27.674,
+            0.245,
+            70.838
+          ]
+        ],
+        [
+          117.55,
+          "walk",
+          [
+            -27.367,
+            0.24,
+            70.812
+          ]
+        ],
+        [
+          125.55,
+          "use",
+          [
+            -20.72,
+            0.393,
+            73.0
+          ]
+        ],
+        [
+          135.66,
+          "exit",
+          [
+            -20.516,
+            0.343,
+            72.589
+          ]
+        ],
+        [
+          142.66,
+          "return",
+          [
+            -18.0,
+            0.212,
+            57.615
+          ]
+        ]
+      ],
+      "last_observed": [
+        153.66,
+        "return",
+        [
+          -14.395,
+          -0.03,
+          34.395
+        ]
+      ]
+    },
+    "Passerby2": {
+      "waiting_near_blocked_entrance_s": [
+        35.25,
+        97.35
+      ],
+      "minimum_observed_wait_s": 62.1,
+      "chronological_phase_changes": [
+        [
+          1.12,
+          "approach",
+          [
+            -1.2,
+            0.047,
+            -15.038
+          ]
+        ],
+        [
+          99.36,
+          "walk",
+          [
+            -18.0,
+            0.198,
+            58.998
+          ]
+        ],
+        [
+          107.45,
+          "use",
+          [
+            -26.31,
+            0.245,
+            72.602
+          ]
+        ],
+        [
+          114.45,
+          "walk",
+          [
+            -26.003,
+            0.215,
+            70.714
+          ]
+        ],
+        [
+          119.55,
+          "use",
+          [
+            -31.14,
+            0.19,
+            65.0
+          ]
+        ],
+        [
+          128.56,
+          "exit",
+          [
+            -30.724,
+            0.205,
+            65.0
+          ]
+        ],
+        [
+          137.66,
+          "return",
+          [
+            -18.0,
+            0.201,
+            56.087
+          ]
+        ]
+      ],
+      "last_observed": [
+        153.66,
+        "return",
+        [
+          -21.0,
+          -0.03,
+          17.508
+        ]
+      ]
+    },
+    "Passerby3": {
+      "waiting_near_blocked_entrance_s": [
+        46.25,
+        97.35
+      ],
+      "minimum_observed_wait_s": 51.1,
+      "chronological_phase_changes": [
+        [
+          16.25,
+          "approach",
+          [
+            33.777,
+            0.047,
+            15.223
+          ]
+        ],
+        [
+          99.36,
+          "walk",
+          [
+            -18.0,
+            0.2,
+            59.256
+          ]
+        ],
+        [
+          106.45,
+          "use",
+          [
+            -24.636,
+            0.245,
+            71.818
+          ]
+        ],
+        [
+          115.46,
+          "walk",
+          [
+            -26.0,
+            0.51,
+            70.322
+          ]
+        ],
+        [
+          121.55,
+          "use",
+          [
+            -19.28,
+            0.393,
+            73.0
+          ]
+        ],
+        [
+          131.66,
+          "exit",
+          [
+            -19.439,
+            0.354,
+            72.68
+          ]
+        ],
+        [
+          137.66,
+          "return",
+          [
+            -18.0,
+            0.213,
+            57.731
+          ]
+        ]
+      ],
+      "last_observed": [
+        153.66,
+        "return",
+        [
+          2.99,
+          -0.03,
+          34.0
+        ]
+      ]
+    }
+  },
+  "separate_uninterrupted_stationary_two_client_test": {
+    "seconds": 510,
+    "distinct_residents_seen": 4,
+    "motion_packets_received": 10268,
+    "both_connected": true,
+    "visits_before": 5,
+    "visits_after": 5,
+    "tips_after_collect": 0,
+    "tips_after_510_seconds": 0,
+    "log_sha256": "e6ce0ceba3252df256bd3abfabf0d91bec7cff9e1c37a2e3df8ad9c7c6d63606"
+  }
+}

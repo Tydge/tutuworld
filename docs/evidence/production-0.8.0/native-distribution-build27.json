@@ -1,0 +1,16 @@
+{
+  "build": 27,
+  "city_sha256": "db00071286c97c67ddb8e74f4c6be1f1ca86e88f52c9b43d19aeac78e1a2237a",
+  "mode": "Actual headless native application launch with a separate temporary profile and the signed update staged in updater/pending. Physical, graphical HTTPS updates are recorded separately.",
+  "native_updates": {
+    "20": "TUTU_CLIENT_READY version=0.8.0 build=27",
+    "22": "TUTU_CLIENT_READY version=0.8.0 build=27",
+    "24": "TUTU_CLIENT_READY version=0.8.0 build=27",
+    "25": "TUTU_CLIENT_READY version=0.8.0 build=27",
+    "26": "TUTU_CLIENT_READY version=0.8.0 build=27",
+    "27": "TUTU_CLIENT_READY version=0.8.0 build=27"
+  },
+  "windows_archive_zip_crc": true,
+  "windows_embedded_pck_sha256": "db0b2585abf166e006b0c17517cd32e78fb450a4ce02346719d9b51f545e8823",
+  "windows_includes_d3d12_agility_runtime": true
+}

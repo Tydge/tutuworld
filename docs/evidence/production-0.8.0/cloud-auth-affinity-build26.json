@@ -1,0 +1,1298 @@
+{
+  "build": 26,
+  "server_sha256": "e529d21319849e83f759d42d21db0dc0c9bc99d02f47d8d3dcb42b393ac51317",
+  "method": "Six simultaneously started, ordinary WebSocket accounts with genuine password verification on fresh clones of the same private old world. All five islands were occupied. Every actor began sending 60 Hz input in 20 Hz batches independently after joining. Read-only timing around the shipped world loop recorded its wall, CPU and runnable times. All cell timings begin before the first connection and end only after all six received an actual input acknowledgement. Six lightweight same-host protocol drivers used normal read+receipt timing, at nice +7. World and auth stayed nice 0 and 160/40; earlier 113-second external-Godot results are recorded separately. Production had no players, bulk transfers were paused and no production service setting changed.",
+  "movement_gap_definition": "The same original NPC must have advanced at least 8 mm in two successive samples on the same island. The interval of the second pair is attributed to an already joined player only while other users were still joining. The first packet delay is reported independently.",
+  "pairs": [
+    {
+      "normal": {
+        "sequence": 1,
+        "mode": "normal",
+        "kernel": {
+          "world": {
+            "weight": 160,
+            "cpuset": null,
+            "affinity": [
+              0,
+              1
+            ],
+            "nice": 0,
+            "cgroup": "/sys/fs/cgroup/system.slice/tutu-aff26-world.service"
+          },
+          "auth": {
+            "weight": 40,
+            "cpuset": null,
+            "affinity": [
+              0,
+              1
+            ],
+            "nice": 0,
+            "cgroup": "/sys/fs/cgroup/system.slice/tutu-aff26-auth.service"
+          }
+        },
+        "span_s": 4.077,
+        "all_logged_in_s": 3.873,
+        "last_joined_s": 3.891,
+        "first_moving_s": 0.828,
+        "slowest_frame_ms": 256.629,
+        "cold_frame_over_100ms": 12,
+        "cold_frame_over_80ms": 14,
+        "cold_frame_count": 63,
+        "top_cold_frames": [
+          {
+            "cpu_ms": 120.578008,
+            "end": 1796317761.0695,
+            "ms": 256.629,
+            "players": 4,
+            "runnable_ms": 136.391997,
+            "segments": {
+              "first_snapshot_ms": 19.239,
+              "join_ms": 11.753
+            }
+          },
+          {
+            "cpu_ms": 113.637702,
+            "end": 1796317761.31626,
+            "ms": 246.22,
+            "players": 4,
+            "runnable_ms": 132.804955,
+            "segments": {}
+          },
+          {
+            "cpu_ms": 72.049253,
+            "end": 1796317760.81281,
+            "ms": 207.745,
+            "players": 3,
+            "runnable_ms": 135.912341,
+            "segments": {}
+          },
+          {
+            "cpu_ms": 110.207805,
+            "end": 1796317761.68653,
+            "ms": 197.979,
+            "players": 5,
+            "runnable_ms": 87.680052,
+            "segments": {
+              "first_snapshot_ms": 8.938,
+              "join_ms": 6.6
+            }
+          },
+          {
+            "cpu_ms": 56.743362,
+            "end": 1796317760.43044,
+            "ms": 192.129,
+            "players": 3,
+            "runnable_ms": 140.221322,
+            "segments": {}
+          },
+          {
+            "cpu_ms": 53.523838,
+            "end": 1796317760.6051,
+            "ms": 178.706,
+            "players": 3,
+            "runnable_ms": 120.469332,
+            "segments": {}
+          }
+        ],
+        "after_admission_ms": {
+          "n": 115,
+          "p95": 36.71,
+          "max": 43.53
+        },
+        "cold_npc_gap_max_ms": 705.096,
+        "onsite_driver_cpu_percent_one_core": 8.31,
+        "auth_cpu_s": 1.332,
+        "clients": [
+          {
+            "slot": 0,
+            "map": "city",
+            "unique_continuously_moving_npcs": 6,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 0,
+              "p95": null,
+              "max": null
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 38,
+              "p95": 108.375,
+              "max": 133.284
+            },
+            "first_motion_after_join_ms": 320.718,
+            "auth_ms": 3209.12,
+            "join_ms": 127.834
+          },
+          {
+            "slot": 1,
+            "map": "valley",
+            "unique_continuously_moving_npcs": 3,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 10,
+              "p95": 610.973,
+              "max": 655.259
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 37,
+              "p95": 105.867,
+              "max": 133.66
+            },
+            "first_motion_after_join_ms": 97.111,
+            "auth_ms": 634.065,
+            "join_ms": 77.869
+          },
+          {
+            "slot": 2,
+            "map": "icefield",
+            "unique_continuously_moving_npcs": 6,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 0,
+              "p95": null,
+              "max": null
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 38,
+              "p95": 109.882,
+              "max": 131.287
+            },
+            "first_motion_after_join_ms": 74.068,
+            "auth_ms": 3816.423,
+            "join_ms": 17.708
+          },
+          {
+            "slot": 3,
+            "map": "jade",
+            "unique_continuously_moving_npcs": 39,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 1,
+              "p95": 299.003,
+              "max": 299.003
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 38,
+              "p95": 109.113,
+              "max": 134.304
+            },
+            "first_motion_after_join_ms": 479.114,
+            "auth_ms": 2530.691,
+            "join_ms": 149.158
+          },
+          {
+            "slot": 4,
+            "map": "aegean",
+            "unique_continuously_moving_npcs": 22,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 3,
+              "p95": 494.561,
+              "max": 655.374
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 37,
+              "p95": 105.903,
+              "max": 133.508
+            },
+            "first_motion_after_join_ms": 162.484,
+            "auth_ms": 1860.843,
+            "join_ms": 59.184
+          },
+          {
+            "slot": 5,
+            "map": "city",
+            "unique_continuously_moving_npcs": 6,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 5,
+              "p95": 504.272,
+              "max": 705.096
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 38,
+              "p95": 108.554,
+              "max": 133.79
+            },
+            "first_motion_after_join_ms": 122.824,
+            "auth_ms": 1377.56,
+            "join_ms": 76.721
+          }
+        ],
+        "first_six_acknowledgements": true
+      },
+      "pinned": {
+        "sequence": 2,
+        "mode": "pinned",
+        "kernel": {
+          "world": {
+            "weight": 160,
+            "cpuset": "0-1",
+            "affinity": [
+              0,
+              1
+            ],
+            "nice": 0,
+            "cgroup": "/sys/fs/cgroup/system.slice/tutu-aff26-world.service"
+          },
+          "auth": {
+            "weight": 40,
+            "cpuset": "0",
+            "affinity": [
+              0
+            ],
+            "nice": 0,
+            "cgroup": "/sys/fs/cgroup/system.slice/tutu-aff26-auth.service"
+          }
+        },
+        "span_s": 4.011,
+        "all_logged_in_s": 3.786,
+        "last_joined_s": 3.858,
+        "first_moving_s": 0.845,
+        "slowest_frame_ms": 389.704,
+        "cold_frame_over_100ms": 9,
+        "cold_frame_over_80ms": 9,
+        "cold_frame_count": 59,
+        "top_cold_frames": [
+          {
+            "cpu_ms": 121.504078,
+            "end": 1796317780.10876,
+            "ms": 389.704,
+            "players": 3,
+            "runnable_ms": 267.127248,
+            "segments": {
+              "first_snapshot_ms": 24.773,
+              "join_ms": 13.905
+            }
+          },
+          {
+            "cpu_ms": 128.102007,
+            "end": 1796317780.68176,
+            "ms": 286.656,
+            "players": 4,
+            "runnable_ms": 158.864932,
+            "segments": {
+              "first_snapshot_ms": 13.86,
+              "join_ms": 16.071
+            }
+          },
+          {
+            "cpu_ms": 108.055157,
+            "end": 1796317780.39512,
+            "ms": 286.268,
+            "players": 3,
+            "runnable_ms": 177.923346,
+            "segments": {}
+          },
+          {
+            "cpu_ms": 57.610805,
+            "end": 1796317779.57769,
+            "ms": 254.479,
+            "players": 2,
+            "runnable_ms": 199.370302,
+            "segments": {}
+          },
+          {
+            "cpu_ms": 124.728271,
+            "end": 1796317781.39666,
+            "ms": 249.462,
+            "players": 5,
+            "runnable_ms": 123.595265,
+            "segments": {}
+          },
+          {
+            "cpu_ms": 124.100844,
+            "end": 1796317781.14718,
+            "ms": 234.204,
+            "players": 5,
+            "runnable_ms": 109.135917,
+            "segments": {
+              "first_snapshot_ms": 10.939,
+              "join_ms": 5.368
+            }
+          }
+        ],
+        "after_admission_ms": {
+          "n": 113,
+          "p95": 38.329,
+          "max": 45.237
+        },
+        "cold_npc_gap_max_ms": 919.595,
+        "onsite_driver_cpu_percent_one_core": 8.27,
+        "auth_cpu_s": 1.343,
+        "clients": [
+          {
+            "slot": 0,
+            "map": "city",
+            "unique_continuously_moving_npcs": 6,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 2,
+              "p95": 109.617,
+              "max": 366.622
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 36,
+              "p95": 107.841,
+              "max": 130.938
+            },
+            "first_motion_after_join_ms": 7.676,
+            "auth_ms": 2505.982,
+            "join_ms": 241.511
+          },
+          {
+            "slot": 1,
+            "map": "valley",
+            "unique_continuously_moving_npcs": 3,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 9,
+              "p95": 709.0,
+              "max": 919.595
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 37,
+              "p95": 105.304,
+              "max": 133.664
+            },
+            "first_motion_after_join_ms": 42.451,
+            "auth_ms": 679.251,
+            "join_ms": 68.591
+          },
+          {
+            "slot": 2,
+            "map": "icefield",
+            "unique_continuously_moving_npcs": 6,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 1,
+              "p95": 122.856,
+              "max": 122.856
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 37,
+              "p95": 105.1,
+              "max": 138.558
+            },
+            "first_motion_after_join_ms": 5.556,
+            "auth_ms": 3217.297,
+            "join_ms": 31.261
+          },
+          {
+            "slot": 3,
+            "map": "jade",
+            "unique_continuously_moving_npcs": 39,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 1,
+              "p95": 358.039,
+              "max": 358.039
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 37,
+              "p95": 107.786,
+              "max": 129.774
+            },
+            "first_motion_after_join_ms": 687.897,
+            "auth_ms": 1918.553,
+            "join_ms": 160.878
+          },
+          {
+            "slot": 4,
+            "map": "aegean",
+            "unique_continuously_moving_npcs": 22,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 3,
+              "p95": 706.21,
+              "max": 913.723
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 37,
+              "p95": 105.528,
+              "max": 133.462
+            },
+            "first_motion_after_join_ms": 22.746,
+            "auth_ms": 1405.727,
+            "join_ms": 53.885
+          },
+          {
+            "slot": 5,
+            "map": "city",
+            "unique_continuously_moving_npcs": 6,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 0,
+              "p95": null,
+              "max": null
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 36,
+              "p95": 107.759,
+              "max": 131.123
+            },
+            "first_motion_after_join_ms": 41.2,
+            "auth_ms": 3728.437,
+            "join_ms": 72.438
+          }
+        ],
+        "first_six_acknowledgements": true
+      }
+    },
+    {
+      "pinned": {
+        "sequence": 3,
+        "mode": "pinned",
+        "kernel": {
+          "world": {
+            "weight": 160,
+            "cpuset": "0-1",
+            "affinity": [
+              0,
+              1
+            ],
+            "nice": 0,
+            "cgroup": "/sys/fs/cgroup/system.slice/tutu-aff26-world.service"
+          },
+          "auth": {
+            "weight": 40,
+            "cpuset": "0",
+            "affinity": [
+              0
+            ],
+            "nice": 0,
+            "cgroup": "/sys/fs/cgroup/system.slice/tutu-aff26-auth.service"
+          }
+        },
+        "span_s": 3.777,
+        "all_logged_in_s": 3.649,
+        "last_joined_s": 3.671,
+        "first_moving_s": 0.827,
+        "slowest_frame_ms": 255.055,
+        "cold_frame_over_100ms": 13,
+        "cold_frame_over_80ms": 16,
+        "cold_frame_count": 52,
+        "top_cold_frames": [
+          {
+            "cpu_ms": 80.271572,
+            "end": 1796317799.17753,
+            "ms": 255.055,
+            "players": 3,
+            "runnable_ms": 178.060958,
+            "segments": {
+              "first_snapshot_ms": 21.254,
+              "join_ms": 5.773
+            }
+          },
+          {
+            "cpu_ms": 78.068637,
+            "end": 1796317799.40958,
+            "ms": 232.944,
+            "players": 3,
+            "runnable_ms": 153.861822,
+            "segments": {}
+          },
+          {
+            "cpu_ms": 83.826858,
+            "end": 1796317799.63613,
+            "ms": 228.708,
+            "players": 3,
+            "runnable_ms": 142.472157,
+            "segments": {}
+          },
+          {
+            "cpu_ms": 71.62033,
+            "end": 1796317799.9767,
+            "ms": 172.903,
+            "players": 4,
+            "runnable_ms": 101.33956,
+            "segments": {}
+          },
+          {
+            "cpu_ms": 85.279212,
+            "end": 1796317799.80374,
+            "ms": 167.625,
+            "players": 4,
+            "runnable_ms": 82.407771,
+            "segments": {
+              "first_snapshot_ms": 14.447,
+              "join_ms": 10.204
+            }
+          },
+          {
+            "cpu_ms": 79.924074,
+            "end": 1796317800.14276,
+            "ms": 165.214,
+            "players": 4,
+            "runnable_ms": 86.391982,
+            "segments": {}
+          }
+        ],
+        "after_admission_ms": {
+          "n": 113,
+          "p95": 37.377,
+          "max": 72.033
+        },
+        "cold_npc_gap_max_ms": 708.453,
+        "onsite_driver_cpu_percent_one_core": 8.68,
+        "auth_cpu_s": 1.33,
+        "clients": [
+          {
+            "slot": 0,
+            "map": "city",
+            "unique_continuously_moving_npcs": 6,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 5,
+              "p95": 566.882,
+              "max": 571.442
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 37,
+              "p95": 105.482,
+              "max": 134.163
+            },
+            "first_motion_after_join_ms": 133.617,
+            "auth_ms": 1138.208,
+            "join_ms": 37.49
+          },
+          {
+            "slot": 1,
+            "map": "valley",
+            "unique_continuously_moving_npcs": 3,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 10,
+              "p95": 499.666,
+              "max": 708.453
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 38,
+              "p95": 105.514,
+              "max": 160.053
+            },
+            "first_motion_after_join_ms": 79.203,
+            "auth_ms": 507.943,
+            "join_ms": 86.651
+          },
+          {
+            "slot": 2,
+            "map": "icefield",
+            "unique_continuously_moving_npcs": 6,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 0,
+              "p95": null,
+              "max": null
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 37,
+              "p95": 103.94,
+              "max": 166.804
+            },
+            "first_motion_after_join_ms": 144.04,
+            "auth_ms": 3027.478,
+            "join_ms": 54.528
+          },
+          {
+            "slot": 3,
+            "map": "jade",
+            "unique_continuously_moving_npcs": 39,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 2,
+              "p95": 291.666,
+              "max": 462.385
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 37,
+              "p95": 105.857,
+              "max": 134.13
+            },
+            "first_motion_after_join_ms": 487.091,
+            "auth_ms": 1830.321,
+            "join_ms": 32.759
+          },
+          {
+            "slot": 4,
+            "map": "aegean",
+            "unique_continuously_moving_npcs": 22,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 0,
+              "p95": null,
+              "max": null
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 37,
+              "p95": 105.407,
+              "max": 160.817
+            },
+            "first_motion_after_join_ms": 106.818,
+            "auth_ms": 3585.055,
+            "join_ms": 21.552
+          },
+          {
+            "slot": 5,
+            "map": "city",
+            "unique_continuously_moving_npcs": 6,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 1,
+              "p95": 292.673,
+              "max": 292.673
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 37,
+              "p95": 105.417,
+              "max": 136.813
+            },
+            "first_motion_after_join_ms": 329.139,
+            "auth_ms": 2436.709,
+            "join_ms": 145.762
+          }
+        ],
+        "first_six_acknowledgements": true
+      },
+      "normal": {
+        "sequence": 4,
+        "mode": "normal",
+        "kernel": {
+          "world": {
+            "weight": 160,
+            "cpuset": null,
+            "affinity": [
+              0,
+              1
+            ],
+            "nice": 0,
+            "cgroup": "/sys/fs/cgroup/system.slice/tutu-aff26-world.service"
+          },
+          "auth": {
+            "weight": 40,
+            "cpuset": null,
+            "affinity": [
+              0,
+              1
+            ],
+            "nice": 0,
+            "cgroup": "/sys/fs/cgroup/system.slice/tutu-aff26-auth.service"
+          }
+        },
+        "span_s": 4.387,
+        "all_logged_in_s": 4.238,
+        "last_joined_s": 4.269,
+        "first_moving_s": 0.985,
+        "slowest_frame_ms": 148.685,
+        "cold_frame_over_100ms": 5,
+        "cold_frame_over_80ms": 11,
+        "cold_frame_count": 95,
+        "top_cold_frames": [
+          {
+            "cpu_ms": 28.50256,
+            "end": 1796317816.93313,
+            "ms": 148.685,
+            "players": 1,
+            "runnable_ms": 118.422468,
+            "segments": {
+              "first_snapshot_ms": 33.766,
+              "join_ms": 23.447
+            }
+          },
+          {
+            "cpu_ms": 51.463821,
+            "end": 1796317818.86396,
+            "ms": 116.122,
+            "players": 4,
+            "runnable_ms": 64.672849,
+            "segments": {
+              "first_snapshot_ms": 15.699,
+              "join_ms": 5.869
+            }
+          },
+          {
+            "cpu_ms": 54.680212,
+            "end": 1796317819.24775,
+            "ms": 112.073,
+            "players": 4,
+            "runnable_ms": 58.475926,
+            "segments": {}
+          },
+          {
+            "cpu_ms": 37.920507,
+            "end": 1796317817.35163,
+            "ms": 111.172,
+            "players": 2,
+            "runnable_ms": 73.123333,
+            "segments": {
+              "first_snapshot_ms": 20.691,
+              "join_ms": 13.19
+            }
+          },
+          {
+            "cpu_ms": 45.674107,
+            "end": 1796317818.96714,
+            "ms": 103.198,
+            "players": 4,
+            "runnable_ms": 57.672058,
+            "segments": {}
+          },
+          {
+            "cpu_ms": 25.477128,
+            "end": 1796317818.49765,
+            "ms": 96.248,
+            "players": 3,
+            "runnable_ms": 70.39795,
+            "segments": {}
+          }
+        ],
+        "after_admission_ms": {
+          "n": 115,
+          "p95": 37.686,
+          "max": 44.807
+        },
+        "cold_npc_gap_max_ms": 287.379,
+        "onsite_driver_cpu_percent_one_core": 8.82,
+        "auth_cpu_s": 1.315,
+        "clients": [
+          {
+            "slot": 0,
+            "map": "city",
+            "unique_continuously_moving_npcs": 6,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 14,
+              "p95": 284.812,
+              "max": 285.041
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 37,
+              "p95": 105.788,
+              "max": 112.5
+            },
+            "first_motion_after_join_ms": 53.742,
+            "auth_ms": 1892.226,
+            "join_ms": 75.051
+          },
+          {
+            "slot": 1,
+            "map": "valley",
+            "unique_continuously_moving_npcs": 3,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 3,
+              "p95": 109.7,
+              "max": 110.887
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 36,
+              "p95": 103.789,
+              "max": 119.05
+            },
+            "first_motion_after_join_ms": 10.388,
+            "auth_ms": 3456.762,
+            "join_ms": 42.659
+          },
+          {
+            "slot": 2,
+            "map": "icefield",
+            "unique_continuously_moving_npcs": 6,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 19,
+              "p95": 279.398,
+              "max": 287.379
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 38,
+              "p95": 105.213,
+              "max": 110.458
+            },
+            "first_motion_after_join_ms": 152.914,
+            "auth_ms": 1123.413,
+            "join_ms": 77.648
+          },
+          {
+            "slot": 3,
+            "map": "jade",
+            "unique_continuously_moving_npcs": 40,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 0,
+              "p95": null,
+              "max": null
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 38,
+              "p95": 107.114,
+              "max": 114.57
+            },
+            "first_motion_after_join_ms": 31.859,
+            "auth_ms": 4169.843,
+            "join_ms": 31.028
+          },
+          {
+            "slot": 4,
+            "map": "aegean",
+            "unique_continuously_moving_npcs": 22,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 8,
+              "p95": 164.67,
+              "max": 283.626
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 38,
+              "p95": 103.848,
+              "max": 119.034
+            },
+            "first_motion_after_join_ms": 103.036,
+            "auth_ms": 2665.644,
+            "join_ms": 28.855
+          },
+          {
+            "slot": 5,
+            "map": "city",
+            "unique_continuously_moving_npcs": 6,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 22,
+              "p95": 225.666,
+              "max": 285.061
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 37,
+              "p95": 106.94,
+              "max": 112.749
+            },
+            "first_motion_after_join_ms": 147.645,
+            "auth_ms": 705.609,
+            "join_ms": 66.768
+          }
+        ],
+        "first_six_acknowledgements": true
+      }
+    },
+    {
+      "normal": {
+        "sequence": 5,
+        "mode": "normal",
+        "kernel": {
+          "world": {
+            "weight": 160,
+            "cpuset": null,
+            "affinity": [
+              0,
+              1
+            ],
+            "nice": 0,
+            "cgroup": "/sys/fs/cgroup/system.slice/tutu-aff26-world.service"
+          },
+          "auth": {
+            "weight": 40,
+            "cpuset": null,
+            "affinity": [
+              0,
+              1
+            ],
+            "nice": 0,
+            "cgroup": "/sys/fs/cgroup/system.slice/tutu-aff26-auth.service"
+          }
+        },
+        "span_s": 4.701,
+        "all_logged_in_s": 4.512,
+        "last_joined_s": 4.577,
+        "first_moving_s": 2.062,
+        "slowest_frame_ms": 439.126,
+        "cold_frame_over_100ms": 17,
+        "cold_frame_over_80ms": 17,
+        "cold_frame_count": 44,
+        "top_cold_frames": [
+          {
+            "cpu_ms": 73.006642,
+            "end": 1796317836.86855,
+            "ms": 439.126,
+            "players": 1,
+            "runnable_ms": 361.955735,
+            "segments": {
+              "first_snapshot_ms": 49.071,
+              "join_ms": 28.787
+            }
+          },
+          {
+            "cpu_ms": 74.851028,
+            "end": 1796317837.7082,
+            "ms": 304.657,
+            "players": 2,
+            "runnable_ms": 229.30935,
+            "segments": {
+              "first_snapshot_ms": 43.141,
+              "join_ms": 28.048
+            }
+          },
+          {
+            "cpu_ms": 99.128051,
+            "end": 1796317838.25527,
+            "ms": 286.935,
+            "players": 3,
+            "runnable_ms": 187.366462,
+            "segments": {
+              "first_snapshot_ms": 29.453,
+              "join_ms": 23.221
+            }
+          },
+          {
+            "cpu_ms": 113.602332,
+            "end": 1796317838.99943,
+            "ms": 278.625,
+            "players": 4,
+            "runnable_ms": 164.89525,
+            "segments": {
+              "first_snapshot_ms": 26.038,
+              "join_ms": 15.711
+            }
+          },
+          {
+            "cpu_ms": 60.482151,
+            "end": 1796317837.40347,
+            "ms": 271.54,
+            "players": 1,
+            "runnable_ms": 211.172349,
+            "segments": {}
+          },
+          {
+            "cpu_ms": 57.611363,
+            "end": 1796317837.13201,
+            "ms": 263.394,
+            "players": 1,
+            "runnable_ms": 205.597264,
+            "segments": {}
+          }
+        ],
+        "after_admission_ms": {
+          "n": 116,
+          "p95": 38.798,
+          "max": 48.068
+        },
+        "cold_npc_gap_max_ms": 762.858,
+        "onsite_driver_cpu_percent_one_core": 8.39,
+        "auth_cpu_s": 1.318,
+        "clients": [
+          {
+            "slot": 0,
+            "map": "city",
+            "unique_continuously_moving_npcs": 6,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 1,
+              "p95": 184.561,
+              "max": 184.561
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 38,
+              "p95": 106.115,
+              "max": 111.043
+            },
+            "first_motion_after_join_ms": 350.874,
+            "auth_ms": 3624.446,
+            "join_ms": 64.798
+          },
+          {
+            "slot": 1,
+            "map": "valley",
+            "unique_continuously_moving_npcs": 3,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 0,
+              "p95": null,
+              "max": null
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 39,
+              "p95": 105.458,
+              "max": 115.004
+            },
+            "first_motion_after_join_ms": 5.381,
+            "auth_ms": 4446.622,
+            "join_ms": 64.592
+          },
+          {
+            "slot": 2,
+            "map": "icefield",
+            "unique_continuously_moving_npcs": 6,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 2,
+              "p95": 284.844,
+              "max": 403.491
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 38,
+              "p95": 107.706,
+              "max": 111.885
+            },
+            "first_motion_after_join_ms": 241.029,
+            "auth_ms": 2973.069,
+            "join_ms": 101.245
+          },
+          {
+            "slot": 3,
+            "map": "jade",
+            "unique_continuously_moving_npcs": 39,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 5,
+              "p95": 719.243,
+              "max": 762.858
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 38,
+              "p95": 104.581,
+              "max": 111.197
+            },
+            "first_motion_after_join_ms": 375.874,
+            "auth_ms": 700.882,
+            "join_ms": 87.62
+          },
+          {
+            "slot": 4,
+            "map": "aegean",
+            "unique_continuously_moving_npcs": 22,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 4,
+              "p95": 473.398,
+              "max": 640.485
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 38,
+              "p95": 106.114,
+              "max": 121.429
+            },
+            "first_motion_after_join_ms": 12.381,
+            "auth_ms": 2227.581,
+            "join_ms": 69.858
+          },
+          {
+            "slot": 5,
+            "map": "city",
+            "unique_continuously_moving_npcs": 6,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 4,
+              "p95": 557.92,
+              "max": 718.057
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 38,
+              "p95": 106.575,
+              "max": 111.522
+            },
+            "first_motion_after_join_ms": 250.786,
+            "auth_ms": 1515.863,
+            "join_ms": 233.168
+          }
+        ],
+        "first_six_acknowledgements": true
+      },
+      "pinned": {
+        "sequence": 6,
+        "mode": "pinned",
+        "kernel": {
+          "world": {
+            "weight": 160,
+            "cpuset": "0-1",
+            "affinity": [
+              0,
+              1
+            ],
+            "nice": 0,
+            "cgroup": "/sys/fs/cgroup/system.slice/tutu-aff26-world.service"
+          },
+          "auth": {
+            "weight": 40,
+            "cpuset": "0",
+            "affinity": [
+              0
+            ],
+            "nice": 0,
+            "cgroup": "/sys/fs/cgroup/system.slice/tutu-aff26-auth.service"
+          }
+        },
+        "span_s": 4.102,
+        "all_logged_in_s": 3.949,
+        "last_joined_s": 3.982,
+        "first_moving_s": 1.03,
+        "slowest_frame_ms": 165.547,
+        "cold_frame_over_100ms": 9,
+        "cold_frame_over_80ms": 13,
+        "cold_frame_count": 80,
+        "top_cold_frames": [
+          {
+            "cpu_ms": 64.778886,
+            "end": 1796317859.09082,
+            "ms": 165.547,
+            "players": 4,
+            "runnable_ms": 101.153502,
+            "segments": {}
+          },
+          {
+            "cpu_ms": 71.200646,
+            "end": 1796317858.77608,
+            "ms": 162.935,
+            "players": 4,
+            "runnable_ms": 91.732192,
+            "segments": {
+              "first_snapshot_ms": 17.839,
+              "join_ms": 14.305
+            }
+          },
+          {
+            "cpu_ms": 47.45142,
+            "end": 1796317858.46714,
+            "ms": 160.755,
+            "players": 3,
+            "runnable_ms": 112.512572,
+            "segments": {}
+          },
+          {
+            "cpu_ms": 62.169295,
+            "end": 1796317858.92526,
+            "ms": 149.164,
+            "players": 4,
+            "runnable_ms": 86.798454,
+            "segments": {}
+          },
+          {
+            "cpu_ms": 60.971684,
+            "end": 1796317858.61313,
+            "ms": 146.004,
+            "players": 3,
+            "runnable_ms": 84.965885,
+            "segments": {}
+          },
+          {
+            "cpu_ms": 29.081716,
+            "end": 1796317856.74871,
+            "ms": 137.377,
+            "players": 1,
+            "runnable_ms": 108.596086,
+            "segments": {
+              "first_snapshot_ms": 20.727,
+              "join_ms": 34.997
+            }
+          }
+        ],
+        "after_admission_ms": {
+          "n": 114,
+          "p95": 38.548,
+          "max": 41.503
+        },
+        "cold_npc_gap_max_ms": 467.759,
+        "onsite_driver_cpu_percent_one_core": 8.46,
+        "auth_cpu_s": 1.313,
+        "clients": [
+          {
+            "slot": 0,
+            "map": "city",
+            "unique_continuously_moving_npcs": 6,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 12,
+              "p95": 454.547,
+              "max": 466.54
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 37,
+              "p95": 105.478,
+              "max": 113.439
+            },
+            "first_motion_after_join_ms": 10.004,
+            "auth_ms": 1362.66,
+            "join_ms": 72.019
+          },
+          {
+            "slot": 1,
+            "map": "valley",
+            "unique_continuously_moving_npcs": 3,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 1,
+              "p95": 122.983,
+              "max": 122.983
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 38,
+              "p95": 105.05,
+              "max": 108.906
+            },
+            "first_motion_after_join_ms": 77.396,
+            "auth_ms": 3301.634,
+            "join_ms": 43.722
+          },
+          {
+            "slot": 2,
+            "map": "icefield",
+            "unique_continuously_moving_npcs": 6,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 5,
+              "p95": 170.981,
+              "max": 266.929
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 37,
+              "p95": 105.724,
+              "max": 114.385
+            },
+            "first_motion_after_join_ms": 8.76,
+            "auth_ms": 2682.403,
+            "join_ms": 78.472
+          },
+          {
+            "slot": 3,
+            "map": "jade",
+            "unique_continuously_moving_npcs": 40,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 0,
+              "p95": null,
+              "max": null
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 38,
+              "p95": 106.514,
+              "max": 113.615
+            },
+            "first_motion_after_join_ms": 33.13,
+            "auth_ms": 3896.363,
+            "join_ms": 32.809
+          },
+          {
+            "slot": 4,
+            "map": "aegean",
+            "unique_continuously_moving_npcs": 22,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 7,
+              "p95": 363.013,
+              "max": 462.281
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 38,
+              "p95": 105.136,
+              "max": 110.325
+            },
+            "first_motion_after_join_ms": 58.138,
+            "auth_ms": 1978.291,
+            "join_ms": 43.306
+          },
+          {
+            "slot": 5,
+            "map": "city",
+            "unique_continuously_moving_npcs": 6,
+            "npc_packet_gap_during_others_join_ms": {
+              "n": 17,
+              "p95": 454.709,
+              "max": 467.759
+            },
+            "npc_packet_gap_after_all_move_ms": {
+              "n": 37,
+              "p95": 105.596,
+              "max": 113.554
+            },
+            "first_motion_after_join_ms": 93.941,
+            "auth_ms": 695.476,
+            "join_ms": 93.823
+          }
+        ],
+        "first_six_acknowledgements": true
+      }
+    }
+  ],
+  "production_setting_changed": false,
+  "note": "A six-way simultaneous synthetic cold join is a different operating condition from a two-person stable game. Client arrival gaps include the local receiver and scheduler, and are not rendered frame times.",
+  "conclusion": "One-core authentication did not reproducibly reduce worst admission frames or moving-neighbor gaps. Retain the existing unpinned 160/40 distribution.",
+  "public_units_after_control": {
+    "tutuworld-world": {
+      "pid_and_invocation_unchanged": true,
+      "kernel_cpu_weight": 160,
+      "cpus": [
+        0,
+        1
+      ]
+    },
+    "tutuworld-auth": {
+      "pid_and_invocation_unchanged": true,
+      "kernel_cpu_weight": 40,
+      "cpus": [
+        0,
+        1
+      ]
+    }
+  }
+}

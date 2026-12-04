@@ -1,0 +1,32 @@
+{
+  "build": 27,
+  "capture_pack_sha256": "db00071286c97c67ddb8e74f4c6be1f1ca86e88f52c9b43d19aeac78e1a2237a",
+  "unique_originals_inside_svg": 10,
+  "canonical_outputs_match": true,
+  "phone_review_width_px": 390,
+  "final_files": {
+    "hd": {
+      "name": "兔兔的世界_0.8.0_蓝穹海城与露天温泉实机特刊.png",
+      "sha256": "42ed89d3d4925dd8fda4cd9a0bed44f418794f66be8c962b85cf62945d170c14",
+      "bytes": 4307147,
+      "pixels": [
+        1800,
+        2700
+      ]
+    },
+    "mobile": {
+      "name": "兔兔的世界_0.8.0_蓝穹海城与露天温泉实机特刊_手机版.png",
+      "sha256": "b190d6f3d2dfe58d74fd22ff71eaf969d3b830cef20933fb28a61b0dee08d74f",
+      "bytes": 1372403,
+      "pixels": [
+        900,
+        1350
+      ]
+    },
+    "svg": {
+      "name": "兔兔的世界_0.8.0_蓝穹海城与露天温泉实机特刊.svg",
+      "sha256": "c18353a1c84c7e655989543b0834f8542baf198915ed0c0a890591163412ea1e",
+      "bytes": 10838306
+    }
+  }
+}

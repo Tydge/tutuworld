@@ -6,6 +6,7 @@ const Session=preload("res://scripts/services/session.gd")
 const Evidence=preload("res://tests/test_support.gd")
 const BathCheck=preload("res://tests/fixtures/spa_bathing_evidence.gd")
 const ServiceRoles=preload("res://tests/fixtures/spa_service_roles.gd")
+const JourneyTrace=preload("res://tests/fixtures/spa_journey_trace.gd")
 var session:Node
 var failures:Array[String]=[]
 var results:Dictionary={}
@@ -43,6 +44,16 @@ func watch_island(map_id:String) -> void:
 	session.set_testing_time(14,15)
 	var gate:=Sites.outside(map_id)
 	session.state().player_position=[gate.x,gate.y,gate.z]
+	var clock_:RefCounted=session.local_baths.clock(map_id)
+	var routine_replay:Dictionary={}
+	for arg:String in OS.get_cmdline_user_args():
+		if arg.begins_with("--journey-seed="):clock_.rng.seed=arg.trim_prefix("--journey-seed=").to_int()
+		if arg.begins_with("--journey-state="):clock_.rng.state=arg.trim_prefix("--journey-state=").to_int()
+		if arg.begins_with("--journey-driver-states="):
+			var loaded:Variant=JSON.parse_string(arg.trim_prefix("--journey-driver-states="))
+			if not check(loaded is Dictionary,"居民日常随机状态可以回放"):return
+			routine_replay=loaded
+	var replay:={"seed_before_binding":str(clock_.rng.seed),"rng_state_before_binding":str(clock_.rng.state),"world_seconds_before_binding":session.state().time,"saved_player_position":str(gate)}
 	change_scene_to_file(Maps.scene(map_id));await scene_changed
 	var world:=current_scene
 	while world.preparing or not world.navigation.ready_for_paths:await physics_frame
@@ -57,6 +68,10 @@ func watch_island(map_id:String) -> void:
 	var roles:=ServiceRoles.split(world)
 	if not check(roles.residents.size()>=2,map_id+" 本图有至少两名不同的普通原居民"):return
 	var observations:Dictionary={};var seen:Dictionary={};var completed:Array=[];var photos_taken:Dictionary={}
+	var departures:Array=[];var stops:Array=[]
+	replay.player_on_entry=JourneyTrace.input_state(world)
+	replay.residents_on_entry={}
+	for id:String in roles.residents:replay.residents_on_entry[id]=JourneyTrace.driver_state(roster[id],routine_replay)
 	var simulated_seconds:=0.
 	while simulated_seconds<440.:
 		await physics_frame
@@ -80,7 +95,14 @@ func watch_island(map_id:String) -> void:
 				var origin:=position_from(guest.get("origin",[]))
 				if not check(origin.is_finite(),map_id+" 客簿带有真实出发地点 "+id):return
 				observations[id]={"key":key,"origin":origin,"first_phase":phase,"origin_distance_from_prior_m":BathCheck.horizontal(origin,prior[id]),"first_step_m":BathCheck.horizontal(prior[id],here),"largest_phase_boundary_step_m":0.,"max_street_step_m":0.,"walk_in_m":0.,"walk_back_m":0.,"was_inside":false,"used":false,"phases":[],"last_phase":"","last":here,"name":guest.get("name",""),"species":actor.rig_profile.species_id}
+				departures.append({"id":id,"origin":str(origin),"actor_position":str(here),"simulated_seconds":simulated_seconds,"world_seconds":session.state().time,"resident_clock":clock_.elapsed,"rng_state_after_departure":str(clock_.rng.state)})
 			var trace:Dictionary=observations[id]
+			if phase==trace.last_phase and phase!="use" and here.distance_squared_to(trace.last)<1.e-8:
+				trace.stationary_ticks=int(trace.get("stationary_ticks",0))+1
+				trace.longest_stationary_ticks=maxi(int(trace.get("longest_stationary_ticks",0)),trace.stationary_ticks)
+				if trace.stationary_ticks==10*Engine.physics_ticks_per_second and stops.size()<12:
+					stops.append({"stationary_resident":id,"state":JourneyTrace.snapshot(world,clock_,simulated_seconds)})
+			else:trace.stationary_ticks=0
 			if not phase in trace.phases:trace.phases.append(phase)
 			if phase!=trace.last_phase and trace.last_phase!="":
 				trace.largest_phase_boundary_step_m=maxf(trace.largest_phase_boundary_step_m,BathCheck.horizontal(trace.last,here))
@@ -110,7 +132,11 @@ func watch_island(map_id:String) -> void:
 			var extra:Array[Node]=world.spa.find_children("*","CharacterBody3D",true,false)
 			for actor:CharacterBody3D in extra:
 				if not roster.values().has(actor):check(false,map_id+" 温泉另生成了地图名册外的动物 "+str(actor.name));return
-	results[map_id]={"roster_size":roster.size(),"ordinary_roster":roles.residents,"protected_services":roles.protected,"observed_distinct_residents":seen.keys(),"completed_trips":completed,"simulated_seconds":simulated_seconds,"photos":photos_taken.keys()}
+	results[map_id]={"roster_size":roster.size(),"ordinary_roster":roles.residents,"protected_services":roles.protected,"observed_distinct_residents":seen.keys(),"completed_trips":completed,"simulated_seconds":simulated_seconds,"photos":photos_taken.keys(),"replay":replay,"natural_departures":departures,"stationary_10s_witnesses":stops}
+	if not completed.any(func(t:Dictionary):return t.complete):
+		results[map_id].unfinished=JourneyTrace.snapshot(world,clock_,simulated_seconds)
+		results[map_id].unfinished_observations=observations
+		print("SPA_RESIDENT_UNFINISHED ",map_id," ",JSON.stringify(results[map_id].unfinished))
 	check(seen.size()>=2,map_id+" 自然排期实际选中至少两个不同的现有居民")
 	check(completed.any(func(t:Dictionary):return t.complete),map_id+" 追踪同一居民从真实原点走到场内使用设施并沿路回原点，途中无跳位")
 

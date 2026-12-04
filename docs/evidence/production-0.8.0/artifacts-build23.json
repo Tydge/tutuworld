@@ -1,0 +1,35 @@
+{
+  "version": "0.8.0",
+  "build": 23,
+  "release_directory": "0.8.0-build23",
+  "launcher": 2,
+  "protocol": 5,
+  "runtime_input_count": 1321,
+  "artifacts": {
+    "city.pck": {
+      "bytes": 260332036,
+      "sha256": "3e3100a164dcdf0f0bb321c4758752fd718616365df6d5054b1da98d6c631cbc"
+    },
+    "TutuWorld-macOS.zip": {
+      "bytes": 345263599,
+      "sha256": "599b092f5b658efd0e49b05122c4cecf14ce99c6138a0e0c85d04c6e683212db"
+    },
+    "TutuWorld-Windows.zip": {
+      "bytes": 333005943,
+      "sha256": "4d1de8b1b4e9db13431f3d208cfaa8cb4f39cbc9aecbac06c56de0c659aa197f"
+    },
+    "server.pck": {
+      "bytes": 224256760,
+      "sha256": "ce0aa48d72876776206bd070edde2dc52f4c4644ffde031ca4f7c55108f7449b"
+    },
+    "manifest.json": {
+      "bytes": 1610,
+      "sha256": "354fa7c19361b4f52910ef3f97b60315380de9f43c3a261e9481ac27b3a8eb24"
+    },
+    "windows/TutuWorld.pck": {
+      "bytes": 327613204,
+      "sha256": "2f86478a8e188067a4504a6971a966914e3cb95b859c18f2f6da484441b54547"
+    }
+  },
+  "runtime_commit": "f35d3fe"
+}

@@ -1,0 +1,299 @@
+{
+  "build": 27,
+  "client_steady_utc_start": "2026-12-03T19:06:12.000+00:00",
+  "client_steady_utc_end": "2026-12-03T19:07:44.000+00:00",
+  "metrics_since_utc": "2026-12-03T18:48:03.302+00:00",
+  "host_sample_start": "2026-12-03T18:48:04.504+00:00",
+  "host_sample_end": "2026-12-03T19:08:30.317+00:00",
+  "public_root_and_health": {
+    "health": {
+      "version": "0.8.0",
+      "build": 27,
+      "ok": true
+    },
+    "manifest": {
+      "version": "0.8.0",
+      "build": 27,
+      "envelope_sha256": "c67619e625e8ea348f6eef18f64b6ede46c530a62a1a17b94311670479d70606",
+      "exact_frozen_signed_bytes": true
+    },
+    "completed_utc": "2026-12-03T18:47:59+00:00"
+  },
+  "full_two_player_world_loop_windows": [
+    {
+      "utc_unix": 1796324821.511426,
+      "players": 2,
+      "queued_inputs": 0,
+      "frame_ms_avg": 33.3,
+      "frame_ms_max": 44.2,
+      "utc_start_approx": "2026-12-03T19:06:31.511+00:00",
+      "utc_end": "2026-12-03T19:07:01.511+00:00",
+      "full_interval_inside_steady": true,
+      "host": {
+        "one_second_samples": 29,
+        "world_cpu_percent_one_core_avg": 20.24,
+        "peak_runnable_wait_in_100ms_ms": 2.36,
+        "main_thread_cpu_ms": 5648.7,
+        "main_thread_runnable_ms": 32.9,
+        "host_steal_ticks": 0,
+        "cgroup_throttle_ms": 0.0,
+        "world_file_saves": 4
+      },
+      "network": {
+        "one_second_samples": 29,
+        "approx_total_host_egress_bytes": 1609670,
+        "peak_one_second_nic_egress_mbps": 0.516,
+        "all_host_tcp_retransmissions": 1,
+        "max_public_https_send_queue_bytes": 10295,
+        "max_world_backend_send_queue_bytes": 0
+      }
+    },
+    {
+      "utc_unix": 1796324851.512834,
+      "players": 2,
+      "queued_inputs": 4,
+      "frame_ms_avg": 33.3,
+      "frame_ms_max": 39.6,
+      "utc_start_approx": "2026-12-03T19:07:01.512+00:00",
+      "utc_end": "2026-12-03T19:07:31.512+00:00",
+      "full_interval_inside_steady": true,
+      "host": {
+        "one_second_samples": 30,
+        "world_cpu_percent_one_core_avg": 18.81,
+        "peak_runnable_wait_in_100ms_ms": 1.9,
+        "main_thread_cpu_ms": 5426.3,
+        "main_thread_runnable_ms": 30.5,
+        "host_steal_ticks": 0,
+        "cgroup_throttle_ms": 0.0,
+        "world_file_saves": 3
+      },
+      "network": {
+        "one_second_samples": 30,
+        "approx_total_host_egress_bytes": 1661338,
+        "peak_one_second_nic_egress_mbps": 0.489,
+        "all_host_tcp_retransmissions": 0,
+        "max_public_https_send_queue_bytes": 10410,
+        "max_world_backend_send_queue_bytes": 0
+      }
+    }
+  ],
+  "surrounding_mixed_windows": [
+    {
+      "utc_unix": 1796324761.440318,
+      "players": 1,
+      "queued_inputs": 0,
+      "frame_ms_avg": 33.3,
+      "frame_ms_max": 45.8,
+      "utc_start_approx": "2026-12-03T19:05:31.440+00:00",
+      "utc_end": "2026-12-03T19:06:01.440+00:00",
+      "full_interval_inside_steady": false,
+      "host": {
+        "one_second_samples": 30,
+        "world_cpu_percent_one_core_avg": 12.63,
+        "peak_runnable_wait_in_100ms_ms": 15.14,
+        "main_thread_cpu_ms": 3439.4,
+        "main_thread_runnable_ms": 67.7,
+        "host_steal_ticks": 0,
+        "cgroup_throttle_ms": 0.0,
+        "world_file_saves": 3
+      },
+      "network": {
+        "one_second_samples": 30,
+        "approx_total_host_egress_bytes": 380172,
+        "peak_one_second_nic_egress_mbps": 0.261,
+        "all_host_tcp_retransmissions": 1,
+        "max_public_https_send_queue_bytes": 10165,
+        "max_world_backend_send_queue_bytes": 1406
+      }
+    },
+    {
+      "utc_unix": 1796324791.475302,
+      "players": 2,
+      "queued_inputs": 0,
+      "frame_ms_avg": 33.3,
+      "frame_ms_max": 50.3,
+      "utc_start_approx": "2026-12-03T19:06:01.475+00:00",
+      "utc_end": "2026-12-03T19:06:31.475+00:00",
+      "full_interval_inside_steady": false,
+      "host": {
+        "one_second_samples": 30,
+        "world_cpu_percent_one_core_avg": 20.78,
+        "peak_runnable_wait_in_100ms_ms": 17.66,
+        "main_thread_cpu_ms": 5755.8,
+        "main_thread_runnable_ms": 75.2,
+        "host_steal_ticks": 0,
+        "cgroup_throttle_ms": 0.0,
+        "world_file_saves": 3
+      },
+      "network": {
+        "one_second_samples": 30,
+        "approx_total_host_egress_bytes": 1426898,
+        "peak_one_second_nic_egress_mbps": 0.502,
+        "all_host_tcp_retransmissions": 0,
+        "max_public_https_send_queue_bytes": 11141,
+        "max_world_backend_send_queue_bytes": 0
+      }
+    }
+  ],
+  "production_windows_since_cutover": [
+    {
+      "utc_unix": 1796323740.398765,
+      "players": 1,
+      "queued_inputs": 0,
+      "frame_ms_avg": 33.3,
+      "frame_ms_max": 40.6
+    },
+    {
+      "utc_unix": 1796323770.403248,
+      "players": 2,
+      "queued_inputs": 0,
+      "frame_ms_avg": 33.3,
+      "frame_ms_max": 75.6
+    },
+    {
+      "utc_unix": 1796323800.437602,
+      "players": 2,
+      "queued_inputs": 0,
+      "frame_ms_avg": 33.3,
+      "frame_ms_max": 45.0
+    },
+    {
+      "utc_unix": 1796324761.440318,
+      "players": 1,
+      "queued_inputs": 0,
+      "frame_ms_avg": 33.3,
+      "frame_ms_max": 45.8
+    },
+    {
+      "utc_unix": 1796324791.475302,
+      "players": 2,
+      "queued_inputs": 0,
+      "frame_ms_avg": 33.3,
+      "frame_ms_max": 50.3
+    },
+    {
+      "utc_unix": 1796324821.511426,
+      "players": 2,
+      "queued_inputs": 0,
+      "frame_ms_avg": 33.3,
+      "frame_ms_max": 44.2
+    },
+    {
+      "utc_unix": 1796324851.512834,
+      "players": 2,
+      "queued_inputs": 4,
+      "frame_ms_avg": 33.3,
+      "frame_ms_max": 39.6
+    }
+  ],
+  "steady_host": {
+    "one_second_samples": 92,
+    "world_cpu_percent_one_core_avg": 19.71,
+    "peak_runnable_wait_in_100ms_ms": 2.59,
+    "main_thread_cpu_ms": 17455.8,
+    "main_thread_runnable_ms": 104.6,
+    "host_steal_ticks": 0,
+    "cgroup_throttle_ms": 0.0,
+    "world_file_saves": 11
+  },
+  "steady_network": {
+    "one_second_samples": 91,
+    "approx_total_host_egress_bytes": 5011150,
+    "peak_one_second_nic_egress_mbps": 0.516,
+    "all_host_tcp_retransmissions": 2,
+    "max_public_https_send_queue_bytes": 11141,
+    "max_world_backend_send_queue_bytes": 0
+  },
+  "https_requests_completed_by_sample_end": [
+    {
+      "method": "GET",
+      "path": "/tutuworld/download",
+      "status": 302,
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "path": "/tutuworld/health",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "path": "/tutuworld/manifest.json",
+      "status": 200,
+      "count": 7
+    },
+    {
+      "method": "GET",
+      "path": "/tutuworld/releases/0.8.0-build27/TutuWorld-Windows.zip",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "path": "/tutuworld/releases/0.8.0-build27/TutuWorld-macOS.zip",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "path": "/tutuworld/releases/0.8.0-build27/city.pck",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "method": "GET",
+      "path": "/tutuworld/ws",
+      "status": 101,
+      "count": 7
+    }
+  ],
+  "separate_release_probe_with_cache_query": [],
+  "measurement_notes": [
+    "The game prints mean/max world main-loop wall spacing and input queue depth over windows of about 30 seconds. Number of players is measured at reporting time. Only complete windows inside the supplied steady client interval count as stable play.",
+    "NIC egress and TCP retransmits include every application on the host. nginx timestamps are response completion times, including WebSockets only when they close. Neither these readings nor the world loop measure client rendering.",
+    "The operational probe also tried a query-suffixed health URL. Those responses are separated from ordinary game requests. The canonical endpoint and signed root returned build 27."
+  ],
+  "memory_since_first_sample": {
+    "samples": 1217,
+    "limit_bytes": 2147483648,
+    "peak_charged_bytes": 1651769344,
+    "peak_swap_bytes": 0,
+    "event_deltas": {
+      "world_limit_hits": 0,
+      "world_oom": 0,
+      "world_oom_kill": 0,
+      "world_major_faults": 3
+    }
+  },
+  "steady_memory": {
+    "samples": 92,
+    "limit_bytes": 2147483648,
+    "peak_charged_bytes": 1651769344,
+    "peak_swap_bytes": 0,
+    "event_deltas": {
+      "world_limit_hits": 0,
+      "world_oom": 0,
+      "world_oom_kill": 0,
+      "world_major_faults": 0
+    }
+  },
+  "separate_client_observations": {
+    "trial_start_local_log": "20261204-030542-084559",
+    "checks": 30,
+    "failures": [
+      "公网双人游玩稳态渲染P95不超过25毫秒，未出现位置硬纠正"
+    ],
+    "on_screen": {
+      "fps": 59.5158681703682,
+      "hard_corrections": 1,
+      "max_ms": 67.427,
+      "p95_ms": 18.634,
+      "renderer": "Apple M1 Pro (Apple7)",
+      "samples": 240,
+      "view": "(1280, 800)"
+    },
+    "motion_packets": 1217,
+    "interpretation": "The live Apple client reported one cumulative hard correction. Its 240 displayed-frame sample remains separate from the two 30-second NET_SERVER world windows and Linux resource measurements. The grouped no-correction display assertion failed."
+  }
+}

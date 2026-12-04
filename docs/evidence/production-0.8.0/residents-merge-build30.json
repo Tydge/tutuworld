@@ -1,0 +1,1032 @@
+{
+  "first_full_public_witness": ".qa-artifacts/release-080-build27/parked-paired5/run.log",
+  "replay": "Both existing neighbors are chosen by regular admission. Their positions, speeds and shoulder turns restore the recorded routes at natural trip frame 120, before the two bodies reach the crossing. One connected player stands at the actual recorded center, another at a body-checked roadside station. Both keep zero input. The freeze was also observed with natural full-length trips and a single held player.",
+  "official27": [
+    {
+      "admitted_origins": {
+        "SnowBunny1": "(-47.73346, 2.414794, 15.2665)",
+        "SnowPanda": "(-84.99994, 4.084737, 61.24617)"
+      },
+      "body_contacts_with_players": 0,
+      "closest_player_m": [
+        1.69999980926514,
+        3.31046509742737
+      ],
+      "downstream_on_original_route": {},
+      "initial_separation_m": 3.52121424674988,
+      "longest_resident_stops_ticks": {
+        "SnowBunny1": 2290,
+        "SnowPanda": 2291
+      },
+      "minimum_actual_pair_gap_m": 1.64498925209045,
+      "minimum_pair_clearance_m": 1.63999999284744,
+      "parked_player_drift_m": [
+        0.0,
+        0.0
+      ],
+      "parked_players_after_settling": [
+        "(-46.9862, 2.469605, -9.5)",
+        "(-48.4, 2.560325, -4.5)"
+      ],
+      "replay_of": "build 27 public natural journey, tick 120 on opposite shoulders, before the blocked merge",
+      "start_on_shoulders": {
+        "SnowBunny1": "(-47.89729, 2.555648, -11.31)",
+        "SnowPanda": "(-48.17809, 2.576211, -7.8)"
+      },
+      "static_sweep_hits": 0,
+      "unsupported_frames": 0,
+      "counts_real_packets": false,
+      "case": "spa_online_resident_merge",
+      "input_logs": [
+        ".qa-artifacts/20261204-030244-418021/spa_online_resident_merge/run.log",
+        ".qa-artifacts/20261204-030244-418021/spa_online_resident_merge/screenshots/residents-merge.json"
+      ],
+      "terminal_result": "SPA_ONLINE_RESIDENT_MERGE_RESULT failures=1",
+      "failed_checks": [
+        "FAIL 两街坊分别接回原路并走到交点下游近十米"
+      ],
+      "engine_exit_errors": [],
+      "frozen_packages": [
+        "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/.qa-artifacts/release-080-build27/public-27-city.pck sha256=db00071286c97c67ddb8e74f4c6be1f1ca86e88f52c9b43d19aeac78e1a2237a unpacked_game_files=0",
+        "SERVER_PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build27/server.pck sha256=e046d8da5698fd8c70d3073a81a699f31a15cbd3a0a6bf2264eb810d7ceccdd6 replaces_client_resources=false"
+      ]
+    },
+    {
+      "admitted_origins": {
+        "SnowBunny1": "(-47.74182, 2.41519, 15.25816)",
+        "SnowPanda": "(-84.77013, 4.067782, 60.77014)"
+      },
+      "body_contacts_with_players": 0,
+      "closest_player_m": [
+        1.69999980926514,
+        3.31046509742737
+      ],
+      "downstream_on_original_route": {},
+      "initial_separation_m": 3.52121424674988,
+      "longest_resident_stops_ticks": {
+        "SnowBunny1": 2290,
+        "SnowPanda": 2291
+      },
+      "minimum_actual_pair_gap_m": 1.64498925209045,
+      "minimum_pair_clearance_m": 1.63999999284744,
+      "parked_player_drift_m": [
+        0.0,
+        0.0
+      ],
+      "parked_players_after_settling": [
+        "(-46.9862, 2.469136, -9.5)",
+        "(-48.4, 2.560325, -4.5)"
+      ],
+      "received_motion_packets_per_client": [
+        {
+          "SnowBunny1": {
+            "first": "(-47.81092, 2.549564, -11.31)",
+            "identity_position_error_m": 0.0,
+            "last": "(-44.35157, 2.307522, -10.10266)",
+            "maximum_x": -44.3515701293945,
+            "packets": 400
+          },
+          "SnowPanda": {
+            "first": "(-48.09588, 2.570732, -7.8)",
+            "identity_position_error_m": 0.0,
+            "last": "(-44.35418, 2.315864, -8.45767)",
+            "maximum_x": -44.3541793823242,
+            "packets": 400
+          }
+        },
+        {
+          "SnowBunny1": {
+            "first": "(-47.81092, 2.549564, -11.31)",
+            "identity_position_error_m": 0.0,
+            "last": "(-44.35157, 2.307522, -10.10266)",
+            "maximum_x": -44.3515701293945,
+            "packets": 400
+          },
+          "SnowPanda": {
+            "first": "(-48.09588, 2.570732, -7.8)",
+            "identity_position_error_m": 0.0,
+            "last": "(-44.35418, 2.315864, -8.45767)",
+            "maximum_x": -44.3541793823242,
+            "packets": 400
+          }
+        }
+      ],
+      "replay_of": "build 27 public natural journey, tick 120 on opposite shoulders, before the blocked merge",
+      "start_on_shoulders": {
+        "SnowBunny1": "(-47.89729, 2.555648, -11.31)",
+        "SnowPanda": "(-48.17809, 2.576211, -7.8)"
+      },
+      "static_sweep_hits": 0,
+      "unsupported_frames": 0,
+      "counts_real_packets": true,
+      "case": "spa_online_resident_merge",
+      "input_logs": [
+        ".qa-artifacts/20261204-030418-796649/spa_online_resident_merge/run.log",
+        ".qa-artifacts/20261204-030418-796649/spa_online_resident_merge/screenshots/residents-merge.json"
+      ],
+      "terminal_result": "SPA_ONLINE_RESIDENT_MERGE_RESULT failures=3",
+      "failed_checks": [
+        "FAIL 两街坊分别接回原路并走到交点下游近十米",
+        "FAIL 该客户端收到了双方合流后沿原街走远的位置 0",
+        "FAIL 该客户端收到了双方合流后沿原街走远的位置 1"
+      ],
+      "engine_exit_errors": [],
+      "frozen_packages": [
+        "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/.qa-artifacts/release-080-build27/public-27-city.pck sha256=db00071286c97c67ddb8e74f4c6be1f1ca86e88f52c9b43d19aeac78e1a2237a unpacked_game_files=0",
+        "SERVER_PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build27/server.pck sha256=e046d8da5698fd8c70d3073a81a699f31a15cbd3a0a6bf2264eb810d7ceccdd6 replaces_client_resources=false"
+      ]
+    }
+  ],
+  "source28": [
+    {
+      "admitted_origins": {
+        "SnowBunny1": "(-47.80947, 2.418404, 15.19051)",
+        "SnowPanda": "(-84.99999, 4.078002, 60.78226)"
+      },
+      "body_contacts_with_players": 0,
+      "closest_player_m": [
+        1.69999980926514,
+        3.31046509742737
+      ],
+      "downstream_on_original_route": {
+        "SnowBunny1": {
+          "original_street_offset_m": 9.39260280574672e-06,
+          "position": "(-34.46766, 1.595095, -11.20485)",
+          "same_original": true,
+          "tick": 476
+        },
+        "SnowPanda": {
+          "original_street_offset_m": 8.52992252475815e-06,
+          "position": "(-34.46129, 1.594592, -11.20693)",
+          "same_original": true,
+          "tick": 426
+        }
+      },
+      "initial_separation_m": 3.52121424674988,
+      "longest_resident_stops_ticks": {
+        "SnowBunny1": 34,
+        "SnowPanda": 34
+      },
+      "minimum_actual_pair_gap_m": 1.642862200737,
+      "minimum_pair_clearance_m": 1.63999999284744,
+      "parked_player_drift_m": [
+        0.0,
+        0.0
+      ],
+      "parked_players_after_settling": [
+        "(-46.9862, 2.469605, -9.5)",
+        "(-48.4, 2.560794, -4.5)"
+      ],
+      "replay_of": "build 27 public natural journey, tick 120 on opposite shoulders, before the blocked merge",
+      "start_on_shoulders": {
+        "SnowBunny1": "(-47.89729, 2.555648, -11.31)",
+        "SnowPanda": "(-48.17809, 2.576211, -7.8)"
+      },
+      "static_sweep_hits": 0,
+      "unsupported_frames": 0,
+      "counts_real_packets": false,
+      "case": "spa_online_resident_merge",
+      "input_logs": [
+        ".qa-artifacts/20261204-030303-031924/spa_online_resident_merge/run.log",
+        ".qa-artifacts/20261204-030303-031924/spa_online_resident_merge/screenshots/residents-merge.json"
+      ],
+      "terminal_result": "SPA_ONLINE_RESIDENT_MERGE_RESULT failures=0",
+      "failed_checks": [],
+      "engine_exit_errors": []
+    },
+    {
+      "admitted_origins": {
+        "SnowBunny1": "(-48.31087, 2.440764, 15.0)",
+        "SnowPanda": "(-84.99995, 4.085146, 61.27587)"
+      },
+      "body_contacts_with_players": 0,
+      "closest_player_m": [
+        1.69999980926514,
+        3.31046509742737
+      ],
+      "downstream_on_original_route": {
+        "SnowBunny1": {
+          "original_street_offset_m": 9.39260280574672e-06,
+          "position": "(-34.46766, 1.595095, -11.20485)",
+          "same_original": true,
+          "tick": 476
+        },
+        "SnowPanda": {
+          "original_street_offset_m": 8.52992252475815e-06,
+          "position": "(-34.46129, 1.594592, -11.20693)",
+          "same_original": true,
+          "tick": 426
+        }
+      },
+      "initial_separation_m": 3.52121424674988,
+      "longest_resident_stops_ticks": {
+        "SnowBunny1": 34,
+        "SnowPanda": 34
+      },
+      "minimum_actual_pair_gap_m": 1.642862200737,
+      "minimum_pair_clearance_m": 1.63999999284744,
+      "parked_player_drift_m": [
+        0.0,
+        0.0
+      ],
+      "parked_players_after_settling": [
+        "(-46.9862, 2.469605, -9.5)",
+        "(-48.4, 2.560325, -4.5)"
+      ],
+      "received_motion_packets_per_client": [
+        {
+          "SnowBunny1": {
+            "first": "(-47.8541, 2.552606, -11.31)",
+            "identity_position_error_m": 0.0,
+            "last": "(-34.54985, 1.601493, -11.17837)",
+            "maximum_x": -34.5498542785645,
+            "packets": 80
+          },
+          "SnowPanda": {
+            "first": "(-48.13699, 2.573471, -7.8)",
+            "identity_position_error_m": 0.0,
+            "last": "(-32.58446, 1.448493, -11.81168)",
+            "maximum_x": -32.5844573974609,
+            "packets": 80
+          }
+        },
+        {
+          "SnowBunny1": {
+            "first": "(-47.8541, 2.552606, -11.31)",
+            "identity_position_error_m": 0.0,
+            "last": "(-34.54985, 1.601493, -11.17837)",
+            "maximum_x": -34.5498542785645,
+            "packets": 80
+          },
+          "SnowPanda": {
+            "first": "(-48.13699, 2.573471, -7.8)",
+            "identity_position_error_m": 0.0,
+            "last": "(-32.58446, 1.448493, -11.81168)",
+            "maximum_x": -32.5844573974609,
+            "packets": 80
+          }
+        }
+      ],
+      "replay_of": "build 27 public natural journey, tick 120 on opposite shoulders, before the blocked merge",
+      "start_on_shoulders": {
+        "SnowBunny1": "(-47.89729, 2.555648, -11.31)",
+        "SnowPanda": "(-48.17809, 2.576211, -7.8)"
+      },
+      "static_sweep_hits": 0,
+      "unsupported_frames": 0,
+      "counts_real_packets": true,
+      "case": "spa_online_resident_merge",
+      "input_logs": [
+        ".qa-artifacts/20261204-030442-828582/spa_online_resident_merge/run.log",
+        ".qa-artifacts/20261204-030442-828582/spa_online_resident_merge/screenshots/residents-merge.json"
+      ],
+      "terminal_result": "SPA_ONLINE_RESIDENT_MERGE_RESULT failures=0",
+      "failed_checks": [],
+      "engine_exit_errors": []
+    },
+    {
+      "admitted_origins": {
+        "SnowBunny1": "(-47.68486, 2.414234, 15.0)",
+        "SnowPanda": "(-84.78947, 4.068947, 60.78949)"
+      },
+      "body_contacts_with_players": 0,
+      "closest_player_m": [
+        1.69999980926514,
+        3.31046509742737
+      ],
+      "downstream_on_original_route": {
+        "SnowBunny1": {
+          "original_street_offset_m": 9.39260280574672e-06,
+          "position": "(-34.46766, 1.595095, -11.20485)",
+          "same_original": true,
+          "tick": 476
+        },
+        "SnowPanda": {
+          "original_street_offset_m": 8.52992252475815e-06,
+          "position": "(-34.46129, 1.594592, -11.20693)",
+          "same_original": true,
+          "tick": 426
+        }
+      },
+      "initial_separation_m": 3.52121424674988,
+      "longest_resident_stops_ticks": {
+        "SnowBunny1": 34,
+        "SnowPanda": 34
+      },
+      "minimum_actual_pair_gap_m": 1.642862200737,
+      "minimum_pair_clearance_m": 1.63999999284744,
+      "parked_player_drift_m": [
+        0.0,
+        0.0
+      ],
+      "parked_players_after_settling": [
+        "(-46.9862, 2.469605, -9.5)",
+        "(-48.4, 2.560325, -4.5)"
+      ],
+      "received_motion_packets_per_client": [
+        {
+          "SnowBunny1": {
+            "first": "(-47.8541, 2.552606, -11.31)",
+            "identity_position_error_m": 0.0,
+            "last": "(-34.54985, 1.601493, -11.17837)",
+            "maximum_x": -34.5498542785645,
+            "packets": 80
+          },
+          "SnowPanda": {
+            "first": "(-48.13699, 2.573471, -7.8)",
+            "identity_position_error_m": 0.0,
+            "last": "(-32.58446, 1.448493, -11.81168)",
+            "maximum_x": -32.5844573974609,
+            "packets": 80
+          }
+        },
+        {
+          "SnowBunny1": {
+            "first": "(-47.8541, 2.552606, -11.31)",
+            "identity_position_error_m": 0.0,
+            "last": "(-34.54985, 1.601493, -11.17837)",
+            "maximum_x": -34.5498542785645,
+            "packets": 80
+          },
+          "SnowPanda": {
+            "first": "(-48.13699, 2.573471, -7.8)",
+            "identity_position_error_m": 0.0,
+            "last": "(-32.58446, 1.448493, -11.81168)",
+            "maximum_x": -32.5844573974609,
+            "packets": 80
+          }
+        }
+      ],
+      "replay_of": "build 27 public natural journey, tick 120 on opposite shoulders, before the blocked merge",
+      "start_on_shoulders": {
+        "SnowBunny1": "(-47.89729, 2.555648, -11.31)",
+        "SnowPanda": "(-48.17809, 2.576211, -7.8)"
+      },
+      "static_sweep_hits": 0,
+      "unsupported_frames": 0,
+      "counts_real_packets": true,
+      "case": "spa_online_resident_merge",
+      "input_logs": [
+        ".qa-artifacts/20261204-032603-650956/spa_online_resident_merge/run.log",
+        ".qa-artifacts/20261204-032603-650956/spa_online_resident_merge/screenshots/residents-merge.json"
+      ],
+      "terminal_result": "SPA_ONLINE_RESIDENT_MERGE_RESULT failures=0",
+      "failed_checks": [],
+      "engine_exit_errors": []
+    }
+  ],
+  "signed28": [
+    {
+      "admitted_origins": {
+        "SnowBunny1": "(-48.21957, 2.435043, 15.21958)",
+        "SnowPanda": "(-84.99998, 4.076427, 60.66346)"
+      },
+      "body_contacts_with_players": 0,
+      "closest_player_m": [
+        1.69999980926514,
+        3.31046509742737
+      ],
+      "downstream_on_original_route": {
+        "SnowBunny1": {
+          "original_street_offset_m": 9.39260280574672e-06,
+          "position": "(-34.46766, 1.595095, -11.20485)",
+          "same_original": true,
+          "tick": 476
+        },
+        "SnowPanda": {
+          "original_street_offset_m": 8.52992252475815e-06,
+          "position": "(-34.46129, 1.594592, -11.20693)",
+          "same_original": true,
+          "tick": 426
+        }
+      },
+      "initial_separation_m": 3.52121424674988,
+      "longest_resident_stops_ticks": {
+        "SnowBunny1": 34,
+        "SnowPanda": 34
+      },
+      "minimum_actual_pair_gap_m": 1.642862200737,
+      "minimum_pair_clearance_m": 1.63999999284744,
+      "parked_player_drift_m": [
+        0.0,
+        0.0
+      ],
+      "parked_players_after_settling": [
+        "(-46.9862, 2.469605, -9.5)",
+        "(-48.4, 2.560325, -4.5)"
+      ],
+      "received_motion_packets_per_client": [
+        {
+          "SnowBunny1": {
+            "first": "(-47.76773, 2.546507, -11.31)",
+            "identity_position_error_m": 0.0,
+            "last": "(-34.46766, 1.595095, -11.20485)",
+            "maximum_x": -34.4676628112793,
+            "packets": 80
+          },
+          "SnowPanda": {
+            "first": "(-48.05478, 2.567992, -7.8)",
+            "identity_position_error_m": 0.0,
+            "last": "(-32.50626, 1.442406, -11.83688)",
+            "maximum_x": -32.5062561035156,
+            "packets": 80
+          }
+        },
+        {
+          "SnowBunny1": {
+            "first": "(-47.76773, 2.546507, -11.31)",
+            "identity_position_error_m": 0.0,
+            "last": "(-34.46766, 1.595095, -11.20485)",
+            "maximum_x": -34.4676628112793,
+            "packets": 80
+          },
+          "SnowPanda": {
+            "first": "(-48.05478, 2.567992, -7.8)",
+            "identity_position_error_m": 0.0,
+            "last": "(-32.50626, 1.442406, -11.83688)",
+            "maximum_x": -32.5062561035156,
+            "packets": 80
+          }
+        }
+      ],
+      "replay_of": "build 27 public natural journey, tick 120 on opposite shoulders, before the blocked merge",
+      "start_on_shoulders": {
+        "SnowBunny1": "(-47.89729, 2.555648, -11.31)",
+        "SnowPanda": "(-48.17809, 2.576211, -7.8)"
+      },
+      "static_sweep_hits": 0,
+      "unsupported_frames": 0,
+      "counts_real_packets": true,
+      "case": "spa_online_resident_merge",
+      "input_logs": [
+        ".qa-artifacts/20261204-031834-869326/spa_online_resident_merge/run.log",
+        ".qa-artifacts/20261204-031834-869326/spa_online_resident_merge/screenshots/residents-merge.json"
+      ],
+      "terminal_result": "SPA_ONLINE_RESIDENT_MERGE_RESULT failures=0",
+      "failed_checks": [],
+      "engine_exit_errors": [],
+      "frozen_packages": [
+        "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build28/city.pck sha256=3c83f0c927025d36019383adf95b6a896bfbff622e962f9bec70fb602a88baa2 unpacked_game_files=0",
+        "SERVER_PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build28/server.pck sha256=3ac357c987e80b8c4ef0bf2c39a7c8039942d0a2dbd9da1bcd38ed55ac267bc2 replaces_client_resources=false"
+      ]
+    },
+    {
+      "admitted_origins": {
+        "SnowBunny1": "(-47.34098, 2.396634, 15.659)",
+        "SnowPanda": "(-84.50115, 4.051578, 60.50116)"
+      },
+      "body_contacts_with_players": 0,
+      "closest_player_m": [
+        1.70001029968262,
+        3.31109857559204
+      ],
+      "downstream_on_original_route": {
+        "SnowBunny1": {
+          "original_street_offset_m": 4.76837158203125e-06,
+          "position": "(-34.4687, 1.595173, -11.20453)",
+          "same_original": true,
+          "tick": 546
+        },
+        "SnowPanda": {
+          "original_street_offset_m": 4.76837158203125e-06,
+          "position": "(-34.46908, 1.595201, -11.2044)",
+          "same_original": true,
+          "tick": 495
+        }
+      },
+      "initial_separation_m": 3.52121424674988,
+      "longest_resident_stops_ticks": {
+        "SnowBunny1": 36,
+        "SnowPanda": 35
+      },
+      "minimum_actual_pair_gap_m": 1.64079868793488,
+      "minimum_pair_clearance_m": 1.63999999284744,
+      "parked_player_drift_m": [
+        0.0,
+        0.0
+      ],
+      "parked_players_after_settling": [
+        "(-46.9862, 2.469605, -9.5)",
+        "(-48.4, 2.560325, -4.5)"
+      ],
+      "received_motion_packets_per_client": [
+        {
+          "SnowBunny1": {
+            "first": "(-47.84585, 2.552025, -11.31)",
+            "identity_position_error_m": 0.0,
+            "last": "(-34.63307, 1.607968, -11.15157)",
+            "maximum_x": -34.6330718994141,
+            "packets": 91
+          },
+          "SnowPanda": {
+            "first": "(-48.12913, 2.572948, -7.8)",
+            "identity_position_error_m": 0.0,
+            "last": "(-32.63135, 1.452146, -11.79656)",
+            "maximum_x": -32.63134765625,
+            "packets": 91
+          }
+        },
+        {
+          "SnowBunny1": {
+            "first": "(-47.84585, 2.552025, -11.31)",
+            "identity_position_error_m": 0.0,
+            "last": "(-34.63307, 1.607968, -11.15157)",
+            "maximum_x": -34.6330718994141,
+            "packets": 91
+          },
+          "SnowPanda": {
+            "first": "(-48.12913, 2.572948, -7.8)",
+            "identity_position_error_m": 0.0,
+            "last": "(-32.63135, 1.452146, -11.79656)",
+            "maximum_x": -32.63134765625,
+            "packets": 91
+          }
+        }
+      ],
+      "rendered": {
+        "closest_projected_heads_in_summed_radii": 1.44128008174428,
+        "displayed_frames": 509,
+        "frames_all_four_visible": 297,
+        "frames_four_heads_and_feet_uncropped": 223,
+        "hard_corrections_after_initial_test_spawn": 0,
+        "largest_displayed_backwards_m": 0.0,
+        "largest_displayed_player_step_m": 0.0,
+        "largest_displayed_resident_step_m": 0.173010364174843,
+        "largest_second_resident_step_m": 0.184413284063339,
+        "maximum_local_vs_authoritative_m": 0.0,
+        "native_intervals": 495,
+        "native_max_ms": 81.62,
+        "native_p95_ms": 20.709,
+        "peak_steps_and_display_intervals": {
+          "first": {
+            "engine_physics_tick": 565,
+            "frame": 461,
+            "from": "(-34.82411, 1.622838, -11.09)",
+            "interval_ms": 81.62,
+            "metres": 0.173010364174843,
+            "to": "(-34.65989, 1.610054, -11.14292)"
+          },
+          "second": {
+            "engine_physics_tick": 565,
+            "frame": 461,
+            "from": "(-36.94287, 1.785685, -10.41714)",
+            "interval_ms": 81.62,
+            "metres": 0.184413284063339,
+            "to": "(-36.76667, 1.772799, -10.47)"
+          }
+        },
+        "screen_capture_frame": 48,
+        "second_original_id": "SnowBunny1",
+        "simultaneous_visible_frames": 297
+      },
+      "replay_of": "build 27 public natural journey, tick 120 on opposite shoulders, before the blocked merge",
+      "start_on_shoulders": {
+        "SnowBunny1": "(-47.89729, 2.555648, -11.31)",
+        "SnowPanda": "(-48.17809, 2.576211, -7.8)"
+      },
+      "static_sweep_hits": 0,
+      "unsupported_frames": 0,
+      "view_from_species": "bunny",
+      "counts_real_packets": true,
+      "case": "spa_online_resident_merge_view",
+      "input_logs": [
+        ".qa-artifacts/20261204-031140-751257/spa_online_resident_merge_view/run.log",
+        ".qa-artifacts/20261204-031140-751257/spa_online_resident_merge_view/screenshots/residents-merge.json"
+      ],
+      "terminal_result": "SPA_ONLINE_RESIDENT_MERGE_RESULT failures=0",
+      "failed_checks": [],
+      "engine_exit_errors": [],
+      "frozen_packages": [
+        "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build28/city.pck sha256=3c83f0c927025d36019383adf95b6a896bfbff622e962f9bec70fb602a88baa2 unpacked_game_files=0",
+        "SERVER_PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build28/server.pck sha256=3ac357c987e80b8c4ef0bf2c39a7c8039942d0a2dbd9da1bcd38ed55ac267bc2 replaces_client_resources=false"
+      ],
+      "image": {
+        "path": ".qa-artifacts/20261204-031140-751257/spa_online_resident_merge_view/screenshots/two-players-pass-two-original-residents.png",
+        "sha256": "ae7f5fcf494f86dbe52fe15caa7c51a04aad2d4c52afde2788b82322d3766c73"
+      }
+    },
+    {
+      "admitted_origins": {
+        "SnowBunny1": "(-47.42832, 2.4003, 15.57165)",
+        "SnowPanda": "(-84.51573, 4.052457, 60.51575)"
+      },
+      "body_contacts_with_players": 0,
+      "closest_player_m": [
+        3.31338119506836,
+        1.70000350475311
+      ],
+      "downstream_on_original_route": {
+        "SnowBunny1": {
+          "original_street_offset_m": 2.86102294921875e-06,
+          "position": "(-34.47124, 1.59537, -11.20372)",
+          "same_original": true,
+          "tick": 477
+        },
+        "SnowPanda": {
+          "original_street_offset_m": 4.76837158203125e-06,
+          "position": "(-34.46503, 1.594886, -11.20571)",
+          "same_original": true,
+          "tick": 427
+        }
+      },
+      "initial_separation_m": 3.52121424674988,
+      "longest_resident_stops_ticks": {
+        "SnowBunny1": 34,
+        "SnowPanda": 36
+      },
+      "minimum_actual_pair_gap_m": 1.64291095733643,
+      "minimum_pair_clearance_m": 1.63999999284744,
+      "parked_player_drift_m": [
+        0.0,
+        0.0
+      ],
+      "parked_players_after_settling": [
+        "(-48.4, 2.560794, -4.5)",
+        "(-46.9862, 2.469605, -9.5)"
+      ],
+      "received_motion_packets_per_client": [
+        {
+          "SnowBunny1": {
+            "first": "(-47.76699, 2.546454, -11.31)",
+            "identity_position_error_m": 0.0,
+            "last": "(-34.43015, 1.592172, -11.21696)",
+            "maximum_x": -34.4301452636719,
+            "packets": 80
+          },
+          "SnowPanda": {
+            "first": "(-48.05407, 2.567945, -7.8)",
+            "identity_position_error_m": 0.0,
+            "last": "(-32.4709, 1.439656, -11.84826)",
+            "maximum_x": -32.4708976745605,
+            "packets": 80
+          }
+        },
+        {
+          "SnowBunny1": {
+            "first": "(-47.76699, 2.546454, -11.31)",
+            "identity_position_error_m": 0.0,
+            "last": "(-34.43015, 1.592172, -11.21696)",
+            "maximum_x": -34.4301452636719,
+            "packets": 80
+          },
+          "SnowPanda": {
+            "first": "(-48.05407, 2.567945, -7.8)",
+            "identity_position_error_m": 0.0,
+            "last": "(-32.4709, 1.439656, -11.84826)",
+            "maximum_x": -32.4708976745605,
+            "packets": 80
+          }
+        }
+      ],
+      "rendered": {
+        "closest_projected_heads_in_summed_radii": 1.0735701493103,
+        "displayed_frames": 440,
+        "frames_all_four_visible": 194,
+        "frames_four_heads_and_feet_uncropped": 111,
+        "hard_corrections_after_initial_test_spawn": 0,
+        "largest_displayed_backwards_m": 0.0,
+        "largest_displayed_player_step_m": 0.0,
+        "largest_displayed_resident_step_m": 0.2076126486063,
+        "largest_second_resident_step_m": 0.218186169862747,
+        "maximum_local_vs_authoritative_m": 0.0,
+        "native_intervals": 428,
+        "native_max_ms": 83.552,
+        "native_p95_ms": 22.08,
+        "peak_steps_and_display_intervals": {
+          "first": {
+            "engine_physics_tick": 543,
+            "frame": 427,
+            "from": "(-33.48282, 1.518428, -11.52219)",
+            "interval_ms": 32.298,
+            "metres": 0.2076126486063,
+            "to": "(-33.28576, 1.503087, -11.58569)"
+          },
+          "second": {
+            "engine_physics_tick": 543,
+            "frame": 427,
+            "from": "(-35.49361, 1.674956, -10.87428)",
+            "interval_ms": 32.298,
+            "metres": 0.218186169862747,
+            "to": "(-35.2865, 1.658834, -10.94102)"
+          }
+        },
+        "screen_capture_frame": 21,
+        "second_original_id": "SnowBunny1",
+        "simultaneous_visible_frames": 194
+      },
+      "replay_of": "build 27 public natural journey, tick 120 on opposite shoulders, before the blocked merge",
+      "start_on_shoulders": {
+        "SnowBunny1": "(-47.89729, 2.555648, -11.31)",
+        "SnowPanda": "(-48.17809, 2.576211, -7.8)"
+      },
+      "static_sweep_hits": 0,
+      "unsupported_frames": 0,
+      "view_from_species": "panda",
+      "counts_real_packets": true,
+      "case": "spa_online_resident_merge_observer",
+      "input_logs": [
+        ".qa-artifacts/20261204-031204-213436/spa_online_resident_merge_observer/run.log",
+        ".qa-artifacts/20261204-031204-213436/spa_online_resident_merge_observer/screenshots/residents-merge.json"
+      ],
+      "terminal_result": "SPA_ONLINE_RESIDENT_MERGE_RESULT failures=0",
+      "failed_checks": [],
+      "engine_exit_errors": [],
+      "frozen_packages": [
+        "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build28/city.pck sha256=3c83f0c927025d36019383adf95b6a896bfbff622e962f9bec70fb602a88baa2 unpacked_game_files=0",
+        "SERVER_PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build28/server.pck sha256=3ac357c987e80b8c4ef0bf2c39a7c8039942d0a2dbd9da1bcd38ed55ac267bc2 replaces_client_resources=false"
+      ],
+      "image": {
+        "path": ".qa-artifacts/20261204-031204-213436/spa_online_resident_merge_observer/screenshots/two-players-pass-two-original-residents.png",
+        "sha256": "a08f7e39712b09c744d4bef8901c0c47a417d2103e27d0d25ac3174e1b714255"
+      }
+    }
+  ],
+  "signed29": [
+    {
+      "admitted_origins": {
+        "SnowBunny1": "(-47.65648, 2.413043, 15.0)",
+        "SnowPanda": "(-84.79417, 4.069231, 60.79419)"
+      },
+      "body_contacts_with_players": 0,
+      "closest_player_m": [
+        1.69999980926514,
+        3.31046509742737
+      ],
+      "downstream_on_original_route": {
+        "SnowBunny1": {
+          "original_street_offset_m": 9.39260280574672e-06,
+          "position": "(-34.46766, 1.595095, -11.20485)",
+          "same_original": true,
+          "tick": 476
+        },
+        "SnowPanda": {
+          "original_street_offset_m": 8.52992252475815e-06,
+          "position": "(-34.46129, 1.594592, -11.20693)",
+          "same_original": true,
+          "tick": 426
+        }
+      },
+      "initial_separation_m": 3.52121424674988,
+      "longest_resident_stops_ticks": {
+        "SnowBunny1": 34,
+        "SnowPanda": 34
+      },
+      "minimum_actual_pair_gap_m": 1.642862200737,
+      "minimum_pair_clearance_m": 1.63999999284744,
+      "parked_player_drift_m": [
+        0.0,
+        0.0
+      ],
+      "parked_players_after_settling": [
+        "(-46.9862, 2.469136, -9.5)",
+        "(-48.4, 2.560325, -4.5)"
+      ],
+      "received_motion_packets_per_client": [
+        {
+          "SnowBunny1": {
+            "first": "(-47.81092, 2.549564, -11.31)",
+            "identity_position_error_m": 0.0,
+            "last": "(-34.50876, 1.598294, -11.19161)",
+            "maximum_x": -34.5087585449219,
+            "packets": 80
+          },
+          "SnowPanda": {
+            "first": "(-48.09588, 2.570732, -7.8)",
+            "identity_position_error_m": 0.0,
+            "last": "(-32.54536, 1.445449, -11.82428)",
+            "maximum_x": -32.5453567504883,
+            "packets": 80
+          }
+        },
+        {
+          "SnowBunny1": {
+            "first": "(-47.81092, 2.549564, -11.31)",
+            "identity_position_error_m": 0.0,
+            "last": "(-34.50876, 1.598294, -11.19161)",
+            "maximum_x": -34.5087585449219,
+            "packets": 80
+          },
+          "SnowPanda": {
+            "first": "(-48.09588, 2.570732, -7.8)",
+            "identity_position_error_m": 0.0,
+            "last": "(-32.54536, 1.445449, -11.82428)",
+            "maximum_x": -32.5453567504883,
+            "packets": 80
+          }
+        }
+      ],
+      "replay_of": "build 27 public natural journey, tick 120 on opposite shoulders, before the blocked merge",
+      "start_on_shoulders": {
+        "SnowBunny1": "(-47.89729, 2.555648, -11.31)",
+        "SnowPanda": "(-48.17809, 2.576211, -7.8)"
+      },
+      "static_sweep_hits": 0,
+      "unsupported_frames": 0,
+      "counts_real_packets": true,
+      "case": "spa_online_resident_merge",
+      "input_logs": [
+        ".qa-artifacts/20261204-103630-636810/spa_online_resident_merge/run.log",
+        ".qa-artifacts/20261204-103630-636810/spa_online_resident_merge/screenshots/residents-merge.json"
+      ],
+      "terminal_result": "SPA_ONLINE_RESIDENT_MERGE_RESULT failures=0",
+      "failed_checks": [],
+      "engine_exit_errors": [],
+      "frozen_packages": [
+        "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build29/city.pck sha256=7b723713fc5ddfb321a0f92de884ea65c7a7231daaaf22122456d5bbae233c8f unpacked_game_files=0",
+        "SERVER_PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build29/server.pck sha256=8953b02ed29904a9805608f882be3aa3698a513625a90a23e6001b9fb066c31f replaces_client_resources=false"
+      ]
+    }
+  ],
+  "signed30": [
+    {
+      "admitted_origins": {
+        "SnowBunny1": "(-47.73584, 2.414908, 15.26412)",
+        "SnowPanda": "(-84.83546, 4.071719, 60.8355)"
+      },
+      "body_contacts_with_players": 0,
+      "closest_player_m": [
+        1.69999980926514,
+        3.31046509742737
+      ],
+      "downstream_on_original_route": {
+        "SnowBunny1": {
+          "original_street_offset_m": 9.39260280574672e-06,
+          "position": "(-34.46766, 1.595095, -11.20485)",
+          "same_original": true,
+          "tick": 476
+        },
+        "SnowPanda": {
+          "original_street_offset_m": 8.52992252475815e-06,
+          "position": "(-34.46129, 1.594592, -11.20693)",
+          "same_original": true,
+          "tick": 426
+        }
+      },
+      "initial_separation_m": 3.52121424674988,
+      "longest_resident_stops_ticks": {
+        "SnowBunny1": 34,
+        "SnowPanda": 34
+      },
+      "minimum_actual_pair_gap_m": 1.642862200737,
+      "minimum_pair_clearance_m": 1.63999999284744,
+      "parked_player_drift_m": [
+        0.0,
+        0.0
+      ],
+      "parked_players_after_settling": [
+        "(-46.9862, 2.469605, -9.5)",
+        "(-48.4, 2.560794, -4.5)"
+      ],
+      "received_motion_packets_per_client": [
+        {
+          "SnowBunny1": {
+            "first": "(-47.63818, 2.537235, -11.31)",
+            "identity_position_error_m": 0.0,
+            "last": "(-34.59095, 1.604692, -11.16513)",
+            "maximum_x": -34.590950012207,
+            "packets": 79
+          },
+          "SnowPanda": {
+            "first": "(-47.93147, 2.559773, -7.8)",
+            "identity_position_error_m": 0.0,
+            "last": "(-32.62356, 1.451537, -11.79908)",
+            "maximum_x": -32.6235580444336,
+            "packets": 79
+          }
+        },
+        {
+          "SnowBunny1": {
+            "first": "(-47.63818, 2.537235, -11.31)",
+            "identity_position_error_m": 0.0,
+            "last": "(-34.59095, 1.604692, -11.16513)",
+            "maximum_x": -34.590950012207,
+            "packets": 79
+          },
+          "SnowPanda": {
+            "first": "(-47.93147, 2.559773, -7.8)",
+            "identity_position_error_m": 0.0,
+            "last": "(-32.62356, 1.451537, -11.79908)",
+            "maximum_x": -32.6235580444336,
+            "packets": 79
+          }
+        }
+      ],
+      "replay_of": "build 27 public natural journey, tick 120 on opposite shoulders, before the blocked merge",
+      "start_on_shoulders": {
+        "SnowBunny1": "(-47.89729, 2.555648, -11.31)",
+        "SnowPanda": "(-48.17809, 2.576211, -7.8)"
+      },
+      "static_sweep_hits": 0,
+      "unsupported_frames": 0,
+      "counts_real_packets": true,
+      "case": "spa_online_resident_merge",
+      "input_logs": [
+        ".qa-artifacts/20261204-104458-988050/spa_online_resident_merge/run.log",
+        ".qa-artifacts/20261204-104458-988050/spa_online_resident_merge/screenshots/residents-merge.json"
+      ],
+      "terminal_result": "SPA_ONLINE_RESIDENT_MERGE_RESULT failures=0",
+      "failed_checks": [],
+      "engine_exit_errors": [],
+      "frozen_packages": [
+        "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build30/city.pck sha256=a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8 unpacked_game_files=0",
+        "SERVER_PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build30/server.pck sha256=f045d4313da9fa31acf32952179b2583579deac21b8cfe44e83bb487f7657416 replaces_client_resources=false"
+      ]
+    }
+  ],
+  "public30": [
+    {
+      "admitted_origins": {
+        "SnowBunny1": "(-47.81934, 2.418776, 15.1806)",
+        "SnowPanda": "(-84.99998, 4.075968, 60.62878)"
+      },
+      "body_contacts_with_players": 0,
+      "closest_player_m": [
+        1.69999980926514,
+        3.31046509742737
+      ],
+      "downstream_on_original_route": {
+        "SnowBunny1": {
+          "original_street_offset_m": 9.39260280574672e-06,
+          "position": "(-34.46766, 1.595095, -11.20485)",
+          "same_original": true,
+          "tick": 476
+        },
+        "SnowPanda": {
+          "original_street_offset_m": 8.52992252475815e-06,
+          "position": "(-34.46129, 1.594592, -11.20693)",
+          "same_original": true,
+          "tick": 426
+        }
+      },
+      "initial_separation_m": 3.52121424674988,
+      "longest_resident_stops_ticks": {
+        "SnowBunny1": 34,
+        "SnowPanda": 34
+      },
+      "minimum_actual_pair_gap_m": 1.642862200737,
+      "minimum_pair_clearance_m": 1.63999999284744,
+      "parked_player_drift_m": [
+        0.0,
+        0.0
+      ],
+      "parked_players_after_settling": [
+        "(-46.9862, 2.469605, -9.5)",
+        "(-48.4, 2.560794, -4.5)"
+      ],
+      "received_motion_packets_per_client": [
+        {
+          "SnowBunny1": {
+            "first": "(-47.72455, 2.543416, -11.31)",
+            "identity_position_error_m": 0.0,
+            "last": "(-34.42657, 1.591896, -11.2181)",
+            "maximum_x": -34.4265670776367,
+            "packets": 80
+          },
+          "SnowPanda": {
+            "first": "(-48.01368, 2.565253, -7.8)",
+            "identity_position_error_m": 0.0,
+            "last": "(-32.46716, 1.439362, -11.84947)",
+            "maximum_x": -32.467155456543,
+            "packets": 80
+          }
+        },
+        {
+          "SnowBunny1": {
+            "first": "(-47.72455, 2.543416, -11.31)",
+            "identity_position_error_m": 0.0,
+            "last": "(-34.42657, 1.591896, -11.2181)",
+            "maximum_x": -34.4265670776367,
+            "packets": 80
+          },
+          "SnowPanda": {
+            "first": "(-48.01368, 2.565253, -7.8)",
+            "identity_position_error_m": 0.0,
+            "last": "(-32.46716, 1.439362, -11.84947)",
+            "maximum_x": -32.467155456543,
+            "packets": 80
+          }
+        }
+      ],
+      "replay_of": "build 27 public natural journey, tick 120 on opposite shoulders, before the blocked merge",
+      "start_on_shoulders": {
+        "SnowBunny1": "(-47.89729, 2.555648, -11.31)",
+        "SnowPanda": "(-48.17809, 2.576211, -7.8)"
+      },
+      "static_sweep_hits": 0,
+      "unsupported_frames": 0,
+      "counts_real_packets": true,
+      "case": "spa_online_resident_merge",
+      "input_logs": [
+        ".qa-artifacts/20261204-105312-514351/spa_online_resident_merge/run.log",
+        ".qa-artifacts/20261204-105312-514351/spa_online_resident_merge/screenshots/residents-merge.json"
+      ],
+      "terminal_result": "SPA_ONLINE_RESIDENT_MERGE_RESULT failures=0",
+      "failed_checks": [],
+      "engine_exit_errors": [],
+      "frozen_packages": [
+        "PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/.qa-artifacts/release-080-build30/public-30-city.pck sha256=a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8 unpacked_game_files=0",
+        "SERVER_PACK_UNDER_TEST /Users/wangtaizhi/兔兔的世界/releases/0.8.0-build30/server.pck sha256=f045d4313da9fa31acf32952179b2583579deac21b8cfe44e83bb487f7657416 replaces_client_resources=false"
+      ]
+    }
+  ]
+}

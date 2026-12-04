@@ -1,0 +1,44 @@
+{
+  "build": 30,
+  "client_sha256": "a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8",
+  "server_sha256": "f045d4313da9fa31acf32952179b2583579deac21b8cfe44e83bb487f7657416",
+  "archive": "player-diagnostics-build30.zip",
+  "bytes": 88279736,
+  "sha256": "5303abbb44d3ff3a6b1faa61ee12df93818ec9720c5cbde130b3f29c0c43e91e",
+  "zip_crc": "all entries passed",
+  "stored_manifests_checked_by_sha256": 202,
+  "embedded_images_decoded": 73,
+  "duplicate_image_references_followed_and_hash_verified": 1,
+  "unique_test_script_snapshots_verified": 15,
+  "test_overlay_indexed_runs": 33,
+  "required_in_scope_cases": {
+    "normal-before": ".qa-artifacts/20261204-113401-175771/spa_playthrough/run.log",
+    "receipt-after": ".qa-artifacts/20261204-120031-550363/spa_playthrough/run.log",
+    "receipt-held": ".qa-artifacts/20261204-120243-559211/spa_tip_receipt_race/run.log",
+    "gl-24": ".qa-artifacts/20261204-120700-220436/spa_gl_crossmap_memory/run.log",
+    "full-five-native": ".qa-artifacts/20261204-121252-499943/spa_island_walk/run.log",
+    "mature-foreground": ".qa-artifacts/20261204-121022-436364/spa_mature_garden/run.log",
+    "mature-unfocused": ".qa-artifacts/20261204-115237-377947/spa_mature_garden/run.log",
+    "native-view-walker": ".qa-artifacts/20261204-112316-007622/spa_online_two_resident_north_view/run.log",
+    "native-view-observer": ".qa-artifacts/20261204-112339-632884/spa_online_two_resident_north_observer/run.log"
+  },
+  "key_images_all_present": [
+    ".qa-artifacts/20261204-112316-007622/spa_online_two_resident_north_view/screenshots/two-players-pass-two-original-residents.png",
+    ".qa-artifacts/20261204-112339-632884/spa_online_two_resident_north_observer/screenshots/two-players-pass-two-original-residents.png",
+    ".qa-artifacts/20261204-120031-550363/spa_playthrough/screenshots/01-entrance-menu.png",
+    ".qa-artifacts/20261204-115237-377947/spa_occupied_performance/screenshots/operating-garden.png",
+    ".qa-artifacts/20261204-121022-436364/spa_mature_garden/screenshots/mature-garden.png",
+    ".qa-artifacts/20261204-115633-920178/spa_full_garden/screenshots/full-garden.png",
+    ".qa-artifacts/release-080-build30/public30-pools-review.jpg",
+    ".qa-artifacts/release-080-build30/public30-facilities-review.jpg",
+    ".qa-artifacts/release-080-build30/public30-camera-review.jpg",
+    ".qa-artifacts/release-080-build30/public30-catalog-review.jpg",
+    ".qa-artifacts/release-080-build30/public30-temperature-review.jpg",
+    ".qa-artifacts/release-080-build30/public30-interface-review.jpg"
+  ],
+  "receipt_comparison_exact_harness_before_and_after": [
+    "fixture-versions/d4b4f6ec54595a61c3d9f3207223909cea65ced8d535fc4814fa62fe2f9ee1b8/spa_playthrough.gd",
+    "fixture-versions/7b8a52a1fd79f2ab0f846508794516c78ba6d0d64680bbb9c35fde84edad3a29/spa_playthrough.gd"
+  ],
+  "game_pck_copies_in_zip": 0
+}

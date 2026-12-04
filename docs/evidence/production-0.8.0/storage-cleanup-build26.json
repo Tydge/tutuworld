@@ -1,0 +1,116 @@
+{
+  "before": {
+    "folder_bytes_allocated": 50088427520,
+    "file_lengths_total_bytes": 101360729853,
+    "filesystem_available_bytes": 5405818880
+  },
+  "after": {
+    "folder_bytes_allocated": 25359654912,
+    "file_lengths_total_bytes": 32512702272,
+    "filesystem_available_bytes": 25658593280
+  },
+  "categories": {
+    "archived_release": {
+      "files": 68,
+      "file_lengths_bytes": 12670357771
+    },
+    "archived_windows_extraction": {
+      "files": 45,
+      "file_lengths_bytes": 4803912348
+    },
+    "redundant_test_binary": {
+      "files": 214,
+      "file_lengths_bytes": 51111796300
+    },
+    "duplicate_test_image": {
+      "files": 134,
+      "file_lengths_bytes": 1722330
+    }
+  },
+  "files_released": 461,
+  "allocated_on_last_link_bytes": 23263682560,
+  "kept_complete_builds": [
+    "0.7.2",
+    "0.8.0-build22",
+    "0.8.0-build24",
+    "0.8.0-build25",
+    "0.8.0-build26"
+  ],
+  "archive_versions": [
+    "0.3.0",
+    "0.3.1",
+    "0.3.2",
+    "0.3.3",
+    "0.4.0",
+    "0.4.1",
+    "0.4.2",
+    "0.5.0",
+    "0.5.1",
+    "0.6.0",
+    "0.6.1",
+    "0.6.2",
+    "0.6.3",
+    "0.6.4",
+    "0.6.5",
+    "0.7.0",
+    "0.7.1",
+    "0.8.0",
+    "0.8.0-build23"
+  ],
+  "recovery_file_index": "storage-recovery-files-build26.json",
+  "cleanup_plan_sha256": "3c29339169301efef638a9a06e4d11b1286308c0827165e931a7e0c09cf9ba87",
+  "recovery": "The per-file index records original paths, lengths, SHA-256 and retained local or official host copies, including inner ZIP members. The journal records each intent before deletion and each completion. Document-linked evidence directories, private data, production packages and original photographs are protected.",
+  "raw_unlinks": 462,
+  "restored_after_cleanup": {
+    ".qa-artifacts/20261204-020601-168227/pack-harness/under-test.pck": {
+      "reason": "An in-progress camera test lazily reopened this path after the recorded cleanup. The original official download was unaffected. The exact hard link was restored and the interrupted section rerun in a new process.",
+      "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6",
+      "bytes": 260342844,
+      "allocated_cost_additional_bytes": 0
+    }
+  },
+  "cleanup_guard": "Future plans exclude current-day QA runs and older run directories named by running processes. The original cleanup baseline counts the initial unlink before restoring its existing inode as a new hard link.",
+  "verified_after_cleanup": {
+    "release_files_verified_against_sha256": 6,
+    "runtime_input_hashes_verified": 1323,
+    "native_title_started_in_isolated_save": "0.8.0 / build 26",
+    "macos_bundle_signature": true,
+    "rollback_builds_complete": [
+      22,
+      20
+    ],
+    "rollback_validation": {
+      "0.8.0-build22": {
+        "build": 22,
+        "manifest_signature_verified": true,
+        "signed_city_sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b",
+        "recorded_file_hashes_verified": 6,
+        "release_evidence": "docs/evidence/production-0.8.0/artifacts-build22.json"
+      },
+      "0.7.2": {
+        "build": 20,
+        "manifest_signature_verified": true,
+        "signed_city_sha256": "b45687d4ade50ff892eaa57e8e04ff850bb2ea8b22c20d27ed23525ecf231ffa",
+        "recorded_file_hashes_verified": 5,
+        "release_evidence": "docs/evidence/production-0.7.2/artifacts.json"
+      }
+    }
+  },
+  "earlier_apfs_space_sharing": {
+    "files_preserved": 5,
+    "identical_logical_bytes": 1185071480,
+    "filesystem_free_increase_during_comparison_bytes": 1162792960
+  },
+  "verified_recovery_index": {
+    "versions": 19,
+    "binaries": 76,
+    "file": "storage-archives-build26.json",
+    "individual_file_paths": 462,
+    "individual_file_index": "storage-recovery-files-build26.json"
+  },
+  "protected_files_sha256_unchanged": {
+    "local_saves_and_historical_save_backups": 8,
+    "posters_and_original_captures": 100,
+    "local_preferences": 1
+  }
+}

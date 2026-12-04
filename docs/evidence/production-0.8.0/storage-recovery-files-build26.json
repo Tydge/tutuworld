@@ -1,0 +1,2954 @@
+{
+ "plan_sha256": "3c29339169301efef638a9a06e4d11b1286308c0827165e931a7e0c09cf9ba87",
+ "files": {
+  "releases/0.3.2/TutuWorld-Windows.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.3.2/TutuWorld-Windows.zip",
+   "bytes": 82246628,
+   "sha256": "c75302dd2ec8bd488b62167c9fc861329b790451da0efda54c4a41c437d55203"
+  },
+  "releases/0.3.2/city.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.3.2/city.pck",
+   "bytes": 54805692,
+   "sha256": "a46cb3197190a0cfdef4939fa9dff3872d7eeb72d5140a5178dd20e30785c2cd"
+  },
+  "releases/0.3.2/server.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/tutuworld/releases/0.3.2/server.pck",
+   "bytes": 54929164,
+   "sha256": "e08420e0ccdc09fdd1211ecf5d665b53d238fd48617be59fa49f7df5c6f3ebf5"
+  },
+  "releases/0.6.1/TutuWorld-macOS.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.1/TutuWorld-macOS.zip",
+   "bytes": 271808307,
+   "sha256": "6d586dc59e149b4dad9eec42d618fdfb2ac996114703665cd07ad1fa76a7cba0"
+  },
+  "releases/0.6.1/TutuWorld-Windows.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.1/TutuWorld-Windows.zip",
+   "bytes": 259551418,
+   "sha256": "3e0af30f707386f415648418f980e919d44b3e10c60fc6070e5514a22e21d1d7"
+  },
+  "releases/0.6.1/city.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.1/city.pck",
+   "bytes": 251532872,
+   "sha256": "db8302cdef4ed5bcd2a03f11d04146a82df6552c80563c4c9417ac967e4ffe6c"
+  },
+  "releases/0.6.1/server.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/tutuworld/releases/0.6.1/server.pck",
+   "bytes": 178796808,
+   "sha256": "6da6d7e82062648a2173359e3a7401e4533ef5fe6669a81b6d2a4ac823a6d210"
+  },
+  "releases/0.6.1/windows/TutuWorld.exe": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.1/TutuWorld-Windows.zip!/TutuWorld-0.6.1/TutuWorld.exe",
+   "bytes": 104569856,
+   "sha256": "921294813bfbcc3c90dd3aca0421424dc5a5f97396eae5444fe9ecb0e936ac73",
+   "archive_sha256": "3e0af30f707386f415648418f980e919d44b3e10c60fc6070e5514a22e21d1d7",
+   "archive_bytes": 259551418
+  },
+  "releases/0.6.1/windows/TutuWorld.pck": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.1/TutuWorld-Windows.zip!/TutuWorld-0.6.1/TutuWorld.pck",
+   "bytes": 251532872,
+   "sha256": "db8302cdef4ed5bcd2a03f11d04146a82df6552c80563c4c9417ac967e4ffe6c",
+   "archive_sha256": "3e0af30f707386f415648418f980e919d44b3e10c60fc6070e5514a22e21d1d7",
+   "archive_bytes": 259551418
+  },
+  "releases/0.6.1/windows/x86_64/D3D12Core.dll": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.1/TutuWorld-Windows.zip!/TutuWorld-0.6.1/x86_64/D3D12Core.dll",
+   "bytes": 4821064,
+   "sha256": "560f9574372a52ab66ad95ee1222f1eb4c9f6161d8f6b7b025d89f684b07246c",
+   "archive_sha256": "3e0af30f707386f415648418f980e919d44b3e10c60fc6070e5514a22e21d1d7",
+   "archive_bytes": 259551418
+  },
+  "releases/0.4.2/TutuWorld-macOS.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.4.2/TutuWorld-macOS.zip",
+   "bytes": 114037258,
+   "sha256": "4163d2a498bce1b62ad6c2915f4ae4ad965236eecccf6506df5f8171627e7715"
+  },
+  "releases/0.4.2/TutuWorld-Windows.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.4.2/TutuWorld-Windows.zip",
+   "bytes": 95649214,
+   "sha256": "e66dcc561995cc1ff02cb687b8a6c98e5eac4bd4e2227480605be56e522e9f87"
+  },
+  "releases/0.4.2/city.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.4.2/city.pck",
+   "bytes": 75319028,
+   "sha256": "4275ba241552abfb5fa5177e9f409e7fe7f8297ede7dbd140deb32e5657cac1d"
+  },
+  "releases/0.4.2/server.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/tutuworld/releases/0.4.2/server.pck",
+   "bytes": 66663772,
+   "sha256": "0a60f719827c14ae630dd827dd257f31b54d9c43b1606e2bd4732136f0444da6"
+  },
+  "releases/0.4.2/windows/TutuWorld.exe": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.4.2/TutuWorld-Windows.zip!/TutuWorld-0.4.2/TutuWorld.exe",
+   "bytes": 104569856,
+   "sha256": "64c5766d2ad7368fe78ecdb4576771b66cf57bff1906b661e175be91d247eee4",
+   "archive_sha256": "e66dcc561995cc1ff02cb687b8a6c98e5eac4bd4e2227480605be56e522e9f87",
+   "archive_bytes": 95649214
+  },
+  "releases/0.4.2/windows/TutuWorld.pck": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.4.2/TutuWorld-Windows.zip!/TutuWorld-0.4.2/TutuWorld.pck",
+   "bytes": 75319028,
+   "sha256": "4275ba241552abfb5fa5177e9f409e7fe7f8297ede7dbd140deb32e5657cac1d",
+   "archive_sha256": "e66dcc561995cc1ff02cb687b8a6c98e5eac4bd4e2227480605be56e522e9f87",
+   "archive_bytes": 95649214
+  },
+  "releases/0.4.2/windows/x86_64/D3D12Core.dll": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.4.2/TutuWorld-Windows.zip!/TutuWorld-0.4.2/x86_64/D3D12Core.dll",
+   "bytes": 4821064,
+   "sha256": "560f9574372a52ab66ad95ee1222f1eb4c9f6161d8f6b7b025d89f684b07246c",
+   "archive_sha256": "e66dcc561995cc1ff02cb687b8a6c98e5eac4bd4e2227480605be56e522e9f87",
+   "archive_bytes": 95649214
+  },
+  "releases/0.3.0/city.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.3.0/city.pck",
+   "bytes": 54789936,
+   "sha256": "53dd7315d6ffe3c4378aab0cff75efd168a5ca674da5e02c412c1724be69a695"
+  },
+  "releases/0.4.1/TutuWorld-macOS.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.4.1/TutuWorld-macOS.zip",
+   "bytes": 113996342,
+   "sha256": "2dfe33c08d56bd07eaa50ec6eccaa50e8c3359171a26e94c7c3bedc85dcc2315"
+  },
+  "releases/0.4.1/TutuWorld-Windows.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.4.1/TutuWorld-Windows.zip",
+   "bytes": 95600410,
+   "sha256": "19e0cf39804d964dc5b8f2498f670db6369bcd326d10282713803acae6d89e76"
+  },
+  "releases/0.4.1/city.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.4.1/city.pck",
+   "bytes": 75271968,
+   "sha256": "8317b1ee6f279d8217e3da0180dbd20401e516e6295773dfafe80e2844fc89a1"
+  },
+  "releases/0.4.1/server.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/tutuworld/releases/0.4.1/server.pck",
+   "bytes": 66616440,
+   "sha256": "061896e80e84dfc716647f42201a9936dc72b6d81005f4949f6dacfa31ab1c79"
+  },
+  "releases/0.4.1/windows/TutuWorld.exe": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.4.1/TutuWorld-Windows.zip!/TutuWorld-0.4.1/TutuWorld.exe",
+   "bytes": 104569856,
+   "sha256": "adea77c2e92941fdcf6aa2d2b615f3c68b70503a78fdc44467c736a6a8d1ae80",
+   "archive_sha256": "19e0cf39804d964dc5b8f2498f670db6369bcd326d10282713803acae6d89e76",
+   "archive_bytes": 95600410
+  },
+  "releases/0.4.1/windows/TutuWorld.pck": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.4.1/TutuWorld-Windows.zip!/TutuWorld-0.4.1/TutuWorld.pck",
+   "bytes": 75271968,
+   "sha256": "8317b1ee6f279d8217e3da0180dbd20401e516e6295773dfafe80e2844fc89a1",
+   "archive_sha256": "19e0cf39804d964dc5b8f2498f670db6369bcd326d10282713803acae6d89e76",
+   "archive_bytes": 95600410
+  },
+  "releases/0.4.1/windows/x86_64/D3D12Core.dll": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.4.1/TutuWorld-Windows.zip!/TutuWorld-0.4.1/x86_64/D3D12Core.dll",
+   "bytes": 4821064,
+   "sha256": "560f9574372a52ab66ad95ee1222f1eb4c9f6161d8f6b7b025d89f684b07246c",
+   "archive_sha256": "19e0cf39804d964dc5b8f2498f670db6369bcd326d10282713803acae6d89e76",
+   "archive_bytes": 95600410
+  },
+  "releases/0.8.0-build23/TutuWorld-macOS.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0-build23/TutuWorld-macOS.zip",
+   "bytes": 345263599,
+   "sha256": "599b092f5b658efd0e49b05122c4cecf14ce99c6138a0e0c85d04c6e683212db"
+  },
+  "releases/0.8.0-build23/TutuWorld-Windows.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0-build23/TutuWorld-Windows.zip",
+   "bytes": 333005943,
+   "sha256": "4d1de8b1b4e9db13431f3d208cfaa8cb4f39cbc9aecbac06c56de0c659aa197f"
+  },
+  "releases/0.8.0-build23/city.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0-build23/city.pck",
+   "bytes": 260332036,
+   "sha256": "3e3100a164dcdf0f0bb321c4758752fd718616365df6d5054b1da98d6c631cbc"
+  },
+  "releases/0.8.0-build23/server.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/tutuworld/releases/0.8.0-build23/server.pck",
+   "bytes": 224256760,
+   "sha256": "ce0aa48d72876776206bd070edde2dc52f4c4644ffde031ca4f7c55108f7449b"
+  },
+  "releases/0.8.0-build23/windows/TutuWorld.exe": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0-build23/TutuWorld-Windows.zip!/TutuWorld-0.8.0/TutuWorld.exe",
+   "bytes": 104569856,
+   "sha256": "065225cfb5238028ce6671104fa440b27f92b831d6ad9cedd098923d0ff4bf77",
+   "archive_sha256": "4d1de8b1b4e9db13431f3d208cfaa8cb4f39cbc9aecbac06c56de0c659aa197f",
+   "archive_bytes": 333005943
+  },
+  "releases/0.8.0-build23/windows/TutuWorld.pck": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0-build23/TutuWorld-Windows.zip!/TutuWorld-0.8.0/TutuWorld.pck",
+   "bytes": 327613204,
+   "sha256": "2f86478a8e188067a4504a6971a966914e3cb95b859c18f2f6da484441b54547",
+   "archive_sha256": "4d1de8b1b4e9db13431f3d208cfaa8cb4f39cbc9aecbac06c56de0c659aa197f",
+   "archive_bytes": 333005943
+  },
+  "releases/0.8.0-build23/windows/x86_64/D3D12Core.dll": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0-build23/TutuWorld-Windows.zip!/TutuWorld-0.8.0/x86_64/D3D12Core.dll",
+   "bytes": 4821064,
+   "sha256": "560f9574372a52ab66ad95ee1222f1eb4c9f6161d8f6b7b025d89f684b07246c",
+   "archive_sha256": "4d1de8b1b4e9db13431f3d208cfaa8cb4f39cbc9aecbac06c56de0c659aa197f",
+   "archive_bytes": 333005943
+  },
+  "releases/0.4.0/TutuWorld-macOS.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.4.0/TutuWorld-macOS.zip",
+   "bytes": 114972583,
+   "sha256": "341957de373b63a47bf464262ac3bd8228d2cba4f422c77f0f415c02ee0ee48d"
+  },
+  "releases/0.4.0/TutuWorld-Windows.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.4.0/TutuWorld-Windows.zip",
+   "bytes": 94356620,
+   "sha256": "2ef372c99cedf4f690bc4dea7aef51e8b3d61827cddbe8e6fed2bce701c260a2"
+  },
+  "releases/0.4.0/city.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.4.0/city.pck",
+   "bytes": 72060360,
+   "sha256": "ef7b51f44d3426f8b8160946d2ca8b8648d96eede5856c6f4fd1c4bab84102f5"
+  },
+  "releases/0.4.0/server.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/tutuworld/releases/0.4.0/server.pck",
+   "bytes": 66572944,
+   "sha256": "37d3981083c12a6c367ad9c336088eb20bde5d9b9e6dadd5facfde85073bb12e"
+  },
+  "releases/0.4.0/windows/TutuWorld.exe": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.4.0/TutuWorld-Windows.zip!/TutuWorld-0.4.0/TutuWorld.exe",
+   "bytes": 104569856,
+   "sha256": "317f3fc6365b4e8fc08567dbf3ae092317fe4d6044d146f76da8a1975a2fef0b",
+   "archive_sha256": "2ef372c99cedf4f690bc4dea7aef51e8b3d61827cddbe8e6fed2bce701c260a2",
+   "archive_bytes": 94356620
+  },
+  "releases/0.4.0/windows/TutuWorld.pck": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.4.0/TutuWorld-Windows.zip!/TutuWorld-0.4.0/TutuWorld.pck",
+   "bytes": 72060360,
+   "sha256": "ef7b51f44d3426f8b8160946d2ca8b8648d96eede5856c6f4fd1c4bab84102f5",
+   "archive_sha256": "2ef372c99cedf4f690bc4dea7aef51e8b3d61827cddbe8e6fed2bce701c260a2",
+   "archive_bytes": 94356620
+  },
+  "releases/0.4.0/windows/x86_64/D3D12Core.dll": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.4.0/TutuWorld-Windows.zip!/TutuWorld-0.4.0/x86_64/D3D12Core.dll",
+   "bytes": 4821064,
+   "sha256": "560f9574372a52ab66ad95ee1222f1eb4c9f6161d8f6b7b025d89f684b07246c",
+   "archive_sha256": "2ef372c99cedf4f690bc4dea7aef51e8b3d61827cddbe8e6fed2bce701c260a2",
+   "archive_bytes": 94356620
+  },
+  "releases/0.5.1/TutuWorld-macOS.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.5.1/TutuWorld-macOS.zip",
+   "bytes": 139137650,
+   "sha256": "e1db43ca9fa92bb11c9257887af3914c54f194bbd054af176a95f4abc2859829"
+  },
+  "releases/0.5.1/TutuWorld-Windows.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.5.1/TutuWorld-Windows.zip",
+   "bytes": 126878603,
+   "sha256": "13ca3e1ec3bbd260ca9438d90f74d9bc4512eef6e0c812ddedcfd64aef4af199"
+  },
+  "releases/0.5.1/city.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.5.1/city.pck",
+   "bytes": 116557312,
+   "sha256": "54aee7374a9c5417ec9d74835bdafc30ee7adfb0458e1b5d872457db1194f665"
+  },
+  "releases/0.5.1/server.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/tutuworld/releases/0.5.1/server.pck",
+   "bytes": 97209840,
+   "sha256": "a40e52e52a8ea99909bcea04682ddf0ab82861de678aa27e83c58c570dff9261"
+  },
+  "releases/0.5.1/windows/TutuWorld.exe": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.5.1/TutuWorld-Windows.zip!/TutuWorld-0.5.1/TutuWorld.exe",
+   "bytes": 104569856,
+   "sha256": "a266f9ffa911de0c69cf79e5de1fa1243918163756f7209f687c7c0405124cf7",
+   "archive_sha256": "13ca3e1ec3bbd260ca9438d90f74d9bc4512eef6e0c812ddedcfd64aef4af199",
+   "archive_bytes": 126878603
+  },
+  "releases/0.5.1/windows/TutuWorld.pck": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.5.1/TutuWorld-Windows.zip!/TutuWorld-0.5.1/TutuWorld.pck",
+   "bytes": 116557312,
+   "sha256": "54aee7374a9c5417ec9d74835bdafc30ee7adfb0458e1b5d872457db1194f665",
+   "archive_sha256": "13ca3e1ec3bbd260ca9438d90f74d9bc4512eef6e0c812ddedcfd64aef4af199",
+   "archive_bytes": 126878603
+  },
+  "releases/0.5.1/windows/x86_64/D3D12Core.dll": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.5.1/TutuWorld-Windows.zip!/TutuWorld-0.5.1/x86_64/D3D12Core.dll",
+   "bytes": 4821064,
+   "sha256": "560f9574372a52ab66ad95ee1222f1eb4c9f6161d8f6b7b025d89f684b07246c",
+   "archive_sha256": "13ca3e1ec3bbd260ca9438d90f74d9bc4512eef6e0c812ddedcfd64aef4af199",
+   "archive_bytes": 126878603
+  },
+  "releases/0.7.0/TutuWorld-macOS.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.0/TutuWorld-macOS.zip",
+   "bytes": 293284485,
+   "sha256": "050ac3741ab5386d4a7ecb8b529f1b4fcfc2decdb15645a2e8a73566a68b1e42"
+  },
+  "releases/0.7.0/TutuWorld-Windows.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.0/TutuWorld-Windows.zip",
+   "bytes": 281030036,
+   "sha256": "ee1351a74d7d2b2daf29c7767ae9d321ce1a5df174ba52b51d5a2f3542352808"
+  },
+  "releases/0.7.0/city.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.0/city.pck",
+   "bytes": 264614260,
+   "sha256": "86425e91037c3173a5f48d8faa6e5e2fa33e25b611c74aa5b2c61294e2db2f66"
+  },
+  "releases/0.7.0/server.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/tutuworld/releases/0.7.0/server.pck",
+   "bytes": 200783872,
+   "sha256": "28df33fa523bd5cf08aa61f79171e6d62f6215f4eab410d1909b2959e500b5b5"
+  },
+  "releases/0.7.0/windows/TutuWorld.exe": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.0/TutuWorld-Windows.zip!/TutuWorld-0.7.0/TutuWorld.exe",
+   "bytes": 104569856,
+   "sha256": "abbb1b652398f034c268e0e1fb06768efe174e0d39356df0b963cab9f99c807b",
+   "archive_sha256": "ee1351a74d7d2b2daf29c7767ae9d321ce1a5df174ba52b51d5a2f3542352808",
+   "archive_bytes": 281030036
+  },
+  "releases/0.7.0/windows/TutuWorld.pck": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.0/TutuWorld-Windows.zip!/TutuWorld-0.7.0/TutuWorld.pck",
+   "bytes": 273504020,
+   "sha256": "fe94b82dc45e61b7ef8249bd40e0b51001c10e64438527b09fdae5eb14e9d998",
+   "archive_sha256": "ee1351a74d7d2b2daf29c7767ae9d321ce1a5df174ba52b51d5a2f3542352808",
+   "archive_bytes": 281030036
+  },
+  "releases/0.7.0/windows/x86_64/D3D12Core.dll": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.0/TutuWorld-Windows.zip!/TutuWorld-0.7.0/x86_64/D3D12Core.dll",
+   "bytes": 4821064,
+   "sha256": "560f9574372a52ab66ad95ee1222f1eb4c9f6161d8f6b7b025d89f684b07246c",
+   "archive_sha256": "ee1351a74d7d2b2daf29c7767ae9d321ce1a5df174ba52b51d5a2f3542352808",
+   "archive_bytes": 281030036
+  },
+  "releases/0.6.2/TutuWorld-macOS.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.2/TutuWorld-macOS.zip",
+   "bytes": 271809977,
+   "sha256": "12608ab1ca6c4ff5c1364eb1830384623cb5a043112f24bd6417b2ed646f1c06"
+  },
+  "releases/0.6.2/TutuWorld-Windows.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.2/TutuWorld-Windows.zip",
+   "bytes": 259555296,
+   "sha256": "decc3623e61113160cebd7c2347ceacda86fbf490749057bdaa1086659218e9e"
+  },
+  "releases/0.6.2/city.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.2/city.pck",
+   "bytes": 251533144,
+   "sha256": "355f3048426a6bb48746a42ba3ba8a9cd3a2e7972c8a6dfc20c291e6f4eeff5c"
+  },
+  "releases/0.6.2/server.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/tutuworld/releases/0.6.2/server.pck",
+   "bytes": 178797080,
+   "sha256": "1498ae9de1e8b0fa31e1ebd37733e4052a5bab79c43a3285dbf9d192ad59518d"
+  },
+  "releases/0.6.2/windows/TutuWorld.exe": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.2/TutuWorld-Windows.zip!/TutuWorld-0.6.2/TutuWorld.exe",
+   "bytes": 104569856,
+   "sha256": "017f6c96ba479220e1b231b09fd18ee9e0b8d41c35385d85ab5f6fd0de715f79",
+   "archive_sha256": "decc3623e61113160cebd7c2347ceacda86fbf490749057bdaa1086659218e9e",
+   "archive_bytes": 259555296
+  },
+  "releases/0.6.2/windows/TutuWorld.pck": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.2/TutuWorld-Windows.zip!/TutuWorld-0.6.2/TutuWorld.pck",
+   "bytes": 251533144,
+   "sha256": "355f3048426a6bb48746a42ba3ba8a9cd3a2e7972c8a6dfc20c291e6f4eeff5c",
+   "archive_sha256": "decc3623e61113160cebd7c2347ceacda86fbf490749057bdaa1086659218e9e",
+   "archive_bytes": 259555296
+  },
+  "releases/0.6.2/windows/x86_64/D3D12Core.dll": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.2/TutuWorld-Windows.zip!/TutuWorld-0.6.2/x86_64/D3D12Core.dll",
+   "bytes": 4821064,
+   "sha256": "560f9574372a52ab66ad95ee1222f1eb4c9f6161d8f6b7b025d89f684b07246c",
+   "archive_sha256": "decc3623e61113160cebd7c2347ceacda86fbf490749057bdaa1086659218e9e",
+   "archive_bytes": 259555296
+  },
+  "releases/0.8.0/TutuWorld-macOS.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0/TutuWorld-macOS.zip",
+   "bytes": 345012482,
+   "sha256": "1f9a85d160b4422d234783fd6dc1f04a6c0bf242ec89facb19f49f1948931999"
+  },
+  "releases/0.8.0/TutuWorld-Windows.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0/TutuWorld-Windows.zip",
+   "bytes": 332749011,
+   "sha256": "9c894f2741e447c7f0bc1cce736d9cfda4ff47e6a68f9a788e91f87dbb443ba1"
+  },
+  "releases/0.8.0/city.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0/city.pck",
+   "bytes": 260094372,
+   "sha256": "475389f49e733f8e52a7d218df7bbda5a3c9912777a2653515577aea491dacfb"
+  },
+  "releases/0.8.0/server.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/tutuworld/releases/0.8.0/server.pck",
+   "bytes": 223993736,
+   "sha256": "1898cc1a2530f605ff3822dc8280e4d4b2c5641447a20510ebfedb71e6ad5d25"
+  },
+  "releases/0.8.0/windows/TutuWorld.exe": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0/TutuWorld-Windows.zip!/TutuWorld-0.8.0/TutuWorld.exe",
+   "bytes": 104569856,
+   "sha256": "701f0e7940695df3b4e6f4863e79c0582bcee7e3a32ff765717a763a99316cf7",
+   "archive_sha256": "9c894f2741e447c7f0bc1cce736d9cfda4ff47e6a68f9a788e91f87dbb443ba1",
+   "archive_bytes": 332749011
+  },
+  "releases/0.8.0/windows/TutuWorld.pck": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0/TutuWorld-Windows.zip!/TutuWorld-0.8.0/TutuWorld.pck",
+   "bytes": 327353188,
+   "sha256": "302d38f970c2322e609002256f7aa2bc162d4cb0bc50b1a4e0ba64e35f52513c",
+   "archive_sha256": "9c894f2741e447c7f0bc1cce736d9cfda4ff47e6a68f9a788e91f87dbb443ba1",
+   "archive_bytes": 332749011
+  },
+  "releases/0.8.0/windows/x86_64/D3D12Core.dll": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0/TutuWorld-Windows.zip!/TutuWorld-0.8.0/x86_64/D3D12Core.dll",
+   "bytes": 4821064,
+   "sha256": "560f9574372a52ab66ad95ee1222f1eb4c9f6161d8f6b7b025d89f684b07246c",
+   "archive_sha256": "9c894f2741e447c7f0bc1cce736d9cfda4ff47e6a68f9a788e91f87dbb443ba1",
+   "archive_bytes": 332749011
+  },
+  "releases/0.3.1/city.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.3.1/city.pck",
+   "bytes": 54801936,
+   "sha256": "92f050b697c5e23e1844f7846181286f6453e8e2835cd04fce781ade10fe55f1"
+  },
+  "releases/0.6.0/TutuWorld-macOS.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.0/TutuWorld-macOS.zip",
+   "bytes": 271917842,
+   "sha256": "b23066f3d70d4bfb45742495273bc7a9badcba7c3a78c2cfba0a5992c6db5f91"
+  },
+  "releases/0.6.0/TutuWorld-Windows.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.0/TutuWorld-Windows.zip",
+   "bytes": 259655220,
+   "sha256": "8febb50895ba28f243961fc78b82b7f2962557dd58ad41aba03debf83507a4e7"
+  },
+  "releases/0.6.0/city.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.0/city.pck",
+   "bytes": 251640096,
+   "sha256": "f3a4014e51a456a5ddc9d6c926e27cd66e04ee75c003e23481ef42ddf3f6598f"
+  },
+  "releases/0.6.0/server.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/tutuworld/releases/0.6.0/server.pck",
+   "bytes": 178902656,
+   "sha256": "bdda47018d70446ea8d41f18dbbb6c8aa09d192c62e5ee0431375fe6d0990c8e"
+  },
+  "releases/0.6.0/windows/TutuWorld.exe": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.0/TutuWorld-Windows.zip!/TutuWorld-0.6.0/TutuWorld.exe",
+   "bytes": 104569856,
+   "sha256": "e11c6a228ca551319b36ce18496398d5927005b483eb916c1411dac1929e549a",
+   "archive_sha256": "8febb50895ba28f243961fc78b82b7f2962557dd58ad41aba03debf83507a4e7",
+   "archive_bytes": 259655220
+  },
+  "releases/0.6.0/windows/TutuWorld.pck": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.0/TutuWorld-Windows.zip!/TutuWorld-0.6.0/TutuWorld.pck",
+   "bytes": 251640096,
+   "sha256": "f3a4014e51a456a5ddc9d6c926e27cd66e04ee75c003e23481ef42ddf3f6598f",
+   "archive_sha256": "8febb50895ba28f243961fc78b82b7f2962557dd58ad41aba03debf83507a4e7",
+   "archive_bytes": 259655220
+  },
+  "releases/0.6.0/windows/x86_64/D3D12Core.dll": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.0/TutuWorld-Windows.zip!/TutuWorld-0.6.0/x86_64/D3D12Core.dll",
+   "bytes": 4821064,
+   "sha256": "560f9574372a52ab66ad95ee1222f1eb4c9f6161d8f6b7b025d89f684b07246c",
+   "archive_sha256": "8febb50895ba28f243961fc78b82b7f2962557dd58ad41aba03debf83507a4e7",
+   "archive_bytes": 259655220
+  },
+  "releases/0.6.5/TutuWorld-macOS.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.5/TutuWorld-macOS.zip",
+   "bytes": 272134937,
+   "sha256": "221a2b3ec0df26b355edcf1cc66a3d2a1ec236e43b28b29d1d57617565c24822"
+  },
+  "releases/0.6.5/TutuWorld-Windows.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.5/TutuWorld-Windows.zip",
+   "bytes": 259871068,
+   "sha256": "9fa19c4915edc9c0fda22aa72050c889d341ee800e55876e5a65a043610a9602"
+  },
+  "releases/0.6.5/city.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.5/city.pck",
+   "bytes": 251882812,
+   "sha256": "8214d79ac0219020b3f01113a8aa5a951e459995e2a733575af3e0b218ab7d29"
+  },
+  "releases/0.6.5/server.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/tutuworld/releases/0.6.5/server.pck",
+   "bytes": 179152604,
+   "sha256": "14b7c229d58af38c7cad2667f9c2d770bc6b13d2acd1f943f45f8c4e83cd762d"
+  },
+  "releases/0.6.5/windows/TutuWorld.exe": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.5/TutuWorld-Windows.zip!/TutuWorld-0.6.5/TutuWorld.exe",
+   "bytes": 104569856,
+   "sha256": "30d582aed59ce03e8bc6237fa378a57ee74fc9e6b4779a33706a5bdeb5822277",
+   "archive_sha256": "9fa19c4915edc9c0fda22aa72050c889d341ee800e55876e5a65a043610a9602",
+   "archive_bytes": 259871068
+  },
+  "releases/0.6.5/windows/TutuWorld.pck": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.5/TutuWorld-Windows.zip!/TutuWorld-0.6.5/TutuWorld.pck",
+   "bytes": 251882812,
+   "sha256": "8214d79ac0219020b3f01113a8aa5a951e459995e2a733575af3e0b218ab7d29",
+   "archive_sha256": "9fa19c4915edc9c0fda22aa72050c889d341ee800e55876e5a65a043610a9602",
+   "archive_bytes": 259871068
+  },
+  "releases/0.6.5/windows/x86_64/D3D12Core.dll": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.5/TutuWorld-Windows.zip!/TutuWorld-0.6.5/x86_64/D3D12Core.dll",
+   "bytes": 4821064,
+   "sha256": "560f9574372a52ab66ad95ee1222f1eb4c9f6161d8f6b7b025d89f684b07246c",
+   "archive_sha256": "9fa19c4915edc9c0fda22aa72050c889d341ee800e55876e5a65a043610a9602",
+   "archive_bytes": 259871068
+  },
+  "releases/0.5.0/TutuWorld-macOS.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.5.0/TutuWorld-macOS.zip",
+   "bytes": 134702893,
+   "sha256": "e22bbb3dbab0e915ed8691db09476787edf18ff8f0a04503c311b925a329eeae"
+  },
+  "releases/0.5.0/TutuWorld-Windows.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.5.0/TutuWorld-Windows.zip",
+   "bytes": 122446242,
+   "sha256": "5f4c8a84f777b75e558a523c835d9a524bab3917123c6213e096aaaa8b10a894"
+  },
+  "releases/0.5.0/city.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.5.0/city.pck",
+   "bytes": 111935280,
+   "sha256": "a9d927ddd262303286c08fd4c05f6a34fd5a423e71f6a0d775062a4239e3f11b"
+  },
+  "releases/0.5.0/server.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/tutuworld/releases/0.5.0/server.pck",
+   "bytes": 92584000,
+   "sha256": "3273041c3bef1e395d81051f7b518f3c67b4a35e59dbfa56bb5232059219aac2"
+  },
+  "releases/0.5.0/windows/TutuWorld.exe": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.5.0/TutuWorld-Windows.zip!/TutuWorld-0.5.0/TutuWorld.exe",
+   "bytes": 104569856,
+   "sha256": "cc91b8672185f0acde2fcb3562eb7a82764fbea02e1accae1c1eb667654c7142",
+   "archive_sha256": "5f4c8a84f777b75e558a523c835d9a524bab3917123c6213e096aaaa8b10a894",
+   "archive_bytes": 122446242
+  },
+  "releases/0.5.0/windows/TutuWorld.pck": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.5.0/TutuWorld-Windows.zip!/TutuWorld-0.5.0/TutuWorld.pck",
+   "bytes": 111935280,
+   "sha256": "a9d927ddd262303286c08fd4c05f6a34fd5a423e71f6a0d775062a4239e3f11b",
+   "archive_sha256": "5f4c8a84f777b75e558a523c835d9a524bab3917123c6213e096aaaa8b10a894",
+   "archive_bytes": 122446242
+  },
+  "releases/0.5.0/windows/x86_64/D3D12Core.dll": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.5.0/TutuWorld-Windows.zip!/TutuWorld-0.5.0/x86_64/D3D12Core.dll",
+   "bytes": 4821064,
+   "sha256": "560f9574372a52ab66ad95ee1222f1eb4c9f6161d8f6b7b025d89f684b07246c",
+   "archive_sha256": "5f4c8a84f777b75e558a523c835d9a524bab3917123c6213e096aaaa8b10a894",
+   "archive_bytes": 122446242
+  },
+  "releases/0.7.1/TutuWorld-macOS.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.1/TutuWorld-macOS.zip",
+   "bytes": 293288865,
+   "sha256": "8607d10273663b95e026b72b87cd7df065c3b81ad719fe647813345fdb53095b"
+  },
+  "releases/0.7.1/TutuWorld-Windows.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.1/TutuWorld-Windows.zip",
+   "bytes": 281031986,
+   "sha256": "ebe2fc6805d54a55a64fe0114ba8355ac90fa818948c2a9d584a6de6fd6fb28e"
+  },
+  "releases/0.7.1/city.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.1/city.pck",
+   "bytes": 264614228,
+   "sha256": "a8c9ff504cace16699ab14b9db82423abd2aaf8fb024033f6c232fb025aaefb5"
+  },
+  "releases/0.7.1/server.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/tutuworld/releases/0.7.1/server.pck",
+   "bytes": 200783872,
+   "sha256": "02115b13516c22b0d50c6fff66127ba21e01df2b1afe2c3730105690dca7badb"
+  },
+  "releases/0.7.1/windows/TutuWorld.exe": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.1/TutuWorld-Windows.zip!/TutuWorld-0.7.1/TutuWorld.exe",
+   "bytes": 104569856,
+   "sha256": "e74857a097abc3fdb4e63908f9c128173891183cba76292044805e7603eecd5e",
+   "archive_sha256": "ebe2fc6805d54a55a64fe0114ba8355ac90fa818948c2a9d584a6de6fd6fb28e",
+   "archive_bytes": 281031986
+  },
+  "releases/0.7.1/windows/TutuWorld.pck": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.1/TutuWorld-Windows.zip!/TutuWorld-0.7.1/TutuWorld.pck",
+   "bytes": 273504020,
+   "sha256": "72adf3441bd3ddcfffcfa85d531dc5f5aac774c6c5eb598a3234cdc4b5ee9b32",
+   "archive_sha256": "ebe2fc6805d54a55a64fe0114ba8355ac90fa818948c2a9d584a6de6fd6fb28e",
+   "archive_bytes": 281031986
+  },
+  "releases/0.7.1/windows/x86_64/D3D12Core.dll": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.1/TutuWorld-Windows.zip!/TutuWorld-0.7.1/x86_64/D3D12Core.dll",
+   "bytes": 4821064,
+   "sha256": "560f9574372a52ab66ad95ee1222f1eb4c9f6161d8f6b7b025d89f684b07246c",
+   "archive_sha256": "ebe2fc6805d54a55a64fe0114ba8355ac90fa818948c2a9d584a6de6fd6fb28e",
+   "archive_bytes": 281031986
+  },
+  "releases/0.3.3/TutuWorld-Windows.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.3.3/TutuWorld-Windows.zip",
+   "bytes": 84118286,
+   "sha256": "c9dfdd0a39562b17e6bc77d6f61aa12672e01bbbe682cb2cef3b76330d9c4ce2"
+  },
+  "releases/0.3.3/city.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.3.3/city.pck",
+   "bytes": 57399064,
+   "sha256": "1ab33e08d325826819c7e7b6688ae533dc551e85d145903c4c6a3cb56d4ada9b"
+  },
+  "releases/0.3.3/server.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/tutuworld/releases/0.3.3/server.pck",
+   "bytes": 57524408,
+   "sha256": "4f0dd3c7349d49092d4ca922425438993a094b298ea8936d634b06ff0d89daaf"
+  },
+  "releases/0.6.4/TutuWorld-macOS.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.4/TutuWorld-macOS.zip",
+   "bytes": 272044622,
+   "sha256": "eec066bbda95bb7cee9ed8739c9e3ed653f0cb3ad373465ac78b957a4d527dc2"
+  },
+  "releases/0.6.4/TutuWorld-Windows.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.4/TutuWorld-Windows.zip",
+   "bytes": 259788586,
+   "sha256": "2ca4a087a3ab6234a92802a53bb616e5a2c00ea7ef3acc49fdb489389edd28c9"
+  },
+  "releases/0.6.4/city.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.4/city.pck",
+   "bytes": 251772684,
+   "sha256": "abbbb6f9e3fd0e800316bc05748e6af3155f4ad229c748a5179e1098691222bc"
+  },
+  "releases/0.6.4/server.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/tutuworld/releases/0.6.4/server.pck",
+   "bytes": 179042444,
+   "sha256": "424207d6e885a7493e288c1a3a6ff19d9b299876c0b841c72053dcd4ed451e66"
+  },
+  "releases/0.6.4/windows/TutuWorld.exe": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.4/TutuWorld-Windows.zip!/TutuWorld-0.6.4/TutuWorld.exe",
+   "bytes": 104569856,
+   "sha256": "3cf6d2864cb365257a9c8c9ebcc138da461767c9eeed0c7fbbde1b3b8e272b03",
+   "archive_sha256": "2ca4a087a3ab6234a92802a53bb616e5a2c00ea7ef3acc49fdb489389edd28c9",
+   "archive_bytes": 259788586
+  },
+  "releases/0.6.4/windows/TutuWorld.pck": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.4/TutuWorld-Windows.zip!/TutuWorld-0.6.4/TutuWorld.pck",
+   "bytes": 251772684,
+   "sha256": "abbbb6f9e3fd0e800316bc05748e6af3155f4ad229c748a5179e1098691222bc",
+   "archive_sha256": "2ca4a087a3ab6234a92802a53bb616e5a2c00ea7ef3acc49fdb489389edd28c9",
+   "archive_bytes": 259788586
+  },
+  "releases/0.6.4/windows/x86_64/D3D12Core.dll": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.4/TutuWorld-Windows.zip!/TutuWorld-0.6.4/x86_64/D3D12Core.dll",
+   "bytes": 4821064,
+   "sha256": "560f9574372a52ab66ad95ee1222f1eb4c9f6161d8f6b7b025d89f684b07246c",
+   "archive_sha256": "2ca4a087a3ab6234a92802a53bb616e5a2c00ea7ef3acc49fdb489389edd28c9",
+   "archive_bytes": 259788586
+  },
+  "releases/0.6.3/TutuWorld-macOS.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.3/TutuWorld-macOS.zip",
+   "bytes": 271851501,
+   "sha256": "590a3ac729b20058863cb691e882737a09fb85648bb4a247711153ea0a0636ff"
+  },
+  "releases/0.6.3/TutuWorld-Windows.zip": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.3/TutuWorld-Windows.zip",
+   "bytes": 259590029,
+   "sha256": "a2e019a270ddeba7c3f204c5f25faf112bb4e7fe0b0846e0753f9951369b4784"
+  },
+  "releases/0.6.3/city.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.3/city.pck",
+   "bytes": 251568560,
+   "sha256": "c6126ac7e80f3098a73ae36e5fe4a13af490e04cb237f3e2214ef941c7adb886"
+  },
+  "releases/0.6.3/server.pck": {
+   "reason": "archived_release",
+   "proof": "/srv/tutuworld/releases/0.6.3/server.pck",
+   "bytes": 178833792,
+   "sha256": "1d861813109df41cc3eba0b60236ec8271a245b88c82467ace062e4212cdad4f"
+  },
+  "releases/0.6.3/windows/TutuWorld.exe": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.3/TutuWorld-Windows.zip!/TutuWorld-0.6.3/TutuWorld.exe",
+   "bytes": 104569856,
+   "sha256": "ade0976064d29927e6bb5c78370fffe1a2494b659a5bd45844800f0eeea52b0a",
+   "archive_sha256": "a2e019a270ddeba7c3f204c5f25faf112bb4e7fe0b0846e0753f9951369b4784",
+   "archive_bytes": 259590029
+  },
+  "releases/0.6.3/windows/TutuWorld.pck": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.3/TutuWorld-Windows.zip!/TutuWorld-0.6.3/TutuWorld.pck",
+   "bytes": 251568560,
+   "sha256": "c6126ac7e80f3098a73ae36e5fe4a13af490e04cb237f3e2214ef941c7adb886",
+   "archive_sha256": "a2e019a270ddeba7c3f204c5f25faf112bb4e7fe0b0846e0753f9951369b4784",
+   "archive_bytes": 259590029
+  },
+  "releases/0.6.3/windows/x86_64/D3D12Core.dll": {
+   "reason": "archived_windows_extraction",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.3/TutuWorld-Windows.zip!/TutuWorld-0.6.3/x86_64/D3D12Core.dll",
+   "bytes": 4821064,
+   "sha256": "560f9574372a52ab66ad95ee1222f1eb4c9f6161d8f6b7b025d89f684b07246c",
+   "archive_sha256": "a2e019a270ddeba7c3f204c5f25faf112bb4e7fe0b0846e0753f9951369b4784",
+   "archive_bytes": 259590029
+  },
+  ".qa-artifacts/063-builders/native15-final/兔兔的世界.app/Contents/MacOS/兔兔的世界": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.3/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/MacOS/兔兔的世界",
+   "bytes": 185671040,
+   "sha256": "c601e783062397b313ebee379d2788fc60ad8e4fda00cb9d173c3058b12fa020",
+   "archive_sha256": "590a3ac729b20058863cb691e882737a09fb85648bb4a247711153ea0a0636ff",
+   "archive_bytes": 271851501
+  },
+  ".qa-artifacts/063-builders/native15-final/兔兔的世界.app/Contents/Resources/兔兔的世界.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.3/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/Resources/兔兔的世界.pck",
+   "bytes": 232098668,
+   "sha256": "6e5cf9d84b443a26480ee75787a4b2290a8baf5a53bbd45caa2dca85dbac9e88",
+   "archive_sha256": "590a3ac729b20058863cb691e882737a09fb85648bb4a247711153ea0a0636ff",
+   "archive_bytes": 271851501
+  },
+  ".qa-artifacts/063-builders/public-download/build-15.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.3/TutuWorld-Windows.zip!/TutuWorld-0.6.3/TutuWorld.pck",
+   "bytes": 251568560,
+   "sha256": "c6126ac7e80f3098a73ae36e5fe4a13af490e04cb237f3e2214ef941c7adb886",
+   "archive_sha256": "a2e019a270ddeba7c3f204c5f25faf112bb4e7fe0b0846e0753f9951369b4784",
+   "archive_bytes": 259590029
+  },
+  ".qa-artifacts/063-builders/native14/兔兔的世界.app/Contents/MacOS/兔兔的世界": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.2/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/MacOS/兔兔的世界",
+   "bytes": 185671040,
+   "sha256": "2183fd11ac50a0ac932a7422700984df45a56c485bb2770fef87675dc9c8e48b",
+   "archive_sha256": "12608ab1ca6c4ff5c1364eb1830384623cb5a043112f24bd6417b2ed646f1c06",
+   "archive_bytes": 271809977
+  },
+  ".qa-artifacts/063-builders/native14/兔兔的世界.app/Contents/Resources/兔兔的世界.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.2/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/Resources/兔兔的世界.pck",
+   "bytes": 232063252,
+   "sha256": "8745669306fb2785804801492829683b36b08b509634c5cabdf8e4e5e3433653",
+   "archive_sha256": "12608ab1ca6c4ff5c1364eb1830384623cb5a043112f24bd6417b2ed646f1c06",
+   "archive_bytes": 271809977
+  },
+  ".qa-artifacts/20261203-025506-650755/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.7.2/city.pck",
+   "bytes": 265816068,
+   "sha256": "b45687d4ade50ff892eaa57e8e04ff850bb2ea8b22c20d27ed23525ecf231ffa"
+  },
+  ".qa-artifacts/20261203-025550-341709/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.7.2/city.pck",
+   "bytes": 265816068,
+   "sha256": "b45687d4ade50ff892eaa57e8e04ff850bb2ea8b22c20d27ed23525ecf231ffa"
+  },
+  ".qa-artifacts/20261203-031006-721413/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-031036-000577/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/server.pck",
+   "bytes": 223998056,
+   "sha256": "ce3b84790c321947543d604190fcb5d074a3a3a78e2d1706de8f4dfda3a973e1"
+  },
+  ".qa-artifacts/20261203-031039-996190/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-031131-370996/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/server.pck",
+   "bytes": 223998056,
+   "sha256": "ce3b84790c321947543d604190fcb5d074a3a3a78e2d1706de8f4dfda3a973e1"
+  },
+  ".qa-artifacts/20261203-031206-684749/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-031216-518427/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/server.pck",
+   "bytes": 223998056,
+   "sha256": "ce3b84790c321947543d604190fcb5d074a3a3a78e2d1706de8f4dfda3a973e1"
+  },
+  ".qa-artifacts/20261203-031514-402950/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/server.pck",
+   "bytes": 223998056,
+   "sha256": "ce3b84790c321947543d604190fcb5d074a3a3a78e2d1706de8f4dfda3a973e1"
+  },
+  ".qa-artifacts/20261203-031916-782450/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-031934-638151/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/server.pck",
+   "bytes": 223998056,
+   "sha256": "ce3b84790c321947543d604190fcb5d074a3a3a78e2d1706de8f4dfda3a973e1"
+  },
+  ".qa-artifacts/20261203-032009-088574/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-032022-508101/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-032237-537470/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-032237-537582/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-032255-667091/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-032429-982362/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-032429-982410/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-032429-982450/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-032530-039822/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-032606-277248/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-032649-373273/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-032908-898574/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-032949-488509/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-033058-903972/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-033258-930261/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-033801-993289/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-034132-507235/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-034158-277639/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-034349-874904/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-034430-000884/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-034528-255254/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-034901-582484/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-034947-871937/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-155318-808622/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-155638-269633/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-155818-190558/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-160330-539502/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-160402-128571/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/20261203-172634-358689/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0-build23/city.pck",
+   "bytes": 260332036,
+   "sha256": "3e3100a164dcdf0f0bb321c4758752fd718616365df6d5054b1da98d6c631cbc"
+  },
+  ".qa-artifacts/20261203-172733-213580/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0-build23/city.pck",
+   "bytes": 260332036,
+   "sha256": "3e3100a164dcdf0f0bb321c4758752fd718616365df6d5054b1da98d6c631cbc"
+  },
+  ".qa-artifacts/20261203-172853-578648/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0-build23/city.pck",
+   "bytes": 260332036,
+   "sha256": "3e3100a164dcdf0f0bb321c4758752fd718616365df6d5054b1da98d6c631cbc"
+  },
+  ".qa-artifacts/20261203-173117-742010/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0-build23/city.pck",
+   "bytes": 260332036,
+   "sha256": "3e3100a164dcdf0f0bb321c4758752fd718616365df6d5054b1da98d6c631cbc"
+  },
+  ".qa-artifacts/20261203-173319-330874/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0-build23/city.pck",
+   "bytes": 260332036,
+   "sha256": "3e3100a164dcdf0f0bb321c4758752fd718616365df6d5054b1da98d6c631cbc"
+  },
+  ".qa-artifacts/20261203-173429-599580/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0-build23/city.pck",
+   "bytes": 260332036,
+   "sha256": "3e3100a164dcdf0f0bb321c4758752fd718616365df6d5054b1da98d6c631cbc"
+  },
+  ".qa-artifacts/20261203-173437-379224/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0-build23/city.pck",
+   "bytes": 260332036,
+   "sha256": "3e3100a164dcdf0f0bb321c4758752fd718616365df6d5054b1da98d6c631cbc"
+  },
+  ".qa-artifacts/20261203-173454-102408/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0-build23/city.pck",
+   "bytes": 260332036,
+   "sha256": "3e3100a164dcdf0f0bb321c4758752fd718616365df6d5054b1da98d6c631cbc"
+  },
+  ".qa-artifacts/20261203-173519-950942/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0-build23/city.pck",
+   "bytes": 260332036,
+   "sha256": "3e3100a164dcdf0f0bb321c4758752fd718616365df6d5054b1da98d6c631cbc"
+  },
+  ".qa-artifacts/20261203-173548-316532/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0-build23/city.pck",
+   "bytes": 260332036,
+   "sha256": "3e3100a164dcdf0f0bb321c4758752fd718616365df6d5054b1da98d6c631cbc"
+  },
+  ".qa-artifacts/20261203-173654-065592/pack-harness/server-under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/tutuworld/releases/0.8.0-build23/server.pck",
+   "bytes": 224256760,
+   "sha256": "ce0aa48d72876776206bd070edde2dc52f4c4644ffde031ca4f7c55108f7449b"
+  },
+  ".qa-artifacts/20261203-173654-065592/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0-build23/city.pck",
+   "bytes": 260332036,
+   "sha256": "3e3100a164dcdf0f0bb321c4758752fd718616365df6d5054b1da98d6c631cbc"
+  },
+  ".qa-artifacts/20261203-174019-642819/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0-build23/city.pck",
+   "bytes": 260332036,
+   "sha256": "3e3100a164dcdf0f0bb321c4758752fd718616365df6d5054b1da98d6c631cbc"
+  },
+  ".qa-artifacts/20261203-174025-432094/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0-build23/city.pck",
+   "bytes": 260332036,
+   "sha256": "3e3100a164dcdf0f0bb321c4758752fd718616365df6d5054b1da98d6c631cbc"
+  },
+  ".qa-artifacts/20261203-174028-932593/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0-build23/city.pck",
+   "bytes": 260332036,
+   "sha256": "3e3100a164dcdf0f0bb321c4758752fd718616365df6d5054b1da98d6c631cbc"
+  },
+  ".qa-artifacts/20261203-174040-970666/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0-build23/city.pck",
+   "bytes": 260332036,
+   "sha256": "3e3100a164dcdf0f0bb321c4758752fd718616365df6d5054b1da98d6c631cbc"
+  },
+  ".qa-artifacts/20261203-174050-223640/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0-build23/city.pck",
+   "bytes": 260332036,
+   "sha256": "3e3100a164dcdf0f0bb321c4758752fd718616365df6d5054b1da98d6c631cbc"
+  },
+  ".qa-artifacts/20261203-174051-135177/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0-build23/city.pck",
+   "bytes": 260332036,
+   "sha256": "3e3100a164dcdf0f0bb321c4758752fd718616365df6d5054b1da98d6c631cbc"
+  },
+  ".qa-artifacts/20261203-174945-331895/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0-build23/city.pck",
+   "bytes": 260332036,
+   "sha256": "3e3100a164dcdf0f0bb321c4758752fd718616365df6d5054b1da98d6c631cbc"
+  },
+  ".qa-artifacts/20261203-175348-742790/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/city.pck",
+   "bytes": 260332068,
+   "sha256": "fa1d1971d903bdd5f0648017a8095a3d9dd44583c4655406fc4a252d8930a7ae"
+  },
+  ".qa-artifacts/20261203-175517-006665/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/city.pck",
+   "bytes": 260332068,
+   "sha256": "fa1d1971d903bdd5f0648017a8095a3d9dd44583c4655406fc4a252d8930a7ae"
+  },
+  ".qa-artifacts/20261203-175550-947448/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/city.pck",
+   "bytes": 260332068,
+   "sha256": "fa1d1971d903bdd5f0648017a8095a3d9dd44583c4655406fc4a252d8930a7ae"
+  },
+  ".qa-artifacts/20261203-175622-803087/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/city.pck",
+   "bytes": 260332068,
+   "sha256": "fa1d1971d903bdd5f0648017a8095a3d9dd44583c4655406fc4a252d8930a7ae"
+  },
+  ".qa-artifacts/20261203-175804-647481/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/city.pck",
+   "bytes": 260332068,
+   "sha256": "fa1d1971d903bdd5f0648017a8095a3d9dd44583c4655406fc4a252d8930a7ae"
+  },
+  ".qa-artifacts/20261203-180042-144874/pack-harness/server-under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/server.pck",
+   "bytes": 224256888,
+   "sha256": "128ff50b0a8526decb01c1e38fc0ec6960f98ed1ccbeea7678e61f0437e9a190"
+  },
+  ".qa-artifacts/20261203-180042-144874/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/city.pck",
+   "bytes": 260332068,
+   "sha256": "fa1d1971d903bdd5f0648017a8095a3d9dd44583c4655406fc4a252d8930a7ae"
+  },
+  ".qa-artifacts/20261203-180055-371784/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/city.pck",
+   "bytes": 260332068,
+   "sha256": "fa1d1971d903bdd5f0648017a8095a3d9dd44583c4655406fc4a252d8930a7ae"
+  },
+  ".qa-artifacts/20261203-180100-022871/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/city.pck",
+   "bytes": 260332068,
+   "sha256": "fa1d1971d903bdd5f0648017a8095a3d9dd44583c4655406fc4a252d8930a7ae"
+  },
+  ".qa-artifacts/20261203-180102-993898/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/city.pck",
+   "bytes": 260332068,
+   "sha256": "fa1d1971d903bdd5f0648017a8095a3d9dd44583c4655406fc4a252d8930a7ae"
+  },
+  ".qa-artifacts/20261203-180115-732876/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/city.pck",
+   "bytes": 260332068,
+   "sha256": "fa1d1971d903bdd5f0648017a8095a3d9dd44583c4655406fc4a252d8930a7ae"
+  },
+  ".qa-artifacts/20261203-180125-899548/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/city.pck",
+   "bytes": 260332068,
+   "sha256": "fa1d1971d903bdd5f0648017a8095a3d9dd44583c4655406fc4a252d8930a7ae"
+  },
+  ".qa-artifacts/20261203-180127-087982/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/city.pck",
+   "bytes": 260332068,
+   "sha256": "fa1d1971d903bdd5f0648017a8095a3d9dd44583c4655406fc4a252d8930a7ae"
+  },
+  ".qa-artifacts/20261203-180150-002802/pack-harness/server-under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/server.pck",
+   "bytes": 224256888,
+   "sha256": "128ff50b0a8526decb01c1e38fc0ec6960f98ed1ccbeea7678e61f0437e9a190"
+  },
+  ".qa-artifacts/20261203-180150-002802/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/city.pck",
+   "bytes": 260332068,
+   "sha256": "fa1d1971d903bdd5f0648017a8095a3d9dd44583c4655406fc4a252d8930a7ae"
+  },
+  ".qa-artifacts/20261203-180656-650692/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/city.pck",
+   "bytes": 260332068,
+   "sha256": "fa1d1971d903bdd5f0648017a8095a3d9dd44583c4655406fc4a252d8930a7ae"
+  },
+  ".qa-artifacts/20261203-180729-911964/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/city.pck",
+   "bytes": 260332068,
+   "sha256": "fa1d1971d903bdd5f0648017a8095a3d9dd44583c4655406fc4a252d8930a7ae"
+  },
+  ".qa-artifacts/20261203-181353-789537/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/city.pck",
+   "bytes": 260332068,
+   "sha256": "fa1d1971d903bdd5f0648017a8095a3d9dd44583c4655406fc4a252d8930a7ae"
+  },
+  ".qa-artifacts/20261203-182025-155405/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/city.pck",
+   "bytes": 260332068,
+   "sha256": "fa1d1971d903bdd5f0648017a8095a3d9dd44583c4655406fc4a252d8930a7ae"
+  },
+  ".qa-artifacts/20261203-182339-439860/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/city.pck",
+   "bytes": 260332068,
+   "sha256": "fa1d1971d903bdd5f0648017a8095a3d9dd44583c4655406fc4a252d8930a7ae"
+  },
+  ".qa-artifacts/20261203-182350-192784/pack-harness/server-under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/server.pck",
+   "bytes": 224256888,
+   "sha256": "128ff50b0a8526decb01c1e38fc0ec6960f98ed1ccbeea7678e61f0437e9a190"
+  },
+  ".qa-artifacts/20261203-182350-192784/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/city.pck",
+   "bytes": 260332068,
+   "sha256": "fa1d1971d903bdd5f0648017a8095a3d9dd44583c4655406fc4a252d8930a7ae"
+  },
+  ".qa-artifacts/20261203-182840-591932/pack-harness/server-under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/server.pck",
+   "bytes": 224256888,
+   "sha256": "128ff50b0a8526decb01c1e38fc0ec6960f98ed1ccbeea7678e61f0437e9a190"
+  },
+  ".qa-artifacts/20261203-182840-591932/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/city.pck",
+   "bytes": 260332068,
+   "sha256": "fa1d1971d903bdd5f0648017a8095a3d9dd44583c4655406fc4a252d8930a7ae"
+  },
+  ".qa-artifacts/20261204-001625-017434/pack-harness/server-under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build25/server.pck",
+   "bytes": 224265520,
+   "sha256": "b920a148ec9398f6502f14c3595f5bfaf2d6e02ceafb30b2cd1e4caa6d06e6ca"
+  },
+  ".qa-artifacts/20261204-001625-017434/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build25/city.pck",
+   "bytes": 260340156,
+   "sha256": "21d62ca7a910958656801275df1e8b4275f1d04e3f3bf0d3ea1dfd51cd48bc39"
+  },
+  ".qa-artifacts/20261204-001625-017649/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build25/city.pck",
+   "bytes": 260340156,
+   "sha256": "21d62ca7a910958656801275df1e8b4275f1d04e3f3bf0d3ea1dfd51cd48bc39"
+  },
+  ".qa-artifacts/20261204-002110-725073/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build25/city.pck",
+   "bytes": 260340156,
+   "sha256": "21d62ca7a910958656801275df1e8b4275f1d04e3f3bf0d3ea1dfd51cd48bc39"
+  },
+  ".qa-artifacts/20261204-002806-883851/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build25/city.pck",
+   "bytes": 260340156,
+   "sha256": "21d62ca7a910958656801275df1e8b4275f1d04e3f3bf0d3ea1dfd51cd48bc39"
+  },
+  ".qa-artifacts/20261204-003031-617991/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build25/city.pck",
+   "bytes": 260340156,
+   "sha256": "21d62ca7a910958656801275df1e8b4275f1d04e3f3bf0d3ea1dfd51cd48bc39"
+  },
+  ".qa-artifacts/20261204-003213-557351/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build25/city.pck",
+   "bytes": 260340156,
+   "sha256": "21d62ca7a910958656801275df1e8b4275f1d04e3f3bf0d3ea1dfd51cd48bc39"
+  },
+  ".qa-artifacts/20261204-003322-578743/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build25/city.pck",
+   "bytes": 260340156,
+   "sha256": "21d62ca7a910958656801275df1e8b4275f1d04e3f3bf0d3ea1dfd51cd48bc39"
+  },
+  ".qa-artifacts/20261204-003458-799230/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build25/city.pck",
+   "bytes": 260340156,
+   "sha256": "21d62ca7a910958656801275df1e8b4275f1d04e3f3bf0d3ea1dfd51cd48bc39"
+  },
+  ".qa-artifacts/20261204-003756-313826/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build25/city.pck",
+   "bytes": 260340156,
+   "sha256": "21d62ca7a910958656801275df1e8b4275f1d04e3f3bf0d3ea1dfd51cd48bc39"
+  },
+  ".qa-artifacts/20261204-003907-077103/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build25/city.pck",
+   "bytes": 260340156,
+   "sha256": "21d62ca7a910958656801275df1e8b4275f1d04e3f3bf0d3ea1dfd51cd48bc39"
+  },
+  ".qa-artifacts/20261204-004000-459366/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build25/city.pck",
+   "bytes": 260340156,
+   "sha256": "21d62ca7a910958656801275df1e8b4275f1d04e3f3bf0d3ea1dfd51cd48bc39"
+  },
+  ".qa-artifacts/20261204-004058-390636/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build25/city.pck",
+   "bytes": 260340156,
+   "sha256": "21d62ca7a910958656801275df1e8b4275f1d04e3f3bf0d3ea1dfd51cd48bc39"
+  },
+  ".qa-artifacts/20261204-004150-721868/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build25/city.pck",
+   "bytes": 260340156,
+   "sha256": "21d62ca7a910958656801275df1e8b4275f1d04e3f3bf0d3ea1dfd51cd48bc39"
+  },
+  ".qa-artifacts/20261204-004403-178789/pack-harness/server-under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build25/server.pck",
+   "bytes": 224265520,
+   "sha256": "b920a148ec9398f6502f14c3595f5bfaf2d6e02ceafb30b2cd1e4caa6d06e6ca"
+  },
+  ".qa-artifacts/20261204-004403-178789/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build25/city.pck",
+   "bytes": 260340156,
+   "sha256": "21d62ca7a910958656801275df1e8b4275f1d04e3f3bf0d3ea1dfd51cd48bc39"
+  },
+  ".qa-artifacts/20261204-004456-670392/pack-harness/server-under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build25/server.pck",
+   "bytes": 224265520,
+   "sha256": "b920a148ec9398f6502f14c3595f5bfaf2d6e02ceafb30b2cd1e4caa6d06e6ca"
+  },
+  ".qa-artifacts/20261204-004456-670392/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build25/city.pck",
+   "bytes": 260340156,
+   "sha256": "21d62ca7a910958656801275df1e8b4275f1d04e3f3bf0d3ea1dfd51cd48bc39"
+  },
+  ".qa-artifacts/20261204-004657-614810/pack-harness/server-under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build25/server.pck",
+   "bytes": 224265520,
+   "sha256": "b920a148ec9398f6502f14c3595f5bfaf2d6e02ceafb30b2cd1e4caa6d06e6ca"
+  },
+  ".qa-artifacts/20261204-004657-614810/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build25/city.pck",
+   "bytes": 260340156,
+   "sha256": "21d62ca7a910958656801275df1e8b4275f1d04e3f3bf0d3ea1dfd51cd48bc39"
+  },
+  ".qa-artifacts/20261204-004819-238792/pack-harness/server-under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/server.pck",
+   "bytes": 224268208,
+   "sha256": "e529d21319849e83f759d42d21db0dc0c9bc99d02f47d8d3dcb42b393ac51317"
+  },
+  ".qa-artifacts/20261204-004819-238792/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-005027-164922/pack-harness/server-under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/server.pck",
+   "bytes": 224268208,
+   "sha256": "e529d21319849e83f759d42d21db0dc0c9bc99d02f47d8d3dcb42b393ac51317"
+  },
+  ".qa-artifacts/20261204-005027-164922/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-005027-164991/pack-harness/server-under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/server.pck",
+   "bytes": 224268208,
+   "sha256": "e529d21319849e83f759d42d21db0dc0c9bc99d02f47d8d3dcb42b393ac51317"
+  },
+  ".qa-artifacts/20261204-005027-164991/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-005102-908303/pack-harness/server-under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/server.pck",
+   "bytes": 224268208,
+   "sha256": "e529d21319849e83f759d42d21db0dc0c9bc99d02f47d8d3dcb42b393ac51317"
+  },
+  ".qa-artifacts/20261204-005102-908303/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-005138-021658/pack-harness/server-under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/server.pck",
+   "bytes": 224268208,
+   "sha256": "e529d21319849e83f759d42d21db0dc0c9bc99d02f47d8d3dcb42b393ac51317"
+  },
+  ".qa-artifacts/20261204-005138-021658/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-005209-696080/pack-harness/server-under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/server.pck",
+   "bytes": 224268208,
+   "sha256": "e529d21319849e83f759d42d21db0dc0c9bc99d02f47d8d3dcb42b393ac51317"
+  },
+  ".qa-artifacts/20261204-005209-696080/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-005345-042445/pack-harness/server-under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/server.pck",
+   "bytes": 224268208,
+   "sha256": "e529d21319849e83f759d42d21db0dc0c9bc99d02f47d8d3dcb42b393ac51317"
+  },
+  ".qa-artifacts/20261204-005345-042445/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-005356-047003/pack-harness/server-under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/server.pck",
+   "bytes": 224268208,
+   "sha256": "e529d21319849e83f759d42d21db0dc0c9bc99d02f47d8d3dcb42b393ac51317"
+  },
+  ".qa-artifacts/20261204-005356-047003/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-005414-097074/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-005427-297813/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-005541-621906/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-005637-558420/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-010435-514673/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-011317-292347/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-011432-745169/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-011711-290897/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-011823-955760/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-011957-103470/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-012234-229729/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-012345-080037/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-012434-708117/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-012939-823644/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-013248-446351/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-013605-948694/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-013812-673787/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-014052-715523/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-014117-689186/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-014209-841777/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-014213-469603/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-014214-581349/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-014218-303070/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-014223-035544/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-014637-302012/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-014658-446855/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-014720-982455/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-014725-923864/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-014733-935908/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-014737-660053/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-014832-629107/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-014855-319239/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-015001-723843/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-015249-463424/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-015306-465966/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-015335-498510/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-015347-948232/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-015802-667560/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-015855-398187/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-015929-277021/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-015934-978669/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-015942-086672/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-015958-101863/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-020014-671159/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-020102-637056/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-020136-890494/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-020226-632032/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6"
+  },
+  ".qa-artifacts/20261204-020601-168227/pack-harness/under-test.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build26/city.pck",
+   "bytes": 260342844,
+   "sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6",
+   "status": "restored_active_test_hardlink"
+  },
+  ".qa-artifacts/independent-kart-20261201-H9Ck/release070/candidate/兔兔的世界.app/Contents/MacOS/兔兔的世界": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.0/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/MacOS/兔兔的世界",
+   "bytes": 185671040,
+   "sha256": "981a7b319d2122018922bda4d6d13f283da11848bfcf189789d904919ea66c89",
+   "archive_sha256": "050ac3741ab5386d4a7ecb8b529f1b4fcfc2decdb15645a2e8a73566a68b1e42",
+   "archive_bytes": 293284485
+  },
+  ".qa-artifacts/independent-kart-20261201-H9Ck/release070/candidate/兔兔的世界.app/Contents/Resources/兔兔的世界.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.0/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/Resources/兔兔的世界.pck",
+   "bytes": 254034128,
+   "sha256": "7c2378016776e01a41de8429d03dfbf2a4dd3c41fa33e9a9839bb6edf4ac3be4",
+   "archive_sha256": "050ac3741ab5386d4a7ecb8b529f1b4fcfc2decdb15645a2e8a73566a68b1e42",
+   "archive_bytes": 293284485
+  },
+  ".qa-artifacts/independent-kart-20261201-H9Ck/release070/previous-control/兔兔的世界.app/Contents/MacOS/兔兔的世界": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.5/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/MacOS/兔兔的世界",
+   "bytes": 185671040,
+   "sha256": "eeff11efa327d2958c46d7e83db6ab25b32747ffd483a28052ef76968456379d",
+   "archive_sha256": "221a2b3ec0df26b355edcf1cc66a3d2a1ec236e43b28b29d1d57617565c24822",
+   "archive_bytes": 272134937
+  },
+  ".qa-artifacts/independent-kart-20261201-H9Ck/release070/migrated-profile/native/兔兔的世界.app/Contents/MacOS/兔兔的世界": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.5/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/MacOS/兔兔的世界",
+   "bytes": 185671040,
+   "sha256": "eeff11efa327d2958c46d7e83db6ab25b32747ffd483a28052ef76968456379d",
+   "archive_sha256": "221a2b3ec0df26b355edcf1cc66a3d2a1ec236e43b28b29d1d57617565c24822",
+   "archive_bytes": 272134937
+  },
+  ".qa-artifacts/independent-kart-20261201-H9Ck/release070/final-upgrade/native/兔兔的世界.app/Contents/MacOS/兔兔的世界": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.5/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/MacOS/兔兔的世界",
+   "bytes": 185671040,
+   "sha256": "eeff11efa327d2958c46d7e83db6ab25b32747ffd483a28052ef76968456379d",
+   "archive_sha256": "221a2b3ec0df26b355edcf1cc66a3d2a1ec236e43b28b29d1d57617565c24822",
+   "archive_bytes": 272134937
+  },
+  ".qa-artifacts/independent-kart-20261201-H9Ck/release070/windows-content/native/兔兔的世界.app/Contents/MacOS/兔兔的世界": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.0/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/MacOS/兔兔的世界",
+   "bytes": 185671040,
+   "sha256": "981a7b319d2122018922bda4d6d13f283da11848bfcf189789d904919ea66c89",
+   "archive_sha256": "050ac3741ab5386d4a7ecb8b529f1b4fcfc2decdb15645a2e8a73566a68b1e42",
+   "archive_bytes": 293284485
+  },
+  ".qa-artifacts/independent-kart-20261201-H9Ck/release070/actual-native/兔兔的世界.app/Contents/MacOS/兔兔的世界": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.0/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/MacOS/兔兔的世界",
+   "bytes": 185671040,
+   "sha256": "981a7b319d2122018922bda4d6d13f283da11848bfcf189789d904919ea66c89",
+   "archive_sha256": "050ac3741ab5386d4a7ecb8b529f1b4fcfc2decdb15645a2e8a73566a68b1e42",
+   "archive_bytes": 293284485
+  },
+  ".qa-artifacts/independent-kart-20261201-H9Ck/release070/prior-native/兔兔的世界.app/Contents/MacOS/兔兔的世界": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.5/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/MacOS/兔兔的世界",
+   "bytes": 185671040,
+   "sha256": "eeff11efa327d2958c46d7e83db6ab25b32747ffd483a28052ef76968456379d",
+   "archive_sha256": "221a2b3ec0df26b355edcf1cc66a3d2a1ec236e43b28b29d1d57617565c24822",
+   "archive_bytes": 272134937
+  },
+  ".qa-artifacts/independent-kart-20261201-H9Ck/release070/prior-native/兔兔的世界.app/Contents/Resources/兔兔的世界.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.5/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/Resources/兔兔的世界.pck",
+   "bytes": 232412920,
+   "sha256": "75c59332f0338e59bbd9409f3b266e24d174277e6b8f8e0602d69c0bea2cd213",
+   "archive_sha256": "221a2b3ec0df26b355edcf1cc66a3d2a1ec236e43b28b29d1d57617565c24822",
+   "archive_bytes": 272134937
+  },
+  ".qa-artifacts/independent-kart-20261201-H9Ck/release070/pair-221305/A/兔兔的世界.app/Contents/MacOS/兔兔的世界": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.0/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/MacOS/兔兔的世界",
+   "bytes": 185671040,
+   "sha256": "981a7b319d2122018922bda4d6d13f283da11848bfcf189789d904919ea66c89",
+   "archive_sha256": "050ac3741ab5386d4a7ecb8b529f1b4fcfc2decdb15645a2e8a73566a68b1e42",
+   "archive_bytes": 293284485
+  },
+  ".qa-artifacts/independent-kart-20261201-H9Ck/release070/pair-221305/B/兔兔的世界.app/Contents/MacOS/兔兔的世界": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.0/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/MacOS/兔兔的世界",
+   "bytes": 185671040,
+   "sha256": "981a7b319d2122018922bda4d6d13f283da11848bfcf189789d904919ea66c89",
+   "archive_sha256": "050ac3741ab5386d4a7ecb8b529f1b4fcfc2decdb15645a2e8a73566a68b1e42",
+   "archive_bytes": 293284485
+  },
+  ".qa-artifacts/independent-kart-20261201-H9Ck/release071/candidate/兔兔的世界.app/Contents/MacOS/兔兔的世界": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.1/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/MacOS/兔兔的世界",
+   "bytes": 185671040,
+   "sha256": "98f30d418c8db18f24ae45d0e8596531f79e665e59e1a98555e80e7fecf867f0",
+   "archive_sha256": "8607d10273663b95e026b72b87cd7df065c3b81ad719fe647813345fdb53095b",
+   "archive_bytes": 293288865
+  },
+  ".qa-artifacts/independent-kart-20261201-H9Ck/release071/candidate/兔兔的世界.app/Contents/Resources/兔兔的世界.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.1/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/Resources/兔兔的世界.pck",
+   "bytes": 254034128,
+   "sha256": "d21083bd297be8644c1910d9daee1f54f70ed26a42dbd3a6abcb986ecf9cc3aa",
+   "archive_sha256": "8607d10273663b95e026b72b87cd7df065c3b81ad719fe647813345fdb53095b",
+   "archive_bytes": 293288865
+  },
+  ".qa-artifacts/independent-kart-20261201-H9Ck/release071/pair-221835/A/兔兔的世界.app/Contents/MacOS/兔兔的世界": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.1/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/MacOS/兔兔的世界",
+   "bytes": 185671040,
+   "sha256": "98f30d418c8db18f24ae45d0e8596531f79e665e59e1a98555e80e7fecf867f0",
+   "archive_sha256": "8607d10273663b95e026b72b87cd7df065c3b81ad719fe647813345fdb53095b",
+   "archive_bytes": 293288865
+  },
+  ".qa-artifacts/independent-kart-20261201-H9Ck/release071/pair-221835/B/兔兔的世界.app/Contents/MacOS/兔兔的世界": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.1/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/MacOS/兔兔的世界",
+   "bytes": 185671040,
+   "sha256": "98f30d418c8db18f24ae45d0e8596531f79e665e59e1a98555e80e7fecf867f0",
+   "archive_sha256": "8607d10273663b95e026b72b87cd7df065c3b81ad719fe647813345fdb53095b",
+   "archive_bytes": 293288865
+  },
+  ".qa-artifacts/independent-kart-20261201-H9Ck/release071/old-upgrade/native/兔兔的世界.app/Contents/MacOS/兔兔的世界": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.0/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/MacOS/兔兔的世界",
+   "bytes": 185671040,
+   "sha256": "981a7b319d2122018922bda4d6d13f283da11848bfcf189789d904919ea66c89",
+   "archive_sha256": "050ac3741ab5386d4a7ecb8b529f1b4fcfc2decdb15645a2e8a73566a68b1e42",
+   "archive_bytes": 293284485
+  },
+  ".qa-artifacts/independent-kart-20261201-H9Ck/release071/pair-221814/A/兔兔的世界.app/Contents/MacOS/兔兔的世界": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.1/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/MacOS/兔兔的世界",
+   "bytes": 185671040,
+   "sha256": "98f30d418c8db18f24ae45d0e8596531f79e665e59e1a98555e80e7fecf867f0",
+   "archive_sha256": "8607d10273663b95e026b72b87cd7df065c3b81ad719fe647813345fdb53095b",
+   "archive_bytes": 293288865
+  },
+  ".qa-artifacts/independent-kart-20261201-H9Ck/release071/pair-221814/B/兔兔的世界.app/Contents/MacOS/兔兔的世界": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.7.1/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/MacOS/兔兔的世界",
+   "bytes": 185671040,
+   "sha256": "98f30d418c8db18f24ae45d0e8596531f79e665e59e1a98555e80e7fecf867f0",
+   "archive_sha256": "8607d10273663b95e026b72b87cd7df065c3b81ad719fe647813345fdb53095b",
+   "archive_bytes": 293288865
+  },
+  ".qa-artifacts/native-060/old/兔兔的世界.app/Contents/MacOS/兔兔的世界": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.5.1/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/MacOS/兔兔的世界",
+   "bytes": 185671040,
+   "sha256": "77f455e0cc80bfefee67381a5ed39ec6fa7982fb4150bc149f0d86f91e86cba1",
+   "archive_sha256": "e1db43ca9fa92bb11c9257887af3914c54f194bbd054af176a95f4abc2859829",
+   "archive_bytes": 139137650
+  },
+  ".qa-artifacts/native-060/old/兔兔的世界.app/Contents/Resources/兔兔的世界.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.5.1/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/Resources/兔兔的世界.pck",
+   "bytes": 97087420,
+   "sha256": "404268fd991751f9f454c530ce6ad136ade5ea79b39198e131a5d36fd62fc368",
+   "archive_sha256": "e1db43ca9fa92bb11c9257887af3914c54f194bbd054af176a95f4abc2859829",
+   "archive_bytes": 139137650
+  },
+  ".qa-artifacts/native-060/current/兔兔的世界.app/Contents/MacOS/兔兔的世界": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.0/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/MacOS/兔兔的世界",
+   "bytes": 185671040,
+   "sha256": "738ad5072a7cd06d73dd8d9db495e6c8d683ab9d3af219461990fc2ecb1b05dd",
+   "archive_sha256": "b23066f3d70d4bfb45742495273bc7a9badcba7c3a78c2cfba0a5992c6db5f91",
+   "archive_bytes": 271917842
+  },
+  ".qa-artifacts/native-060/current/兔兔的世界.app/Contents/Resources/兔兔的世界.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.0/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/Resources/兔兔的世界.pck",
+   "bytes": 232170204,
+   "sha256": "8eed414015eb063f7fb11a30708b50aed14c0f0d5558e1323c2df1291a5acbc7",
+   "archive_sha256": "b23066f3d70d4bfb45742495273bc7a9badcba7c3a78c2cfba0a5992c6db5f91",
+   "archive_bytes": 271917842
+  },
+  ".qa-artifacts/native-060/public-download/build-12.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.0/TutuWorld-Windows.zip!/TutuWorld-0.6.0/TutuWorld.pck",
+   "bytes": 251640096,
+   "sha256": "f3a4014e51a456a5ddc9d6c926e27cd66e04ee75c003e23481ef42ddf3f6598f",
+   "archive_sha256": "8febb50895ba28f243961fc78b82b7f2962557dd58ad41aba03debf83507a4e7",
+   "archive_bytes": 259655220
+  },
+  ".qa-artifacts/online-movement-060/old-native/兔兔的世界.app/Contents/Resources/兔兔的世界.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.3.0/city.pck",
+   "bytes": 54789936,
+   "sha256": "53dd7315d6ffe3c4378aab0cff75efd168a5ca674da5e02c412c1724be69a695"
+  },
+  ".qa-artifacts/online-movement-060/download/build-13.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.1/TutuWorld-Windows.zip!/TutuWorld-0.6.1/TutuWorld.pck",
+   "bytes": 251532872,
+   "sha256": "db8302cdef4ed5bcd2a03f11d04146a82df6552c80563c4c9417ac967e4ffe6c",
+   "archive_sha256": "3e0af30f707386f415648418f980e919d44b3e10c60fc6070e5514a22e21d1d7",
+   "archive_bytes": 259551418
+  },
+  ".qa-artifacts/online-movement-060/final-server/server.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/tutuworld/releases/0.6.1/server.pck",
+   "bytes": 178796808,
+   "sha256": "6da6d7e82062648a2173359e3a7401e4533ef5fe6669a81b6d2a4ac823a6d210"
+  },
+  ".qa-artifacts/release-080/public-22-city.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/city.pck",
+   "bytes": 260096708,
+   "sha256": "d8c048e0d480400d484fb4d26fec4ce008d244a7aea75a34da6c5bfed75a211b"
+  },
+  ".qa-artifacts/release-080/public-city.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0/city.pck",
+   "bytes": 260094372,
+   "sha256": "475389f49e733f8e52a7d218df7bbda5a3c9912777a2653515577aea491dacfb"
+  },
+  ".qa-artifacts/release-080/public-update/build-21.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0/city.pck",
+   "bytes": 260094372,
+   "sha256": "475389f49e733f8e52a7d218df7bbda5a3c9912777a2653515577aea491dacfb"
+  },
+  ".qa-artifacts/release-080-build22/candidate2-original/windows/x86_64/D3D12Core.dll": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/TutuWorld-Windows.zip!/TutuWorld-0.8.0/x86_64/D3D12Core.dll",
+   "bytes": 4821064,
+   "sha256": "560f9574372a52ab66ad95ee1222f1eb4c9f6161d8f6b7b025d89f684b07246c",
+   "archive_sha256": "d598d566b2f17b7adeefe7046ab85d71a4730b3a25f59a49cc473c63c42dddaf",
+   "archive_bytes": 333013472
+  },
+  ".qa-artifacts/release-080-build22/candidate3-preview/windows/x86_64/D3D12Core.dll": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build24/TutuWorld-Windows.zip!/TutuWorld-0.8.0/x86_64/D3D12Core.dll",
+   "bytes": 4821064,
+   "sha256": "560f9574372a52ab66ad95ee1222f1eb4c9f6161d8f6b7b025d89f684b07246c",
+   "archive_sha256": "d598d566b2f17b7adeefe7046ab85d71a4730b3a25f59a49cc473c63c42dddaf",
+   "archive_bytes": 333013472
+  },
+  ".qa-artifacts/release042/native/base-0.4.1.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.4.1/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/Resources/兔兔的世界.pck",
+   "bytes": 66517736,
+   "sha256": "03ca351731a521894d9afb9a3ee44660b2e72c34f5f4055cd942e32cfbfd5d21",
+   "archive_sha256": "2dfe33c08d56bd07eaa50ec6eccaa50e8c3359171a26e94c7c3bedc85dcc2315",
+   "archive_bytes": 113996342
+  },
+  ".qa-artifacts/release042/native/0.4.2/兔兔的世界.app/Contents/MacOS/兔兔的世界": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.4.2/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/MacOS/兔兔的世界",
+   "bytes": 185671040,
+   "sha256": "dab1edbc17a42fbf47d1d2abd1dce181678a3a943c3b5f797d7e4d2809c7f165",
+   "archive_sha256": "4163d2a498bce1b62ad6c2915f4ae4ad965236eecccf6506df5f8171627e7715",
+   "archive_bytes": 114037258
+  },
+  ".qa-artifacts/release042/native/0.4.2/兔兔的世界.app/Contents/Resources/兔兔的世界.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.4.2/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/Resources/兔兔的世界.pck",
+   "bytes": 66564796,
+   "sha256": "2ab1f0366a1f7dd3ec8ef8bd1309fef01e3b0ade93eaaa2c57fd452f0fb79cb7",
+   "archive_sha256": "4163d2a498bce1b62ad6c2915f4ae4ad965236eecccf6506df5f8171627e7715",
+   "archive_bytes": 114037258
+  },
+  ".qa-artifacts/release050/native/fixture": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.4.2/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/MacOS/兔兔的世界",
+   "bytes": 185671040,
+   "sha256": "dab1edbc17a42fbf47d1d2abd1dce181678a3a943c3b5f797d7e4d2809c7f165",
+   "archive_sha256": "4163d2a498bce1b62ad6c2915f4ae4ad965236eecccf6506df5f8171627e7715",
+   "archive_bytes": 114037258
+  },
+  ".qa-artifacts/release050/native/old/兔兔的世界.app/Contents/MacOS/兔兔的世界": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.4.2/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/MacOS/兔兔的世界",
+   "bytes": 185671040,
+   "sha256": "dab1edbc17a42fbf47d1d2abd1dce181678a3a943c3b5f797d7e4d2809c7f165",
+   "archive_sha256": "4163d2a498bce1b62ad6c2915f4ae4ad965236eecccf6506df5f8171627e7715",
+   "archive_bytes": 114037258
+  },
+  ".qa-artifacts/release050/native/old/兔兔的世界.app/Contents/Resources/兔兔的世界.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.4.2/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/Resources/兔兔的世界.pck",
+   "bytes": 66564796,
+   "sha256": "2ab1f0366a1f7dd3ec8ef8bd1309fef01e3b0ade93eaaa2c57fd452f0fb79cb7",
+   "archive_sha256": "4163d2a498bce1b62ad6c2915f4ae4ad965236eecccf6506df5f8171627e7715",
+   "archive_bytes": 114037258
+  },
+  ".qa-artifacts/release050/native/signed-local/build-10.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.5.0/TutuWorld-Windows.zip!/TutuWorld-0.5.0/TutuWorld.pck",
+   "bytes": 111935280,
+   "sha256": "a9d927ddd262303286c08fd4c05f6a34fd5a423e71f6a0d775062a4239e3f11b",
+   "archive_sha256": "5f4c8a84f777b75e558a523c835d9a524bab3917123c6213e096aaaa8b10a894",
+   "archive_bytes": 122446242
+  },
+  ".qa-artifacts/release050/native/new/兔兔的世界.app/Contents/MacOS/兔兔的世界": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.5.0/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/MacOS/兔兔的世界",
+   "bytes": 185671040,
+   "sha256": "1182d90a118bc583297324bff3a299d5a19149b7f18dbdc2fc4edc2bd5c8b31d",
+   "archive_sha256": "e22bbb3dbab0e915ed8691db09476787edf18ff8f0a04503c311b925a329eeae",
+   "archive_bytes": 134702893
+  },
+  ".qa-artifacts/release050/native/new/兔兔的世界.app/Contents/Resources/兔兔的世界.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.5.0/TutuWorld-macOS.zip!/兔兔的世界.app/Contents/Resources/兔兔的世界.pck",
+   "bytes": 92465388,
+   "sha256": "c6bfceeaa99294b74c656b84d584aead1c679afe3140232e4d8c9427454ff4fd",
+   "archive_sha256": "e22bbb3dbab0e915ed8691db09476787edf18ff8f0a04503c311b925a329eeae",
+   "archive_bytes": 134702893
+  },
+  ".qa-artifacts/spa-poster/archive-302d38f970c2.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.8.0/TutuWorld-Windows.zip!/TutuWorld-0.8.0/TutuWorld.pck",
+   "bytes": 327353188,
+   "sha256": "302d38f970c2322e609002256f7aa2bc162d4cb0bc50b1a4e0ba64e35f52513c",
+   "archive_sha256": "9c894f2741e447c7f0bc1cce736d9cfda4ff47e6a68f9a788e91f87dbb443ba1",
+   "archive_bytes": 332749011
+  },
+  ".qa-artifacts/spa-poster/archive-91633f2ba474.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "releases/0.8.0-build22/TutuWorld-Windows.zip!/TutuWorld-0.8.0/TutuWorld.pck",
+   "bytes": 327355492,
+   "sha256": "91633f2ba4740108166a176284be72d8ad5902cd578e4c85a5aec5001c1b2b32",
+   "archive_sha256": "a881db68e60ca5032882bf6c2830f7dd9a05a3487131988615804bfccb779c04",
+   "archive_bytes": 332763344
+  },
+  ".qa-artifacts/star-variation/old-native/兔兔的世界.app/Contents/Resources/兔兔的世界.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.3.0/city.pck",
+   "bytes": 54789936,
+   "sha256": "53dd7315d6ffe3c4378aab0cff75efd168a5ca674da5e02c412c1724be69a695"
+  },
+  ".qa-artifacts/star-variation/public-download/build-14.pck": {
+   "reason": "redundant_test_binary",
+   "proof": "/srv/illuminati/www/tutuworld/releases/0.6.2/TutuWorld-Windows.zip!/TutuWorld-0.6.2/TutuWorld.pck",
+   "bytes": 251533144,
+   "sha256": "355f3048426a6bb48746a42ba3ba8a9cd3a2e7972c8a6dfc20c291e6f4eeff5c",
+   "archive_sha256": "decc3623e61113160cebd7c2347ceacda86fbf490749057bdaa1086659218e9e",
+   "archive_bytes": 259555296
+  },
+  ".qa-artifacts/20261202-120459-375775/thumbnail_preview_flow/screenshots/floor-icon.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261202-120640-094739/thumbnail_preview_flow/screenshots/floor-icon.png",
+   "bytes": 4630,
+   "sha256": "493eac2d4f7a57deaf08bdd03f46ffc8d4551ab6fdaa37d2d6e72150ff25c615"
+  },
+  ".qa-artifacts/20261202-120459-375775/thumbnail_preview_flow/screenshots/pendant-icon.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261202-120640-094739/thumbnail_preview_flow/screenshots/pendant-icon.png",
+   "bytes": 2208,
+   "sha256": "9396b13ed374fd24ac68765d8ab31fa8f9b90fd8b432b675481a85934bcf6386"
+  },
+  ".qa-artifacts/20261202-120459-375775/thumbnail_preview_flow/screenshots/table_lamp-icon.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261202-120640-094739/thumbnail_preview_flow/screenshots/table_lamp-icon.png",
+   "bytes": 2368,
+   "sha256": "7b55b58fbe6354204e32025d3139499dc2c7b194de64eb82ce60e5e374bcf154"
+  },
+  ".qa-artifacts/20261202-115941-635867/thumbnail_preview_flow/screenshots/floor-icon.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261202-120640-094739/thumbnail_preview_flow/screenshots/floor-icon.png",
+   "bytes": 4630,
+   "sha256": "493eac2d4f7a57deaf08bdd03f46ffc8d4551ab6fdaa37d2d6e72150ff25c615"
+  },
+  ".qa-artifacts/20261202-115941-635867/thumbnail_preview_flow/screenshots/pendant-icon.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261202-120640-094739/thumbnail_preview_flow/screenshots/pendant-icon.png",
+   "bytes": 2208,
+   "sha256": "9396b13ed374fd24ac68765d8ab31fa8f9b90fd8b432b675481a85934bcf6386"
+  },
+  ".qa-artifacts/20261202-115941-635867/thumbnail_preview_flow/screenshots/table_lamp-icon.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261202-120640-094739/thumbnail_preview_flow/screenshots/table_lamp-icon.png",
+   "bytes": 2368,
+   "sha256": "7b55b58fbe6354204e32025d3139499dc2c7b194de64eb82ce60e5e374bcf154"
+  },
+  ".qa-artifacts/20261128-104006-637922/thumbnail_preview_flow/screenshots/floor-icon.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261202-120640-094739/thumbnail_preview_flow/screenshots/floor-icon.png",
+   "bytes": 4630,
+   "sha256": "493eac2d4f7a57deaf08bdd03f46ffc8d4551ab6fdaa37d2d6e72150ff25c615"
+  },
+  ".qa-artifacts/20261128-104006-637922/thumbnail_preview_flow/screenshots/pendant-icon.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261202-120640-094739/thumbnail_preview_flow/screenshots/pendant-icon.png",
+   "bytes": 2208,
+   "sha256": "9396b13ed374fd24ac68765d8ab31fa8f9b90fd8b432b675481a85934bcf6386"
+  },
+  ".qa-artifacts/20261128-104006-637922/thumbnail_preview_flow/screenshots/table_lamp-icon.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261202-120640-094739/thumbnail_preview_flow/screenshots/table_lamp-icon.png",
+   "bytes": 2368,
+   "sha256": "7b55b58fbe6354204e32025d3139499dc2c7b194de64eb82ce60e5e374bcf154"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-door-arch.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-door-arch.png",
+   "bytes": 2377,
+   "sha256": "1a5435769b148aaaffdf88160a28b9dde73ac997157fa2a6004a95a84d1d57ca"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-roof-hip.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-roof-hip.png",
+   "bytes": 5461,
+   "sha256": "07021692356dc4ddbeaa1c76c13fb34cef8e0f182d2f2adfad8d1475dd8a49a4"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-roof-jade_stage.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-roof-jade_stage.png",
+   "bytes": 8739,
+   "sha256": "0e6d81c7c64aafe1a7e1450bfe4bf9e8d1b4e79524270e3d741964d631239be5"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-roof-jade_bridge.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-roof-jade_bridge.png",
+   "bytes": 7163,
+   "sha256": "23543a4d1f187477b229af2f6ec0e3f12682b10eb29866d9da0ebdec9d7d418a"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-tea_service.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-tea_service.png",
+   "bytes": 3552,
+   "sha256": "8d67bb46cfc16c9a0eaed8b2a3795fdd49c27c226d967d35722f0ee3da0984e0"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-lily_pond.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-lily_pond.png",
+   "bytes": 3060,
+   "sha256": "5bf100d4efa6b7cb98c735139b5b7e0527253215e8c70e6b53079262d8fa8c67"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-window-round.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-window-round.png",
+   "bytes": 2350,
+   "sha256": "6765880ba4cf4b996e7100ffd54732225e8e9d64bb48a28759758787878b8d0d"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-roof-jade_walkway.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-roof-jade_walkway.png",
+   "bytes": 8647,
+   "sha256": "21e6562742fdb500ec9eeefc8bc64ee418061e889323dd57851365308094b3e7"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-roof-jade_glazed.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-roof-jade_glazed.png",
+   "bytes": 6765,
+   "sha256": "097d10d4c9ab3c573fb056bcac345f049b15b07119351ab945a7de9396254997"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-door-jade_panel.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-door-jade_panel.png",
+   "bytes": 6761,
+   "sha256": "a68ce233d6038f12eed2a474351a31f00b544dab80fa289f9614c945388ee06e"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-roof-jade_double.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-roof-jade_double.png",
+   "bytes": 8357,
+   "sha256": "3bee0134fd798f4efd2df3a0037c9e3782de50c200cd2eeea5ab15e06d9bc71e"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-petal_armchair.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-petal_armchair.png",
+   "bytes": 4307,
+   "sha256": "35125171b95a53ed5ab88c737fe299f850f76bdf0e99f9d041f51bdd7a401bc8"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-window-arch.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-window-arch.png",
+   "bytes": 2245,
+   "sha256": "072a2f1441ca4f7625cf5a698990dc499f8702b6e7ec381b27b5f54495d38e97"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-roof-jade_bell.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-roof-jade_bell.png",
+   "bytes": 7956,
+   "sha256": "c08147134dddd755dae4a61cba5dbe6cede99e0c612ca4f3265ead22ac81f508"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-roof-jade_tile.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-roof-jade_tile.png",
+   "bytes": 7095,
+   "sha256": "3fc28080899176e339449543fc88d2ad0f346127875322dfedd3a305d341f405"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-field_journal.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-field_journal.png",
+   "bytes": 4129,
+   "sha256": "7a3d53815fb344783fcdecae6ec27f154d9631178330a51b75716ad45520ca6b"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-window-jade_lattice.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-window-jade_lattice.png",
+   "bytes": 3996,
+   "sha256": "fe8b914babe933194362b78daf7c5afbade18db3eea89675fecdc67a9d8df054"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-roof-shed.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-roof-shed.png",
+   "bytes": 5975,
+   "sha256": "f1ffee2c549524722890873499d17c221806226d50819ed4fd88a3ac0b22a5f9"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-cloud_bed.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-cloud_bed.png",
+   "bytes": 5396,
+   "sha256": "4ad72fd6a98b31ba9065a155610cd92c11df60794b9dfe680dc8dd3b33248db5"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-window-classic.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-window-classic.png",
+   "bytes": 2414,
+   "sha256": "15e70af470b88c5168398091f762a7bc2891611f6144621b538a7faf407cdd9d"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-canopy_bed.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-canopy_bed.png",
+   "bytes": 7397,
+   "sha256": "6ca56bd633917e3c9f53cdb1f92eb21027d40ffdec9c25d3406436bb3a60fbe0"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-door-classic.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-door-classic.png",
+   "bytes": 2656,
+   "sha256": "944df3066dfc7d7d94af3f3610069d4a2424853ee1e072d0b20c42065187bc8e"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-rose_arch.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-rose_arch.png",
+   "bytes": 4694,
+   "sha256": "6350a4542266bb5d154dc3b25a101e713eb495c732c0011f49a4a4856c612737"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-lotus_pendant.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-lotus_pendant.png",
+   "bytes": 3375,
+   "sha256": "5811e69795b85dfd4ec40c1efe860cd9b189abfcaeab3be624675ff1165594f6"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-floor_lamp.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-floor_lamp.png",
+   "bytes": 2212,
+   "sha256": "8181d951bd34016a30af9369bc0d74408a2164c3b1955f83e3a7ff100a6204c5"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-woven_basket.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-woven_basket.png",
+   "bytes": 7386,
+   "sha256": "b11647cf2268133e9281d38518041b460c8070a7ec5b7a6248f053044563a367"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-roof-jade_veranda.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-roof-jade_veranda.png",
+   "bytes": 5077,
+   "sha256": "ba9dc04d9c70c6085402cf9a6807aca47008cbaee04af83455a8311a3c63093e"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-pressed_leaves.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-pressed_leaves.png",
+   "bytes": 3333,
+   "sha256": "55b3c3c1af4b73a53a714bd1478b36f76dc97d316b8a1efb8735aff0e83dba2f"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-ceramic_vases.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-ceramic_vases.png",
+   "bytes": 4322,
+   "sha256": "0dee9b8210e6a71ef03a4150a9b2d41d012a76bfbaffb866b64c2d1203e118ff"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-window-jade_smith_window.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-window-jade_smith_window.png",
+   "bytes": 4965,
+   "sha256": "0727b21ccd7ce40c39e0bec524dd9696528551f2fafc0f55c7611c76a5ed5234"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-moon_mobile.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-moon_mobile.png",
+   "bytes": 2363,
+   "sha256": "84e38a4766c40a49cef534da88559717c686da919bdc6f16086af81f542d6f51"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-window-jade_shop_window.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-window-jade_shop_window.png",
+   "bytes": 4935,
+   "sha256": "ee31a3670f6d4adb71fcc5f8462c70edfa4e0494649d271c59efd82abefeca73"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-roof-classic.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-roof-classic.png",
+   "bytes": 5502,
+   "sha256": "c47651d6c946ba866944a9895acc5bc14c113a89fbc4027404c14e3e0bed5018"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-roof-jade_pavilion.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-roof-jade_pavilion.png",
+   "bytes": 5368,
+   "sha256": "79cffbb5401edd798cfcd1d0d141dcdf4c2e7caa00bcf22df990d99961091ee8"
+  },
+  ".qa-artifacts/20261128-104006-637922/building_expansion_flow/screenshots/model-door-glass.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-door-glass.png",
+   "bytes": 3620,
+   "sha256": "7d487a9cfb73bcd758e066059df85c0da7fa85e0f3b7e07c964489b304bce417"
+  },
+  ".qa-artifacts/20261128-103618-605718/thumbnail_preview_flow/screenshots/floor-icon.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261202-120640-094739/thumbnail_preview_flow/screenshots/floor-icon.png",
+   "bytes": 4630,
+   "sha256": "493eac2d4f7a57deaf08bdd03f46ffc8d4551ab6fdaa37d2d6e72150ff25c615"
+  },
+  ".qa-artifacts/20261128-103618-605718/thumbnail_preview_flow/screenshots/pendant-icon.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261202-120640-094739/thumbnail_preview_flow/screenshots/pendant-icon.png",
+   "bytes": 2208,
+   "sha256": "9396b13ed374fd24ac68765d8ab31fa8f9b90fd8b432b675481a85934bcf6386"
+  },
+  ".qa-artifacts/20261128-103618-605718/thumbnail_preview_flow/screenshots/table_lamp-icon.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261202-120640-094739/thumbnail_preview_flow/screenshots/table_lamp-icon.png",
+   "bytes": 2368,
+   "sha256": "7b55b58fbe6354204e32025d3139499dc2c7b194de64eb82ce60e5e374bcf154"
+  },
+  ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-door-arch.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-door-arch.png",
+   "bytes": 2377,
+   "sha256": "1a5435769b148aaaffdf88160a28b9dde73ac997157fa2a6004a95a84d1d57ca"
+  },
+  ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-roof-hip.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-roof-hip.png",
+   "bytes": 5461,
+   "sha256": "07021692356dc4ddbeaa1c76c13fb34cef8e0f182d2f2adfad8d1475dd8a49a4"
+  },
+  ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-tea_service.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-tea_service.png",
+   "bytes": 3552,
+   "sha256": "8d67bb46cfc16c9a0eaed8b2a3795fdd49c27c226d967d35722f0ee3da0984e0"
+  },
+  ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-lily_pond.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-lily_pond.png",
+   "bytes": 3060,
+   "sha256": "5bf100d4efa6b7cb98c735139b5b7e0527253215e8c70e6b53079262d8fa8c67"
+  },
+  ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-window-round.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-window-round.png",
+   "bytes": 2350,
+   "sha256": "6765880ba4cf4b996e7100ffd54732225e8e9d64bb48a28759758787878b8d0d"
+  },
+  ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-petal_armchair.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-petal_armchair.png",
+   "bytes": 4307,
+   "sha256": "35125171b95a53ed5ab88c737fe299f850f76bdf0e99f9d041f51bdd7a401bc8"
+  },
+  ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-window-arch.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-window-arch.png",
+   "bytes": 2245,
+   "sha256": "072a2f1441ca4f7625cf5a698990dc499f8702b6e7ec381b27b5f54495d38e97"
+  },
+  ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-field_journal.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-field_journal.png",
+   "bytes": 4129,
+   "sha256": "7a3d53815fb344783fcdecae6ec27f154d9631178330a51b75716ad45520ca6b"
+  },
+  ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-window-jade_lattice.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-window-jade_lattice.png",
+   "bytes": 3996,
+   "sha256": "fe8b914babe933194362b78daf7c5afbade18db3eea89675fecdc67a9d8df054"
+  },
+  ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-roof-shed.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-roof-shed.png",
+   "bytes": 5975,
+   "sha256": "f1ffee2c549524722890873499d17c221806226d50819ed4fd88a3ac0b22a5f9"
+  },
+  ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-cloud_bed.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-cloud_bed.png",
+   "bytes": 5396,
+   "sha256": "4ad72fd6a98b31ba9065a155610cd92c11df60794b9dfe680dc8dd3b33248db5"
+  },
+  ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-window-classic.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-window-classic.png",
+   "bytes": 2414,
+   "sha256": "15e70af470b88c5168398091f762a7bc2891611f6144621b538a7faf407cdd9d"
+  },
+  ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-canopy_bed.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-canopy_bed.png",
+   "bytes": 7397,
+   "sha256": "6ca56bd633917e3c9f53cdb1f92eb21027d40ffdec9c25d3406436bb3a60fbe0"
+  },
+  ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-door-classic.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-door-classic.png",
+   "bytes": 2656,
+   "sha256": "944df3066dfc7d7d94af3f3610069d4a2424853ee1e072d0b20c42065187bc8e"
+  },
+  ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-rose_arch.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-rose_arch.png",
+   "bytes": 4694,
+   "sha256": "6350a4542266bb5d154dc3b25a101e713eb495c732c0011f49a4a4856c612737"
+  },
+  ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-lotus_pendant.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-lotus_pendant.png",
+   "bytes": 3375,
+   "sha256": "5811e69795b85dfd4ec40c1efe860cd9b189abfcaeab3be624675ff1165594f6"
+  },
+  ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-floor_lamp.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-floor_lamp.png",
+   "bytes": 2212,
+   "sha256": "8181d951bd34016a30af9369bc0d74408a2164c3b1955f83e3a7ff100a6204c5"
+  },
+  ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-woven_basket.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-woven_basket.png",
+   "bytes": 7386,
+   "sha256": "b11647cf2268133e9281d38518041b460c8070a7ec5b7a6248f053044563a367"
+  },
+  ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-pressed_leaves.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-pressed_leaves.png",
+   "bytes": 3333,
+   "sha256": "55b3c3c1af4b73a53a714bd1478b36f76dc97d316b8a1efb8735aff0e83dba2f"
+  },
+  ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-ceramic_vases.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-ceramic_vases.png",
+   "bytes": 4322,
+   "sha256": "0dee9b8210e6a71ef03a4150a9b2d41d012a76bfbaffb866b64c2d1203e118ff"
+  },
+  ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-moon_mobile.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-moon_mobile.png",
+   "bytes": 2363,
+   "sha256": "84e38a4766c40a49cef534da88559717c686da919bdc6f16086af81f542d6f51"
+  },
+  ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-roof-classic.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-roof-classic.png",
+   "bytes": 5502,
+   "sha256": "c47651d6c946ba866944a9895acc5bc14c113a89fbc4027404c14e3e0bed5018"
+  },
+  ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-roof-jade_pavilion.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-roof-jade_pavilion.png",
+   "bytes": 5368,
+   "sha256": "79cffbb5401edd798cfcd1d0d141dcdf4c2e7caa00bcf22df990d99961091ee8"
+  },
+  ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-door-glass.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-door-glass.png",
+   "bytes": 3620,
+   "sha256": "7d487a9cfb73bcd758e066059df85c0da7fa85e0f3b7e07c964489b304bce417"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-door-arch.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-door-arch.png",
+   "bytes": 2377,
+   "sha256": "1a5435769b148aaaffdf88160a28b9dde73ac997157fa2a6004a95a84d1d57ca"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-roof-hip.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-roof-hip.png",
+   "bytes": 5461,
+   "sha256": "07021692356dc4ddbeaa1c76c13fb34cef8e0f182d2f2adfad8d1475dd8a49a4"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-roof-jade_bridge.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-roof-jade_bridge.png",
+   "bytes": 7146,
+   "sha256": "621423174bea2fa76176207e73ed953d340a57a303c7328192a187fc29b12c25"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-tea_service.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-tea_service.png",
+   "bytes": 3552,
+   "sha256": "8d67bb46cfc16c9a0eaed8b2a3795fdd49c27c226d967d35722f0ee3da0984e0"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-lily_pond.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-lily_pond.png",
+   "bytes": 3060,
+   "sha256": "5bf100d4efa6b7cb98c735139b5b7e0527253215e8c70e6b53079262d8fa8c67"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-window-round.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-window-round.png",
+   "bytes": 2350,
+   "sha256": "6765880ba4cf4b996e7100ffd54732225e8e9d64bb48a28759758787878b8d0d"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-roof-jade_walkway.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-roof-jade_walkway.png",
+   "bytes": 8028,
+   "sha256": "518228add82d49e5e82d0f50c85b7ed786d6e78fc90af6c13eff586116db1af9"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-roof-jade_glazed.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-roof-jade_glazed.png",
+   "bytes": 6774,
+   "sha256": "f7d2491acae9be2d159d56fa26f713d42f416957aee8b6ff8a4bc6a27bdd8dad"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-roof-jade_double.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-roof-jade_double.png",
+   "bytes": 8360,
+   "sha256": "9f65012c1d9140211a02f984898f3b6884b90ee49e7c81c12b64482ed138460e"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-petal_armchair.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-petal_armchair.png",
+   "bytes": 4307,
+   "sha256": "35125171b95a53ed5ab88c737fe299f850f76bdf0e99f9d041f51bdd7a401bc8"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-window-arch.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-window-arch.png",
+   "bytes": 2245,
+   "sha256": "072a2f1441ca4f7625cf5a698990dc499f8702b6e7ec381b27b5f54495d38e97"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-roof-jade_bell.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-roof-jade_bell.png",
+   "bytes": 7955,
+   "sha256": "4d99d9e948b935747a79672a576b1df1655af99412aa853934f6759d9c879922"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-roof-jade_tile.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-roof-jade_tile.png",
+   "bytes": 7086,
+   "sha256": "d3a7b2e84d5266d29933af86febe2a07a5386a43e5dfa166e60ddd6d222d5c04"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-field_journal.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-field_journal.png",
+   "bytes": 4129,
+   "sha256": "7a3d53815fb344783fcdecae6ec27f154d9631178330a51b75716ad45520ca6b"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-window-jade_lattice.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-window-jade_lattice.png",
+   "bytes": 3996,
+   "sha256": "fe8b914babe933194362b78daf7c5afbade18db3eea89675fecdc67a9d8df054"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-roof-shed.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-roof-shed.png",
+   "bytes": 5975,
+   "sha256": "f1ffee2c549524722890873499d17c221806226d50819ed4fd88a3ac0b22a5f9"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-cloud_bed.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-cloud_bed.png",
+   "bytes": 5396,
+   "sha256": "4ad72fd6a98b31ba9065a155610cd92c11df60794b9dfe680dc8dd3b33248db5"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-window-classic.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-window-classic.png",
+   "bytes": 2414,
+   "sha256": "15e70af470b88c5168398091f762a7bc2891611f6144621b538a7faf407cdd9d"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-canopy_bed.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-canopy_bed.png",
+   "bytes": 7397,
+   "sha256": "6ca56bd633917e3c9f53cdb1f92eb21027d40ffdec9c25d3406436bb3a60fbe0"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-door-classic.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-door-classic.png",
+   "bytes": 2656,
+   "sha256": "944df3066dfc7d7d94af3f3610069d4a2424853ee1e072d0b20c42065187bc8e"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-rose_arch.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-rose_arch.png",
+   "bytes": 4694,
+   "sha256": "6350a4542266bb5d154dc3b25a101e713eb495c732c0011f49a4a4856c612737"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-lotus_pendant.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-lotus_pendant.png",
+   "bytes": 3375,
+   "sha256": "5811e69795b85dfd4ec40c1efe860cd9b189abfcaeab3be624675ff1165594f6"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-woven_basket.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-woven_basket.png",
+   "bytes": 7386,
+   "sha256": "b11647cf2268133e9281d38518041b460c8070a7ec5b7a6248f053044563a367"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-roof-jade_veranda.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-roof-jade_veranda.png",
+   "bytes": 5081,
+   "sha256": "1059ad58a874737f56e296c3e2e396dc28328cc385db799863c0ba64624a4415"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-pressed_leaves.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-pressed_leaves.png",
+   "bytes": 3333,
+   "sha256": "55b3c3c1af4b73a53a714bd1478b36f76dc97d316b8a1efb8735aff0e83dba2f"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-ceramic_vases.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-ceramic_vases.png",
+   "bytes": 4322,
+   "sha256": "0dee9b8210e6a71ef03a4150a9b2d41d012a76bfbaffb866b64c2d1203e118ff"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-moon_mobile.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-moon_mobile.png",
+   "bytes": 2363,
+   "sha256": "84e38a4766c40a49cef534da88559717c686da919bdc6f16086af81f542d6f51"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-roof-classic.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-roof-classic.png",
+   "bytes": 5502,
+   "sha256": "c47651d6c946ba866944a9895acc5bc14c113a89fbc4027404c14e3e0bed5018"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-roof-jade_pavilion.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-roof-jade_pavilion.png",
+   "bytes": 5368,
+   "sha256": "79cffbb5401edd798cfcd1d0d141dcdf4c2e7caa00bcf22df990d99961091ee8"
+  },
+  ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-door-glass.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-door-glass.png",
+   "bytes": 3620,
+   "sha256": "7d487a9cfb73bcd758e066059df85c0da7fa85e0f3b7e07c964489b304bce417"
+  },
+  ".qa-artifacts/20261128-102501-667037/thumbnail_preview_flow/screenshots/floor-icon.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261202-120640-094739/thumbnail_preview_flow/screenshots/floor-icon.png",
+   "bytes": 4630,
+   "sha256": "493eac2d4f7a57deaf08bdd03f46ffc8d4551ab6fdaa37d2d6e72150ff25c615"
+  },
+  ".qa-artifacts/20261128-102501-667037/thumbnail_preview_flow/screenshots/pendant-icon.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261202-120640-094739/thumbnail_preview_flow/screenshots/pendant-icon.png",
+   "bytes": 2208,
+   "sha256": "9396b13ed374fd24ac68765d8ab31fa8f9b90fd8b432b675481a85934bcf6386"
+  },
+  ".qa-artifacts/20261128-102501-667037/thumbnail_preview_flow/screenshots/table_lamp-icon.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261202-120640-094739/thumbnail_preview_flow/screenshots/table_lamp-icon.png",
+   "bytes": 2368,
+   "sha256": "7b55b58fbe6354204e32025d3139499dc2c7b194de64eb82ce60e5e374bcf154"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-door-arch.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-door-arch.png",
+   "bytes": 2377,
+   "sha256": "1a5435769b148aaaffdf88160a28b9dde73ac997157fa2a6004a95a84d1d57ca"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-roof-hip.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-roof-hip.png",
+   "bytes": 5461,
+   "sha256": "07021692356dc4ddbeaa1c76c13fb34cef8e0f182d2f2adfad8d1475dd8a49a4"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-roof-jade_stage.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-roof-jade_stage.png",
+   "bytes": 8094,
+   "sha256": "f37265e3410fd79936bf21e98b45e036ece0055e2ba388672b596b657c15c748"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-tea_service.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-tea_service.png",
+   "bytes": 3552,
+   "sha256": "8d67bb46cfc16c9a0eaed8b2a3795fdd49c27c226d967d35722f0ee3da0984e0"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-lily_pond.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-lily_pond.png",
+   "bytes": 3060,
+   "sha256": "5bf100d4efa6b7cb98c735139b5b7e0527253215e8c70e6b53079262d8fa8c67"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-window-round.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-window-round.png",
+   "bytes": 2350,
+   "sha256": "6765880ba4cf4b996e7100ffd54732225e8e9d64bb48a28759758787878b8d0d"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-roof-jade_glazed.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-roof-jade_glazed.png",
+   "bytes": 6774,
+   "sha256": "f7d2491acae9be2d159d56fa26f713d42f416957aee8b6ff8a4bc6a27bdd8dad"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-roof-jade_double.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-roof-jade_double.png",
+   "bytes": 8360,
+   "sha256": "9f65012c1d9140211a02f984898f3b6884b90ee49e7c81c12b64482ed138460e"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-petal_armchair.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-petal_armchair.png",
+   "bytes": 4307,
+   "sha256": "35125171b95a53ed5ab88c737fe299f850f76bdf0e99f9d041f51bdd7a401bc8"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-window-arch.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-window-arch.png",
+   "bytes": 2245,
+   "sha256": "072a2f1441ca4f7625cf5a698990dc499f8702b6e7ec381b27b5f54495d38e97"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-roof-jade_bell.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-roof-jade_bell.png",
+   "bytes": 7955,
+   "sha256": "4d99d9e948b935747a79672a576b1df1655af99412aa853934f6759d9c879922"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-roof-jade_tile.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-103618-605718/building_expansion_flow/screenshots/model-roof-jade_tile.png",
+   "bytes": 7086,
+   "sha256": "d3a7b2e84d5266d29933af86febe2a07a5386a43e5dfa166e60ddd6d222d5c04"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-field_journal.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-field_journal.png",
+   "bytes": 4129,
+   "sha256": "7a3d53815fb344783fcdecae6ec27f154d9631178330a51b75716ad45520ca6b"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-window-jade_lattice.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-window-jade_lattice.png",
+   "bytes": 3996,
+   "sha256": "fe8b914babe933194362b78daf7c5afbade18db3eea89675fecdc67a9d8df054"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-roof-shed.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-roof-shed.png",
+   "bytes": 5975,
+   "sha256": "f1ffee2c549524722890873499d17c221806226d50819ed4fd88a3ac0b22a5f9"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-cloud_bed.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-cloud_bed.png",
+   "bytes": 5396,
+   "sha256": "4ad72fd6a98b31ba9065a155610cd92c11df60794b9dfe680dc8dd3b33248db5"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-window-classic.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-window-classic.png",
+   "bytes": 2414,
+   "sha256": "15e70af470b88c5168398091f762a7bc2891611f6144621b538a7faf407cdd9d"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-canopy_bed.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-canopy_bed.png",
+   "bytes": 7397,
+   "sha256": "6ca56bd633917e3c9f53cdb1f92eb21027d40ffdec9c25d3406436bb3a60fbe0"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-door-classic.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-door-classic.png",
+   "bytes": 2656,
+   "sha256": "944df3066dfc7d7d94af3f3610069d4a2424853ee1e072d0b20c42065187bc8e"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-rose_arch.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-rose_arch.png",
+   "bytes": 4694,
+   "sha256": "6350a4542266bb5d154dc3b25a101e713eb495c732c0011f49a4a4856c612737"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-lotus_pendant.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-lotus_pendant.png",
+   "bytes": 3375,
+   "sha256": "5811e69795b85dfd4ec40c1efe860cd9b189abfcaeab3be624675ff1165594f6"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-floor_lamp.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-102827-651520/building_expansion_flow/screenshots/model-floor_lamp.png",
+   "bytes": 2224,
+   "sha256": "89fa8a2decd5ab6de5f8789c06363facb16c02ac91fe5762779d0971acd9e321"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-woven_basket.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-woven_basket.png",
+   "bytes": 7386,
+   "sha256": "b11647cf2268133e9281d38518041b460c8070a7ec5b7a6248f053044563a367"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-pressed_leaves.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-pressed_leaves.png",
+   "bytes": 3333,
+   "sha256": "55b3c3c1af4b73a53a714bd1478b36f76dc97d316b8a1efb8735aff0e83dba2f"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-ceramic_vases.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-ceramic_vases.png",
+   "bytes": 4322,
+   "sha256": "0dee9b8210e6a71ef03a4150a9b2d41d012a76bfbaffb866b64c2d1203e118ff"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-moon_mobile.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-moon_mobile.png",
+   "bytes": 2363,
+   "sha256": "84e38a4766c40a49cef534da88559717c686da919bdc6f16086af81f542d6f51"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-roof-classic.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-roof-classic.png",
+   "bytes": 5502,
+   "sha256": "c47651d6c946ba866944a9895acc5bc14c113a89fbc4027404c14e3e0bed5018"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-roof-jade_pavilion.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-roof-jade_pavilion.png",
+   "bytes": 5368,
+   "sha256": "79cffbb5401edd798cfcd1d0d141dcdf4c2e7caa00bcf22df990d99961091ee8"
+  },
+  ".qa-artifacts/20261128-102501-667037/building_expansion_flow/screenshots/model-door-glass.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261128-195739-934985/building_expansion_flow/screenshots/model-door-glass.png",
+   "bytes": 3620,
+   "sha256": "7d487a9cfb73bcd758e066059df85c0da7fa85e0f3b7e07c964489b304bce417"
+  },
+  ".qa-artifacts/20261127-221912-207128/icefield_polish/screenshots/00-night-sky.png": {
+   "reason": "duplicate_test_image",
+   "proof": ".qa-artifacts/20261201-183637-372466/icefield_polish/screenshots/00-night-sky.png",
+   "bytes": 1123381,
+   "sha256": "0d032e3e5c90df89ba76c028e327096c62401cce12d8604760dcac5460017231"
+  }
+ }
+}

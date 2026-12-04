@@ -1,0 +1,69 @@
+{
+  "build": 30,
+  "actual_folder_allocated_bytes_after_final_release": 31106039808,
+  "filesystem_available_bytes_after_final_release": 23756054528,
+  "package_hashes_verified": {
+    "26": {
+      "local_verified": [
+        "TutuWorld-macOS.zip",
+        "TutuWorld-Windows.zip",
+        "windows/TutuWorld.pck",
+        "city.pck",
+        "server.pck",
+        "manifest.json"
+      ],
+      "archive_verified": []
+    },
+    "27": {
+      "local_verified": [
+        "TutuWorld-macOS.zip",
+        "TutuWorld-Windows.zip",
+        "windows/TutuWorld.pck",
+        "city.pck",
+        "server.pck",
+        "manifest.json"
+      ],
+      "archive_verified": []
+    },
+    "28": {
+      "local_verified": [
+        "city.pck",
+        "server.pck",
+        "manifest.json"
+      ],
+      "archive_verified": [
+        "TutuWorld-macOS.zip",
+        "TutuWorld-Windows.zip",
+        "windows/TutuWorld.pck"
+      ]
+    },
+    "29": {
+      "local_verified": [
+        "city.pck",
+        "server.pck",
+        "manifest.json"
+      ],
+      "archive_verified": [
+        "TutuWorld-macOS.zip",
+        "TutuWorld-Windows.zip",
+        "windows/TutuWorld.pck"
+      ]
+    },
+    "30": {
+      "local_verified": [
+        "TutuWorld-macOS.zip",
+        "TutuWorld-Windows.zip",
+        "windows/TutuWorld.pck",
+        "city.pck",
+        "server.pck",
+        "manifest.json"
+      ],
+      "archive_verified": []
+    }
+  },
+  "verified_previous_27_poster_renditions": 3,
+  "verified_historical_local_files": 107,
+  "verified_local_saves_and_preferences": 9,
+  "fixed_links_now_on_latest": 2,
+  "preceding_cleanup_record": "storage-cleanup-build26.json"
+}

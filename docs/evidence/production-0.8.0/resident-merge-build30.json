@@ -1,0 +1,349 @@
+{
+  "build": 30,
+  "source_commit": "e22a6505a9cc5b1fa2938436d937c66b15c770d3",
+  "environment": {
+    "resources": {
+      "cpu_count": 1,
+      "memory_mib": 896,
+      "graphics_devices": 0,
+      "network_devices": 0,
+      "persistent_storage_devices": 0,
+      "share": "read-only signed game files and test fixture"
+    },
+    "kernel_source": "https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/aarch64/netboot/",
+    "engine_source": "https://github.com/godotengine/godot-builds/releases/tag/4.6.3-stable",
+    "hashes": {
+      "vmlinuz": "ebf299aa6829b15166008db24b076ac0a8b3e778c72ed66be488742aaf05d741",
+      "Image": "ee66670649107e2efe319a436c9b9caf84b093d471f73577d54292e5c081b80b",
+      "alpine-init.gz": "0f7da92ca19e6b87b8f0a250e3ce84cc8335c16b2369b18d96f68cc486d638b8",
+      "initramfs.gz": "a08a774f7df7fc66a0bfa16065d6c6d42250b358b13d37ebb422c15c2256cbe8",
+      "godot.zip": "90c70382eee1542904bf507b9bdc6e62a230ac73fd214bf3887a9e0a4d85aeed",
+      "share/godot": "5a7823b0457b0aa95ae0035a9dfd2e871596d31f14c2286f4b6c7cc91e11fc35",
+      "share/fixtures.zip": "babcd0c1d9c4b5b355c68b408f713bf722f17fbbf3c6152bfd1fb700ff089734",
+      "share/bootstrap.gd": "68c7179281178f948a281086a4fc07f0ea462f7030974730d8f87069c9472561"
+    },
+    "operation": "One guest boot per case, 65,536 guest file descriptors, no graphics or network, signed city mounted read-only.",
+    "file_access": "The immutable signed client pack is SHA-256 checked on the read-only shared disk, copied once to private guest tmpfs, and verified again before the real Linux engine opens it. Guest per-case watchdog 70 s. Guest memory/real game progress is exposed every four seconds.",
+    "upstream_verified_files": {
+      "vmlinuz": {
+        "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/aarch64/netboot/vmlinuz-virt",
+        "bytes": 9642496,
+        "sha256": "ebf299aa6829b15166008db24b076ac0a8b3e778c72ed66be488742aaf05d741"
+      },
+      "alpine-init.gz": {
+        "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/aarch64/netboot/initramfs-virt",
+        "bytes": 8922335,
+        "sha256": "0f7da92ca19e6b87b8f0a250e3ce84cc8335c16b2369b18d96f68cc486d638b8"
+      },
+      "godot.zip": {
+        "url": "https://github.com/godotengine/godot-builds/releases/download/4.6.3-stable/Godot_v4.6.3-stable_linux.arm64.zip",
+        "bytes": 70885693,
+        "sha256": "90c70382eee1542904bf507b9bdc6e62a230ac73fd214bf3887a9e0a4d85aeed"
+      },
+      "libc6_2.36-9+deb12u14_arm64.deb": {
+        "url": "https://deb.debian.org/debian/pool/main/g/glibc/libc6_2.36-9+deb12u14_arm64.deb",
+        "bytes": 2324660,
+        "sha256": "01f4330719fd4f65580e16ea5a0527f372fca750e8f588d26deaf09f2d3b1cf4"
+      },
+      "libgcc-s1_12.2.0-14+deb12u1_arm64.deb": {
+        "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/libgcc-s1_12.2.0-14+deb12u1_arm64.deb",
+        "bytes": 34816,
+        "sha256": "576926b283613db80168ddf76380a3bd877602778cf0d226caa7bfbfa71eacf3"
+      },
+      "libstdc++6_12.2.0-14+deb12u1_arm64.deb": {
+        "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/libstdc++6_12.2.0-14+deb12u1_arm64.deb",
+        "bytes": 556608,
+        "sha256": "26e138c677a985775331373828a6c286c551ff397cb735d00e2383cb273d1cb2"
+      }
+    }
+  },
+  "test_fixture_sha256": "a175b3932a1c5c4acd53aab271d6c8c4a93ca4dd5f686020143cb02a8c5bc04d",
+  "native_physics_cases": {
+    "27merge": {
+      "city_sha256": "db00071286c97c67ddb8e74f4c6be1f1ca86e88f52c9b43d19aeac78e1a2237a",
+      "serial_sha256": "b4d6810938abb52fa0859d32b5fd3c5427818548a32e6f40814a319908432ec4",
+      "godot_test_exit": 1,
+      "failures": [
+        "玩家持续静止时两名原居民都并回本人原街并继续十米",
+        "玩家持续静止时两名原居民都并回本人原街并继续十米"
+      ],
+      "path_geometry": [
+        {
+          "completed": {},
+          "final": {
+            "SnowBunny1": {
+              "cursor": 28,
+              "phase": "approach",
+              "position": "(-44.31219, 2.305609, -10.09708)"
+            },
+            "SnowPanda": {
+              "cursor": 74,
+              "phase": "approach",
+              "position": "(-44.35418, 2.316293, -8.457502)"
+            }
+          },
+          "index": 0,
+          "largest_step_m": 0.0398518070578575,
+          "min_resident_distance_m": 1.64011168479919,
+          "mutual_block_at_start": true,
+          "nearest_player_center_m": 2.70264840126038,
+          "player_drift_m": 0.0,
+          "static_sweep_hits": 0,
+          "unsupported_steps": 0
+        },
+        {
+          "completed": {},
+          "final": {
+            "SnowBunny1": {
+              "cursor": 13,
+              "phase": "approach",
+              "position": "(-36.64062, 1.778988, -9.42477)"
+            },
+            "SnowPanda": {
+              "cursor": 13,
+              "phase": "approach",
+              "position": "(-36.64323, 1.75656, -11.07077)"
+            }
+          },
+          "index": 1,
+          "largest_step_m": 0.0,
+          "min_resident_distance_m": 1.64600205421448,
+          "mutual_block_at_start": true,
+          "nearest_player_center_m": 4.87259149551392,
+          "player_drift_m": 0.0,
+          "static_sweep_hits": 0,
+          "unsupported_steps": 0
+        }
+      ]
+    },
+    "28merge": {
+      "city_sha256": "3c83f0c927025d36019383adf95b6a896bfbff622e962f9bec70fb602a88baa2",
+      "serial_sha256": "b4d6810938abb52fa0859d32b5fd3c5427818548a32e6f40814a319908432ec4",
+      "godot_test_exit": 0,
+      "failures": [],
+      "path_geometry": [
+        {
+          "completed": {
+            "SnowBunny1": {
+              "route_offset_m": 1.57283993758028e-05,
+              "route_progress_m": 10.0100288391113,
+              "tick": 341
+            },
+            "SnowPanda": {
+              "route_offset_m": 4.76837158203125e-06,
+              "route_progress_m": 10.0266418457031,
+              "tick": 280
+            }
+          },
+          "final": {
+            "SnowBunny1": {
+              "cursor": 30,
+              "phase": "approach",
+              "position": "(-34.59224, 1.604788, -11.16474)"
+            },
+            "SnowPanda": {
+              "cursor": 76,
+              "phase": "approach",
+              "position": "(-32.19378, 1.418084, -11.93756)"
+            }
+          },
+          "index": 0,
+          "largest_step_m": 0.0616672150790691,
+          "min_resident_distance_m": 1.64082133769989,
+          "mutual_block_at_start": true,
+          "nearest_player_center_m": 2.70264840126038,
+          "player_drift_m": 0.0,
+          "static_sweep_hits": 0,
+          "unsupported_steps": 0
+        },
+        {
+          "completed": {
+            "SnowBunny1": {
+              "route_offset_m": 0.0,
+              "route_progress_m": 10.0027847290039,
+              "tick": 370
+            },
+            "SnowPanda": {
+              "route_offset_m": 0.0,
+              "route_progress_m": 10.0315551757812,
+              "tick": 324
+            }
+          },
+          "final": {
+            "SnowBunny1": {
+              "cursor": 24,
+              "phase": "approach",
+              "position": "(-27.18308, 1.276082, -12.0)"
+            },
+            "SnowPanda": {
+              "cursor": 27,
+              "phase": "approach",
+              "position": "(-24.80211, 1.213354, -12.0)"
+            }
+          },
+          "index": 1,
+          "largest_step_m": 0.0616675950586796,
+          "min_resident_distance_m": 1.64600205421448,
+          "mutual_block_at_start": true,
+          "nearest_player_center_m": 1.79362845420837,
+          "player_drift_m": 0.0,
+          "static_sweep_hits": 0,
+          "unsupported_steps": 0
+        }
+      ]
+    },
+    "29merge": {
+      "city_sha256": "7b723713fc5ddfb321a0f92de884ea65c7a7231daaaf22122456d5bbae233c8f",
+      "serial_sha256": "8f99f0a269303a298ef52dd6f080aacc2dd06c97cdcbf6d6a0014afdb8000391",
+      "godot_test_exit": 0,
+      "failures": [],
+      "path_geometry": [
+        {
+          "completed": {
+            "SnowBunny1": {
+              "route_offset_m": 1.57283993758028e-05,
+              "route_progress_m": 10.0100288391113,
+              "tick": 341
+            },
+            "SnowPanda": {
+              "route_offset_m": 4.76837158203125e-06,
+              "route_progress_m": 10.0266418457031,
+              "tick": 280
+            }
+          },
+          "final": {
+            "SnowBunny1": {
+              "cursor": 30,
+              "phase": "approach",
+              "position": "(-34.59224, 1.604788, -11.16474)"
+            },
+            "SnowPanda": {
+              "cursor": 76,
+              "phase": "approach",
+              "position": "(-32.19378, 1.418084, -11.93756)"
+            }
+          },
+          "index": 0,
+          "largest_step_m": 0.0616672150790691,
+          "min_resident_distance_m": 1.64082133769989,
+          "mutual_block_at_start": true,
+          "nearest_player_center_m": 2.70264840126038,
+          "player_drift_m": 0.0,
+          "static_sweep_hits": 0,
+          "unsupported_steps": 0
+        },
+        {
+          "completed": {
+            "SnowBunny1": {
+              "route_offset_m": 0.0,
+              "route_progress_m": 10.0027847290039,
+              "tick": 370
+            },
+            "SnowPanda": {
+              "route_offset_m": 0.0,
+              "route_progress_m": 10.0315551757812,
+              "tick": 324
+            }
+          },
+          "final": {
+            "SnowBunny1": {
+              "cursor": 24,
+              "phase": "approach",
+              "position": "(-27.18308, 1.276082, -12.0)"
+            },
+            "SnowPanda": {
+              "cursor": 27,
+              "phase": "approach",
+              "position": "(-24.80211, 1.213354, -12.0)"
+            }
+          },
+          "index": 1,
+          "largest_step_m": 0.0616675950586796,
+          "min_resident_distance_m": 1.64600205421448,
+          "mutual_block_at_start": true,
+          "nearest_player_center_m": 1.79362845420837,
+          "player_drift_m": 0.0,
+          "static_sweep_hits": 0,
+          "unsupported_steps": 0
+        }
+      ]
+    },
+    "30merge": {
+      "city_sha256": "a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8",
+      "serial_sha256": "131a0edff0ceade0da222ec93b81d8caa8d2d331d79cb80dec7b498ce83cec70",
+      "godot_test_exit": 0,
+      "failures": [],
+      "path_geometry": [
+        {
+          "completed": {
+            "SnowBunny1": {
+              "route_offset_m": 1.57283993758028e-05,
+              "route_progress_m": 10.0100288391113,
+              "tick": 341
+            },
+            "SnowPanda": {
+              "route_offset_m": 4.76837158203125e-06,
+              "route_progress_m": 10.0266418457031,
+              "tick": 280
+            }
+          },
+          "final": {
+            "SnowBunny1": {
+              "cursor": 30,
+              "phase": "approach",
+              "position": "(-34.59224, 1.604788, -11.16474)"
+            },
+            "SnowPanda": {
+              "cursor": 76,
+              "phase": "approach",
+              "position": "(-32.19378, 1.418084, -11.93756)"
+            }
+          },
+          "index": 0,
+          "largest_step_m": 0.0616672150790691,
+          "min_resident_distance_m": 1.64082133769989,
+          "mutual_block_at_start": true,
+          "nearest_player_center_m": 2.70264840126038,
+          "player_drift_m": 0.0,
+          "static_sweep_hits": 0,
+          "unsupported_steps": 0
+        },
+        {
+          "completed": {
+            "SnowBunny1": {
+              "route_offset_m": 0.0,
+              "route_progress_m": 10.0027847290039,
+              "tick": 370
+            },
+            "SnowPanda": {
+              "route_offset_m": 0.0,
+              "route_progress_m": 10.0315551757812,
+              "tick": 324
+            }
+          },
+          "final": {
+            "SnowBunny1": {
+              "cursor": 24,
+              "phase": "approach",
+              "position": "(-27.18308, 1.276082, -12.0)"
+            },
+            "SnowPanda": {
+              "cursor": 27,
+              "phase": "approach",
+              "position": "(-24.80211, 1.213354, -12.0)"
+            }
+          },
+          "index": 1,
+          "largest_step_m": 0.0616675950586796,
+          "min_resident_distance_m": 1.64600205421448,
+          "mutual_block_at_start": true,
+          "nearest_player_center_m": 1.79362845420837,
+          "player_drift_m": 0.0,
+          "static_sweep_hits": 0,
+          "unsupported_steps": 0
+        }
+      ]
+    }
+  },
+  "invariants_measured": "Permanently stationary player, both real street residents, two witnessed merged shoulders, protected head and body shapes, surveyed road and walkable surface at every step."
+}

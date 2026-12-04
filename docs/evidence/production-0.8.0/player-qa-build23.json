@@ -1,0 +1,1437 @@
+{
+  "version": "0.8.0",
+  "build": 23,
+  "stage": "local candidate B; superseded before public release",
+  "client_sha256": "3e3100a164dcdf0f0bb321c4758752fd718616365df6d5054b1da98d6c631cbc",
+  "server_sha256": "ce0aa48d72876776206bd070edde2dc52f4c4644ffde031ca4f7c55108f7449b",
+  "hardware": "Apple M1 Pro 8-core CPU/16GiB; macOS 15.6.1, native Metal Forward+; 1280×800/60 Hz",
+  "tests": {
+    "five-islands": {
+      "log": ".qa-artifacts/20261203-171225-491144/spa_island_walk/run.log",
+      "utc_from": "2026-12-03T09:12:25+00:00",
+      "utc_until": "2026-12-03T09:21:49+00:00",
+      "return_code": 1,
+      "failures": [
+        "icefield return path reaches (-53.0, 2.900321, -9.5)",
+        "jade playable camera pan P95 ≤25 ms and all frames ≤50 ms"
+      ],
+      "maps": {
+        "aegean": {
+          "samples": 599,
+          "fps": 60.1446926676491,
+          "p95_ms": 19.107,
+          "p99_ms": 19.969,
+          "max_ms": 42.651,
+          "over_50ms": 0,
+          "entry_40m": {
+            "current_and_next_ms": [
+              17.812,
+              15.911,
+              16.831
+            ],
+            "previous_ms": [
+              17.209,
+              15.798
+            ]
+          },
+          "guest_arrivals_on_approach": [
+            {
+              "current_and_next_ms": [
+                14.986,
+                18.406,
+                16.581
+              ],
+              "previous_ms": [
+                15.337,
+                18.626
+              ],
+              "visible": 1
+            }
+          ],
+          "largest_two_phase_traces": [
+            {
+              "event": {
+                "completed_pipeline_compilations": 0,
+                "completed_routine_repaths": 0,
+                "draws": 449,
+                "i": 151,
+                "idle_to_first_physics_ms": 9.913,
+                "pending_spa_models": 0,
+                "physics_ticks": 1,
+                "physics_to_process_signal_ms": 29.839,
+                "process_to_render_signal_ms": 1.222,
+                "render_signal_to_present_ms": 1.677,
+                "video_memory_delta_bytes": 0,
+                "visitor_state": {
+                  "CalderaCitizen13": "approach/",
+                  "CalderaCitizen8": "approach/",
+                  "CalderaSeller_clothes": "walk/spring"
+                },
+                "wall_ms": 42.651
+              },
+              "following": [
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 449,
+                  "i": 152,
+                  "idle_to_first_physics_ms": 0.241,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 4.237,
+                  "process_to_render_signal_ms": 0.605,
+                  "render_signal_to_present_ms": 8.317,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "CalderaCitizen13": "approach/",
+                    "CalderaCitizen8": "approach/",
+                    "CalderaSeller_clothes": "walk/spring"
+                  },
+                  "wall_ms": 13.4
+                },
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 449,
+                  "i": 153,
+                  "idle_to_first_physics_ms": 0.484,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 4.101,
+                  "process_to_render_signal_ms": 0.731,
+                  "render_signal_to_present_ms": 8.748,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "CalderaCitizen13": "approach/",
+                    "CalderaCitizen8": "approach/",
+                    "CalderaSeller_clothes": "walk/spring"
+                  },
+                  "wall_ms": 14.064
+                }
+              ],
+              "preceding": [
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 1,
+                  "draws": 448,
+                  "i": 149,
+                  "idle_to_first_physics_ms": 11.292,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 3.86,
+                  "process_to_render_signal_ms": 0.709,
+                  "render_signal_to_present_ms": 1.283,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "CalderaCitizen13": "approach/",
+                    "CalderaCitizen8": "approach/",
+                    "CalderaSeller_clothes": "walk/spring"
+                  },
+                  "wall_ms": 17.144
+                },
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 448,
+                  "i": 150,
+                  "idle_to_first_physics_ms": 10.673,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 3.45,
+                  "process_to_render_signal_ms": 0.886,
+                  "render_signal_to_present_ms": 1.233,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "CalderaCitizen13": "approach/",
+                    "CalderaCitizen8": "approach/",
+                    "CalderaSeller_clothes": "walk/spring"
+                  },
+                  "wall_ms": 16.242
+                }
+              ],
+              "unix_seconds": 1796289687.37102
+            }
+          ]
+        },
+        "city": {
+          "samples": 599,
+          "fps": 60.1272147317498,
+          "p95_ms": 22.068,
+          "p99_ms": 23.729,
+          "max_ms": 35.735,
+          "over_50ms": 0,
+          "entry_40m": {
+            "current_and_next_ms": [
+              23.061,
+              9.54,
+              18.96
+            ],
+            "previous_ms": [
+              22.588,
+              10.529
+            ]
+          },
+          "guest_arrivals_on_approach": [
+            {
+              "current_and_next_ms": [
+                15.144,
+                16.589,
+                17.02
+              ],
+              "previous_ms": [
+                13.814,
+                20.572
+              ],
+              "visible": 1
+            }
+          ],
+          "largest_two_phase_traces": [
+            {
+              "event": {
+                "completed_pipeline_compilations": 0,
+                "completed_routine_repaths": 0,
+                "draws": 280,
+                "i": 87,
+                "idle_to_first_physics_ms": 12.207,
+                "pending_spa_models": 0,
+                "physics_ticks": 1,
+                "physics_to_process_signal_ms": 18.573,
+                "process_to_render_signal_ms": 1.363,
+                "render_signal_to_present_ms": 3.592,
+                "video_memory_delta_bytes": 0,
+                "visitor_state": {
+                  "Merchant_clothes": "walk/spring",
+                  "Passerby3": "walk/spring",
+                  "Youmu": "approach/"
+                },
+                "wall_ms": 35.735
+              },
+              "following": [
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 280,
+                  "i": 88,
+                  "idle_to_first_physics_ms": 0.232,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 2,
+                  "physics_to_process_signal_ms": 3.732,
+                  "process_to_render_signal_ms": 0.66,
+                  "render_signal_to_present_ms": 3.78,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "Merchant_clothes": "walk/spring",
+                    "Passerby3": "walk/spring",
+                    "Youmu": "approach/"
+                  },
+                  "wall_ms": 8.404
+                },
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 280,
+                  "i": 89,
+                  "idle_to_first_physics_ms": 0.0,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 0,
+                  "physics_to_process_signal_ms": 0.223,
+                  "process_to_render_signal_ms": 0.693,
+                  "render_signal_to_present_ms": 9.656,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "Merchant_clothes": "walk/spring",
+                    "Passerby3": "walk/spring",
+                    "Youmu": "approach/"
+                  },
+                  "wall_ms": 10.572
+                }
+              ],
+              "preceding": [
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 280,
+                  "i": 85,
+                  "idle_to_first_physics_ms": 17.77,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 1.35,
+                  "process_to_render_signal_ms": 0.488,
+                  "render_signal_to_present_ms": 1.114,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "Merchant_clothes": "walk/spring",
+                    "Passerby3": "walk/spring",
+                    "Youmu": "approach/"
+                  },
+                  "wall_ms": 20.722
+                },
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 281,
+                  "i": 86,
+                  "idle_to_first_physics_ms": 11.698,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 1.247,
+                  "process_to_render_signal_ms": 0.553,
+                  "render_signal_to_present_ms": 1.245,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "Merchant_clothes": "walk/spring",
+                    "Passerby3": "walk/spring",
+                    "Youmu": "approach/"
+                  },
+                  "wall_ms": 14.743
+                }
+              ],
+              "unix_seconds": 1796289196.61458
+            }
+          ]
+        },
+        "icefield": {
+          "samples": 599,
+          "fps": 60.1421563784423,
+          "p95_ms": 20.659,
+          "p99_ms": 21.633,
+          "max_ms": 23.285,
+          "over_50ms": 0,
+          "entry_40m": {
+            "current_and_next_ms": [
+              17.615,
+              15.004,
+              16.217
+            ],
+            "previous_ms": [
+              16.171,
+              16.156
+            ]
+          },
+          "guest_arrivals_on_approach": [
+            {
+              "current_and_next_ms": [
+                13.808,
+                17.831,
+                18.669
+              ],
+              "previous_ms": [
+                16.055,
+                17.128
+              ],
+              "visible": 1
+            }
+          ],
+          "largest_two_phase_traces": []
+        },
+        "jade": {
+          "samples": 599,
+          "fps": 40.3955663337011,
+          "p95_ms": 57.623,
+          "p99_ms": 174.471,
+          "max_ms": 578.101,
+          "over_50ms": 36,
+          "entry_40m": {
+            "current_and_next_ms": [
+              15.288,
+              17.474,
+              16.776
+            ],
+            "previous_ms": [
+              14.354,
+              18.178
+            ]
+          },
+          "guest_arrivals_on_approach": [
+            {
+              "current_and_next_ms": [
+                17.011,
+                17.874,
+                21.44
+              ],
+              "previous_ms": [
+                15.568,
+                16.758
+              ],
+              "visible": 1
+            }
+          ],
+          "largest_two_phase_traces": [
+            {
+              "event": {
+                "completed_pipeline_compilations": 0,
+                "completed_routine_repaths": 0,
+                "draws": 1441,
+                "i": 79,
+                "idle_to_first_physics_ms": 37.527,
+                "pending_spa_models": 0,
+                "physics_ticks": 4,
+                "physics_to_process_signal_ms": 516.111,
+                "process_to_render_signal_ms": 6.42,
+                "render_signal_to_present_ms": 18.043,
+                "video_memory_delta_bytes": 0,
+                "visitor_state": {
+                  "JadeCitizen_14": "walk/spring",
+                  "JadeCitizen_9": "approach/",
+                  "JadeVendor_spice": "approach/"
+                },
+                "wall_ms": 578.101
+              },
+              "following": [
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 1459,
+                  "i": 80,
+                  "idle_to_first_physics_ms": 0.663,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 8,
+                  "physics_to_process_signal_ms": 47.408,
+                  "process_to_render_signal_ms": 2.597,
+                  "render_signal_to_present_ms": 4.454,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "JadeCitizen_14": "walk/spring",
+                    "JadeCitizen_9": "approach/",
+                    "JadeVendor_spice": "approach/"
+                  },
+                  "wall_ms": 55.122
+                },
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 1458,
+                  "i": 81,
+                  "idle_to_first_physics_ms": 0.15,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 3,
+                  "physics_to_process_signal_ms": 11.721,
+                  "process_to_render_signal_ms": 1.136,
+                  "render_signal_to_present_ms": 4.321,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "JadeCitizen_14": "walk/spring",
+                    "JadeCitizen_9": "approach/",
+                    "JadeVendor_spice": "approach/"
+                  },
+                  "wall_ms": 17.328
+                }
+              ],
+              "preceding": [
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 1426,
+                  "i": 77,
+                  "idle_to_first_physics_ms": 0.192,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 9.027,
+                  "process_to_render_signal_ms": 1.205,
+                  "render_signal_to_present_ms": 4.519,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "JadeCitizen_14": "walk/spring",
+                    "JadeCitizen_9": "approach/",
+                    "JadeVendor_spice": "approach/"
+                  },
+                  "wall_ms": 14.943
+                },
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 1424,
+                  "i": 78,
+                  "idle_to_first_physics_ms": 0.166,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 5.822,
+                  "process_to_render_signal_ms": 3.78,
+                  "render_signal_to_present_ms": 28.173,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "JadeCitizen_14": "walk/spring",
+                    "JadeCitizen_9": "approach/",
+                    "JadeVendor_spice": "approach/"
+                  },
+                  "wall_ms": 37.941
+                }
+              ],
+              "unix_seconds": 1796289529.01702
+            },
+            {
+              "event": {
+                "completed_pipeline_compilations": 0,
+                "completed_routine_repaths": 0,
+                "draws": 2162,
+                "i": 324,
+                "idle_to_first_physics_ms": 0.621,
+                "pending_spa_models": 0,
+                "physics_ticks": 8,
+                "physics_to_process_signal_ms": 183.691,
+                "process_to_render_signal_ms": 61.903,
+                "render_signal_to_present_ms": 19.274,
+                "video_memory_delta_bytes": 0,
+                "visitor_state": {
+                  "JadeCitizen_14": "use/spring",
+                  "JadeCitizen_9": "approach/",
+                  "JadeVendor_spice": "approach/"
+                },
+                "wall_ms": 265.489
+              },
+              "following": [
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 2162,
+                  "i": 325,
+                  "idle_to_first_physics_ms": 0.215,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 8,
+                  "physics_to_process_signal_ms": 108.542,
+                  "process_to_render_signal_ms": 3.012,
+                  "render_signal_to_present_ms": 8.308,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "JadeCitizen_14": "use/spring",
+                    "JadeCitizen_9": "approach/",
+                    "JadeVendor_spice": "approach/"
+                  },
+                  "wall_ms": 120.077
+                },
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 1,
+                  "draws": 2166,
+                  "i": 326,
+                  "idle_to_first_physics_ms": 0.154,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 7,
+                  "physics_to_process_signal_ms": 62.374,
+                  "process_to_render_signal_ms": 7.922,
+                  "render_signal_to_present_ms": 15.576,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "JadeCitizen_14": "use/spring",
+                    "JadeCitizen_9": "approach/",
+                    "JadeVendor_spice": "approach/"
+                  },
+                  "wall_ms": 86.026
+                }
+              ],
+              "preceding": [
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 2167,
+                  "i": 322,
+                  "idle_to_first_physics_ms": 0.237,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 8,
+                  "physics_to_process_signal_ms": 80.518,
+                  "process_to_render_signal_ms": 2.748,
+                  "render_signal_to_present_ms": 16.5,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "JadeCitizen_14": "use/spring",
+                    "JadeCitizen_9": "approach/",
+                    "JadeVendor_spice": "approach/"
+                  },
+                  "wall_ms": 100.003
+                },
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 2,
+                  "draws": 2169,
+                  "i": 323,
+                  "idle_to_first_physics_ms": 0.419,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 6,
+                  "physics_to_process_signal_ms": 204.991,
+                  "process_to_render_signal_ms": 2.031,
+                  "render_signal_to_present_ms": 21.182,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "JadeCitizen_14": "use/spring",
+                    "JadeCitizen_9": "approach/",
+                    "JadeVendor_spice": "approach/"
+                  },
+                  "wall_ms": 228.623
+                }
+              ],
+              "unix_seconds": 1796289534.77505
+            }
+          ]
+        },
+        "valley": {
+          "samples": 599,
+          "fps": 60.0855742962139,
+          "p95_ms": 22.381,
+          "p99_ms": 23.786,
+          "max_ms": 43.179,
+          "over_50ms": 0,
+          "entry_40m": {
+            "current_and_next_ms": [
+              12.62,
+              21.328,
+              14.405
+            ],
+            "previous_ms": [
+              16.16,
+              19.038
+            ]
+          },
+          "guest_arrivals_on_approach": [
+            {
+              "current_and_next_ms": [
+                13.261,
+                22.462,
+                10.963
+              ],
+              "previous_ms": [
+                20.156,
+                14.64
+              ],
+              "visible": 1
+            }
+          ],
+          "largest_two_phase_traces": [
+            {
+              "event": {
+                "completed_pipeline_compilations": 0,
+                "completed_routine_repaths": 0,
+                "draws": 325,
+                "i": 341,
+                "idle_to_first_physics_ms": 19.321,
+                "pending_spa_models": 0,
+                "physics_ticks": 1,
+                "physics_to_process_signal_ms": 0.595,
+                "process_to_render_signal_ms": 0.637,
+                "render_signal_to_present_ms": 22.626,
+                "video_memory_delta_bytes": 0,
+                "visitor_state": {
+                  "Panda": "approach/",
+                  "ValleyVisitor0": "walk/spring",
+                  "ValleyVisitor1": "approach/"
+                },
+                "wall_ms": 43.179
+              },
+              "following": [
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 325,
+                  "i": 342,
+                  "idle_to_first_physics_ms": 0.167,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 0.587,
+                  "process_to_render_signal_ms": 0.479,
+                  "render_signal_to_present_ms": 11.332,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "Panda": "approach/",
+                    "ValleyVisitor0": "walk/spring",
+                    "ValleyVisitor1": "approach/"
+                  },
+                  "wall_ms": 12.565
+                },
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 325,
+                  "i": 343,
+                  "idle_to_first_physics_ms": 0.296,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 1.228,
+                  "process_to_render_signal_ms": 0.484,
+                  "render_signal_to_present_ms": 2.343,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "Panda": "approach/",
+                    "ValleyVisitor0": "walk/spring",
+                    "ValleyVisitor1": "approach/"
+                  },
+                  "wall_ms": 4.351
+                }
+              ],
+              "preceding": [
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 325,
+                  "i": 339,
+                  "idle_to_first_physics_ms": 18.438,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 0.488,
+                  "process_to_render_signal_ms": 0.424,
+                  "render_signal_to_present_ms": 1.312,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "Panda": "approach/",
+                    "ValleyVisitor0": "walk/spring",
+                    "ValleyVisitor1": "approach/"
+                  },
+                  "wall_ms": 20.662
+                },
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 324,
+                  "i": 340,
+                  "idle_to_first_physics_ms": 12.67,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 0.638,
+                  "process_to_render_signal_ms": 0.506,
+                  "render_signal_to_present_ms": 1.548,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "Panda": "approach/",
+                    "ValleyVisitor0": "walk/spring",
+                    "ValleyVisitor1": "approach/"
+                  },
+                  "wall_ms": 15.362
+                }
+              ],
+              "unix_seconds": 1796289315.94074
+            }
+          ]
+        }
+      }
+    },
+    "separate-aegean-1": {
+      "log": ".qa-artifacts/20261203-172149-489030/spa_island_walk/run.log",
+      "utc_from": "2026-12-03T09:21:49+00:00",
+      "utc_until": "2026-12-03T09:24:15+00:00",
+      "return_code": 1,
+      "failures": [
+        "aegean playable camera pan P95 ≤25 ms and all frames ≤50 ms"
+      ],
+      "maps": {
+        "aegean": {
+          "samples": 599,
+          "fps": 60.0477354435117,
+          "p95_ms": 20.792,
+          "p99_ms": 25.321,
+          "max_ms": 52.479,
+          "over_50ms": 1,
+          "entry_40m": {
+            "current_and_next_ms": [
+              16.056,
+              17.185,
+              15.433
+            ],
+            "previous_ms": [
+              18.557,
+              17.892
+            ]
+          },
+          "guest_arrivals_on_approach": [
+            {
+              "current_and_next_ms": [
+                16.271,
+                17.097,
+                15.954
+              ],
+              "previous_ms": [
+                14.926,
+                17.55
+              ],
+              "visible": 1
+            }
+          ],
+          "largest_two_phase_traces": [
+            {
+              "event": {
+                "completed_pipeline_compilations": 0,
+                "completed_routine_repaths": 0,
+                "draws": 316,
+                "i": 559,
+                "idle_to_first_physics_ms": 9.67,
+                "pending_spa_models": 0,
+                "physics_ticks": 1,
+                "physics_to_process_signal_ms": 16.462,
+                "process_to_render_signal_ms": 9.983,
+                "render_signal_to_present_ms": 16.364,
+                "video_memory_delta_bytes": 0,
+                "visitor_state": {
+                  "CalderaCitizen18": "use/spring",
+                  "CalderaCitizen3": "approach/",
+                  "CalderaCitizen5": "approach/"
+                },
+                "wall_ms": 52.479
+              },
+              "following": [
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 313,
+                  "i": 560,
+                  "idle_to_first_physics_ms": 0.612,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 2,
+                  "physics_to_process_signal_ms": 20.163,
+                  "process_to_render_signal_ms": 1.063,
+                  "render_signal_to_present_ms": 1.958,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "CalderaCitizen18": "use/spring",
+                    "CalderaCitizen3": "approach/",
+                    "CalderaCitizen5": "approach/"
+                  },
+                  "wall_ms": 23.796
+                },
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 313,
+                  "i": 561,
+                  "idle_to_first_physics_ms": 0.181,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 4.732,
+                  "process_to_render_signal_ms": 0.638,
+                  "render_signal_to_present_ms": 2.767,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "CalderaCitizen18": "use/spring",
+                    "CalderaCitizen3": "approach/",
+                    "CalderaCitizen5": "approach/"
+                  },
+                  "wall_ms": 8.318
+                }
+              ],
+              "preceding": [
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 316,
+                  "i": 557,
+                  "idle_to_first_physics_ms": 11.773,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 3.934,
+                  "process_to_render_signal_ms": 0.768,
+                  "render_signal_to_present_ms": 1.093,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "CalderaCitizen18": "use/spring",
+                    "CalderaCitizen3": "approach/",
+                    "CalderaCitizen5": "approach/"
+                  },
+                  "wall_ms": 17.568
+                },
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 316,
+                  "i": 558,
+                  "idle_to_first_physics_ms": 10.699,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 4.266,
+                  "process_to_render_signal_ms": 0.681,
+                  "render_signal_to_present_ms": 1.31,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "CalderaCitizen18": "use/spring",
+                    "CalderaCitizen3": "approach/",
+                    "CalderaCitizen5": "approach/"
+                  },
+                  "wall_ms": 16.956
+                }
+              ],
+              "unix_seconds": 1796289840.25021
+            },
+            {
+              "event": {
+                "completed_pipeline_compilations": 0,
+                "completed_routine_repaths": 0,
+                "draws": 371,
+                "i": 44,
+                "idle_to_first_physics_ms": 15.1,
+                "pending_spa_models": 0,
+                "physics_ticks": 2,
+                "physics_to_process_signal_ms": 19.744,
+                "process_to_render_signal_ms": 3.171,
+                "render_signal_to_present_ms": 1.472,
+                "video_memory_delta_bytes": 0,
+                "visitor_state": {
+                  "CalderaCitizen18": "walk/spring",
+                  "CalderaCitizen3": "approach/",
+                  "CalderaCitizen5": "approach/"
+                },
+                "wall_ms": 39.487
+              },
+              "following": [
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 371,
+                  "i": 45,
+                  "idle_to_first_physics_ms": 0.196,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 4.621,
+                  "process_to_render_signal_ms": 0.715,
+                  "render_signal_to_present_ms": 6.887,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "CalderaCitizen18": "walk/spring",
+                    "CalderaCitizen3": "approach/",
+                    "CalderaCitizen5": "approach/"
+                  },
+                  "wall_ms": 12.419
+                },
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 371,
+                  "i": 46,
+                  "idle_to_first_physics_ms": 0.151,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 3.836,
+                  "process_to_render_signal_ms": 0.721,
+                  "render_signal_to_present_ms": 3.522,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "CalderaCitizen18": "walk/spring",
+                    "CalderaCitizen3": "approach/",
+                    "CalderaCitizen5": "approach/"
+                  },
+                  "wall_ms": 8.23
+                }
+              ],
+              "preceding": [
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 370,
+                  "i": 42,
+                  "idle_to_first_physics_ms": 13.493,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 2,
+                  "physics_to_process_signal_ms": 8.712,
+                  "process_to_render_signal_ms": 0.639,
+                  "render_signal_to_present_ms": 1.248,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "CalderaCitizen18": "walk/spring",
+                    "CalderaCitizen3": "approach/",
+                    "CalderaCitizen5": "approach/"
+                  },
+                  "wall_ms": 24.092
+                },
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 371,
+                  "i": 43,
+                  "idle_to_first_physics_ms": 0.0,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 0,
+                  "physics_to_process_signal_ms": 4.359,
+                  "process_to_render_signal_ms": 0.673,
+                  "render_signal_to_present_ms": 3.727,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "CalderaCitizen18": "walk/spring",
+                    "CalderaCitizen3": "approach/",
+                    "CalderaCitizen5": "approach/"
+                  },
+                  "wall_ms": 8.759
+                }
+              ],
+              "unix_seconds": 1796289831.65074
+            }
+          ]
+        }
+      }
+    },
+    "separate-aegean-2": {
+      "log": ".qa-artifacts/20261203-172415-262286/spa_island_walk/run.log",
+      "utc_from": "2026-12-03T09:24:15+00:00",
+      "utc_until": "2026-12-03T09:26:34+00:00",
+      "return_code": 0,
+      "failures": [],
+      "maps": {
+        "aegean": {
+          "samples": 599,
+          "fps": 60.1082570782991,
+          "p95_ms": 21.156,
+          "p99_ms": 22.366,
+          "max_ms": 45.661,
+          "over_50ms": 0,
+          "entry_40m": {
+            "current_and_next_ms": [
+              16.453,
+              17.237,
+              15.351
+            ],
+            "previous_ms": [
+              15.493,
+              18.302
+            ]
+          },
+          "guest_arrivals_on_approach": [
+            {
+              "current_and_next_ms": [
+                13.802,
+                15.631,
+                18.217
+              ],
+              "previous_ms": [
+                16.452,
+                19.719
+              ],
+              "visible": 1
+            }
+          ],
+          "largest_two_phase_traces": [
+            {
+              "event": {
+                "completed_pipeline_compilations": 0,
+                "completed_routine_repaths": 0,
+                "draws": 309,
+                "i": 390,
+                "idle_to_first_physics_ms": 11.278,
+                "pending_spa_models": 0,
+                "physics_ticks": 1,
+                "physics_to_process_signal_ms": 30.271,
+                "process_to_render_signal_ms": 0.659,
+                "render_signal_to_present_ms": 3.453,
+                "video_memory_delta_bytes": 0,
+                "visitor_state": {
+                  "CalderaCitizen1": "approach/",
+                  "CalderaCitizen2": "approach/",
+                  "CalderaSeller_tea": "walk/spring"
+                },
+                "wall_ms": 45.661
+              },
+              "following": [
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 309,
+                  "i": 391,
+                  "idle_to_first_physics_ms": 0.18,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 4.09,
+                  "process_to_render_signal_ms": 1.338,
+                  "render_signal_to_present_ms": 5.774,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "CalderaCitizen1": "approach/",
+                    "CalderaCitizen2": "approach/",
+                    "CalderaSeller_tea": "walk/spring"
+                  },
+                  "wall_ms": 11.382
+                },
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 309,
+                  "i": 392,
+                  "idle_to_first_physics_ms": 0.226,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 3.954,
+                  "process_to_render_signal_ms": 0.671,
+                  "render_signal_to_present_ms": 1.877,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "CalderaCitizen1": "approach/",
+                    "CalderaCitizen2": "approach/",
+                    "CalderaSeller_tea": "walk/spring"
+                  },
+                  "wall_ms": 6.728
+                }
+              ],
+              "preceding": [
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 309,
+                  "i": 388,
+                  "idle_to_first_physics_ms": 10.985,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 3.761,
+                  "process_to_render_signal_ms": 0.565,
+                  "render_signal_to_present_ms": 1.116,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "CalderaCitizen1": "approach/",
+                    "CalderaCitizen2": "approach/",
+                    "CalderaSeller_tea": "walk/spring"
+                  },
+                  "wall_ms": 16.427
+                },
+                {
+                  "completed_pipeline_compilations": 0,
+                  "completed_routine_repaths": 0,
+                  "draws": 309,
+                  "i": 389,
+                  "idle_to_first_physics_ms": 11.005,
+                  "pending_spa_models": 0,
+                  "physics_ticks": 1,
+                  "physics_to_process_signal_ms": 4.059,
+                  "process_to_render_signal_ms": 0.618,
+                  "render_signal_to_present_ms": 1.111,
+                  "video_memory_delta_bytes": 0,
+                  "visitor_state": {
+                    "CalderaCitizen1": "approach/",
+                    "CalderaCitizen2": "approach/",
+                    "CalderaSeller_tea": "walk/spring"
+                  },
+                  "wall_ms": 16.793
+                }
+              ],
+              "unix_seconds": 1796289976.48217
+            }
+          ]
+        }
+      }
+    },
+    "32-pieces": {
+      "log": ".qa-artifacts/20261203-172634-358689/spa_occupied_performance/run.log",
+      "utc_from": "2026-12-03T09:26:34+00:00",
+      "utc_until": "2026-12-03T09:27:33+00:00",
+      "return_code": 0,
+      "measurements": {
+        "fps": 59.6837061989985,
+        "frames": 240,
+        "gpu": "Apple M1 Pro (Apple7)",
+        "max_draw_calls": 1491,
+        "max_ms": 48.89,
+        "models": 32,
+        "over_50ms": 0,
+        "p95_ms": 20.289,
+        "paid_commit_to_all_models_ms": 619.435,
+        "resolution": "(1280, 800)",
+        "scale_3d": 1.0,
+        "visible_guests": 2
+      }
+    },
+    "58-pieces": {
+      "log": ".qa-artifacts/20261203-172733-213580/spa_mature_garden/run.log",
+      "utc_from": "2026-12-03T09:27:33+00:00",
+      "utc_until": "2026-12-03T09:28:53+00:00",
+      "return_code": 0,
+      "measurements": {
+        "decorations": 24,
+        "facilities": 4,
+        "first_guest": {
+          "current_and_next_ms": [
+            19.855,
+            16.124,
+            17.878
+          ],
+          "previous_ms": [
+            19.418,
+            13.13
+          ],
+          "trigger": "visible_resident_enters_40m_garden"
+        },
+        "fps": 60.0110120207058,
+        "frames": 240,
+        "gpu": "Apple M1 Pro (Apple7)",
+        "instance_shaders": {
+          "lamplight.gdshader": 76,
+          "spring_water.gdshader": 30
+        },
+        "instances_using_shader_parameters": 106,
+        "map": "aegean",
+        "max_draw_calls": 527,
+        "max_ms": 23.646,
+        "models": 58,
+        "over_50ms": 0,
+        "p95_ms": 21.225,
+        "paid_commit_to_all_models_ms": 1064.717,
+        "pool_water_instances": 30,
+        "price_paid": 3327,
+        "reachable_pools": 30,
+        "rendering_method": "forward_plus",
+        "resolution": "(1280, 800)",
+        "scale_3d": 1.0,
+        "scene_mesh_instances": 3295,
+        "visible_guests": 2
+      }
+    },
+    "180-pieces": {
+      "log": ".qa-artifacts/20261203-172853-578648/spa_full_garden/run.log",
+      "utc_from": "2026-12-03T09:28:53+00:00",
+      "utc_until": "2026-12-03T09:31:17+00:00",
+      "return_code": 0,
+      "measurements": {
+        "decorations": 146,
+        "facilities": 4,
+        "first_guest": {
+          "current_and_next_ms": [
+            16.965,
+            17.403,
+            15.935
+          ],
+          "previous_ms": [
+            17.522,
+            16.437
+          ],
+          "trigger": "visible_resident_enters_40m_garden"
+        },
+        "fps": 60.0183506106992,
+        "frames": 240,
+        "gpu": "Apple M1 Pro (Apple7)",
+        "instance_shaders": {
+          "lamplight.gdshader": 76,
+          "spring_water.gdshader": 30
+        },
+        "instances_using_shader_parameters": 106,
+        "map": "aegean",
+        "max_draw_calls": 564,
+        "max_ms": 42.276,
+        "models": 180,
+        "over_50ms": 0,
+        "p95_ms": 21.291,
+        "paid_commit_to_all_models_ms": 3078.97,
+        "pool_water_instances": 30,
+        "price_paid": 6443,
+        "reachable_pools": 30,
+        "rendering_method": "forward_plus",
+        "resolution": "(1280, 800)",
+        "scale_3d": 1.0,
+        "scene_mesh_instances": 3417,
+        "visible_guests": 1
+      }
+    },
+    "21-camera-angles": {
+      "log": ".qa-artifacts/20261203-173117-742010/spa_camera_review/run.log",
+      "utc_from": "2026-12-03T09:31:17+00:00",
+      "utc_until": "2026-12-03T09:32:26+00:00",
+      "return_code": 0,
+      "angles": 21,
+      "joints": 10,
+      "total_pixels": 83200,
+      "strong_change": 0,
+      "reversed_change": 0
+    }
+  },
+  "prior_roster_could_choose_service_staff": {
+    "log": ".qa-artifacts/20261203-173437-379224/spa_resident_journey/screenshots/resident-journeys.json",
+    "five_trips": {
+      "aegean": {
+        "completed_trips": [
+          {
+            "complete": true,
+            "distance_from_departure_after_return_m": 0.0,
+            "final_step_m": 0.0017736260779202,
+            "first_phase": "approach",
+            "first_step_m": 0.0261688232421875,
+            "id": "CalderaCitizen4",
+            "key": "CalderaCitizen4",
+            "largest_phase_boundary_step_m": 0.0144152501598001,
+            "last_phase": "return",
+            "max_street_step_m": 0.0373765006661415,
+            "name": "索菲",
+            "origin_distance_from_prior_m": 0.0,
+            "phases": [
+              "approach",
+              "walk",
+              "use",
+              "exit",
+              "return"
+            ],
+            "species": "cat_teacher",
+            "used": true,
+            "walk_back_m": 298.310233449563,
+            "walk_in_m": 298.293546948582,
+            "was_inside": true
+          }
+        ],
+        "observed_distinct_residents": [
+          "CalderaCitizen11",
+          "CalderaCitizen4",
+          "CalderaSeller_bread"
+        ],
+        "photos": [],
+        "roster_size": 28,
+        "simulated_seconds": 329.100000000029
+      },
+      "city": {
+        "completed_trips": [
+          {
+            "complete": true,
+            "distance_from_departure_after_return_m": 0.0,
+            "final_step_m": 0.00284054409712553,
+            "first_phase": "approach",
+            "first_step_m": 0.0317197665572166,
+            "id": "Youmu",
+            "key": "Youmu",
+            "largest_phase_boundary_step_m": 0.0354728698730469,
+            "last_phase": "return",
+            "max_street_step_m": 0.0397543422877789,
+            "name": "又木",
+            "origin_distance_from_prior_m": 0.0,
+            "phases": [
+              "approach",
+              "walk",
+              "use",
+              "exit",
+              "return"
+            ],
+            "species": "panda",
+            "used": true,
+            "walk_back_m": 61.4332179008052,
+            "walk_in_m": 61.3916234169155,
+            "was_inside": true
+          }
+        ],
+        "observed_distinct_residents": [
+          "Youmu",
+          "Merchant_farm",
+          "Passerby2"
+        ],
+        "photos": [],
+        "roster_size": 9,
+        "simulated_seconds": 95.2499999999959
+      },
+      "icefield": {
+        "completed_trips": [
+          {
+            "complete": true,
+            "distance_from_departure_after_return_m": 0.0,
+            "final_step_m": 0.0341598503291607,
+            "first_phase": "approach",
+            "first_step_m": 0.0385458208620548,
+            "id": "SnowBunny1",
+            "key": "SnowBunny1",
+            "largest_phase_boundary_step_m": 0.0341644287109375,
+            "last_phase": "return",
+            "max_street_step_m": 0.0385618209838867,
+            "name": "霜铃",
+            "origin_distance_from_prior_m": 0.0,
+            "phases": [
+              "approach",
+              "walk",
+              "use",
+              "exit",
+              "return"
+            ],
+            "species": "bunny",
+            "used": true,
+            "walk_back_m": 89.7824456039816,
+            "walk_in_m": 89.7398199141026,
+            "was_inside": true
+          }
+        ],
+        "observed_distinct_residents": [
+          "SnowBunny3",
+          "SnowBunny1",
+          "SnowPanda"
+        ],
+        "photos": [],
+        "roster_size": 10,
+        "simulated_seconds": 134.183333333332
+      },
+      "jade": {
+        "completed_trips": [
+          {
+            "complete": true,
+            "distance_from_departure_after_return_m": 0.0,
+            "final_step_m": 0.0047151199541986,
+            "first_phase": "approach",
+            "first_step_m": 0.0385143309831619,
+            "id": "JadeCitizen_29",
+            "key": "JadeCitizen_29",
+            "largest_phase_boundary_step_m": 0.037872314453125,
+            "last_phase": "return",
+            "max_street_step_m": 0.0388031005859375,
+            "name": "风伯",
+            "origin_distance_from_prior_m": 0.0,
+            "phases": [
+              "approach",
+              "walk",
+              "use",
+              "exit",
+              "return"
+            ],
+            "species": "cat_teacher",
+            "used": true,
+            "walk_back_m": 85.6523335762322,
+            "walk_in_m": 85.6146868858486,
+            "was_inside": true
+          }
+        ],
+        "observed_distinct_residents": [
+          "JadeVendor_farm",
+          "JadeCitizen_16",
+          "JadeCitizen_29"
+        ],
+        "photos": [],
+        "roster_size": 48,
+        "simulated_seconds": 153.050000000014
+      },
+      "valley": {
+        "completed_trips": [
+          {
+            "complete": true,
+            "distance_from_departure_after_return_m": 0.0,
+            "final_step_m": 0.0322547666728497,
+            "first_phase": "approach",
+            "first_step_m": 0.0351604856550694,
+            "id": "ValleyVisitor0",
+            "key": "ValleyVisitor0",
+            "largest_phase_boundary_step_m": 0.038970947265625,
+            "last_phase": "return",
+            "max_street_step_m": 0.03900146484375,
+            "name": "叶芽",
+            "origin_distance_from_prior_m": 0.0,
+            "phases": [
+              "approach",
+              "walk",
+              "use",
+              "exit",
+              "return"
+            ],
+            "species": "bunny",
+            "used": true,
+            "walk_back_m": 117.694692871533,
+            "walk_in_m": 117.657926045358,
+            "was_inside": true
+          }
+        ],
+        "observed_distinct_residents": [
+          "Panda",
+          "ValleyVisitor0",
+          "ValleyVisitor1"
+        ],
+        "photos": [],
+        "roster_size": 3,
+        "simulated_seconds": 171.216666666695
+      }
+    },
+    "city_bad_selection_log": ".qa-artifacts/20261203-174945-331895/spa_resident_lottery/run.log",
+    "city_functional_roles_that_actually_left_in_24_independent_lotteries": [
+      "Merchant_farm",
+      "Merchant_tools",
+      "Merchant_clothes",
+      "CatTeacher"
+    ]
+  },
+  "diagnostics": {
+    "icefield": "The first rendered return stopped 1.64m short of (-53,-9.5), after passing the existing snowman. No slide collision on that final step. Four seeds subsequently completed the same signed package with a real ordinary-or-service guest arriving and waiting 10.6 simulated seconds; all four returned to the same starting shop. Exact cause from first sample not identified.",
+    "icefield_four_subsequent_physics_logs": [
+      ".qa-artifacts/20261203-173429-599580/spa_ice_street_walk/run.log",
+      ".qa-artifacts/20261203-173454-102408/spa_ice_street_walk/run.log",
+      ".qa-artifacts/20261203-173519-950942/spa_ice_street_walk/run.log",
+      ".qa-artifacts/20261203-173548-316532/spa_ice_street_walk/run.log"
+    ],
+    "jade": "Four separate native Mac migration processes ran without graphics for portions of 09:18:51–09:19:32 UTC. The peak at 09:18:49 precedes the first process by two seconds. Relevant samples were under host CPU and memory pressure; no definite causal assignment.",
+    "aegean": "At 09:24:00.250 UTC, one frame spread over 16.462 ms physics, 9.983 ms application and 16.364 ms render signal-to-present. No new shaders, resident repaths, models, or VRAM delta. See all three independent processes.",
+    "host_samples": ".qa-artifacts/spa-023-review/frozen-b-perf-host.json"
+  }
+}

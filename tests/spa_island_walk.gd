@@ -12,6 +12,8 @@ const SpaPaths=preload("res://scripts/spa/paths.gd")
 const Session = preload("res://scripts/services/session.gd")
 const FrameTrace=preload("res://tests/fixtures/spa_frame_trace.gd")
 const BathCheck=preload("res://tests/fixtures/spa_bathing_evidence.gd")
+const ArrivalWatch=preload("res://tests/fixtures/spa_arrival_watch.gd")
+const ArrivalTrace=preload("res://tests/fixtures/spa_journey_trace.gd")
 const Evidence = preload("res://tests/test_support.gd")
 var session: Node
 var island: Node3D
@@ -23,7 +25,9 @@ var trace:FrameTrace
 var frame_reports := {}
 var guest_windows:Array[Dictionary]=[]
 var recent_deltas:Array[float]=[]
-var previous_guests:=0
+var previous_guests:Dictionary={}
+var wait_start_ms := -1
+var tour_start_ms := 0
 var remaining_guest_frames:=0
 var guest_time:=0
 var entry_40m:Dictionary={}
@@ -132,7 +136,8 @@ func tour(map_id: String) -> void:
 	ice_street_encounters.clear()
 	var route:=public_route(map_id,start,shore)
 	if not check(route.size()>1,map_id+" original landmark connects to the public gate"):return
-	guest_windows=[];recent_deltas=[];guest_time=0;remaining_guest_frames=0;previous_guests=BathCheck.garden_visitors(island)
+	guest_windows=[];recent_deltas=[];guest_time=0;remaining_guest_frames=0;previous_guests=original_bodies_in_garden()
+	tour_start_ms=Time.get_ticks_msec();wait_start_ms=-1
 	entry_40m={};entry_frames=0;last_distance=island.bunny.position.distance_to(center)
 	if not OS.get_cmdline_user_args().has("--route-only"):RenderingServer.frame_post_draw.connect(guest_frame)
 	island.bunny.run_enabled=true
@@ -148,15 +153,10 @@ func tour(map_id: String) -> void:
 			await physics_frame
 		check(BathCheck.garden_visitors(island)>0,map_id+" 原居民实际到场后再做街道会车检查")
 		for tick in 635:await physics_frame
+	var arrival_report:Dictionary={}
 	if reachable and not OS.get_cmdline_user_args().has("--route-only"):
-		var until:=Time.get_ticks_msec()+150000
-		var next_report:=Time.get_ticks_msec()+30000
-		while (guest_windows.is_empty() or remaining_guest_frames>0) and Time.get_ticks_msec()<until:
-			await physics_frame
-			if Time.get_ticks_msec()>=next_report:
-				next_report+=30000
-				print("SPA_ISLAND_RESIDENT_APPROACH ",map_id," ",JSON.stringify(session.spa_live(map_id).get("guests",[])))
-		check(not guest_windows.is_empty(),map_id+" 采到真实地图居民走进40米庭院当帧")
+		arrival_report=await observe_arrival(map_id)
+		check(arrival_report.observed,map_id+" 采到真实地图居民走进40米庭院当帧")
 	if RenderingServer.frame_post_draw.is_connected(guest_frame):RenderingServer.frame_post_draw.disconnect(guest_frame)
 	if not check(reachable,map_id+" can walk from original shore through the gate on to dry spa pavement"):return
 	var standing := Sites.within(map_id,island.bunny.position) and absf(island.bunny.position.y-center.y)<.25
@@ -164,6 +164,7 @@ func tour(map_id: String) -> void:
 	if OS.get_cmdline_user_args().has("--first-seat"):
 		frame_reports[map_id]=await preload("res://tests/fixtures/spa_first_seat.gd").new().watch(self,island,outward)
 	elif not OS.get_cmdline_user_args().has("--route-only"):await benchmark(map_id,outward)
+	if frame_reports.has(map_id):frame_reports[map_id].resident_arrival=arrival_report
 	if not check(await walk_to(shore,900),map_id+" can return to the original approach on foot"):return
 	route.reverse()
 	for waypoint:Vector3 in route:
@@ -433,20 +434,82 @@ func intruding_vertex(mesh:Mesh, transform_:Transform3D, area:Rect2, top:float, 
 	if inside:hit.triangle_vertex_samples=inside
 	return hit
 
+func original_bodies_in_garden() -> Dictionary:
+	var inside:Dictionary={}
+	for id:String in island.spa.guests:
+		var actor:CharacterBody3D=island.spa.guests[id].actor
+		if not is_instance_valid(actor) or not actor.is_visible_in_tree():continue
+		if island.targets.get(id,{}).get("node")!=actor or not Sites.within(island.map_id,actor.global_position):continue
+		inside[id]=actor
+	return inside
+
+func arrival_of(visit:String) -> Dictionary:
+	for window:Dictionary in guest_windows:
+		for actor:Dictionary in window.arrivals:
+			if visit.is_empty() or actor.visit==visit:return actor
+	return {}
+
+func observe_arrival(map_id:String) -> Dictionary:
+	wait_start_ms=Time.get_ticks_msec()
+	var watch:=ArrivalWatch.new(island)
+	var next_report:=30.
+	var deadline:=150.
+	var report:={"original_deadline_seconds":deadline,"cutoff":{},"tracked_visit":"","observed":false}
+	while true:
+		var seconds:=(Time.get_ticks_msec()-wait_start_ms)/1000.
+		var arrived:=arrival_of(report.tracked_visit)
+		var entered_in_time:bool=not arrived.is_empty() and float(arrived.wait_seconds)<=deadline
+		if entered_in_time and remaining_guest_frames==0:
+			report.observed=true
+			report.arrival=arrived
+			report.within_original_deadline=arrived.get("wait_seconds",0.)<=150.
+			break
+		watch.sample(seconds)
+		if seconds>=next_report:
+			next_report+=30.
+			print("SPA_ISLAND_RESIDENT_APPROACH ",map_id," ",JSON.stringify(session.spa_live(map_id).get("guests",[])))
+		if seconds>=deadline:
+			if entered_in_time:
+				# Capture the complete existing presentation window for this actual entry.
+				while remaining_guest_frames>0:await RenderingServer.frame_post_draw
+				continue
+			if not report.cutoff.is_empty():break
+			report.within_original_deadline=false
+			report.cutoff=watch.evaluate(watch.sample(seconds,true))
+			print("SPA_ISLAND_RESIDENT_CUTOFF ",map_id," ",JSON.stringify(report.cutoff))
+			if report.cutoff.extension_seconds<=0.:break
+			report.tracked_visit=report.cutoff.selected.visit
+			deadline+=float(report.cutoff.extension_seconds)
+		await physics_frame
+	report.total_wait_seconds=(Time.get_ticks_msec()-wait_start_ms)/1000.
+	if not report.observed:
+		report.unfinished=ArrivalTrace.snapshot(island,watch.clock_,report.total_wait_seconds)
+	print("SPA_ISLAND_RESIDENT_ARRIVAL ",map_id," ",JSON.stringify(report))
+	return report
+
 func guest_frame() -> void:
-	var now:=Time.get_ticks_usec();var count:=BathCheck.garden_visitors(island)
+	var now:=Time.get_ticks_usec();var inside:=original_bodies_in_garden()
 	var distance_:float=island.bunny.position.distance_to(Sites.center(island.map_id))
 	if guest_time>0:
 		var ms:=(now-guest_time)/1000.
 		if distance_<=40. and last_distance>40. and entry_40m.is_empty():
 			entry_40m={"previous_ms":recent_deltas.duplicate(),"current_and_next_ms":[]};entry_frames=3
 		if entry_frames>0:entry_40m.current_and_next_ms.append(ms);entry_frames-=1
-		if count>previous_guests:
-			guest_windows.append({"visible":count,"previous_ms":recent_deltas.duplicate(),"current_and_next_ms":[]});remaining_guest_frames=3
+		var arrivals:Array=[]
+		for id:String in inside:
+			if previous_guests.get(id)==inside[id]:continue
+			var actor:CharacterBody3D=inside[id]
+			var visit_number:=int(session.local_baths.clock(island.map_id).trips.get(id,0))
+			arrivals.append({"id":id,"name":island.targets[id].get("name",id),
+				"visit":ArrivalWatch.token({"key":id,"actor":actor},visit_number),
+				"position":actor.global_position,"from_route_start_seconds":(Time.get_ticks_msec()-tour_start_ms)/1000.,
+				"wait_seconds":maxf(0.,(Time.get_ticks_msec()-wait_start_ms)/1000.) if wait_start_ms>=0 else 0.})
+		if not arrivals.is_empty():
+			guest_windows.append({"visible":inside.size(),"arrivals":arrivals,"previous_ms":recent_deltas.duplicate(),"current_and_next_ms":[]});remaining_guest_frames=3
 		if remaining_guest_frames>0:guest_windows[-1].current_and_next_ms.append(ms);remaining_guest_frames-=1
 		recent_deltas.append(ms)
 		if recent_deltas.size()>2:recent_deltas.pop_front()
-	previous_guests=count;guest_time=now;last_distance=distance_
+	previous_guests=inside;guest_time=now;last_distance=distance_
 
 func walk_to(goal: Vector3, limit: int, actual_key:=false) -> bool:
 	var recent:Array[Dictionary]=[]

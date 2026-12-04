@@ -1,0 +1,1059 @@
+{
+  "version": "0.8.0",
+  "build": 24,
+  "status": "Prepublication comparison. Functional NPC roles passed. An oncoming ordinary resident could physically push back a player walking along the original road, so the candidate was withheld. The following are all five island samples before testing moved on to build 25.",
+  "city_sha256": "fa1d1971d903bdd5f0648017a8095a3d9dd44583c4655406fc4a252d8930a7ae",
+  "server_sha256": "128ff50b0a8526decb01c1e38fc0ec6960f98ed1ccbeea7678e61f0437e9a190",
+  "hardware": "Apple M1 Pro, 8-core CPU, 16 GiB unified memory, macOS 15.6.1. Godot 4.6.3 Metal Forward+, 1280x800 1.0 scale, balanced, capped at 60fps. Windows suspended, no concurrent QA GPU job. Other desktop applications remained running.",
+  "retained_gameplay": "player-services-build24.json",
+  "retained_windows": "windows-native-build24.json",
+  "initial_five_islands": {
+    "log": ".qa-artifacts/20261203-181353-789537/spa_island_walk/run.log",
+    "raw_measurements": ".qa-artifacts/20261203-181353-789537/spa_island_walk/screenshots/promenades.json",
+    "result": [
+      "valley playable camera pan P95 ≤25 ms and all frames ≤50 ms",
+      "valley can return to the original approach on foot",
+      "icefield playable camera pan P95 ≤25 ms and all frames ≤50 ms",
+      "icefield return path reaches (-53.0, 2.900321, -9.5)",
+      "jade playable camera pan P95 ≤25 ms and all frames ≤50 ms"
+    ],
+    "maps": {
+      "aegean": {
+        "samples": 599,
+        "fps": 60.1378391400148,
+        "p95_ms": 19.06,
+        "p99_ms": 20.596,
+        "max_ms": 36.43,
+        "over_50ms": 0,
+        "entry_40m": {
+          "current_and_next_ms": [
+            17.269,
+            16.905,
+            18.225
+          ],
+          "previous_ms": [
+            15.833,
+            16.191
+          ]
+        },
+        "guest_arrivals_on_approach": [
+          {
+            "current_and_next_ms": [
+              16.327,
+              16.506,
+              16.599
+            ],
+            "previous_ms": [
+              15.342,
+              17.6
+            ],
+            "visible": 1
+          }
+        ],
+        "slow_frames_with_native_cpu_and_background_context": []
+      },
+      "city": {
+        "samples": 599,
+        "fps": 60.1286874369289,
+        "p95_ms": 19.398,
+        "p99_ms": 23.992,
+        "max_ms": 31.741,
+        "over_50ms": 0,
+        "entry_40m": {
+          "current_and_next_ms": [
+            19.019,
+            14.104,
+            16.718
+          ],
+          "previous_ms": [
+            16.012,
+            17.133
+          ]
+        },
+        "guest_arrivals_on_approach": [
+          {
+            "current_and_next_ms": [
+              15.363,
+              17.72,
+              17.278
+            ],
+            "previous_ms": [
+              14.735,
+              17.301
+            ],
+            "visible": 1
+          }
+        ],
+        "slow_frames_with_native_cpu_and_background_context": []
+      },
+      "icefield": {
+        "samples": 599,
+        "fps": 59.1391161318476,
+        "p95_ms": 19.088,
+        "p99_ms": 23.366,
+        "max_ms": 127.842,
+        "over_50ms": 2,
+        "entry_40m": {
+          "current_and_next_ms": [
+            20.036,
+            13.63,
+            18.249
+          ],
+          "previous_ms": [
+            17.932,
+            15.191
+          ]
+        },
+        "guest_arrivals_on_approach": [
+          {
+            "current_and_next_ms": [
+              16.832,
+              15.532,
+              17.915
+            ],
+            "previous_ms": [
+              17.293,
+              16.87
+            ],
+            "visible": 1
+          }
+        ],
+        "slow_frames_with_native_cpu_and_background_context": [
+          {
+            "index": 3,
+            "wall_ms": 127.842,
+            "unix_end": 1796293035.63303,
+            "source_duration_ms": 129.6370029449463,
+            "boundary_uncertainty_ms": [
+              1.3399124145507812,
+              0.4551410675048828
+            ],
+            "main_thread_cpu_in_bracket_ms": 11.236,
+            "all_game_threads_cpu_in_bracket_ms": 12.622458333333332,
+            "game_pageins": 2,
+            "game_bytes_read": 32768,
+            "game_bytes_written": 0,
+            "host_pageins": 0,
+            "host_compressions": 0,
+            "host_decompressions": 0,
+            "host_swapins": 0,
+            "host_swapouts": 0,
+            "resident_repaths": 0,
+            "compiled_pipelines": 0,
+            "gpu_memory_change": 0,
+            "pending_spa_models": 0,
+            "physics_ms": 36.448,
+            "idle_before_first_physics_ms": 0.149,
+            "game_and_ui_ms": 25.451,
+            "render_signal_to_post_draw_ms": 65.794,
+            "end_utc": "2026-12-03T10:17:15.633+00:00",
+            "background_snapshot": {
+              "utc": "2026-12-03T10:17:16+00:00",
+              "other_total_cpu_pct": 446.2,
+              "other_max_single_cpu_pct": 87.2,
+              "load_average_1m": 21.6,
+              "system_cpu_pct": {
+                "mds": 1.1,
+                "WindowServer": 38.7,
+                "backupd": 0.9
+              }
+            }
+          },
+          {
+            "index": 370,
+            "wall_ms": 60.067,
+            "unix_end": 1796293041.80127,
+            "source_duration_ms": 62.6988410949707,
+            "boundary_uncertainty_ms": [
+              0.7510185241699219,
+              1.8808841705322266
+            ],
+            "main_thread_cpu_in_bracket_ms": 12.348,
+            "all_game_threads_cpu_in_bracket_ms": 15.116833333333332,
+            "game_pageins": 18,
+            "game_bytes_read": 1474560,
+            "game_bytes_written": 0,
+            "host_pageins": 0,
+            "host_compressions": 0,
+            "host_decompressions": 0,
+            "host_swapins": 0,
+            "host_swapouts": 0,
+            "resident_repaths": 0,
+            "compiled_pipelines": 0,
+            "gpu_memory_change": 0,
+            "pending_spa_models": 0,
+            "physics_ms": 6.663,
+            "idle_before_first_physics_ms": 8.302,
+            "game_and_ui_ms": 34.929,
+            "render_signal_to_post_draw_ms": 10.173,
+            "end_utc": "2026-12-03T10:17:21.801+00:00",
+            "background_snapshot": {
+              "utc": "2026-12-03T10:17:22+00:00",
+              "other_total_cpu_pct": 249.8,
+              "other_max_single_cpu_pct": 42.7,
+              "load_average_1m": 19.82,
+              "system_cpu_pct": {
+                "mds": 0.1,
+                "WindowServer": 42.7,
+                "backupd": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "jade": {
+        "samples": 599,
+        "fps": 57.111654810675,
+        "p95_ms": 25.876,
+        "p99_ms": 40.104,
+        "max_ms": 169.657,
+        "over_50ms": 4,
+        "entry_40m": {
+          "current_and_next_ms": [
+            17.952,
+            16.785,
+            15.925
+          ],
+          "previous_ms": [
+            16.403,
+            16.056
+          ]
+        },
+        "guest_arrivals_on_approach": [
+          {
+            "current_and_next_ms": [
+              18.687,
+              15.632,
+              15.883
+            ],
+            "previous_ms": [
+              18.52,
+              14.619
+            ],
+            "visible": 1
+          }
+        ],
+        "slow_frames_with_native_cpu_and_background_context": [
+          {
+            "index": 277,
+            "wall_ms": 97.857,
+            "unix_end": 1796293149.6391,
+            "source_duration_ms": 100.10504722595215,
+            "boundary_uncertainty_ms": [
+              1.280069351196289,
+              0.9679794311523438
+            ],
+            "main_thread_cpu_in_bracket_ms": 17.671,
+            "all_game_threads_cpu_in_bracket_ms": 21.329,
+            "game_pageins": 0,
+            "game_bytes_read": 0,
+            "game_bytes_written": 0,
+            "host_pageins": 0,
+            "host_compressions": 0,
+            "host_decompressions": 0,
+            "host_swapins": 0,
+            "host_swapouts": 0,
+            "resident_repaths": 0,
+            "compiled_pipelines": 0,
+            "gpu_memory_change": 0,
+            "pending_spa_models": 0,
+            "physics_ms": 37.118,
+            "idle_before_first_physics_ms": 6.333,
+            "game_and_ui_ms": 24.25,
+            "render_signal_to_post_draw_ms": 30.156,
+            "end_utc": "2026-12-03T10:19:09.639+00:00",
+            "background_snapshot": {
+              "utc": "2026-12-03T10:19:10+00:00",
+              "other_total_cpu_pct": 376.9,
+              "other_max_single_cpu_pct": 41.7,
+              "load_average_1m": 23.95,
+              "system_cpu_pct": {
+                "mds": 0.0,
+                "WindowServer": 39.9,
+                "backupd": 0.0
+              }
+            }
+          },
+          {
+            "index": 453,
+            "wall_ms": 62.553,
+            "unix_end": 1796293152.6468,
+            "source_duration_ms": 66.33996963500977,
+            "boundary_uncertainty_ms": [
+              2.5081634521484375,
+              1.2788772583007812
+            ],
+            "main_thread_cpu_in_bracket_ms": 18.837,
+            "all_game_threads_cpu_in_bracket_ms": 22.99758333333333,
+            "game_pageins": 0,
+            "game_bytes_read": 0,
+            "game_bytes_written": 0,
+            "host_pageins": 0,
+            "host_compressions": 0,
+            "host_decompressions": 0,
+            "host_swapins": 0,
+            "host_swapouts": 0,
+            "resident_repaths": 0,
+            "compiled_pipelines": 0,
+            "gpu_memory_change": 0,
+            "pending_spa_models": 0,
+            "physics_ms": 20.99,
+            "idle_before_first_physics_ms": 0.208,
+            "game_and_ui_ms": 9.209,
+            "render_signal_to_post_draw_ms": 32.146,
+            "end_utc": "2026-12-03T10:19:12.646+00:00",
+            "background_snapshot": {
+              "utc": "2026-12-03T10:19:12+00:00",
+              "other_total_cpu_pct": 408.6,
+              "other_max_single_cpu_pct": 59.5,
+              "load_average_1m": 28.04,
+              "system_cpu_pct": {
+                "mds": 0.0,
+                "WindowServer": 46.4,
+                "backupd": 0.0
+              }
+            }
+          },
+          {
+            "index": 565,
+            "wall_ms": 169.657,
+            "unix_end": 1796293154.7227,
+            "source_duration_ms": 174.33404922485352,
+            "boundary_uncertainty_ms": [
+              0.9062290191650391,
+              3.7708282470703125
+            ],
+            "main_thread_cpu_in_bracket_ms": 19.107,
+            "all_game_threads_cpu_in_bracket_ms": 25.916625,
+            "game_pageins": 0,
+            "game_bytes_read": 0,
+            "game_bytes_written": 0,
+            "host_pageins": 0,
+            "host_compressions": 0,
+            "host_decompressions": 0,
+            "host_swapins": 0,
+            "host_swapouts": 0,
+            "resident_repaths": 0,
+            "compiled_pipelines": 0,
+            "gpu_memory_change": 0,
+            "pending_spa_models": 0,
+            "physics_ms": 53.032,
+            "idle_before_first_physics_ms": 0.19,
+            "game_and_ui_ms": 25.891,
+            "render_signal_to_post_draw_ms": 90.544,
+            "end_utc": "2026-12-03T10:19:14.722+00:00",
+            "background_snapshot": {
+              "utc": "2026-12-03T10:19:14+00:00",
+              "other_total_cpu_pct": 327.1,
+              "other_max_single_cpu_pct": 45.8,
+              "load_average_1m": 28.04,
+              "system_cpu_pct": {
+                "mds": 0.0,
+                "WindowServer": 41.0,
+                "backupd": 0.0
+              }
+            }
+          },
+          {
+            "index": 566,
+            "wall_ms": 88.896,
+            "unix_end": 1796293154.81035,
+            "source_duration_ms": 96.80294990539551,
+            "boundary_uncertainty_ms": [
+              3.847837448120117,
+              4.059076309204102
+            ],
+            "main_thread_cpu_in_bracket_ms": 58.892,
+            "all_game_threads_cpu_in_bracket_ms": 68.19045833333332,
+            "game_pageins": 0,
+            "game_bytes_read": 0,
+            "game_bytes_written": 0,
+            "host_pageins": 0,
+            "host_compressions": 0,
+            "host_decompressions": 0,
+            "host_swapins": 0,
+            "host_swapouts": 0,
+            "resident_repaths": 0,
+            "compiled_pipelines": 0,
+            "gpu_memory_change": 0,
+            "pending_spa_models": 0,
+            "physics_ms": 73.365,
+            "idle_before_first_physics_ms": 1.593,
+            "game_and_ui_ms": 5.809,
+            "render_signal_to_post_draw_ms": 8.129,
+            "end_utc": "2026-12-03T10:19:14.810+00:00",
+            "background_snapshot": {
+              "utc": "2026-12-03T10:19:14+00:00",
+              "other_total_cpu_pct": 327.1,
+              "other_max_single_cpu_pct": 45.8,
+              "load_average_1m": 28.04,
+              "system_cpu_pct": {
+                "mds": 0.0,
+                "WindowServer": 41.0,
+                "backupd": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "valley": {
+        "samples": 599,
+        "fps": 59.0833849038894,
+        "p95_ms": 20.264,
+        "p99_ms": 27.968,
+        "max_ms": 93.127,
+        "over_50ms": 3,
+        "entry_40m": {
+          "current_and_next_ms": [
+            16.375,
+            19.544,
+            11.363
+          ],
+          "previous_ms": [
+            25.166,
+            9.354
+          ]
+        },
+        "guest_arrivals_on_approach": [
+          {
+            "current_and_next_ms": [
+              24.669,
+              9.263,
+              9.069
+            ],
+            "previous_ms": [
+              142.706,
+              21.746
+            ],
+            "visible": 1
+          }
+        ],
+        "slow_frames_with_native_cpu_and_background_context": [
+          {
+            "index": 105,
+            "wall_ms": 93.127,
+            "unix_end": 1796292953.22718,
+            "source_duration_ms": 97.95093536376953,
+            "boundary_uncertainty_ms": [
+              2.5730133056640625,
+              2.2509098052978516
+            ],
+            "main_thread_cpu_in_bracket_ms": 7.686,
+            "all_game_threads_cpu_in_bracket_ms": 10.057541666666665,
+            "game_pageins": 1,
+            "game_bytes_read": 16384,
+            "game_bytes_written": 0,
+            "host_pageins": 0,
+            "host_compressions": 0,
+            "host_decompressions": 0,
+            "host_swapins": 0,
+            "host_swapouts": 0,
+            "resident_repaths": 0,
+            "compiled_pipelines": 0,
+            "gpu_memory_change": 0,
+            "pending_spa_models": 0,
+            "physics_ms": 30.357,
+            "idle_before_first_physics_ms": 32.283,
+            "game_and_ui_ms": 22.681,
+            "render_signal_to_post_draw_ms": 7.806,
+            "end_utc": "2026-12-03T10:15:53.227+00:00",
+            "background_snapshot": {
+              "utc": "2026-12-03T10:15:53+00:00",
+              "other_total_cpu_pct": 536.2,
+              "other_max_single_cpu_pct": 177.8,
+              "load_average_1m": 13.88,
+              "system_cpu_pct": {
+                "mds": 0.0,
+                "WindowServer": 46.1,
+                "backupd": 0.0
+              }
+            }
+          },
+          {
+            "index": 106,
+            "wall_ms": 68.888,
+            "unix_end": 1796292953.29597,
+            "source_duration_ms": 71.75207138061523,
+            "boundary_uncertainty_ms": [
+              2.3200511932373047,
+              0.5440711975097656
+            ],
+            "main_thread_cpu_in_bracket_ms": 7.037,
+            "all_game_threads_cpu_in_bracket_ms": 8.7385,
+            "game_pageins": 1,
+            "game_bytes_read": 16384,
+            "game_bytes_written": 0,
+            "host_pageins": 0,
+            "host_compressions": 0,
+            "host_decompressions": 0,
+            "host_swapins": 0,
+            "host_swapouts": 0,
+            "resident_repaths": 0,
+            "compiled_pipelines": 0,
+            "gpu_memory_change": 0,
+            "pending_spa_models": 0,
+            "physics_ms": 51.249,
+            "idle_before_first_physics_ms": 0.551,
+            "game_and_ui_ms": 1.423,
+            "render_signal_to_post_draw_ms": 15.665,
+            "end_utc": "2026-12-03T10:15:53.295+00:00",
+            "background_snapshot": {
+              "utc": "2026-12-03T10:15:53+00:00",
+              "other_total_cpu_pct": 536.2,
+              "other_max_single_cpu_pct": 177.8,
+              "load_average_1m": 13.88,
+              "system_cpu_pct": {
+                "mds": 0.0,
+                "WindowServer": 46.1,
+                "backupd": 0.0
+              }
+            }
+          },
+          {
+            "index": 111,
+            "wall_ms": 92.862,
+            "unix_end": 1796292953.43989,
+            "source_duration_ms": 95.5040454864502,
+            "boundary_uncertainty_ms": [
+              1.1401176452636719,
+              1.5020370483398438
+            ],
+            "main_thread_cpu_in_bracket_ms": 3.286,
+            "all_game_threads_cpu_in_bracket_ms": 6.460166666666666,
+            "game_pageins": 0,
+            "game_bytes_read": 0,
+            "game_bytes_written": 0,
+            "host_pageins": 0,
+            "host_compressions": 0,
+            "host_decompressions": 0,
+            "host_swapins": 0,
+            "host_swapouts": 0,
+            "resident_repaths": 0,
+            "compiled_pipelines": 0,
+            "gpu_memory_change": 0,
+            "pending_spa_models": 0,
+            "physics_ms": 0.156,
+            "idle_before_first_physics_ms": 0.0,
+            "game_and_ui_ms": 0.57,
+            "render_signal_to_post_draw_ms": 92.136,
+            "end_utc": "2026-12-03T10:15:53.439+00:00",
+            "background_snapshot": {
+              "utc": "2026-12-03T10:15:53+00:00",
+              "other_total_cpu_pct": 536.2,
+              "other_max_single_cpu_pct": 177.8,
+              "load_average_1m": 13.88,
+              "system_cpu_pct": {
+                "mds": 0.0,
+                "WindowServer": 46.1,
+                "backupd": 0.0
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "solo_and_two_clients_headon": {
+    "single": {
+      "source_log": ".qa-artifacts/20261203-182339-439860/spa_street_meetings/run.log",
+      "meetings": [
+        {
+          "colliding_player_frames": 387,
+          "destination_tick": -1,
+          "encounter_trace": [
+            {
+              "player": "(-95.00557, 40.40639, -8.0)",
+              "resident": "(-90.0509, 37.92594, -8.0)",
+              "tick": 0
+            },
+            {
+              "player": "(-94.32952, 40.0739, -8.0)",
+              "resident": "(-90.64691, 38.21954, -8.0)",
+              "tick": 15
+            },
+            {
+              "player": "(-92.99632, 39.41615, -8.0)",
+              "resident": "(-91.24292, 38.51313, -8.0)",
+              "tick": 30
+            },
+            {
+              "player": "(-93.317, 39.57513, -8.0)",
+              "resident": "(-91.83893, 38.80673, -8.0)",
+              "tick": 45
+            },
+            {
+              "player": "(-93.91299, 39.86874, -8.0)",
+              "resident": "(-92.43494, 39.10033, -8.0)",
+              "tick": 60
+            },
+            {
+              "player": "(-94.509, 40.16236, -8.0)",
+              "resident": "(-93.03094, 39.39393, -8.0)",
+              "tick": 75
+            },
+            {
+              "player": "(-95.105, 40.45597, -8.0)",
+              "resident": "(-93.62695, 39.68753, -8.0)",
+              "tick": 90
+            },
+            {
+              "player": "(-95.701, 40.74958, -8.0)",
+              "resident": "(-94.22296, 39.98112, -8.0)",
+              "tick": 105
+            },
+            {
+              "player": "(-96.297, 41.04319, -8.0)",
+              "resident": "(-94.81897, 40.27472, -8.0)",
+              "tick": 120
+            },
+            {
+              "player": "(-96.89301, 41.3368, -8.0)",
+              "resident": "(-95.41498, 40.56832, -8.0)",
+              "tick": 135
+            },
+            {
+              "player": "(-97.489, 41.63041, -8.0)",
+              "resident": "(-96.01099, 40.86192, -8.0)",
+              "tick": 150
+            },
+            {
+              "player": "(-98.08501, 41.92402, -8.0)",
+              "resident": "(-96.60699, 41.15552, -8.0)",
+              "tick": 165
+            },
+            {
+              "player": "(-98.68101, 42.21764, -8.0)",
+              "resident": "(-97.203, 41.44912, -8.0)",
+              "tick": 180
+            },
+            {
+              "player": "(-99.27701, 42.51125, -8.0)",
+              "resident": "(-97.79901, 41.74271, -8.0)",
+              "tick": 195
+            },
+            {
+              "player": "(-99.87302, 42.80486, -8.0)",
+              "resident": "(-98.39502, 42.03631, -8.0)",
+              "tick": 210
+            },
+            {
+              "player": "(-100.469, 43.09846, -8.0)",
+              "resident": "(-98.99103, 42.32991, -8.0)",
+              "tick": 225
+            },
+            {
+              "player": "(-101.065, 43.39208, -8.0)",
+              "resident": "(-99.58704, 42.62354, -8.0)",
+              "tick": 240
+            },
+            {
+              "player": "(-101.661, 43.6857, -8.0)",
+              "resident": "(-100.183, 42.91717, -8.0)",
+              "tick": 255
+            },
+            {
+              "player": "(-102.2571, 43.97932, -8.0)",
+              "resident": "(-100.7791, 43.2108, -8.0)",
+              "tick": 270
+            },
+            {
+              "player": "(-102.8531, 44.27293, -8.0)",
+              "resident": "(-101.3751, 43.50444, -8.0)",
+              "tick": 285
+            },
+            {
+              "player": "(-103.4491, 44.56654, -8.0)",
+              "resident": "(-101.9711, 43.79807, -8.0)",
+              "tick": 300
+            },
+            {
+              "player": "(-104.0451, 44.86016, -8.0)",
+              "resident": "(-102.5671, 44.09171, -8.0)",
+              "tick": 315
+            },
+            {
+              "player": "(-104.6411, 45.15377, -8.0)",
+              "resident": "(-103.1631, 44.38534, -8.0)",
+              "tick": 330
+            },
+            {
+              "player": "(-105.2371, 45.44738, -8.0)",
+              "resident": "(-103.7591, 44.67897, -8.0)",
+              "tick": 345
+            },
+            {
+              "player": "(-105.8332, 45.741, -8.0)",
+              "resident": "(-104.3551, 44.97261, -8.0)",
+              "tick": 360
+            },
+            {
+              "player": "(-106.4292, 46.03461, -8.0)",
+              "resident": "(-104.9511, 45.26624, -8.0)",
+              "tick": 375
+            },
+            {
+              "player": "(-107.0252, 46.32823, -8.0)",
+              "resident": "(-105.5471, 45.55988, -8.0)",
+              "tick": 390
+            },
+            {
+              "player": "(-107.6212, 46.62185, -8.0)",
+              "resident": "(-106.1431, 45.85351, -8.0)",
+              "tick": 405
+            }
+          ],
+          "goal": "(-84.01117, 34.99076, -8.0)",
+          "map": "valley",
+          "max_pushback_m": 15.3530807495117,
+          "min_gap_m": 1.47151947021484,
+          "nearby_second_player": false,
+          "origin": "(-90.01117, 37.90636, -8.0)",
+          "pass_tick": -1,
+          "player_start": "(-95.01117, 40.40971, -8.0)",
+          "resident_max_step_m": 0.0442949384450912,
+          "resident_phase_at_entry": "approach",
+          "resident_progress_m": 16.688232421875,
+          "travelling_resident_id": "ValleyVisitor0"
+        },
+        {
+          "colliding_player_frames": 309,
+          "destination_tick": -1,
+          "encounter_trace": [
+            {
+              "player": "(-46.97767, 2.468621, -9.5)",
+              "resident": "(-51.93102, 2.8269, -9.5)",
+              "tick": 0
+            },
+            {
+              "player": "(-47.72585, 2.521683, -9.5)",
+              "resident": "(-51.31459, 2.784562, -9.5)",
+              "tick": 15
+            },
+            {
+              "player": "(-49.14032, 2.61836, -9.5)",
+              "resident": "(-50.69815, 2.742224, -9.5)",
+              "tick": 30
+            },
+            {
+              "player": "(-48.53029, 2.574591, -9.499971)",
+              "resident": "(-50.08171, 2.699887, -9.5)",
+              "tick": 45
+            },
+            {
+              "player": "(-47.9138, 2.533255, -9.499952)",
+              "resident": "(-49.46528, 2.657549, -9.5)",
+              "tick": 60
+            },
+            {
+              "player": "(-47.2974, 2.490149, -9.499936)",
+              "resident": "(-48.84884, 2.615211, -9.5)",
+              "tick": 75
+            },
+            {
+              "player": "(-46.68101, 2.447075, -9.499907)",
+              "resident": "(-48.23241, 2.572874, -9.5)",
+              "tick": 90
+            },
+            {
+              "player": "(-46.06456, 2.405239, -9.499885)",
+              "resident": "(-47.61597, 2.530536, -9.5)",
+              "tick": 105
+            },
+            {
+              "player": "(-45.44816, 2.361928, -9.49987)",
+              "resident": "(-46.99953, 2.488199, -9.5)",
+              "tick": 120
+            },
+            {
+              "player": "(-44.83178, 2.318541, -9.499847)",
+              "resident": "(-46.3831, 2.445861, -9.5)",
+              "tick": 135
+            },
+            {
+              "player": "(-44.21537, 2.276063, -9.499828)",
+              "resident": "(-45.76666, 2.403523, -9.5)",
+              "tick": 150
+            },
+            {
+              "player": "(-43.59895, 2.233101, -9.499825)",
+              "resident": "(-45.15023, 2.361186, -9.5)",
+              "tick": 165
+            },
+            {
+              "player": "(-42.98257, 2.189723, -9.499825)",
+              "resident": "(-44.53379, 2.318848, -9.5)",
+              "tick": 180
+            },
+            {
+              "player": "(-42.36617, 2.14678, -9.499817)",
+              "resident": "(-43.91735, 2.27651, -9.5)",
+              "tick": 195
+            },
+            {
+              "player": "(-41.74975, 2.104536, -9.499835)",
+              "resident": "(-43.30092, 2.234173, -9.5)",
+              "tick": 210
+            },
+            {
+              "player": "(-41.13336, 2.061118, -9.499866)",
+              "resident": "(-42.68448, 2.191835, -9.5)",
+              "tick": 225
+            },
+            {
+              "player": "(-40.51698, 2.018187, -9.499908)",
+              "resident": "(-42.06805, 2.149498, -9.5)",
+              "tick": 240
+            },
+            {
+              "player": "(-39.90051, 1.97627, -9.499957)",
+              "resident": "(-41.45161, 2.10716, -9.5)",
+              "tick": 255
+            },
+            {
+              "player": "(-39.2841, 1.933527, -9.50007)",
+              "resident": "(-40.83517, 2.064822, -9.5)",
+              "tick": 270
+            },
+            {
+              "player": "(-38.66769, 1.89077, -9.500238)",
+              "resident": "(-40.21874, 2.022485, -9.5)",
+              "tick": 285
+            },
+            {
+              "player": "(-38.06997, 1.850216, -9.487219)",
+              "resident": "(-39.6191, 1.979801, -9.614274)",
+              "tick": 300
+            },
+            {
+              "player": "(-37.52021, 1.815158, -9.401087)",
+              "resident": "(-39.0287, 1.936927, -9.7914)",
+              "tick": 315
+            },
+            {
+              "player": "(-37.05789, 1.78476, -9.229993)",
+              "resident": "(-38.4383, 1.894053, -9.968521)",
+              "tick": 330
+            },
+            {
+              "player": "(-36.74241, 1.76766, -8.975573)",
+              "resident": "(-37.8479, 1.851178, -10.14564)",
+              "tick": 345
+            },
+            {
+              "player": "(-36.6031, 1.761547, -8.771226)",
+              "resident": "(-37.2575, 1.808304, -10.32276)",
+              "tick": 360
+            },
+            {
+              "player": "(-37.22729, 1.803304, -8.706784)",
+              "resident": "(-36.6671, 1.765431, -10.49987)",
+              "tick": 375
+            },
+            {
+              "player": "(-38.68188, 1.900685, -8.763426)",
+              "resident": "(-36.07948, 1.720562, -10.6855)",
+              "tick": 390
+            },
+            {
+              "player": "(-40.16491, 2.003088, -8.820052)",
+              "resident": "(-35.49297, 1.674906, -10.87448)",
+              "tick": 405
+            }
+          ],
+          "goal": "(-57.97212, 3.230624, -9.5)",
+          "map": "icefield",
+          "max_pushback_m": 12.5385856628418,
+          "min_gap_m": 1.55104446411133,
+          "nearby_second_player": false,
+          "origin": "(-51.97212, 2.829722, -9.5)",
+          "pass_tick": 380,
+          "player_start": "(-46.97212, 2.506903, -9.5)",
+          "resident_max_step_m": 0.0411929562687874,
+          "resident_phase_at_entry": "approach",
+          "resident_progress_m": 17.026554107666,
+          "travelling_resident_id": "SnowPanda"
+        }
+      ],
+      "failures": [
+        "valley 两人在原道路上正面相遇并顺利交错",
+        "valley 玩家持续向前时未被居民推回超过0.6米",
+        "valley 十一米实路在四秒多内正常走完",
+        "icefield 玩家持续向前时未被居民推回超过0.6米",
+        "icefield 十一米实路在四秒多内正常走完"
+      ]
+    },
+    "two_websocket_clients": {
+      "source_log": ".qa-artifacts/20261203-182350-192784/spa_online_street_meetings/run.log",
+      "meetings": [
+        {
+          "colliding_player_frames": 385,
+          "destination_tick": -1,
+          "encounter_trace": [
+            {
+              "player": "(-95.22421, 40.51466, -8.0)",
+              "resident": "(-90.22421, 38.0115, -8.0)",
+              "tick": 0
+            },
+            {
+              "player": "(-94.62309, 40.21755, -8.0)",
+              "resident": "(-90.71749, 38.25451, -8.0)",
+              "tick": 15
+            },
+            {
+              "player": "(-93.29875, 39.56612, -8.0)",
+              "resident": "(-91.20784, 38.49607, -8.0)",
+              "tick": 30
+            },
+            {
+              "player": "(-93.21741, 39.52559, -8.0)",
+              "resident": "(-91.69865, 38.73786, -8.0)",
+              "tick": 45
+            },
+            {
+              "player": "(-93.71915, 39.77255, -8.0)",
+              "resident": "(-92.4544, 39.11017, -8.0)",
+              "tick": 60
+            },
+            {
+              "player": "(-94.21519, 40.01713, -8.0)",
+              "resident": "(-92.94247, 39.35061, -8.0)",
+              "tick": 75
+            },
+            {
+              "player": "(-94.9663, 40.38677, -8.0)",
+              "resident": "(-93.44738, 39.59934, -8.0)",
+              "tick": 90
+            },
+            {
+              "player": "(-95.4577, 40.62901, -8.0)",
+              "resident": "(-93.93886, 39.84146, -8.0)",
+              "tick": 105
+            },
+            {
+              "player": "(-95.96181, 40.87727, -8.0)",
+              "resident": "(-94.68235, 40.20773, -8.0)",
+              "tick": 120
+            },
+            {
+              "player": "(-96.44632, 41.11576, -8.0)",
+              "resident": "(-95.17627, 40.45105, -8.0)",
+              "tick": 135
+            },
+            {
+              "player": "(-97.20225, 41.48862, -8.0)",
+              "resident": "(-95.68346, 40.70091, -8.0)",
+              "tick": 150
+            },
+            {
+              "player": "(-97.70002, 41.73344, -8.0)",
+              "resident": "(-96.18108, 40.94606, -8.0)",
+              "tick": 165
+            },
+            {
+              "player": "(-98.19976, 41.98, -8.0)",
+              "resident": "(-96.91759, 41.30889, -8.0)",
+              "tick": 180
+            },
+            {
+              "player": "(-98.70023, 42.22627, -8.0)",
+              "resident": "(-97.42722, 41.55995, -8.0)",
+              "tick": 195
+            },
+            {
+              "player": "(-99.43978, 42.59044, -8.0)",
+              "resident": "(-97.92081, 41.80311, -8.0)",
+              "tick": 210
+            },
+            {
+              "player": "(-99.93379, 42.83406, -8.0)",
+              "resident": "(-98.41493, 42.04653, -8.0)",
+              "tick": 225
+            },
+            {
+              "player": "(-100.4302, 43.07891, -8.0)",
+              "resident": "(-99.16224, 42.41468, -8.0)",
+              "tick": 240
+            },
+            {
+              "player": "(-100.9259, 43.32259, -8.0)",
+              "resident": "(-99.64531, 42.65266, -8.0)",
+              "tick": 255
+            },
+            {
+              "player": "(-101.6721, 43.69041, -8.0)",
+              "resident": "(-100.1533, 42.90289, -8.0)",
+              "tick": 270
+            },
+            {
+              "player": "(-102.1653, 43.93345, -8.0)",
+              "resident": "(-100.6465, 43.14586, -8.0)",
+              "tick": 285
+            },
+            {
+              "player": "(-102.6653, 44.17947, -8.0)",
+              "resident": "(-101.4019, 43.51799, -8.0)",
+              "tick": 300
+            },
+            {
+              "player": "(-103.1628, 44.42493, -8.0)",
+              "resident": "(-101.8924, 43.75965, -8.0)",
+              "tick": 315
+            },
+            {
+              "player": "(-103.9129, 44.79407, -8.0)",
+              "resident": "(-102.3939, 44.00671, -8.0)",
+              "tick": 330
+            },
+            {
+              "player": "(-104.4051, 45.03666, -8.0)",
+              "resident": "(-102.8862, 44.24922, -8.0)",
+              "tick": 345
+            },
+            {
+              "player": "(-104.9091, 45.28489, -8.0)",
+              "resident": "(-103.6327, 44.61696, -8.0)",
+              "tick": 360
+            },
+            {
+              "player": "(-105.399, 45.52625, -8.0)",
+              "resident": "(-104.1213, 44.85765, -8.0)",
+              "tick": 375
+            },
+            {
+              "player": "(-106.1521, 45.89758, -8.0)",
+              "resident": "(-104.6333, 45.10987, -8.0)",
+              "tick": 390
+            },
+            {
+              "player": "(-106.6408, 46.13829, -8.0)",
+              "resident": "(-105.122, 45.35064, -8.0)",
+              "tick": 405
+            }
+          ],
+          "goal": "(-84.22421, 35.09571, -8.0)",
+          "map": "valley",
+          "max_pushback_m": 14.1759033203125,
+          "min_gap_m": 1.25391387939453,
+          "nearby_second_player": true,
+          "origin": "(-90.22421, 38.0115, -8.0)",
+          "pass_tick": -1,
+          "player_start": "(-95.22421, 40.51466, -8.0)",
+          "resident_max_step_m": 0.295241117477417,
+          "resident_phase_at_entry": "approach",
+          "resident_progress_m": 15.6465454101562,
+          "second_player_drift_m": 0.375181525945663,
+          "second_player_min_gap_m": 1.87494254112244,
+          "second_player_start": "(-91.47421, 38.66729, -10.25)",
+          "travelling_resident_id": "ValleyVisitor0"
+        }
+      ],
+      "failures": [
+        "valley 两人在原道路上正面相遇并顺利交错",
+        "valley 玩家持续向前时未被居民推回超过0.6米",
+        "valley 十一米实路在四秒多内正常走完",
+        "valley 旁边真实第二位玩家保有站位且没有被居民穿过"
+      ]
+    }
+  },
+  "external_process_counters": ".qa-artifacts/spa-023-review/release24-joined.json"
+}

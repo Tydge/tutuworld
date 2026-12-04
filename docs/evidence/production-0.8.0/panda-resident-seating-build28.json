@@ -1,0 +1,531 @@
+{
+  "attendee": "团雪",
+  "build": 28,
+  "first_frame_of_three_aligned": 4,
+  "first_seen_departing": true,
+  "in_game_seconds_to_first_aligned_frame": 0.0666666666666667,
+  "map": "icefield",
+  "max_horizontal_displacement_from_street_m": 103.09782409668,
+  "ordinary_resident": true,
+  "passed": true,
+  "physics_hz": 60,
+  "pool": "spring",
+  "resident_id": "SnowPanda",
+  "samples": [
+    {
+      "body_center_above_m": -0.0919011831283569,
+      "chin_above_m": 0.217931747436523,
+      "eyes_above_m": 0.852863311767578,
+      "neck_above_m": 0.188027858734131,
+      "physics_frame_from_seat": 0,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.133589744567871,
+      "chin_above_m": 0.17638087272644,
+      "eyes_above_m": 0.811378240585327,
+      "neck_above_m": 0.146400451660156,
+      "physics_frame_from_seat": 1,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.16504693031311,
+      "chin_above_m": 0.144818067550659,
+      "eyes_above_m": 0.779759883880615,
+      "neck_above_m": 0.114894866943359,
+      "physics_frame_from_seat": 2,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.188789963722229,
+      "chin_above_m": 0.120885133743286,
+      "eyes_above_m": 0.755729675292969,
+      "neck_above_m": 0.0910658836364746,
+      "physics_frame_from_seat": 3,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.206741809844971,
+      "chin_above_m": 0.102733850479126,
+      "eyes_above_m": 0.737476348876953,
+      "neck_above_m": 0.0730233192443848,
+      "physics_frame_from_seat": 4,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.220358371734619,
+      "chin_above_m": 0.0889391899108887,
+      "eyes_above_m": 0.723590612411499,
+      "neck_above_m": 0.0593259334564209,
+      "physics_frame_from_seat": 5,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.230736136436462,
+      "chin_above_m": 0.0784149169921875,
+      "eyes_above_m": 0.712991237640381,
+      "neck_above_m": 0.0488815307617188,
+      "physics_frame_from_seat": 6,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.238553047180176,
+      "chin_above_m": 0.0704836845397949,
+      "eyes_above_m": 0.705000400543213,
+      "neck_above_m": 0.0410125255584717,
+      "physics_frame_from_seat": 7,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.244321465492249,
+      "chin_above_m": 0.0646281242370605,
+      "eyes_above_m": 0.699099540710449,
+      "neck_above_m": 0.0352044105529785,
+      "physics_frame_from_seat": 8,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.24856972694397,
+      "chin_above_m": 0.0603163242340088,
+      "eyes_above_m": 0.694754362106323,
+      "neck_above_m": 0.0309269428253174,
+      "physics_frame_from_seat": 9,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.251690864562988,
+      "chin_above_m": 0.0571498870849609,
+      "eyes_above_m": 0.691563844680786,
+      "neck_above_m": 0.027785062789917,
+      "physics_frame_from_seat": 10,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.253976821899414,
+      "chin_above_m": 0.0548334121704102,
+      "eyes_above_m": 0.689230442047119,
+      "neck_above_m": 0.0254848003387451,
+      "physics_frame_from_seat": 11,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.25564444065094,
+      "chin_above_m": 0.0531463623046875,
+      "eyes_above_m": 0.6875319480896,
+      "neck_above_m": 0.0238080024719238,
+      "physics_frame_from_seat": 12,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.256854653358459,
+      "chin_above_m": 0.0519251823425293,
+      "eyes_above_m": 0.686303853988647,
+      "neck_above_m": 0.022592306137085,
+      "physics_frame_from_seat": 13,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.257726907730103,
+      "chin_above_m": 0.0510482788085938,
+      "eyes_above_m": 0.685422897338867,
+      "neck_above_m": 0.0217175483703613,
+      "physics_frame_from_seat": 14,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.258349537849426,
+      "chin_above_m": 0.0504257678985596,
+      "eyes_above_m": 0.684798717498779,
+      "neck_above_m": 0.0210943222045898,
+      "physics_frame_from_seat": 15,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.258788228034973,
+      "chin_above_m": 0.0499906539916992,
+      "eyes_above_m": 0.68436336517334,
+      "neck_above_m": 0.0206568241119385,
+      "physics_frame_from_seat": 16,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.25909161567688,
+      "chin_above_m": 0.0496935844421387,
+      "eyes_above_m": 0.684067249298096,
+      "neck_above_m": 0.0203554630279541,
+      "physics_frame_from_seat": 17,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.25929594039917,
+      "chin_above_m": 0.0494976043701172,
+      "eyes_above_m": 0.683872938156128,
+      "neck_above_m": 0.0201542377471924,
+      "physics_frame_from_seat": 18,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259427666664124,
+      "chin_above_m": 0.0493755340576172,
+      "eyes_above_m": 0.683753252029419,
+      "neck_above_m": 0.0200262069702148,
+      "physics_frame_from_seat": 19,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259506702423096,
+      "chin_above_m": 0.0493073463439941,
+      "eyes_above_m": 0.683687686920166,
+      "neck_above_m": 0.019951343536377,
+      "physics_frame_from_seat": 20,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259547710418701,
+      "chin_above_m": 0.0492777824401855,
+      "eyes_above_m": 0.683660984039307,
+      "neck_above_m": 0.0199146270751953,
+      "physics_frame_from_seat": 21,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259561657905579,
+      "chin_above_m": 0.0492758750915527,
+      "eyes_above_m": 0.683661937713623,
+      "neck_above_m": 0.0199050903320312,
+      "physics_frame_from_seat": 22,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259556770324707,
+      "chin_above_m": 0.0492935180664062,
+      "eyes_above_m": 0.683682441711426,
+      "neck_above_m": 0.0199146270751953,
+      "physics_frame_from_seat": 23,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259538650512695,
+      "chin_above_m": 0.0493245124816895,
+      "eyes_above_m": 0.683716058731079,
+      "neck_above_m": 0.0199375152587891,
+      "physics_frame_from_seat": 24,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259512186050415,
+      "chin_above_m": 0.0493640899658203,
+      "eyes_above_m": 0.68375825881958,
+      "neck_above_m": 0.0199687480926514,
+      "physics_frame_from_seat": 25,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259480476379395,
+      "chin_above_m": 0.0494089126586914,
+      "eyes_above_m": 0.683805465698242,
+      "neck_above_m": 0.0200052261352539,
+      "physics_frame_from_seat": 26,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259445905685425,
+      "chin_above_m": 0.0494568347930908,
+      "eyes_above_m": 0.683855533599854,
+      "neck_above_m": 0.0200443267822266,
+      "physics_frame_from_seat": 27,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259410381317139,
+      "chin_above_m": 0.0495059490203857,
+      "eyes_above_m": 0.68390679359436,
+      "neck_above_m": 0.0200843811035156,
+      "physics_frame_from_seat": 28,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259375333786011,
+      "chin_above_m": 0.0495543479919434,
+      "eyes_above_m": 0.683956861495972,
+      "neck_above_m": 0.0201244354248047,
+      "physics_frame_from_seat": 29,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259341716766357,
+      "chin_above_m": 0.0496015548706055,
+      "eyes_above_m": 0.684005498886108,
+      "neck_above_m": 0.0201625823974609,
+      "physics_frame_from_seat": 30,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259310245513916,
+      "chin_above_m": 0.0496466159820557,
+      "eyes_above_m": 0.684051752090454,
+      "neck_above_m": 0.0201983451843262,
+      "physics_frame_from_seat": 31,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259281635284424,
+      "chin_above_m": 0.0496888160705566,
+      "eyes_above_m": 0.684095144271851,
+      "neck_above_m": 0.0202314853668213,
+      "physics_frame_from_seat": 32,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.25925612449646,
+      "chin_above_m": 0.0497279167175293,
+      "eyes_above_m": 0.684134960174561,
+      "neck_above_m": 0.020261287689209,
+      "physics_frame_from_seat": 33,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259233951568604,
+      "chin_above_m": 0.0497634410858154,
+      "eyes_above_m": 0.684170961380005,
+      "neck_above_m": 0.0202875137329102,
+      "physics_frame_from_seat": 34,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259215712547302,
+      "chin_above_m": 0.049795389175415,
+      "eyes_above_m": 0.684203147888184,
+      "neck_above_m": 0.0203101634979248,
+      "physics_frame_from_seat": 35,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259201169013977,
+      "chin_above_m": 0.0498230457305908,
+      "eyes_above_m": 0.684230804443359,
+      "neck_above_m": 0.0203287601470947,
+      "physics_frame_from_seat": 36,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259190678596497,
+      "chin_above_m": 0.0498471260070801,
+      "eyes_above_m": 0.68425464630127,
+      "neck_above_m": 0.0203433036804199,
+      "physics_frame_from_seat": 37,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.25918436050415,
+      "chin_above_m": 0.0498666763305664,
+      "eyes_above_m": 0.684273719787598,
+      "neck_above_m": 0.0203533172607422,
+      "physics_frame_from_seat": 38,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259182095527649,
+      "chin_above_m": 0.0498819351196289,
+      "eyes_above_m": 0.684288263320923,
+      "neck_above_m": 0.0203595161437988,
+      "physics_frame_from_seat": 39,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259184122085571,
+      "chin_above_m": 0.0498931407928467,
+      "eyes_above_m": 0.684298276901245,
+      "neck_above_m": 0.0203611850738525,
+      "physics_frame_from_seat": 40,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259190320968628,
+      "chin_above_m": 0.0498998165130615,
+      "eyes_above_m": 0.684303760528564,
+      "neck_above_m": 0.0203585624694824,
+      "physics_frame_from_seat": 41,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259200811386108,
+      "chin_above_m": 0.0499024391174316,
+      "eyes_above_m": 0.68430495262146,
+      "neck_above_m": 0.0203514099121094,
+      "physics_frame_from_seat": 42,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259215593338013,
+      "chin_above_m": 0.0499002933502197,
+      "eyes_above_m": 0.684301137924194,
+      "neck_above_m": 0.0203402042388916,
+      "physics_frame_from_seat": 43,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259234666824341,
+      "chin_above_m": 0.0498943328857422,
+      "eyes_above_m": 0.684292793273926,
+      "neck_above_m": 0.0203244686126709,
+      "physics_frame_from_seat": 44,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259257793426514,
+      "chin_above_m": 0.0498838424682617,
+      "eyes_above_m": 0.684280395507812,
+      "neck_above_m": 0.0203046798706055,
+      "physics_frame_from_seat": 45,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259285449981689,
+      "chin_above_m": 0.0498685836791992,
+      "eyes_above_m": 0.684262752532959,
+      "neck_above_m": 0.0202798843383789,
+      "physics_frame_from_seat": 46,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259316921234131,
+      "chin_above_m": 0.0498497486114502,
+      "eyes_above_m": 0.684241056442261,
+      "neck_above_m": 0.0202515125274658,
+      "physics_frame_from_seat": 47,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259352922439575,
+      "chin_above_m": 0.0498261451721191,
+      "eyes_above_m": 0.68421459197998,
+      "neck_above_m": 0.0202183723449707,
+      "physics_frame_from_seat": 48,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259392976760864,
+      "chin_above_m": 0.0497984886169434,
+      "eyes_above_m": 0.684183597564697,
+      "neck_above_m": 0.0201811790466309,
+      "physics_frame_from_seat": 49,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259437084197998,
+      "chin_above_m": 0.0497665405273438,
+      "eyes_above_m": 0.68414831161499,
+      "neck_above_m": 0.0201396942138672,
+      "physics_frame_from_seat": 50,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259485244750977,
+      "chin_above_m": 0.0497303009033203,
+      "eyes_above_m": 0.68410849571228,
+      "neck_above_m": 0.0200943946838379,
+      "physics_frame_from_seat": 51,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.2595374584198,
+      "chin_above_m": 0.0496902465820312,
+      "eyes_above_m": 0.684064388275146,
+      "neck_above_m": 0.0200445652008057,
+      "physics_frame_from_seat": 52,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259593725204468,
+      "chin_above_m": 0.0496459007263184,
+      "eyes_above_m": 0.684015989303589,
+      "neck_above_m": 0.0199906826019287,
+      "physics_frame_from_seat": 53,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259653806686401,
+      "chin_above_m": 0.0495972633361816,
+      "eyes_above_m": 0.683963060379028,
+      "neck_above_m": 0.019932746887207,
+      "physics_frame_from_seat": 54,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.25971794128418,
+      "chin_above_m": 0.0495448112487793,
+      "eyes_above_m": 0.683906078338623,
+      "neck_above_m": 0.0198709964752197,
+      "physics_frame_from_seat": 55,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259785652160645,
+      "chin_above_m": 0.0494883060455322,
+      "eyes_above_m": 0.683844804763794,
+      "neck_above_m": 0.0198054313659668,
+      "physics_frame_from_seat": 56,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259857296943665,
+      "chin_above_m": 0.0494279861450195,
+      "eyes_above_m": 0.683779716491699,
+      "neck_above_m": 0.01973557472229,
+      "physics_frame_from_seat": 57,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.259932637214661,
+      "chin_above_m": 0.0493636131286621,
+      "eyes_above_m": 0.683710336685181,
+      "neck_above_m": 0.0196623802185059,
+      "physics_frame_from_seat": 58,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.260011672973633,
+      "chin_above_m": 0.0492954254150391,
+      "eyes_above_m": 0.683636903762817,
+      "neck_above_m": 0.019585132598877,
+      "physics_frame_from_seat": 59,
+      "towel_on": true
+    },
+    {
+      "body_center_above_m": -0.260094165802002,
+      "chin_above_m": 0.0492236614227295,
+      "eyes_above_m": 0.683559417724609,
+      "neck_above_m": 0.0195040702819824,
+      "physics_frame_from_seat": 60,
+      "towel_on": true
+    }
+  ],
+  "signed_pack_sha256": "3c83f0c927025d36019383adf95b6a896bfbff622e962f9bec70fb602a88baa2",
+  "source_body": true,
+  "species": "panda",
+  "stable_frames_at_end": 57,
+  "stable_neck_window_m": 0.08,
+  "steady_last_half_second": {
+    "neck_above_m": {
+      "min": 0.0195040702819824,
+      "median": 0.020241498947143548,
+      "max": 0.0203611850738525
+    },
+    "chin_above_m": {
+      "min": 0.0492236614227295,
+      "median": 0.049780964851379395,
+      "max": 0.0499024391174316
+    },
+    "eyes_above_m": {
+      "min": 0.683559417724609,
+      "median": 0.6841772794723511,
+      "max": 0.68430495262146
+    },
+    "body_center_above_m": {
+      "min": -0.260094165802002,
+      "median": -0.2592978477478025,
+      "max": -0.259182095527649
+    }
+  }
+}

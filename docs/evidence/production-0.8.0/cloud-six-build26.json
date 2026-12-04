@@ -1,0 +1,529 @@
+{
+  "build": 26,
+  "one_island": {
+    "build": 26,
+    "server_sha256": "e529d21319849e83f759d42d21db0dc0c9bc99d02f47d8d3dcb42b393ac51317",
+    "client_sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6",
+    "server": "Isolated 2-vCPU 3627 MiB Linux machine with real production service still running on build22, automatic withdrawal if production sessions appear. World nice 0, cpu.weight 160; auth nice 0, cpu.weight 40.",
+    "scenario": "Unmodified build26 server with six real authenticated release clients on 1 island(s), simultaneous connection start. Clients move independently at 60 player input steps/s in 20 Hz batches from their individual join. Eligible original resident motion was compared to the actual same-frame actor position for exact equality.",
+    "min_free_mib": 1992,
+    "max_active_public_connections": 0,
+    "clients_had_all_movement_acks_after_seconds": 7.578,
+    "client_connection_timings": [
+      {
+        "auth_ms": 1098.322,
+        "connect_ms": 1940.199,
+        "join_ms": 663.677,
+        "map": "city",
+        "ready": 1796318774.62218,
+        "slot": 1
+      },
+      {
+        "auth_ms": 1210.263,
+        "connect_ms": 2491.872,
+        "join_ms": 569.197,
+        "map": "city",
+        "ready": 1796318775.19148,
+        "slot": 5
+      },
+      {
+        "auth_ms": 2417.529,
+        "connect_ms": 2036.572,
+        "join_ms": 764.23,
+        "map": "city",
+        "ready": 1796318776.13842,
+        "slot": 3
+      },
+      {
+        "auth_ms": 3269.031,
+        "connect_ms": 2036.837,
+        "join_ms": 731.768,
+        "map": "city",
+        "ready": 1796318776.95776,
+        "slot": 4
+      },
+      {
+        "auth_ms": 4097.198,
+        "connect_ms": 1940.267,
+        "join_ms": 751.839,
+        "map": "city",
+        "ready": 1796318777.70936,
+        "slot": 2
+      },
+      {
+        "auth_ms": 4382.263,
+        "connect_ms": 1940.389,
+        "join_ms": 647.911,
+        "map": "city",
+        "ready": 1796318777.89012,
+        "slot": 0
+      }
+    ],
+    "official_30s_windows": [
+      {
+        "utc_end": "2026-12-03T17:26:37.797+00:00",
+        "entire_window_all_six_active": false,
+        "players_at_end": 6,
+        "input_queue_at_end": 0,
+        "avg_main_loop_ms": 33.7,
+        "max_main_loop_ms": 146.5,
+        "os": {
+          "sample_count": 24,
+          "world_cpu_percent_one_core_mean": 42.6,
+          "peak_runnable_wait_per_100ms": 90.33,
+          "host_steal_ticks": 0,
+          "cgroup_throttle_ms": 0.0,
+          "world_saves": 3
+        }
+      },
+      {
+        "utc_end": "2026-12-03T17:27:07.833+00:00",
+        "entire_window_all_six_active": true,
+        "players_at_end": 6,
+        "input_queue_at_end": 0,
+        "avg_main_loop_ms": 33.3,
+        "max_main_loop_ms": 46.1,
+        "os": {
+          "sample_count": 29,
+          "world_cpu_percent_one_core_mean": 24.3,
+          "peak_runnable_wait_per_100ms": 8.56,
+          "host_steal_ticks": 0,
+          "cgroup_throttle_ms": 0.0,
+          "world_saves": 2
+        }
+      },
+      {
+        "utc_end": "2026-12-03T17:27:37.863+00:00",
+        "entire_window_all_six_active": true,
+        "players_at_end": 6,
+        "input_queue_at_end": 0,
+        "avg_main_loop_ms": 33.3,
+        "max_main_loop_ms": 54.0,
+        "os": {
+          "sample_count": 30,
+          "world_cpu_percent_one_core_mean": 24.0,
+          "peak_runnable_wait_per_100ms": 12.75,
+          "host_steal_ticks": 0,
+          "cgroup_throttle_ms": 0.0,
+          "world_saves": 5
+        }
+      },
+      {
+        "utc_end": "2026-12-03T17:28:07.866+00:00",
+        "entire_window_all_six_active": true,
+        "players_at_end": 6,
+        "input_queue_at_end": 0,
+        "avg_main_loop_ms": 33.3,
+        "max_main_loop_ms": 47.8,
+        "os": {
+          "sample_count": 30,
+          "world_cpu_percent_one_core_mean": 24.5,
+          "peak_runnable_wait_per_100ms": 10.98,
+          "host_steal_ticks": 0,
+          "cgroup_throttle_ms": 0.0,
+          "world_saves": 4
+        }
+      }
+    ],
+    "client_receipts": {
+      "ack_drain_ms": 887,
+      "client_inputs_awaiting_ack": [
+        41,
+        42,
+        40,
+        41,
+        40,
+        41
+      ],
+      "client_inputs_unconfirmed_after_drain": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finish_utc_unix": 1796318890.89229,
+      "identity_or_position_mismatches": 0,
+      "motion_messages_per_client": [
+        1130,
+        1162,
+        1133,
+        1148,
+        1140,
+        1156
+      ],
+      "moving_npcs": {
+        "city": 6
+      },
+      "moving_visitors": {
+        "city": 4
+      },
+      "observed_game_hours": {
+        "city": 14.9
+      },
+      "observed_npcs": {
+        "city": 9
+      },
+      "original_body_observations": 16821,
+      "per_player": [
+        {
+          "generation": 1,
+          "generation_resets": 0,
+          "latest_confirmed": 6780,
+          "map": "city",
+          "max_confirmed": 6780,
+          "max_distance_from_spawn_m": 2.3,
+          "packet_gap_max_ms": 433,
+          "packet_gap_p95_ms": 170,
+          "total_steps": 6780,
+          "walked_path_m": 283.67,
+          "wire_sent_in_current_generation": 6780
+        },
+        {
+          "generation": 1,
+          "generation_resets": 0,
+          "latest_confirmed": 6975,
+          "map": "city",
+          "max_confirmed": 6975,
+          "max_distance_from_spawn_m": 4.32,
+          "packet_gap_max_ms": 434,
+          "packet_gap_p95_ms": 181,
+          "total_steps": 6975,
+          "walked_path_m": 284.87,
+          "wire_sent_in_current_generation": 6975
+        },
+        {
+          "generation": 1,
+          "generation_resets": 0,
+          "latest_confirmed": 6790,
+          "map": "city",
+          "max_confirmed": 6790,
+          "max_distance_from_spawn_m": 2.35,
+          "packet_gap_max_ms": 418,
+          "packet_gap_p95_ms": 186,
+          "total_steps": 6790,
+          "walked_path_m": 289.4,
+          "wire_sent_in_current_generation": 6790
+        },
+        {
+          "generation": 1,
+          "generation_resets": 0,
+          "latest_confirmed": 6885,
+          "map": "city",
+          "max_confirmed": 6885,
+          "max_distance_from_spawn_m": 2.63,
+          "packet_gap_max_ms": 418,
+          "packet_gap_p95_ms": 192,
+          "total_steps": 6885,
+          "walked_path_m": 275.67,
+          "wire_sent_in_current_generation": 6885
+        },
+        {
+          "generation": 1,
+          "generation_resets": 0,
+          "latest_confirmed": 6835,
+          "map": "city",
+          "max_confirmed": 6835,
+          "max_distance_from_spawn_m": 6.67,
+          "packet_gap_max_ms": 417,
+          "packet_gap_p95_ms": 193,
+          "total_steps": 6835,
+          "walked_path_m": 298.16,
+          "wire_sent_in_current_generation": 6835
+        },
+        {
+          "generation": 1,
+          "generation_resets": 0,
+          "latest_confirmed": 6942,
+          "map": "city",
+          "max_confirmed": 6942,
+          "max_distance_from_spawn_m": 1.48,
+          "packet_gap_max_ms": 437,
+          "packet_gap_p95_ms": 203,
+          "total_steps": 6942,
+          "walked_path_m": 187.25,
+          "wire_sent_in_current_generation": 6942
+        }
+      ],
+      "protected_roles_observed": 0,
+      "seconds": 113,
+      "visitors": {
+        "city": 4
+      }
+    }
+  },
+  "five_islands": {
+    "build": 26,
+    "server_sha256": "e529d21319849e83f759d42d21db0dc0c9bc99d02f47d8d3dcb42b393ac51317",
+    "client_sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6",
+    "server": "Isolated 2-vCPU 3627 MiB Linux machine with real production service still running on build22, automatic withdrawal if production sessions appear. World nice 0, cpu.weight 160; auth nice 0, cpu.weight 40.",
+    "scenario": "Unmodified build26 server with six real authenticated release clients on 5 island(s), simultaneous connection start. Clients move independently at 60 player input steps/s in 20 Hz batches from their individual join. Eligible original resident motion was compared to the actual same-frame actor position for exact equality.",
+    "min_free_mib": 1978,
+    "max_active_public_connections": 0,
+    "clients_had_all_movement_acks_after_seconds": 6.613,
+    "client_connection_timings": [
+      {
+        "auth_ms": 733.347,
+        "connect_ms": 1685.541,
+        "join_ms": 520.461,
+        "map": "city",
+        "ready": 1796317234.6206,
+        "slot": 0
+      },
+      {
+        "auth_ms": 877.687,
+        "connect_ms": 1873.286,
+        "join_ms": 467.485,
+        "map": "valley",
+        "ready": 1796317234.90008,
+        "slot": 1
+      },
+      {
+        "auth_ms": 1399.778,
+        "connect_ms": 2103.346,
+        "join_ms": 469.013,
+        "map": "icefield",
+        "ready": 1796317235.65383,
+        "slot": 2
+      },
+      {
+        "auth_ms": 2150.894,
+        "connect_ms": 2103.744,
+        "join_ms": 546.339,
+        "map": "city",
+        "ready": 1796317236.48279,
+        "slot": 5
+      },
+      {
+        "auth_ms": 2814.284,
+        "connect_ms": 2103.682,
+        "join_ms": 651.193,
+        "map": "aegean",
+        "ready": 1796317237.25096,
+        "slot": 4
+      },
+      {
+        "auth_ms": 3385.525,
+        "connect_ms": 2103.627,
+        "join_ms": 444.738,
+        "map": "jade",
+        "ready": 1796317237.61568,
+        "slot": 3
+      }
+    ],
+    "official_30s_windows": [
+      {
+        "utc_end": "2026-12-03T17:00:58.509+00:00",
+        "entire_window_all_six_active": false,
+        "players_at_end": 6,
+        "input_queue_at_end": 0,
+        "avg_main_loop_ms": 33.8,
+        "max_main_loop_ms": 146.2,
+        "os": {
+          "sample_count": 25,
+          "world_cpu_percent_one_core_mean": 75.6,
+          "peak_runnable_wait_per_100ms": 80.97,
+          "host_steal_ticks": 0,
+          "cgroup_throttle_ms": 0.0,
+          "world_saves": 3
+        }
+      },
+      {
+        "utc_end": "2026-12-03T17:01:28.540+00:00",
+        "entire_window_all_six_active": true,
+        "players_at_end": 6,
+        "input_queue_at_end": 0,
+        "avg_main_loop_ms": 33.4,
+        "max_main_loop_ms": 95.5,
+        "os": {
+          "sample_count": 29,
+          "world_cpu_percent_one_core_mean": 71.4,
+          "peak_runnable_wait_per_100ms": 18.68,
+          "host_steal_ticks": 0,
+          "cgroup_throttle_ms": 0.0,
+          "world_saves": 2
+        }
+      },
+      {
+        "utc_end": "2026-12-03T17:01:58.572+00:00",
+        "entire_window_all_six_active": true,
+        "players_at_end": 6,
+        "input_queue_at_end": 0,
+        "avg_main_loop_ms": 33.4,
+        "max_main_loop_ms": 72.9,
+        "os": {
+          "sample_count": 30,
+          "world_cpu_percent_one_core_mean": 70.4,
+          "peak_runnable_wait_per_100ms": 17.06,
+          "host_steal_ticks": 0,
+          "cgroup_throttle_ms": 0.0,
+          "world_saves": 4
+        }
+      },
+      {
+        "utc_end": "2026-12-03T17:02:28.592+00:00",
+        "entire_window_all_six_active": true,
+        "players_at_end": 6,
+        "input_queue_at_end": 0,
+        "avg_main_loop_ms": 33.4,
+        "max_main_loop_ms": 76.6,
+        "os": {
+          "sample_count": 30,
+          "world_cpu_percent_one_core_mean": 71.5,
+          "peak_runnable_wait_per_100ms": 17.08,
+          "host_steal_ticks": 0,
+          "cgroup_throttle_ms": 0.0,
+          "world_saves": 7
+        }
+      }
+    ],
+    "client_receipts": {
+      "ack_drain_ms": 844,
+      "client_inputs_awaiting_ack": [
+        32,
+        31,
+        37,
+        32,
+        31,
+        30
+      ],
+      "client_inputs_unconfirmed_after_drain": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finish_utc_unix": 1796317350.62555,
+      "identity_or_position_mismatches": 0,
+      "motion_messages_per_client": [
+        1151,
+        1149,
+        1141,
+        1125,
+        1129,
+        1136
+      ],
+      "moving_npcs": {
+        "aegean": 22,
+        "city": 6,
+        "icefield": 6,
+        "jade": 40,
+        "valley": 3
+      },
+      "moving_visitors": {
+        "aegean": 3,
+        "city": 3,
+        "icefield": 3,
+        "jade": 3,
+        "valley": 2
+      },
+      "observed_game_hours": {
+        "aegean": 14.89,
+        "city": 14.89,
+        "icefield": 14.89,
+        "jade": 14.89,
+        "valley": 14.89
+      },
+      "observed_npcs": {
+        "aegean": 28,
+        "city": 9,
+        "icefield": 10,
+        "jade": 48,
+        "valley": 3
+      },
+      "original_body_observations": 16747,
+      "per_player": [
+        {
+          "generation": 1,
+          "generation_resets": 0,
+          "latest_confirmed": 6960,
+          "map": "city",
+          "max_confirmed": 6960,
+          "max_distance_from_spawn_m": 2.51,
+          "packet_gap_max_ms": 411,
+          "packet_gap_p95_ms": 131,
+          "total_steps": 6960,
+          "walked_path_m": 317.08,
+          "wire_sent_in_current_generation": 6960
+        },
+        {
+          "generation": 1,
+          "generation_resets": 0,
+          "latest_confirmed": 6943,
+          "map": "valley",
+          "max_confirmed": 6943,
+          "max_distance_from_spawn_m": 3.05,
+          "packet_gap_max_ms": 388,
+          "packet_gap_p95_ms": 132,
+          "total_steps": 6943,
+          "walked_path_m": 315.81,
+          "wire_sent_in_current_generation": 6943
+        },
+        {
+          "generation": 1,
+          "generation_resets": 0,
+          "latest_confirmed": 6898,
+          "map": "icefield",
+          "max_confirmed": 6898,
+          "max_distance_from_spawn_m": 4.07,
+          "packet_gap_max_ms": 388,
+          "packet_gap_p95_ms": 138,
+          "total_steps": 6898,
+          "walked_path_m": 317.95,
+          "wire_sent_in_current_generation": 6898
+        },
+        {
+          "generation": 1,
+          "generation_resets": 0,
+          "latest_confirmed": 6780,
+          "map": "jade",
+          "max_confirmed": 6780,
+          "max_distance_from_spawn_m": 4.33,
+          "packet_gap_max_ms": 416,
+          "packet_gap_p95_ms": 131,
+          "total_steps": 6780,
+          "walked_path_m": 312.68,
+          "wire_sent_in_current_generation": 6780
+        },
+        {
+          "generation": 1,
+          "generation_resets": 0,
+          "latest_confirmed": 6802,
+          "map": "aegean",
+          "max_confirmed": 6802,
+          "max_distance_from_spawn_m": 4.39,
+          "packet_gap_max_ms": 413,
+          "packet_gap_p95_ms": 139,
+          "total_steps": 6802,
+          "walked_path_m": 319.86,
+          "wire_sent_in_current_generation": 6802
+        },
+        {
+          "generation": 1,
+          "generation_resets": 0,
+          "latest_confirmed": 6846,
+          "map": "city",
+          "max_confirmed": 6846,
+          "max_distance_from_spawn_m": 3.31,
+          "packet_gap_max_ms": 394,
+          "packet_gap_p95_ms": 140,
+          "total_steps": 6846,
+          "walked_path_m": 304.85,
+          "wire_sent_in_current_generation": 6846
+        }
+      ],
+      "protected_roles_observed": 0,
+      "seconds": 113,
+      "visitors": {
+        "aegean": 3,
+        "city": 3,
+        "icefield": 3,
+        "jade": 3,
+        "valley": 2
+      }
+    }
+  }
+}

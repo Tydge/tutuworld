@@ -1,0 +1,88 @@
+{
+  "version": "0.8.0",
+  "build": 24,
+  "windows_installation_pck_sha256": "bf7afe0a0a82513cac86098c83bc75cf7995cd98e6b854995af6eb7f408d2f6e",
+  "environment": {
+    "os": "Windows 11 ARM64",
+    "game": "x86-64 official Windows executable and complete release PCK",
+    "display_adapter": "Parallels using Apple M1 Pro (Compat)",
+    "backend": "Native WGL, OpenGL 4.1",
+    "scope": "Gameplay and graphical correctness on a virtual WDDM adapter."
+  },
+  "gameplay": {
+    "dried_after_shower": true,
+    "pass": true,
+    "rose_in_water": true,
+    "run_in": true,
+    "seated": true,
+    "used_wet_shower": true,
+    "walked_ashore": true,
+    "wallet": 2144
+  },
+  "same_frame_rendering": {
+    "cold": {
+      "changed": 0,
+      "eye_mean_delta": 0.0,
+      "eye_samples": 0,
+      "wave_changes": 1173
+    },
+    "gpu": "Parallels using Apple M1 Pro (Compat)",
+    "hot": {
+      "changed": 9666,
+      "eye_mean_delta": 0.00664541675833058,
+      "eye_samples": 203,
+      "wave_changes": 1210
+    },
+    "renderer": "gl_compatibility",
+    "ring": true,
+    "water": {
+      "body_center_above_m": -0.228919982910156,
+      "chin_above_m": 0.00983047485351563,
+      "eyes_above_m": 0.803844451904297,
+      "neck_above_m": 0.0155448913574219,
+      "water_y": 44.0100059509277
+    }
+  },
+  "game_shader_errors": 0,
+  "drawing_evidence": "Windows温泉颈深与冷热实测.jpg",
+  "desktop_landmarks": {
+    "icefield_sky": {
+      "gpu": "Parallels using Apple M1 Pro (Compat)",
+      "map": "icefield",
+      "panorama": true,
+      "pass": true,
+      "rendered_pixels": [
+        1024,
+        640
+      ],
+      "shader": "res://assets/shaders/polar_sky.gdshader"
+    },
+    "aegean_local_lights_by_hour": {
+      "12": [
+        0.0,
+        0.0
+      ],
+      "20": [
+        1.0,
+        1.0
+      ]
+    },
+    "image": "Windows海城昼夜与冰原天空实测.jpg"
+  },
+  "native_title": {
+    "build_24": true,
+    "entered_aegean": true,
+    "scene_prepared": false,
+    "driver_fallback": "D3D12 and Vulkan unsupported by virtual WDDM; stock executable automatically selected native WGL.",
+    "capture": "The stock title and roster opened the Aegean gameplay HUD. This run closed the window as soon as city navigation was ready.",
+    "shutdown": "Godot emitted resource cleanup diagnostics after closing while the island was still being prepared. The three graphical acceptance runs separately unloaded the world and exited cleanly."
+  },
+  "signed_update": {
+    "old": 22,
+    "new": 24,
+    "active": 24,
+    "previous": 22,
+    "verified_game_boot": true,
+    "signed_update_pck_sha256": "fa1d1971d903bdd5f0648017a8095a3d9dd44583c4655406fc4a252d8930a7ae"
+  }
+}

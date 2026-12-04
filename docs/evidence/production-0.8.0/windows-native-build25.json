@@ -1,0 +1,54 @@
+{
+  "version": "0.8.0",
+  "build": 25,
+  "windows_installation_pck_sha256": "98350355cc42e56e79c2a24d0ac1362d5308db6bea468887b74d05ac95a72e6a",
+  "environment": {
+    "os": "Windows 11 ARM64",
+    "game": "x86-64 official Windows executable and complete release PCK",
+    "display_adapter": "Parallels using Apple M1 Pro (Compat)",
+    "backend": "Native WGL, OpenGL 4.1",
+    "scope": "Gameplay and graphical correctness on a virtual WDDM adapter."
+  },
+  "gameplay": {
+    "dried_after_shower": true,
+    "pass": true,
+    "rose_in_water": true,
+    "run_in": true,
+    "seated": true,
+    "used_wet_shower": true,
+    "walked_ashore": true,
+    "wallet": 2144
+  },
+  "same_frame_rendering": {
+    "cold": {
+      "changed": 0,
+      "eye_mean_delta": 0.0,
+      "eye_samples": 0,
+      "wave_changes": 1174
+    },
+    "gpu": "Parallels using Apple M1 Pro (Compat)",
+    "hot": {
+      "changed": 9108,
+      "eye_mean_delta": 0.000951271541047804,
+      "eye_samples": 202,
+      "wave_changes": 1159
+    },
+    "renderer": "gl_compatibility",
+    "ring": true,
+    "water": {
+      "body_center_above_m": -0.229652404785156,
+      "chin_above_m": 0.00909805297851563,
+      "eyes_above_m": 0.803112030029297,
+      "neck_above_m": 0.0148124694824219,
+      "water_y": 44.0100059509277
+    }
+  },
+  "game_shader_errors": 0,
+  "drawing_evidence": "Windows温泉颈深与冷热实测-build25.jpg",
+  "native_bath_evidence": {
+    "game_stdout_pass": true,
+    "real_images": 7,
+    "stderr_empty": true,
+    "world_unloaded": true
+  }
+}

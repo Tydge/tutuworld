@@ -1,0 +1,423 @@
+{
+  "case": "Two live ordinary WebSocket clients remain at the tip jar. One eligible local resident is selected per island with a repeatable lottery seed. Run ordinary authority navigation and physics at its native 1/30 s step. Each must use facilities, settle exactly one visit and restore the original NPC driver. Simulated trip duration is distinct from wall and rendered frame time.",
+  "cashier_offsets_from_entrance_m": {
+    "outward": 0.7,
+    "lateral": [
+      1.2,
+      -1.2
+    ]
+  },
+  "packages": {
+    "25": {
+      "client_sha256": "21d62ca7a910958656801275df1e8b4275f1d04e3f3bf0d3ea1dfd51cd48bc39",
+      "server_sha256": "b920a148ec9398f6502f14c3595f5bfaf2d6e02ceafb30b2cd1e4caa6d06e6ca",
+      "original_log_sha256": "baf256d56362a9a9393c822715071ed7446b5546a05006506d9e4c9284a44954",
+      "complete_journeys": 0,
+      "islands": {
+        "aegean": {
+          "approach_m": 206.64,
+          "first_crossing": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "greatest_step_m": 0.11,
+          "home": [
+            27.887487411499,
+            33.9358291625977,
+            19.9995422363281
+          ],
+          "last": [
+            19.5,
+            43.0,
+            -139.195022583008
+          ],
+          "nearest_player_center_m": 1.631,
+          "phases": [
+            "approach"
+          ],
+          "players_moved_m": 0.0,
+          "reauthorized_routines": 1,
+          "resident": "CalderaCitizen7",
+          "return_m": 0.0,
+          "returned": false,
+          "seconds": 128.83,
+          "settled": false,
+          "stationary_seconds_near_gate": 35.0,
+          "tips_after": 0,
+          "used": false,
+          "visits_after": 0,
+          "visits_before": 0
+        },
+        "city": {
+          "approach_m": 60.58,
+          "first_crossing": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "greatest_step_m": 0.124,
+          "home": [
+            16.0,
+            0.0479979701340199,
+            19.6499996185303
+          ],
+          "last": [
+            -18.0,
+            0.189999997615814,
+            56.1659469604492
+          ],
+          "nearest_player_center_m": 1.651,
+          "phases": [
+            "approach"
+          ],
+          "players_moved_m": 0.0,
+          "reauthorized_routines": 1,
+          "resident": "Youmu",
+          "return_m": 0.0,
+          "returned": false,
+          "seconds": 61.7,
+          "settled": false,
+          "stationary_seconds_near_gate": 35.0,
+          "tips_after": 0,
+          "used": false,
+          "visits_after": 0,
+          "visits_before": 0
+        },
+        "icefield": {
+          "approach_m": 116.72,
+          "first_crossing": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "greatest_step_m": 0.127,
+          "home": [
+            15.9811429977417,
+            0.800881564617157,
+            20.981143951416
+          ],
+          "last": [
+            -18.9759540557861,
+            1.10000002384186,
+            -12.0
+          ],
+          "nearest_player_center_m": 1.752,
+          "phases": [
+            "approach"
+          ],
+          "players_moved_m": 0.0,
+          "reauthorized_routines": 1,
+          "resident": "SnowBunny3",
+          "return_m": 0.0,
+          "returned": false,
+          "seconds": 80.83,
+          "settled": false,
+          "stationary_seconds_near_gate": 35.0,
+          "tips_after": 0,
+          "used": false,
+          "visits_after": 0,
+          "visits_before": 0
+        },
+        "jade": {
+          "approach_m": 63.83,
+          "first_crossing": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "greatest_step_m": 0.135,
+          "home": [
+            99.0132369995117,
+            5.88000011444092,
+            -21.1030101776123
+          ],
+          "last": [
+            129.0,
+            8.19999980926514,
+            -60.000072479248
+          ],
+          "nearest_player_center_m": 1.769,
+          "phases": [
+            "approach"
+          ],
+          "players_moved_m": 0.0,
+          "reauthorized_routines": 1,
+          "resident": "JadeCitizen_10",
+          "return_m": 0.0,
+          "returned": false,
+          "seconds": 59.03,
+          "settled": false,
+          "stationary_seconds_near_gate": 35.0,
+          "tips_after": 0,
+          "used": false,
+          "visits_after": 0,
+          "visits_before": 0
+        },
+        "valley": {
+          "approach_m": 107.44,
+          "first_crossing": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "greatest_step_m": 0.13,
+          "home": [
+            -36.0,
+            13.5008926391602,
+            40.0
+          ],
+          "last": [
+            -112.00382232666,
+            48.0,
+            -8.0
+          ],
+          "nearest_player_center_m": 1.766,
+          "phases": [
+            "approach"
+          ],
+          "players_moved_m": 0.0,
+          "reauthorized_routines": 1,
+          "resident": "ValleyVisitor0",
+          "return_m": 0.0,
+          "returned": false,
+          "seconds": 218.93,
+          "settled": false,
+          "stationary_seconds_near_gate": 35.0,
+          "tips_after": 0,
+          "used": false,
+          "visits_after": 0,
+          "visits_before": 0
+        }
+      }
+    },
+    "26": {
+      "client_sha256": "9532291ea6a5f529231101e377ec025f788e69c7558fa2d9e99f4e5805685ac6",
+      "server_sha256": "e529d21319849e83f759d42d21db0dc0c9bc99d02f47d8d3dcb42b393ac51317",
+      "original_log_sha256": "5dc56cf3191cd1fc272451f7724ed0e4a3586ca2c48e8b0c60dd8631eb47cc37",
+      "complete_journeys": 5,
+      "islands": {
+        "aegean": {
+          "approach_m": 216.4,
+          "first_crossing": [
+            22.9576759338379,
+            43.0260009765625,
+            -143.03483581543
+          ],
+          "greatest_step_m": 0.123,
+          "home": [
+            27.9850006103516,
+            33.9893074035645,
+            20.0
+          ],
+          "last": [
+            27.9715805053711,
+            33.9893455505371,
+            20.0575160980225
+          ],
+          "nearest_player_center_m": 1.713,
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "players_moved_m": 0.0,
+          "reauthorized_routines": 1,
+          "resident": "CalderaCitizen7",
+          "return_m": 216.03,
+          "returned": true,
+          "seconds": 235.27,
+          "settled": true,
+          "stationary_seconds_near_gate": 0.0,
+          "tips_after": 5,
+          "used": true,
+          "visits_after": 1,
+          "visits_before": 0
+        },
+        "city": {
+          "approach_m": 70.45,
+          "first_crossing": [
+            -21.45823097229,
+            0.215999990701675,
+            60.0243988037109
+          ],
+          "greatest_step_m": 0.124,
+          "home": [
+            16.0,
+            0.0479979701340199,
+            19.6499996185303
+          ],
+          "last": [
+            16.0,
+            0.0478555709123611,
+            19.6998901367188
+          ],
+          "nearest_player_center_m": 1.713,
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "players_moved_m": 0.0,
+          "reauthorized_routines": 1,
+          "resident": "Youmu",
+          "return_m": 70.09,
+          "returned": true,
+          "seconds": 89.3,
+          "settled": true,
+          "stationary_seconds_near_gate": 0.0,
+          "tips_after": 0,
+          "used": true,
+          "visits_after": 1,
+          "visits_before": 0
+        },
+        "icefield": {
+          "approach_m": 126.81,
+          "first_crossing": [
+            -14.9343242645264,
+            1.12600004673004,
+            -8.54392719268799
+          ],
+          "greatest_step_m": 0.127,
+          "home": [
+            15.9575729370117,
+            0.800921201705933,
+            21.0424270629883
+          ],
+          "last": [
+            15.9599981307983,
+            0.800868272781372,
+            21.040002822876
+          ],
+          "nearest_player_center_m": 1.897,
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "players_moved_m": 0.0,
+          "reauthorized_routines": 1,
+          "resident": "SnowBunny3",
+          "return_m": 127.0,
+          "returned": true,
+          "seconds": 133.7,
+          "settled": true,
+          "stationary_seconds_near_gate": 0.0,
+          "tips_after": 4,
+          "used": true,
+          "visits_after": 1,
+          "visits_before": 0
+        },
+        "jade": {
+          "approach_m": 74.19,
+          "first_crossing": [
+            132.455795288086,
+            8.22599983215332,
+            -64.0705947875977
+          ],
+          "greatest_step_m": 0.135,
+          "home": [
+            99.0132369995117,
+            5.88000011444092,
+            -21.1030101776123
+          ],
+          "last": [
+            99.0123062133789,
+            5.88844347000122,
+            -21.1661243438721
+          ],
+          "nearest_player_center_m": 1.897,
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "players_moved_m": 0.0,
+          "reauthorized_routines": 1,
+          "resident": "JadeCitizen_10",
+          "return_m": 74.09,
+          "returned": true,
+          "seconds": 87.2,
+          "settled": true,
+          "stationary_seconds_near_gate": 0.0,
+          "tips_after": 9,
+          "used": true,
+          "visits_after": 1,
+          "visits_before": 0
+        },
+        "valley": {
+          "approach_m": 117.62,
+          "first_crossing": [
+            -116.050346374512,
+            48.0260009765625,
+            -11.4568710327148
+          ],
+          "greatest_step_m": 0.185,
+          "home": [
+            -36.0,
+            13.5008926391602,
+            40.0
+          ],
+          "last": [
+            -36.0,
+            13.4559602737427,
+            40.0
+          ],
+          "nearest_player_center_m": 2.114,
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "players_moved_m": 0.0,
+          "reauthorized_routines": 1,
+          "resident": "ValleyVisitor0",
+          "return_m": 117.75,
+          "returned": true,
+          "seconds": 266.0,
+          "settled": true,
+          "stationary_seconds_near_gate": 0.0,
+          "tips_after": 0,
+          "used": true,
+          "visits_after": 1,
+          "visits_before": 0
+        }
+      }
+    }
+  },
+  "separate_linux_frozen_server_run": {
+    "server_sha256": "e529d21319849e83f759d42d21db0dc0c9bc99d02f47d8d3dcb42b393ac51317",
+    "fixtures_mounted_separately": true,
+    "original_log_sha256": "c20d07102031340206514fe88c1df69fc55be2ae9fd6688748742f8934f2f0ca",
+    "successful_round_trips": 5,
+    "all_collectors_remained_stationary": true,
+    "each_second_collector_received_the_empty_jar_message": true,
+    "resumed_original_drivers": {
+      "aegean": 1,
+      "city": 1,
+      "icefield": 1,
+      "jade": 1,
+      "valley": 1
+    }
+  }
+}

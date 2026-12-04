@@ -1,0 +1,804 @@
+{
+  "version": "0.8.0",
+  "build": 24,
+  "package_sha256": "fa1d1971d903bdd5f0648017a8095a3d9dd44583c4655406fc4a252d8930a7ae",
+  "runtime": "Godot 4.6.3, actual signed Mac client shipment, isolated single-player day, accelerated 60Hz simulation",
+  "gameplay_assertions": 251,
+  "old_prepublication_build23_comparison": {
+    "sha256": "3e3100a164dcdf0f0bb321c4758752fd718616365df6d5054b1da98d6c631cbc",
+    "result": {
+      "CatTeacher": "town_mentor",
+      "Merchant_clothes": "shop/clothes",
+      "Merchant_farm": "shop/farm",
+      "Merchant_tools": "shop/tools"
+    }
+  },
+  "per_map": {
+    "aegean": {
+      "ordinary_residents": [
+        "CalderaCitizen0",
+        "CalderaCitizen1",
+        "CalderaCitizen2",
+        "CalderaCitizen3",
+        "CalderaCitizen4",
+        "CalderaCitizen5",
+        "CalderaCitizen6",
+        "CalderaCitizen7",
+        "CalderaCitizen8",
+        "CalderaCitizen9",
+        "CalderaCitizen10",
+        "CalderaCitizen11",
+        "CalderaCitizen12",
+        "CalderaCitizen13",
+        "CalderaCitizen14",
+        "CalderaCitizen15",
+        "CalderaCitizen16",
+        "CalderaCitizen17",
+        "CalderaCitizen18",
+        "CalderaCitizen19",
+        "CalderaCitizen20",
+        "CalderaCitizen21"
+      ],
+      "protected_service_ids_and_duties": {
+        "CalderaSeller_bread": "shop/bread",
+        "CalderaSeller_clothes": "shop/clothes",
+        "CalderaSeller_fish": "shop/fish",
+        "CalderaSeller_honey": "shop/honey",
+        "CalderaSeller_oil": "shop/oil",
+        "CalderaSeller_tea": "shop/tea"
+      },
+      "purchases_at_original_counters": [
+        {
+          "id": "CalderaSeller_clothes",
+          "item": "aegean_laurel",
+          "ok": true,
+          "paid": 64,
+          "received": 1
+        },
+        {
+          "id": "CalderaSeller_bread",
+          "item": "aegean_round",
+          "ok": true,
+          "paid": 8,
+          "received": 1
+        },
+        {
+          "id": "CalderaSeller_fish",
+          "item": "aegean_sardine",
+          "ok": true,
+          "paid": 9,
+          "received": 1
+        },
+        {
+          "id": "CalderaSeller_oil",
+          "item": "aegean_olive",
+          "ok": true,
+          "paid": 6,
+          "received": 1
+        },
+        {
+          "id": "CalderaSeller_tea",
+          "item": "aegean_tea",
+          "ok": true,
+          "paid": 6,
+          "received": 1
+        },
+        {
+          "id": "CalderaSeller_honey",
+          "item": "aegean_honey",
+          "ok": true,
+          "paid": 10,
+          "received": 1
+        },
+        {
+          "id": "CalderaSeller_clothes",
+          "item": "aegean_fillet",
+          "ok": true,
+          "paid": 44,
+          "received": 1
+        },
+        {
+          "id": "CalderaSeller_bread",
+          "item": "aegean_round",
+          "ok": true,
+          "paid": 8,
+          "received": 1
+        },
+        {
+          "id": "CalderaSeller_fish",
+          "item": "aegean_sardine",
+          "ok": true,
+          "paid": 9,
+          "received": 1
+        },
+        {
+          "id": "CalderaSeller_oil",
+          "item": "aegean_olive",
+          "ok": true,
+          "paid": 6,
+          "received": 1
+        },
+        {
+          "id": "CalderaSeller_tea",
+          "item": "aegean_tea",
+          "ok": true,
+          "paid": 6,
+          "received": 1
+        },
+        {
+          "id": "CalderaSeller_honey",
+          "item": "aegean_honey",
+          "ok": true,
+          "paid": 10,
+          "received": 1
+        }
+      ],
+      "max_fixed_counter_or_bakery_horizontal_drift_m": 0.0,
+      "original_marshal_and_ferry": {
+        "ferry": "(-37.6441, 1.15, 64.0)",
+        "marshal": "(-26.80863, 2.021614, 69.0)"
+      },
+      "bath_visitors_during_trading": [
+        "CalderaCitizen18",
+        "CalderaCitizen1",
+        "CalderaCitizen2"
+      ],
+      "first_departures_across_24_independent_seeds": [
+        "CalderaCitizen21",
+        "CalderaCitizen19",
+        "CalderaCitizen10",
+        "CalderaCitizen19",
+        "CalderaCitizen8",
+        "CalderaCitizen7",
+        "CalderaCitizen7",
+        "CalderaCitizen15",
+        "CalderaCitizen17",
+        "CalderaCitizen2",
+        "CalderaCitizen2",
+        "CalderaCitizen8",
+        "CalderaCitizen15",
+        "CalderaCitizen17",
+        "CalderaCitizen6",
+        "CalderaCitizen20",
+        "CalderaCitizen0",
+        "CalderaCitizen18",
+        "CalderaCitizen21",
+        "CalderaCitizen8",
+        "CalderaCitizen0",
+        "CalderaCitizen1",
+        "CalderaCitizen20",
+        "CalderaCitizen16"
+      ],
+      "distinct_ordinary_first_departures": 14,
+      "service_employees_admitted_to_lottery": {},
+      "service_employees_actually_departing": {},
+      "monitored_original_resident_roundtrips": [
+        {
+          "complete": true,
+          "distance_from_departure_after_return_m": 0.0,
+          "final_step_m": 0.0278978776186705,
+          "first_phase": "approach",
+          "first_step_m": 0.0443334802985191,
+          "id": "CalderaCitizen12",
+          "key": "CalderaCitizen12",
+          "largest_phase_boundary_step_m": 0.0280303955078125,
+          "last_phase": "return",
+          "max_street_step_m": 0.0444183349609375,
+          "name": "雅尼",
+          "origin_distance_from_prior_m": 0.0,
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "species": "bunny",
+          "used": true,
+          "walk_back_m": 175.057440247387,
+          "walk_in_m": 175.037833852693,
+          "was_inside": true
+        }
+      ],
+      "observed_original_actors": [
+        "CalderaCitizen10",
+        "CalderaCitizen12",
+        "CalderaCitizen18"
+      ]
+    },
+    "city": {
+      "ordinary_residents": [
+        "Passerby0",
+        "Passerby1",
+        "Passerby2",
+        "Passerby3",
+        "Youmu"
+      ],
+      "protected_service_ids_and_duties": {
+        "CatTeacher": "town_mentor",
+        "Merchant_clothes": "shop/clothes",
+        "Merchant_farm": "shop/farm",
+        "Merchant_tools": "shop/tools"
+      },
+      "purchases_at_original_counters": [
+        {
+          "id": "Merchant_farm",
+          "item": "seed_carrot",
+          "ok": true,
+          "paid": 10,
+          "received": 1
+        },
+        {
+          "id": "Merchant_tools",
+          "item": "watering_can",
+          "ok": true,
+          "paid": 80,
+          "received": 1
+        },
+        {
+          "id": "Merchant_clothes",
+          "item": "apron_honey",
+          "ok": true,
+          "paid": 72,
+          "received": 1
+        },
+        {
+          "id": "Merchant_farm",
+          "item": "seed_carrot",
+          "ok": true,
+          "paid": 10,
+          "received": 1
+        },
+        {
+          "id": "Merchant_tools",
+          "item": "stone_hammer",
+          "ok": true,
+          "paid": 100,
+          "received": 1
+        },
+        {
+          "id": "Merchant_clothes",
+          "item": "bell_blue",
+          "ok": true,
+          "paid": 60,
+          "received": 1
+        }
+      ],
+      "max_fixed_counter_or_bakery_horizontal_drift_m": 0.0,
+      "original_marshal_and_ferry": {
+        "ferry": "(13.0, 0.1, 41.5)",
+        "marshal": "(8.0, 0.12, 10.8)"
+      },
+      "bath_visitors_during_trading": [
+        "Passerby3",
+        "Passerby1",
+        "Passerby0"
+      ],
+      "first_departures_across_24_independent_seeds": [
+        "Passerby3",
+        "Passerby3",
+        "Passerby3",
+        "Passerby2",
+        "Youmu",
+        "Passerby0",
+        "Passerby3",
+        "Passerby3",
+        "Passerby0",
+        "Passerby2",
+        "Passerby2",
+        "Passerby1",
+        "Passerby1",
+        "Passerby1",
+        "Passerby1",
+        "Passerby0",
+        "Passerby0",
+        "Passerby1",
+        "Passerby3",
+        "Passerby0",
+        "Passerby0",
+        "Passerby1",
+        "Youmu",
+        "Passerby1"
+      ],
+      "distinct_ordinary_first_departures": 5,
+      "service_employees_admitted_to_lottery": {},
+      "service_employees_actually_departing": {},
+      "monitored_original_resident_roundtrips": [
+        {
+          "complete": true,
+          "distance_from_departure_after_return_m": 0.0,
+          "final_step_m": 0.0305831022560596,
+          "first_phase": "approach",
+          "first_step_m": 0.0389285162091255,
+          "id": "Passerby3",
+          "key": "Passerby3",
+          "largest_phase_boundary_step_m": 0.0305824279785156,
+          "last_phase": "return",
+          "max_street_step_m": 0.0389291904866695,
+          "name": "团子",
+          "origin_distance_from_prior_m": 0.0,
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "species": "bunny",
+          "used": true,
+          "walk_back_m": 55.4148504585028,
+          "walk_in_m": 55.3794719018042,
+          "was_inside": true
+        }
+      ],
+      "observed_original_actors": [
+        "Passerby3",
+        "Passerby1",
+        "Passerby2"
+      ]
+    },
+    "icefield": {
+      "ordinary_residents": [
+        "SnowBunny1",
+        "SnowBunny2",
+        "SnowBunny3",
+        "SnowCat",
+        "SnowPanda"
+      ],
+      "protected_service_ids_and_duties": {
+        "FrostMerchant_clothes": "shop/clothes",
+        "FrostMerchant_farm": "shop/farm",
+        "FrostMerchant_tools": "shop/tools",
+        "SnowBaker": "bakery",
+        "SnowBunny0": "race_marshal_identity"
+      },
+      "purchases_at_original_counters": [
+        {
+          "id": "FrostMerchant_farm",
+          "item": "seed_carrot",
+          "ok": true,
+          "paid": 10,
+          "received": 1
+        },
+        {
+          "id": "FrostMerchant_tools",
+          "item": "watering_can",
+          "ok": true,
+          "paid": 80,
+          "received": 1
+        },
+        {
+          "id": "FrostMerchant_clothes",
+          "item": "apron_honey",
+          "ok": true,
+          "paid": 72,
+          "received": 1
+        },
+        {
+          "id": "FrostMerchant_farm",
+          "item": "seed_carrot",
+          "ok": true,
+          "paid": 10,
+          "received": 1
+        },
+        {
+          "id": "FrostMerchant_tools",
+          "item": "stone_hammer",
+          "ok": true,
+          "paid": 100,
+          "received": 1
+        },
+        {
+          "id": "FrostMerchant_clothes",
+          "item": "bell_blue",
+          "ok": true,
+          "paid": 60,
+          "received": 1
+        }
+      ],
+      "max_fixed_counter_or_bakery_horizontal_drift_m": 0.0,
+      "original_marshal_and_ferry": {
+        "ferry": "(-104.0, 1.15, 121.0)",
+        "marshal": "(-110.0, 1.674473, 109.0)"
+      },
+      "bath_visitors_during_trading": [
+        "SnowPanda",
+        "SnowBunny3",
+        "SnowBunny2"
+      ],
+      "first_departures_across_24_independent_seeds": [
+        "SnowCat",
+        "SnowCat",
+        "SnowCat",
+        "SnowBunny3",
+        "SnowPanda",
+        "SnowBunny1",
+        "SnowCat",
+        "SnowCat",
+        "SnowBunny1",
+        "SnowBunny3",
+        "SnowBunny3",
+        "SnowBunny2",
+        "SnowBunny2",
+        "SnowBunny2",
+        "SnowBunny2",
+        "SnowBunny1",
+        "SnowBunny1",
+        "SnowBunny2",
+        "SnowCat",
+        "SnowBunny1",
+        "SnowBunny1",
+        "SnowBunny2",
+        "SnowPanda",
+        "SnowBunny2"
+      ],
+      "distinct_ordinary_first_departures": 5,
+      "service_employees_admitted_to_lottery": {},
+      "service_employees_actually_departing": {},
+      "monitored_original_resident_roundtrips": [
+        {
+          "complete": true,
+          "distance_from_departure_after_return_m": 0.0,
+          "final_step_m": 0.00320450915023685,
+          "first_phase": "approach",
+          "first_step_m": 0.0349933467805386,
+          "id": "SnowCat",
+          "key": "SnowCat",
+          "largest_phase_boundary_step_m": 0.0216149091720581,
+          "last_phase": "return",
+          "max_street_step_m": 0.0349933467805386,
+          "name": "米霜",
+          "origin_distance_from_prior_m": 0.0,
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "species": "cat_teacher",
+          "used": true,
+          "walk_back_m": 104.417807238176,
+          "walk_in_m": 104.376550413668,
+          "was_inside": true
+        }
+      ],
+      "observed_original_actors": [
+        "SnowCat",
+        "SnowBunny3",
+        "SnowBunny2"
+      ]
+    },
+    "jade": {
+      "ordinary_residents": [
+        "JadeCitizen_4",
+        "JadeCitizen_5",
+        "JadeCitizen_6",
+        "JadeCitizen_7",
+        "JadeCitizen_9",
+        "JadeCitizen_10",
+        "JadeCitizen_11",
+        "JadeCitizen_13",
+        "JadeCitizen_15",
+        "JadeCitizen_16",
+        "JadeCitizen_17",
+        "JadeCitizen_18",
+        "JadeCitizen_19",
+        "JadeCitizen_20",
+        "JadeCitizen_22",
+        "JadeCitizen_24",
+        "JadeCitizen_25",
+        "JadeCitizen_26",
+        "JadeCitizen_27",
+        "JadeCitizen_28",
+        "JadeCitizen_29",
+        "JadeCitizen_31",
+        "JadeCitizen_32",
+        "JadeCitizen_33",
+        "JadeCitizen_37",
+        "JadeCitizen_39"
+      ],
+      "protected_service_ids_and_duties": {
+        "JadeCitizen_0": "workshop_story",
+        "JadeCitizen_1": "market_scene",
+        "JadeCitizen_12": "morning_court",
+        "JadeCitizen_14": "morning_court",
+        "JadeCitizen_2": "workshop_story",
+        "JadeCitizen_21": "workshop_story",
+        "JadeCitizen_23": "workshop_story",
+        "JadeCitizen_3": "market_scene",
+        "JadeCitizen_30": "workshop_story",
+        "JadeCitizen_34": "morning_court",
+        "JadeCitizen_35": "workshop_story",
+        "JadeCitizen_36": "morning_court",
+        "JadeCitizen_38": "workshop_story",
+        "JadeCitizen_8": "district_decree",
+        "JadeEmperor": "throne_audience",
+        "JadeVendor_almond": "shop/almond",
+        "JadeVendor_clothes": "shop/clothes",
+        "JadeVendor_farm": "shop/farm",
+        "JadeVendor_furniture": "shop/furniture",
+        "JadeVendor_silk": "shop/silk",
+        "JadeVendor_spice": "shop/spice",
+        "JadeVendor_tools": "shop/tools"
+      },
+      "purchases_at_original_counters": [
+        {
+          "id": "JadeVendor_spice",
+          "item": "sweet_osmanthus",
+          "ok": true,
+          "paid": 18,
+          "received": 1
+        },
+        {
+          "id": "JadeVendor_almond",
+          "item": "almond_biscuit",
+          "ok": true,
+          "paid": 24,
+          "received": 1
+        },
+        {
+          "id": "JadeVendor_farm",
+          "item": "seed_carrot",
+          "ok": true,
+          "paid": 10,
+          "received": 1
+        },
+        {
+          "id": "JadeVendor_clothes",
+          "item": "reed_hat",
+          "ok": true,
+          "paid": 68,
+          "received": 1
+        },
+        {
+          "id": "JadeVendor_tools",
+          "item": "watering_can",
+          "ok": true,
+          "paid": 80,
+          "received": 1
+        },
+        {
+          "id": "JadeVendor_furniture",
+          "item": "jade_screen",
+          "ok": true,
+          "paid": 96,
+          "received": 1
+        },
+        {
+          "id": "JadeVendor_silk",
+          "item": "peony_qitou",
+          "ok": true,
+          "paid": 156,
+          "received": 1
+        },
+        {
+          "id": "JadeVendor_spice",
+          "item": "sweet_osmanthus",
+          "ok": true,
+          "paid": 18,
+          "received": 1
+        },
+        {
+          "id": "JadeVendor_almond",
+          "item": "almond_biscuit",
+          "ok": true,
+          "paid": 24,
+          "received": 1
+        },
+        {
+          "id": "JadeVendor_farm",
+          "item": "seed_carrot",
+          "ok": true,
+          "paid": 10,
+          "received": 1
+        },
+        {
+          "id": "JadeVendor_clothes",
+          "item": "indigo_wrap",
+          "ok": true,
+          "paid": 74,
+          "received": 1
+        },
+        {
+          "id": "JadeVendor_tools",
+          "item": "stone_hammer",
+          "ok": true,
+          "paid": 100,
+          "received": 1
+        },
+        {
+          "id": "JadeVendor_furniture",
+          "item": "jade_screen",
+          "ok": true,
+          "paid": 96,
+          "received": 1
+        },
+        {
+          "id": "JadeVendor_silk",
+          "item": "cloud_dao_robe",
+          "ok": true,
+          "paid": 148,
+          "received": 1
+        }
+      ],
+      "max_fixed_counter_or_bakery_horizontal_drift_m": 0.0,
+      "original_marshal_and_ferry": {
+        "ferry": "(0.0, 2.05, 209.0)",
+        "marshal": "(6.5, 2.02, 191.0)"
+      },
+      "bath_visitors_during_trading": [
+        "JadeCitizen_9",
+        "JadeCitizen_31",
+        "JadeCitizen_22"
+      ],
+      "first_departures_across_24_independent_seeds": [
+        "JadeCitizen_31",
+        "JadeCitizen_33",
+        "JadeCitizen_33",
+        "JadeCitizen_28",
+        "JadeCitizen_16",
+        "JadeCitizen_15",
+        "JadeCitizen_15",
+        "JadeCitizen_26",
+        "JadeCitizen_31",
+        "JadeCitizen_9",
+        "JadeCitizen_6",
+        "JadeCitizen_15",
+        "JadeCitizen_24",
+        "JadeCitizen_28",
+        "JadeCitizen_11",
+        "JadeCitizen_32",
+        "JadeCitizen_4",
+        "JadeCitizen_33",
+        "JadeCitizen_39",
+        "JadeCitizen_15",
+        "JadeCitizen_32",
+        "JadeCitizen_37",
+        "JadeCitizen_31",
+        "JadeCitizen_27"
+      ],
+      "distinct_ordinary_first_departures": 15,
+      "service_employees_admitted_to_lottery": {},
+      "service_employees_actually_departing": {},
+      "monitored_original_resident_roundtrips": [
+        {
+          "complete": true,
+          "distance_from_departure_after_return_m": 0.0,
+          "final_step_m": 0.0391394682228565,
+          "first_phase": "approach",
+          "first_step_m": 0.0455333292484283,
+          "id": "JadeCitizen_18",
+          "key": "JadeCitizen_18",
+          "largest_phase_boundary_step_m": 0.0406492277979851,
+          "last_phase": "return",
+          "max_street_step_m": 0.0457694530487061,
+          "name": "望舒",
+          "origin_distance_from_prior_m": 0.0,
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "species": "bunny",
+          "used": true,
+          "walk_back_m": 154.837897689082,
+          "walk_in_m": 154.802563047037,
+          "was_inside": true
+        }
+      ],
+      "observed_original_actors": [
+        "JadeCitizen_18",
+        "JadeCitizen_4",
+        "JadeCitizen_24"
+      ]
+    },
+    "valley": {
+      "ordinary_residents": [
+        "ValleyVisitor0",
+        "ValleyVisitor1"
+      ],
+      "protected_service_ids_and_duties": {
+        "Panda": "resident_cottage"
+      },
+      "purchases_at_original_counters": [],
+      "max_fixed_counter_or_bakery_horizontal_drift_m": 0.0,
+      "original_marshal_and_ferry": {
+        "ferry": "(-14.2, 0.1, 94.4)",
+        "marshal": "(-28.0, 0.526207, 82.0)"
+      },
+      "bath_visitors_during_trading": [
+        "ValleyVisitor0",
+        "ValleyVisitor1"
+      ],
+      "first_departures_across_24_independent_seeds": [
+        "ValleyVisitor1",
+        "ValleyVisitor1",
+        "ValleyVisitor1",
+        "ValleyVisitor1",
+        "ValleyVisitor1",
+        "ValleyVisitor0",
+        "ValleyVisitor1",
+        "ValleyVisitor1",
+        "ValleyVisitor0",
+        "ValleyVisitor1",
+        "ValleyVisitor1",
+        "ValleyVisitor1",
+        "ValleyVisitor1",
+        "ValleyVisitor1",
+        "ValleyVisitor1",
+        "ValleyVisitor0",
+        "ValleyVisitor0",
+        "ValleyVisitor1",
+        "ValleyVisitor1",
+        "ValleyVisitor0",
+        "ValleyVisitor0",
+        "ValleyVisitor1",
+        "ValleyVisitor1",
+        "ValleyVisitor1"
+      ],
+      "distinct_ordinary_first_departures": 2,
+      "service_employees_admitted_to_lottery": {},
+      "service_employees_actually_departing": {},
+      "monitored_original_resident_roundtrips": [
+        {
+          "complete": true,
+          "distance_from_departure_after_return_m": 0.0,
+          "final_step_m": 0.0434772819280624,
+          "first_phase": "approach",
+          "first_step_m": 0.0440139546990395,
+          "id": "ValleyVisitor0",
+          "key": "ValleyVisitor0",
+          "largest_phase_boundary_step_m": 0.04400634765625,
+          "last_phase": "return",
+          "max_street_step_m": 0.0446319580078125,
+          "name": "叶芽",
+          "origin_distance_from_prior_m": 0.0,
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "species": "bunny",
+          "used": true,
+          "walk_back_m": 121.119921170175,
+          "walk_in_m": 121.074705176055,
+          "was_inside": true
+        }
+      ],
+      "observed_original_actors": [
+        "ValleyVisitor1",
+        "ValleyVisitor0"
+      ]
+    }
+  },
+  "raw_run_logs": [
+    ".qa-artifacts/20261203-175804-647481/spa_service_continuity/run.log",
+    ".qa-artifacts/20261203-175517-006665/spa_resident_lottery/run.log",
+    ".qa-artifacts/20261203-175622-803087/spa_resident_journey/run.log",
+    ".qa-artifacts/20261203-174945-331895/spa_resident_lottery/run.log"
+  ],
+  "two_local_websockets": {
+    "dedicated_server_sha256": "128ff50b0a8526decb01c1e38fc0ec6960f98ed1ccbeea7678e61f0437e9a190",
+    "log": ".qa-artifacts/20261203-180150-002802/spa_multiplayer_acceptance/run.log",
+    "two_separate_players_greet_purchase_and_receive_seed": true,
+    "race_for_100_public_coins_wallet_increments_sorted": [
+      0,
+      100
+    ],
+    "box_after_on_both_clients": [
+      0,
+      0
+    ]
+  },
+  "jade_repeatable_service": {
+    "completed_real_weaving_jobs": 2,
+    "real_original_story_response_after_first": true,
+    "identified_resident": "JadeCitizen_2",
+    "checked_while_original_ordinary_neighbours_travelling": true
+  }
+}

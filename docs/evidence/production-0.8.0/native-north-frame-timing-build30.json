@@ -1,0 +1,583 @@
+{
+  "client_sha256": "a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8",
+  "clock_and_scope": "The game records actual successive frame_post_draw endpoints, and the OS samples the rendered engine main thread about every 3.5 ms. Whole-process CPU includes the two registered clients and local matching dedicated authority in this fixture. A runnable thread may be either executing or waiting for CPU time. GPU timestamps are unavailable here.",
+  "measurement_rules": "Nearest outer operating-system samples bound each event. Main CPU lower/upper brackets exclude/include its edge samples. I/O counts are OS-completed operations. Native P95/max and event counts exclude the two intervals immediately following GPU photograph readback. Each >35-ms event keeps the two adjacent frames and their original resident IDs, positions, and server periodic timers.",
+  "runs": [
+    {
+      "log": ".qa-artifacts/20261204-112339-632884/spa_online_two_resident_north_observer/run.log",
+      "game_exit": 0,
+      "native_csv": ".qa-artifacts/release-080-build30/public-spa_online_two_resident_north_observer-1796354619564123000-native.csv",
+      "sampler_exit": 0,
+      "sampler_header": "# pid=42127 first-thread=8609849760 name= threads=14 mach_timebase_numer=125 denom=3",
+      "native_samples": 4961,
+      "camera": "standing_roadside_observer",
+      "species": "bunny",
+      "native_display": {
+        "adapter": "Apple M1 Pro (Apple7)",
+        "focus_frames": 485,
+        "method": "forward_plus",
+        "mode": "native_window",
+        "size": "(1440.0, 900.0)"
+      },
+      "actual_png_pixels": [
+        3024,
+        1890
+      ],
+      "physics_route_ticks": 143,
+      "frames_without_photo_readback": 467,
+      "p95_ms": 18.744,
+      "max_ms": 30.154,
+      "over_50ms_without_photo_readback": 0,
+      "hard_corrections": 0,
+      "max_displayed_steps": {
+        "first": {
+          "engine_physics_tick": 232,
+          "frame": 149,
+          "from": "(-47.29419, 2.512169, -11.09)",
+          "interval_ms": 35.503,
+          "metres": 0.08980643004179,
+          "to": "(-47.20461, 2.505803, -11.09)"
+        },
+        "second": {
+          "engine_physics_tick": 232,
+          "frame": 149,
+          "from": "(-53.0, 2.89018, -7.517535)",
+          "interval_ms": 35.503,
+          "metres": 0.0840081349015236,
+          "to": "(-53.0, 2.889558, -7.433529)"
+        }
+      },
+      "photo_readbacks": [
+        {
+          "frame": 13,
+          "readback_ms": 26.017
+        },
+        {
+          "frame": 148,
+          "readback_ms": 26.474
+        },
+        {
+          "frame": 157,
+          "readback_ms": 21.607
+        },
+        {
+          "frame": 182,
+          "readback_ms": 22.497
+        }
+      ],
+      "over_35ms_including_photography": [
+        {
+          "frame": 149,
+          "unix_end": 1796354633.82894,
+          "wall_ms": 35.503,
+          "originals_and_server_before_during_after": [
+            {
+              "next_motion_slot": 1,
+              "originals": {
+                "SnowBunny1": {
+                  "phase": "approach",
+                  "position": [
+                    -53.0,
+                    2.88794469833374,
+                    -7.21552848815918
+                  ]
+                },
+                "SnowPanda": {
+                  "phase": "approach",
+                  "position": [
+                    -46.9721412658691,
+                    2.48928737640381,
+                    -11.0900001525879
+                  ]
+                }
+              },
+              "save_timer": 3.82353733333333,
+              "snapshot_timer": 0.100356666666667
+            },
+            {
+              "next_motion_slot": 2,
+              "originals": {
+                "SnowBunny1": {
+                  "phase": "approach",
+                  "position": [
+                    -53.0,
+                    2.88766050338745,
+                    -7.17713022232056
+                  ]
+                },
+                "SnowPanda": {
+                  "phase": "approach",
+                  "position": [
+                    -46.9311943054199,
+                    2.48637986183167,
+                    -11.0900001525879
+                  ]
+                }
+              },
+              "save_timer": 3.84014633333333,
+              "snapshot_timer": 0.116965666666667
+            },
+            {
+              "next_motion_slot": 0,
+              "originals": {
+                "SnowBunny1": {
+                  "phase": "approach",
+                  "position": [
+                    -52.9838218688965,
+                    2.88617730140686,
+                    -7.11580657958984
+                  ]
+                },
+                "SnowPanda": {
+                  "phase": "approach",
+                  "position": [
+                    -46.8485145568848,
+                    2.48050928115845,
+                    -11.0900001525879
+                  ]
+                }
+              },
+              "save_timer": 3.87368333333333,
+              "snapshot_timer": 0.150502666666667
+            },
+            {
+              "next_motion_slot": 0,
+              "originals": {
+                "SnowBunny1": {
+                  "phase": "approach",
+                  "position": [
+                    -52.9631881713867,
+                    2.88486433029175,
+                    -7.11580657958984
+                  ]
+                },
+                "SnowPanda": {
+                  "phase": "approach",
+                  "position": [
+                    -46.8264694213867,
+                    2.47894406318665,
+                    -11.0900001525879
+                  ]
+                }
+              },
+              "save_timer": 3.88262533333333,
+              "snapshot_timer": 0.159444666666667
+            },
+            {
+              "next_motion_slot": 0,
+              "originals": {
+                "SnowBunny1": {
+                  "phase": "approach",
+                  "position": [
+                    -52.9317169189453,
+                    2.88286137580872,
+                    -7.11580657958984
+                  ]
+                },
+                "SnowPanda": {
+                  "phase": "approach",
+                  "position": [
+                    -46.7928428649902,
+                    2.47655630111694,
+                    -11.0900001525879
+                  ]
+                }
+              },
+              "save_timer": 3.89626533333333,
+              "snapshot_timer": 0.173084666666667
+            }
+          ],
+          "physics_steps": 2,
+          "completed_ordinary_repaths": 0,
+          "compiled_rendering_pipelines": 0,
+          "video_memory_delta_bytes": 0,
+          "pending_spa_models": 0,
+          "completed_draw_calls": 870,
+          "photo_readback_previous_two_frames_ms": {
+            "148": 26.474
+          },
+          "whole_native_bracket": {
+            "boundary_uncertainty_ms": [
+              1.814,
+              3.701
+            ],
+            "main_cpu_ms_lower_upper": [
+              20.635,
+              26.983
+            ],
+            "sampled_main_states": {
+              "runnable": 8,
+              "waiting": 3
+            },
+            "process_cpu_ms_within_bracket": 34.02,
+            "io_and_vm_counter_deltas": {
+              "pageins": 0,
+              "bytes_read": 0,
+              "bytes_written": 0,
+              "footprint": 1458240,
+              "host_pageins": 120,
+              "host_compressions": 1310,
+              "host_decompressions": 1122,
+              "host_swapins": 64,
+              "host_swapouts": 0
+            }
+          },
+          "segments": {
+            "idle_to_first_physics_ms": {
+              "wall_ms": 26.827,
+              "cpu": {
+                "boundary_uncertainty_ms": [
+                  1.814,
+                  0.629
+                ],
+                "main_cpu_ms_lower_upper": [
+                  10.275,
+                  15.668
+                ],
+                "sampled_main_states": {
+                  "runnable": 5,
+                  "waiting": 3
+                }
+              }
+            },
+            "physics_to_process_signal_ms": {
+              "wall_ms": 2.903,
+              "cpu": {
+                "boundary_uncertainty_ms": [
+                  2.974,
+                  1.268
+                ],
+                "main_cpu_ms_lower_upper": [
+                  0.0,
+                  6.624
+                ],
+                "sampled_main_states": {
+                  "runnable": 3
+                }
+              }
+            },
+            "process_to_render_signal_ms": {
+              "wall_ms": 3.184,
+              "cpu": {
+                "boundary_uncertainty_ms": [
+                  2.274,
+                  1.883
+                ],
+                "main_cpu_ms_lower_upper": [
+                  0.0,
+                  7.039
+                ],
+                "sampled_main_states": {
+                  "runnable": 3
+                }
+              }
+            },
+            "render_signal_to_present_ms": {
+              "wall_ms": 2.589,
+              "cpu": {
+                "boundary_uncertainty_ms": [
+                  1.916,
+                  3.701
+                ],
+                "main_cpu_ms_lower_upper": [
+                  0.0,
+                  8.012
+                ],
+                "sampled_main_states": {
+                  "runnable": 3
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "log": ".qa-artifacts/20261204-112316-007622/spa_online_two_resident_north_view/run.log",
+      "game_exit": 0,
+      "native_csv": ".qa-artifacts/release-080-build30/public-spa_online_two_resident_north_view-1796354595948193000-native.csv",
+      "sampler_exit": 0,
+      "sampler_header": "# pid=42106 first-thread=8609849760 name= threads=1 mach_timebase_numer=125 denom=3",
+      "native_samples": 5092,
+      "camera": "moving_player",
+      "species": "panda",
+      "native_display": {
+        "adapter": "Apple M1 Pro (Apple7)",
+        "focus_frames": 486,
+        "method": "forward_plus",
+        "mode": "native_window",
+        "size": "(1440.0, 900.0)"
+      },
+      "actual_png_pixels": [
+        3024,
+        1890
+      ],
+      "physics_route_ticks": 143,
+      "frames_without_photo_readback": 474,
+      "p95_ms": 18.536,
+      "max_ms": 20.933,
+      "over_50ms_without_photo_readback": 0,
+      "hard_corrections": 0,
+      "max_displayed_steps": {
+        "first": {
+          "engine_physics_tick": 89,
+          "frame": 17,
+          "from": "(-51.69341, 2.810907, -9.551189)",
+          "interval_ms": 39.422,
+          "metres": 0.0981277674436569,
+          "to": "(-51.65899, 2.809117, -9.643066)"
+        },
+        "player": {
+          "engine_physics_tick": 181,
+          "frame": 110,
+          "from": "(-53.53244, 2.914622, -9.670029)",
+          "interval_ms": 16.232,
+          "metres": 0.252683579921722,
+          "to": "(-53.78333, 2.930497, -9.644536)"
+        },
+        "second": {
+          "engine_physics_tick": 89,
+          "frame": 17,
+          "from": "(-53.0, 2.866501, -7.886494)",
+          "interval_ms": 39.422,
+          "metres": 0.0896783024072647,
+          "to": "(-53.0, 2.86701, -7.976171)"
+        }
+      },
+      "photo_readbacks": [
+        {
+          "frame": 16,
+          "readback_ms": 27.797
+        }
+      ],
+      "over_35ms_including_photography": [
+        {
+          "frame": 17,
+          "unix_end": 1796354608.69566,
+          "wall_ms": 39.422,
+          "originals_and_server_before_during_after": [
+            {
+              "next_motion_slot": 0,
+              "originals": {
+                "SnowBunny1": {
+                  "phase": "approach",
+                  "position": [
+                    -53.0,
+                    2.86825203895569,
+                    -8.1950216293335
+                  ]
+                },
+                "SnowPanda": {
+                  "phase": "approach",
+                  "position": [
+                    -51.658992767334,
+                    2.81130385398865,
+                    -9.99330711364746
+                  ]
+                }
+              },
+              "save_timer": 1.439714,
+              "snapshot_timer": 0.335411333333333
+            },
+            {
+              "next_motion_slot": 1,
+              "originals": {
+                "SnowBunny1": {
+                  "phase": "approach",
+                  "position": [
+                    -53.0,
+                    2.86847114562988,
+                    -8.23360729217529
+                  ]
+                },
+                "SnowPanda": {
+                  "phase": "approach",
+                  "position": [
+                    -51.658992767334,
+                    2.81168937683105,
+                    -10.0550584793091
+                  ]
+                }
+              },
+              "save_timer": 1.456404,
+              "snapshot_timer": 0.352101333333333
+            },
+            {
+              "next_motion_slot": 2,
+              "originals": {
+                "SnowBunny1": {
+                  "phase": "approach",
+                  "position": [
+                    -53.0,
+                    2.86889886856079,
+                    -8.30894088745117
+                  ]
+                },
+                "SnowPanda": {
+                  "phase": "approach",
+                  "position": [
+                    -51.658992767334,
+                    2.81244230270386,
+                    -10.1756210327148
+                  ]
+                }
+              },
+              "save_timer": 1.488989,
+              "snapshot_timer": 0.00968633333333335
+            },
+            {
+              "next_motion_slot": 2,
+              "originals": {
+                "SnowBunny1": {
+                  "phase": "approach",
+                  "position": [
+                    -53.0,
+                    2.86905121803284,
+                    -8.33578205108643
+                  ]
+                },
+                "SnowPanda": {
+                  "phase": "approach",
+                  "position": [
+                    -51.658992767334,
+                    2.81271052360535,
+                    -10.2185773849487
+                  ]
+                }
+              },
+              "save_timer": 1.500599,
+              "snapshot_timer": 0.0212963333333334
+            },
+            {
+              "next_motion_slot": 2,
+              "originals": {
+                "SnowBunny1": {
+                  "phase": "approach",
+                  "position": [
+                    -53.0,
+                    2.86921977996826,
+                    -8.3654899597168
+                  ]
+                },
+                "SnowPanda": {
+                  "phase": "approach",
+                  "position": [
+                    -51.658992767334,
+                    2.81300735473633,
+                    -10.2661218643188
+                  ]
+                }
+              },
+              "save_timer": 1.513449,
+              "snapshot_timer": 0.0341463333333334
+            }
+          ],
+          "physics_steps": 2,
+          "completed_ordinary_repaths": 0,
+          "compiled_rendering_pipelines": 0,
+          "video_memory_delta_bytes": 0,
+          "pending_spa_models": 0,
+          "completed_draw_calls": 868,
+          "photo_readback_previous_two_frames_ms": {
+            "16": 27.797
+          },
+          "whole_native_bracket": {
+            "boundary_uncertainty_ms": [
+              1.459,
+              2.648
+            ],
+            "main_cpu_ms_lower_upper": [
+              19.624,
+              24.557
+            ],
+            "sampled_main_states": {
+              "runnable": 7,
+              "uninterruptible": 1,
+              "waiting": 3
+            },
+            "process_cpu_ms_within_bracket": 33.66,
+            "io_and_vm_counter_deltas": {
+              "pageins": 0,
+              "bytes_read": 0,
+              "bytes_written": 0,
+              "footprint": 18514048,
+              "host_pageins": 0,
+              "host_compressions": 0,
+              "host_decompressions": 0,
+              "host_swapins": 0,
+              "host_swapouts": 0
+            }
+          },
+          "segments": {
+            "idle_to_first_physics_ms": {
+              "wall_ms": 28.07,
+              "cpu": {
+                "boundary_uncertainty_ms": [
+                  1.459,
+                  1.207
+                ],
+                "main_cpu_ms_lower_upper": [
+                  6.878,
+                  12.694
+                ],
+                "sampled_main_states": {
+                  "runnable": 4,
+                  "uninterruptible": 1,
+                  "waiting": 3
+                }
+              }
+            },
+            "physics_to_process_signal_ms": {
+              "wall_ms": 3.01,
+              "cpu": {
+                "boundary_uncertainty_ms": [
+                  3.194,
+                  2.592
+                ],
+                "main_cpu_ms_lower_upper": [
+                  0.0,
+                  8.352
+                ],
+                "sampled_main_states": {
+                  "runnable": 3
+                }
+              }
+            },
+            "process_to_render_signal_ms": {
+              "wall_ms": 5.934,
+              "cpu": {
+                "boundary_uncertainty_ms": [
+                  1.803,
+                  1.052
+                ],
+                "main_cpu_ms_lower_upper": [
+                  0.0,
+                  8.522
+                ],
+                "sampled_main_states": {
+                  "runnable": 3
+                }
+              }
+            },
+            "render_signal_to_present_ms": {
+              "wall_ms": 2.408,
+              "cpu": {
+                "boundary_uncertainty_ms": [
+                  3.342,
+                  2.648
+                ],
+                "main_cpu_ms_lower_upper": [
+                  0.0,
+                  7.735
+                ],
+                "sampled_main_states": {
+                  "runnable": 3
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

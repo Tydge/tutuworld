@@ -1,0 +1,284 @@
+{
+  "build": 26,
+  "client_steady_utc_start": "2026-12-03T17:50:32.000+00:00",
+  "client_steady_utc_end": "2026-12-03T17:52:04.000+00:00",
+  "metrics_since_utc": "2026-12-03T17:40:04.394+00:00",
+  "host_sample_start": "2026-12-03T17:40:05.602+00:00",
+  "host_sample_end": "2026-12-03T18:09:18.347+00:00",
+  "public_root_and_health": {
+    "health": {
+      "version": "0.8.0",
+      "build": 26,
+      "ok": true
+    },
+    "manifest": {
+      "version": "0.8.0",
+      "build": 26,
+      "envelope_sha256": "24555f84b12336b70fbfad75caa8bca86ea614295c5413cdbb11651a6b06e0e6",
+      "exact_frozen_signed_bytes": true
+    },
+    "completed_utc": "2026-12-03T17:40:59+00:00"
+  },
+  "full_two_player_world_loop_windows": [
+    {
+      "utc_unix": 1796320272.308131,
+      "players": 2,
+      "queued_inputs": 0,
+      "frame_ms_avg": 33.3,
+      "frame_ms_max": 49.6,
+      "utc_start_approx": "2026-12-03T17:50:42.308+00:00",
+      "utc_end": "2026-12-03T17:51:12.308+00:00",
+      "full_interval_inside_steady": true,
+      "host": {
+        "one_second_samples": 30,
+        "world_cpu_percent_one_core_avg": 20.48,
+        "peak_runnable_wait_in_100ms_ms": 11.29,
+        "main_thread_cpu_ms": 5922.5,
+        "main_thread_runnable_ms": 69.9,
+        "host_steal_ticks": 0,
+        "cgroup_throttle_ms": 0.0,
+        "world_file_saves": 3
+      },
+      "network": {
+        "one_second_samples": 30,
+        "approx_total_host_egress_bytes": 1735088,
+        "peak_one_second_nic_egress_mbps": 0.575,
+        "all_host_tcp_retransmissions": 2,
+        "max_public_https_send_queue_bytes": 10384,
+        "max_world_backend_send_queue_bytes": 1593
+      }
+    },
+    {
+      "utc_unix": 1796320302.339785,
+      "players": 2,
+      "queued_inputs": 0,
+      "frame_ms_avg": 33.3,
+      "frame_ms_max": 41.7,
+      "utc_start_approx": "2026-12-03T17:51:12.339+00:00",
+      "utc_end": "2026-12-03T17:51:42.339+00:00",
+      "full_interval_inside_steady": true,
+      "host": {
+        "one_second_samples": 30,
+        "world_cpu_percent_one_core_avg": 20.74,
+        "peak_runnable_wait_in_100ms_ms": 4.45,
+        "main_thread_cpu_ms": 5982.7,
+        "main_thread_runnable_ms": 42.7,
+        "host_steal_ticks": 0,
+        "cgroup_throttle_ms": 0.0,
+        "world_file_saves": 4
+      },
+      "network": {
+        "one_second_samples": 29,
+        "approx_total_host_egress_bytes": 1602998,
+        "peak_one_second_nic_egress_mbps": 0.477,
+        "all_host_tcp_retransmissions": 2,
+        "max_public_https_send_queue_bytes": 10364,
+        "max_world_backend_send_queue_bytes": 0
+      }
+    }
+  ],
+  "surrounding_mixed_windows": [
+    {
+      "utc_unix": 1796320212.236757,
+      "players": 1,
+      "queued_inputs": 0,
+      "frame_ms_avg": 33.3,
+      "frame_ms_max": 41.0,
+      "utc_start_approx": "2026-12-03T17:49:42.236+00:00",
+      "utc_end": "2026-12-03T17:50:12.236+00:00",
+      "full_interval_inside_steady": false,
+      "host": {
+        "one_second_samples": 29,
+        "world_cpu_percent_one_core_avg": 8.57,
+        "peak_runnable_wait_in_100ms_ms": 5.35,
+        "main_thread_cpu_ms": 2235.2,
+        "main_thread_runnable_ms": 26.0,
+        "host_steal_ticks": 0,
+        "cgroup_throttle_ms": 0.0,
+        "world_file_saves": 3
+      },
+      "network": {
+        "one_second_samples": 29,
+        "approx_total_host_egress_bytes": 129117,
+        "peak_one_second_nic_egress_mbps": 0.253,
+        "all_host_tcp_retransmissions": 2,
+        "max_public_https_send_queue_bytes": 2499,
+        "max_world_backend_send_queue_bytes": 0
+      }
+    },
+    {
+      "utc_unix": 1796320242.272622,
+      "players": 2,
+      "queued_inputs": 0,
+      "frame_ms_avg": 33.3,
+      "frame_ms_max": 46.9,
+      "utc_start_approx": "2026-12-03T17:50:12.272+00:00",
+      "utc_end": "2026-12-03T17:50:42.272+00:00",
+      "full_interval_inside_steady": false,
+      "host": {
+        "one_second_samples": 30,
+        "world_cpu_percent_one_core_avg": 21.85,
+        "peak_runnable_wait_in_100ms_ms": 22.82,
+        "main_thread_cpu_ms": 5997.7,
+        "main_thread_runnable_ms": 176.0,
+        "host_steal_ticks": 0,
+        "cgroup_throttle_ms": 0.0,
+        "world_file_saves": 3
+      },
+      "network": {
+        "one_second_samples": 30,
+        "approx_total_host_egress_bytes": 1135589,
+        "peak_one_second_nic_egress_mbps": 0.509,
+        "all_host_tcp_retransmissions": 3,
+        "max_public_https_send_queue_bytes": 18868,
+        "max_world_backend_send_queue_bytes": 0
+      }
+    }
+  ],
+  "production_windows_since_cutover": [
+    {
+      "utc_unix": 1796319701.774799,
+      "players": 2,
+      "queued_inputs": 0,
+      "frame_ms_avg": 34.5,
+      "frame_ms_max": 933.7
+    },
+    {
+      "utc_unix": 1796320092.160321,
+      "players": 2,
+      "queued_inputs": 0,
+      "frame_ms_avg": 33.3,
+      "frame_ms_max": 56.6
+    },
+    {
+      "utc_unix": 1796320152.225386,
+      "players": 1,
+      "queued_inputs": 0,
+      "frame_ms_avg": 33.4,
+      "frame_ms_max": 137.3
+    },
+    {
+      "utc_unix": 1796320212.236757,
+      "players": 1,
+      "queued_inputs": 0,
+      "frame_ms_avg": 33.3,
+      "frame_ms_max": 41.0
+    },
+    {
+      "utc_unix": 1796320242.272622,
+      "players": 2,
+      "queued_inputs": 0,
+      "frame_ms_avg": 33.3,
+      "frame_ms_max": 46.9
+    },
+    {
+      "utc_unix": 1796320272.308131,
+      "players": 2,
+      "queued_inputs": 0,
+      "frame_ms_avg": 33.3,
+      "frame_ms_max": 49.6
+    },
+    {
+      "utc_unix": 1796320302.339785,
+      "players": 2,
+      "queued_inputs": 0,
+      "frame_ms_avg": 33.3,
+      "frame_ms_max": 41.7
+    },
+    {
+      "utc_unix": 1796320392.415195,
+      "players": 2,
+      "queued_inputs": 0,
+      "frame_ms_avg": 33.3,
+      "frame_ms_max": 57.4
+    },
+    {
+      "utc_unix": 1796320782.807494,
+      "players": 2,
+      "queued_inputs": 0,
+      "frame_ms_avg": 33.3,
+      "frame_ms_max": 41.3
+    },
+    {
+      "utc_unix": 1796320812.842688,
+      "players": 2,
+      "queued_inputs": 0,
+      "frame_ms_avg": 33.3,
+      "frame_ms_max": 55.6
+    }
+  ],
+  "steady_host": {
+    "one_second_samples": 91,
+    "world_cpu_percent_one_core_avg": 20.79,
+    "peak_runnable_wait_in_100ms_ms": 12.22,
+    "main_thread_cpu_ms": 18223.4,
+    "main_thread_runnable_ms": 226.2,
+    "host_steal_ticks": 0,
+    "cgroup_throttle_ms": 0.0,
+    "world_file_saves": 10
+  },
+  "steady_network": {
+    "one_second_samples": 91,
+    "approx_total_host_egress_bytes": 5104333,
+    "peak_one_second_nic_egress_mbps": 0.575,
+    "all_host_tcp_retransmissions": 4,
+    "max_public_https_send_queue_bytes": 10384,
+    "max_world_backend_send_queue_bytes": 1593
+  },
+  "https_requests_completed_by_sample_end": [
+    {
+      "method": "GET",
+      "path": "/tutuworld/download",
+      "status": 302,
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "path": "/tutuworld/health",
+      "status": 200,
+      "count": 5
+    },
+    {
+      "method": "GET",
+      "path": "/tutuworld/manifest.json",
+      "status": 200,
+      "count": 11
+    },
+    {
+      "method": "GET",
+      "path": "/tutuworld/releases/0.8.0-build26/TutuWorld-Windows.zip",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "path": "/tutuworld/releases/0.8.0-build26/TutuWorld-macOS.zip",
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "path": "/tutuworld/releases/0.8.0-build26/city.pck",
+      "status": 200,
+      "count": 4
+    },
+    {
+      "method": "GET",
+      "path": "/tutuworld/ws",
+      "status": 101,
+      "count": 13
+    }
+  ],
+  "separate_release_probe_with_cache_query": [
+    {
+      "path": "/tutuworld/health",
+      "status": 404,
+      "count": 5
+    }
+  ],
+  "measurement_notes": [
+    "The game prints mean/max world main-loop wall spacing and input queue depth over windows of about 30 seconds. Number of players is measured at reporting time. Only complete windows inside the supplied steady client interval count as stable play.",
+    "NIC egress and TCP retransmits include every application on the host. nginx timestamps are response completion times, including WebSockets only when they close. Neither these readings nor the world loop measure client rendering.",
+    "The operational probe also tried a query-suffixed health URL. Those responses are separated from ordinary game requests. The canonical endpoint and signed root returned build 26."
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "ok": true,
+  "checks": {
+    "accounts_and_sessions": true,
+    "characters_including_wallet_inventory_equipment_stats": true,
+    "clock": true,
+    "existing_house_layouts": true,
+    "parcels": true,
+    "existing_farm_plots": true,
+    "existing_resources": true,
+    "care_history": true,
+    "old_doors": true,
+    "other_world": true,
+    "new_aegean": true,
+    "five_existing_spas": true,
+    "each_spa_field_unchanged": true,
+    "spa_full_records": true,
+    "all_saved_wallets": true,
+    "tip_receipts_and_wallets": true
+  },
+  "spa_fields_unchanged": {
+    "city": {
+      "elements": true,
+      "stock": true,
+      "revision": true,
+      "visits": true,
+      "tips": true
+    },
+    "valley": {
+      "elements": true,
+      "stock": true,
+      "revision": true,
+      "visits": true,
+      "tips": true
+    },
+    "icefield": {
+      "elements": true,
+      "stock": true,
+      "revision": true,
+      "visits": true,
+      "tips": true
+    },
+    "jade": {
+      "elements": true,
+      "stock": true,
+      "revision": true,
+      "visits": true,
+      "tips": true
+    },
+    "aegean": {
+      "elements": true,
+      "stock": true,
+      "revision": true,
+      "visits": true,
+      "tips": true
+    }
+  },
+  "accounts": 2,
+  "characters": 2,
+  "existing_plots": 336,
+  "existing_resources": 134,
+  "spa_sites": 5,
+  "saved_tip_receipts": 2,
+  "six_shell_recipients": 0,
+  "version": "0.8.0",
+  "build": 24,
+  "previous_public_build": 22,
+  "compare_pool_temperature_migration": "old soda water -> cold, other seven waters -> hot, every other existing field unchanged",
+  "two_release_clients": {
+    "checks": 24,
+    "passed": true,
+    "migrated_tip_jar_won_by_one_player": 5,
+    "natural_new_tip_from_an_ordinary_resident": 9,
+    "completed_visits_before_and_after": [
+      5,
+      6
+    ],
+    "ordinary_residents_observed": 4,
+    "motion_packets_two_clients_combined": 1423,
+    "functional_visitors_detected": 0
+  },
+  "live_outing_during_build23_to_24_restart": {
+    "former_server": 23,
+    "resident_id": "Merchant_tools",
+    "guest_phase_when_stopped": "approach",
+    "room_anchor_build22_xz": [
+      -5.0,
+      -28.72
+    ],
+    "position_at_stop": [
+      -5.0,
+      0.0719999894499779,
+      -20.5110740661621
+    ],
+    "distance_from_original_counter_m": 8.21,
+    "motion_packets": 271,
+    "phase_confirmed_before_quiescent_backup": true,
+    "after_build": 24,
+    "former_merchant_first_position": [
+      -5.0,
+      0.180000007152557,
+      -28.7199993133545
+    ],
+    "former_merchant_last_position": [
+      -5.0,
+      0.180000007152557,
+      -28.7199993133545
+    ],
+    "all_three_merchants_kept_build22_anchors": true,
+    "ordinary_guest_ids": [
+      "Passerby1",
+      "Passerby3",
+      "Youmu"
+    ],
+    "after_motion_packets": 332,
+    "test_world_only": true
+  }
+}
