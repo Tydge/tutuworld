@@ -1,0 +1,71 @@
+{
+  "health": {
+    "ok": true,
+    "version": "0.8.0",
+    "build": 31
+  },
+  "served_manifest_matches_verified_local_signature": true,
+  "manifest_sha256": "8ecc4cd49ac48587a4f83e4ebf73329560a91a353d37912a5f9bbe4b6d7d3a7a",
+  "downloads": {
+    "TutuWorld-macOS.zip": {
+      "url": "https://47.119.37.251/tutuworld/releases/0.8.0-build31/TutuWorld-macOS.zip",
+      "content_length": 345281928,
+      "matching_byte_ranges": [
+        [
+          0,
+          4095
+        ],
+        [
+          345277832,
+          345281927
+        ]
+      ]
+    },
+    "TutuWorld-Windows.zip": {
+      "url": "https://47.119.37.251/tutuworld/releases/0.8.0-build31/TutuWorld-Windows.zip",
+      "content_length": 333031353,
+      "matching_byte_ranges": [
+        [
+          0,
+          4095
+        ],
+        [
+          333027257,
+          333031352
+        ]
+      ]
+    },
+    "city.pck": {
+      "url": "https://47.119.37.251/tutuworld/releases/0.8.0-build31/city.pck",
+      "content_length": 260355644,
+      "matching_byte_ranges": [
+        [
+          0,
+          4095
+        ],
+        [
+          260351548,
+          260355643
+        ]
+      ]
+    }
+  },
+  "websocket_checks": {
+    "current_build_accepted": true,
+    "old_build_rejected": true,
+    "unauthenticated_roster_denied": true,
+    "checks_passed": 4
+  },
+  "native_macos_update": {
+    "source_build": 30,
+    "updated_build": 31,
+    "new_native_process_observed_after_automatic_restart": true,
+    "signed_active_record_matches_public_manifest": true,
+    "pending_promoted_to_active": true,
+    "previous_build_preserved": 30,
+    "downloaded_bytes": 260355644,
+    "downloaded_sha256": "843e30a2350230ec0c7526c346a30a48a07c03be371cb0c06088577566185b2d",
+    "metal_renderer_and_build31_marker_verified_on_captured_native_relaunch": true
+  },
+  "fresh_macos_bundle_version": "31"
+}

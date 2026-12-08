@@ -1,0 +1,1117 @@
+{
+  "build": 31,
+  "date_local": "2026-12-08",
+  "macos_two_player_bath": [
+    {
+      "build": 30,
+      "network": "public",
+      "check_count": 31,
+      "failures": [],
+      "device": "Apple M1 Pro (Apple7)",
+      "viewport": "(1280, 800)",
+      "frames": 5504,
+      "max_ms": 168.828,
+      "p95_ms": 17.448,
+      "over_50_ms": 1,
+      "hard_corrections": 0
+    },
+    {
+      "build": 31,
+      "network": "isolated_delayed_proxy",
+      "check_count": 32,
+      "failures": [],
+      "device": "Apple M1 Pro (Apple7)",
+      "viewport": "(1280, 800)",
+      "frames": 5518,
+      "max_ms": 33.5,
+      "p95_ms": 17.123,
+      "over_50_ms": 0,
+      "hard_corrections": 0
+    },
+    {
+      "build": 31,
+      "network": "isolated_delayed_proxy",
+      "check_count": 32,
+      "failures": [],
+      "device": "Apple M1 Pro (Apple7)",
+      "viewport": "(1280, 800)",
+      "frames": 5527,
+      "max_ms": 42.412,
+      "p95_ms": 17.223,
+      "over_50_ms": 0,
+      "hard_corrections": 0
+    }
+  ],
+  "full_garden": {
+    "decorations": 146,
+    "facilities": 4,
+    "first_guest": {
+      "current_and_next_ms": [
+        16.742,
+        16.65,
+        16.534
+      ],
+      "previous_ms": [
+        16.666,
+        16.638
+      ],
+      "trigger": "visible_resident_enters_40m_garden"
+    },
+    "fps": 59.99982000054,
+    "frames": 240,
+    "game_hour_at_pan_start": 16.8389530199992,
+    "gpu": "Apple M1 Pro (Apple7)",
+    "instance_shaders": {
+      "lamplight.gdshader": 76,
+      "spring_water.gdshader": 30
+    },
+    "instances_using_shader_parameters": 106,
+    "map": "aegean",
+    "max_draw_calls": 628,
+    "max_ms": 17.356,
+    "models": 180,
+    "over_50ms": 0,
+    "p95_ms": 16.907,
+    "paid_commit_to_all_models_ms": 3099.568,
+    "pool_water_instances": 30,
+    "price_paid": 6443,
+    "reachable_pools": 30,
+    "rendering_method": "forward_plus",
+    "resolution": "(3024, 1890)",
+    "scale_3d": 0.591552376747131,
+    "scene_mesh_instances": 3439,
+    "visible_guests": 2
+  },
+  "porch_replays": {
+    "jade": {
+      "completed_trips": [
+        {
+          "complete": true,
+          "distance_from_departure_after_return_m": 0.0,
+          "final_step_m": 0.0351676940917969,
+          "first_phase": "approach",
+          "first_step_m": 0.0417366065084934,
+          "id": "JadeCitizen_39",
+          "key": "JadeCitizen_39",
+          "largest_phase_boundary_step_m": 0.0178146362304688,
+          "last_phase": "return",
+          "longest_stationary_ticks": 96,
+          "max_street_step_m": 0.0616671480238438,
+          "name": "团灯",
+          "origin_distance_from_prior_m": 0.0,
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "species": "panda",
+          "stationary_ticks": 0,
+          "used": true,
+          "walk_back_m": 154.576226014236,
+          "walk_in_m": 158.305358337238,
+          "was_inside": true
+        }
+      ],
+      "natural_departures": [
+        {
+          "actor_position": "(165.0216, 12.41057, -88.97834)",
+          "id": "JadeCitizen_29",
+          "origin": "(165.0465, 12.41617, -88.95346)",
+          "resident_clock": 1.3,
+          "rng_state_after_departure": "-7267533731701646883",
+          "simulated_seconds": 1.3,
+          "world_seconds": 2139.16666666669
+        },
+        {
+          "actor_position": "(-102.6783, 6.00091, -28.96271)",
+          "id": "JadeCitizen_9",
+          "origin": "(-102.6466, 6.001, -28.95903)",
+          "resident_clock": 14.8500000000003,
+          "rng_state_after_departure": "-8508570676522446451",
+          "simulated_seconds": 14.8500000000003,
+          "world_seconds": 2152.71666666686
+        },
+        {
+          "actor_position": "(60.35126, 21.82401, -150.0001)",
+          "id": "JadeCitizen_39",
+          "origin": "(60.393, 21.82561, -150.0001)",
+          "resident_clock": 32.1833333333328,
+          "rng_state_after_departure": "3183166473493368961",
+          "simulated_seconds": 32.1833333333328,
+          "world_seconds": 2170.05000000041
+        }
+      ],
+      "observed_distinct_residents": [
+        "JadeCitizen_29",
+        "JadeCitizen_9",
+        "JadeCitizen_39"
+      ],
+      "ordinary_roster": [
+        "JadeCitizen_4",
+        "JadeCitizen_5",
+        "JadeCitizen_6",
+        "JadeCitizen_7",
+        "JadeCitizen_9",
+        "JadeCitizen_10",
+        "JadeCitizen_11",
+        "JadeCitizen_13",
+        "JadeCitizen_15",
+        "JadeCitizen_16",
+        "JadeCitizen_17",
+        "JadeCitizen_18",
+        "JadeCitizen_19",
+        "JadeCitizen_20",
+        "JadeCitizen_22",
+        "JadeCitizen_24",
+        "JadeCitizen_25",
+        "JadeCitizen_26",
+        "JadeCitizen_27",
+        "JadeCitizen_28",
+        "JadeCitizen_29",
+        "JadeCitizen_31",
+        "JadeCitizen_32",
+        "JadeCitizen_33",
+        "JadeCitizen_37",
+        "JadeCitizen_39"
+      ],
+      "photos": [],
+      "protected_services": {
+        "JadeCitizen_0": "workshop_story",
+        "JadeCitizen_1": "market_scene",
+        "JadeCitizen_12": "morning_court",
+        "JadeCitizen_14": "morning_court",
+        "JadeCitizen_2": "workshop_story",
+        "JadeCitizen_21": "workshop_story",
+        "JadeCitizen_23": "workshop_story",
+        "JadeCitizen_3": "market_scene",
+        "JadeCitizen_30": "workshop_story",
+        "JadeCitizen_34": "morning_court",
+        "JadeCitizen_35": "workshop_story",
+        "JadeCitizen_36": "morning_court",
+        "JadeCitizen_38": "workshop_story",
+        "JadeCitizen_8": "district_decree",
+        "JadeEmperor": "throne_audience",
+        "JadeVendor_almond": "shop/almond",
+        "JadeVendor_clothes": "shop/clothes",
+        "JadeVendor_farm": "shop/farm",
+        "JadeVendor_furniture": "shop/furniture",
+        "JadeVendor_silk": "shop/silk",
+        "JadeVendor_spice": "shop/spice",
+        "JadeVendor_tools": "shop/tools"
+      },
+      "replay": {
+        "player_on_entry": {
+          "intent": "(0.0, 0.0)",
+          "position": "(129.0, 8.199999, -60.25)",
+          "seated": false,
+          "talking_to": "",
+          "velocity": "(0.0, 0.0, 0.0)"
+        },
+        "residents_on_entry": {
+          "JadeCitizen_10": {
+            "id": "JadeCitizen_10",
+            "layer": 2,
+            "position": "(99.0, 6.06, -21.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "-4244874543067883301",
+              "speed": 1.45,
+              "state": "2881638294884859721",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_11": {
+            "id": "JadeCitizen_11",
+            "layer": 2,
+            "position": "(24.0, 6.06, -31.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "199133383206698502",
+              "speed": 1.45,
+              "state": "1052214547095200968",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "panda",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_13": {
+            "id": "JadeCitizen_13",
+            "layer": 2,
+            "position": "(-27.0, 16.88891, -121.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "-7780711048908773705",
+              "speed": 1.45,
+              "state": "-3058786436789189707",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "cat_teacher",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_15": {
+            "id": "JadeCitizen_15",
+            "layer": 2,
+            "position": "(-40.0, 16.98801, -121.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "5313583721757688975",
+              "speed": 1.45,
+              "state": "3661018964664258540",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "panda",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_16": {
+            "id": "JadeCitizen_16",
+            "layer": 2,
+            "position": "(37.0, 17.05032, -122.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "-568716218941642053",
+              "speed": 1.45,
+              "state": "6664973825587227651",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_17": {
+            "id": "JadeCitizen_17",
+            "layer": 2,
+            "position": "(23.0, 10.06, -89.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "3546270970356434903",
+              "speed": 1.45,
+              "state": "-5462731690820148033",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "cat_teacher",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_18": {
+            "id": "JadeCitizen_18",
+            "layer": 2,
+            "position": "(52.0, 23.02048, -155.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "2428349547241990690",
+              "speed": 1.45,
+              "state": "1617282170593502035",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_19": {
+            "id": "JadeCitizen_19",
+            "layer": 2,
+            "position": "(-54.0, 23.02048, -155.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "4760163926413108799",
+              "speed": 1.45,
+              "state": "9210983089949520115",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "panda",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_20": {
+            "id": "JadeCitizen_20",
+            "layer": 2,
+            "position": "(-143.0, 2.06, 89.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "-7678544895784111831",
+              "speed": 1.45,
+              "state": "5215209401904943202",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_22": {
+            "id": "JadeCitizen_22",
+            "layer": 2,
+            "position": "(-147.0, 6.331506, 24.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "5869033244265341901",
+              "speed": 1.45,
+              "state": "-4049434113889630941",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_24": {
+            "id": "JadeCitizen_24",
+            "layer": 2,
+            "position": "(-135.0, 2.06, 144.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "-6946886809079733685",
+              "speed": 1.45,
+              "state": "-3900708517061842459",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_25": {
+            "id": "JadeCitizen_25",
+            "layer": 2,
+            "position": "(153.0, 6.901191, -20.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "7218937483785480335",
+              "speed": 1.45,
+              "state": "7082631688256812154",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "cat_teacher",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_26": {
+            "id": "JadeCitizen_26",
+            "layer": 2,
+            "position": "(152.0, 6.799173, -58.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "-3803160676215270903",
+              "speed": 1.45,
+              "state": "-3281842844028653703",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_27": {
+            "id": "JadeCitizen_27",
+            "layer": 2,
+            "position": "(160.0, 2.936488, 55.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "8736314166066102787",
+              "speed": 1.45,
+              "state": "-5823215979104289898",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "panda",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_28": {
+            "id": "JadeCitizen_28",
+            "layer": 2,
+            "position": "(142.0, 6.084042, 25.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "-9143395400751445549",
+              "speed": 1.45,
+              "state": "-6669925271605304467",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_29": {
+            "id": "JadeCitizen_29",
+            "layer": 2,
+            "position": "(164.0, 12.33198, -90.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "-8808618551987536627",
+              "speed": 1.45,
+              "state": "7784179251905819340",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "cat_teacher",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_31": {
+            "id": "JadeCitizen_31",
+            "layer": 2,
+            "position": "(-33.0, 3.380178, 137.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "-3393275781629939996",
+              "speed": 1.45,
+              "state": "858250883230730751",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "panda",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_32": {
+            "id": "JadeCitizen_32",
+            "layer": 2,
+            "position": "(34.0, 6.058428, 22.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "4047854539466577515",
+              "speed": 1.45,
+              "state": "-3224871327341734433",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_33": {
+            "id": "JadeCitizen_33",
+            "layer": 2,
+            "position": "(32.0, 4.508071, 94.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "-8090135708291120128",
+              "speed": 1.45,
+              "state": "2025127383523897289",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "cat_teacher",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_37": {
+            "id": "JadeCitizen_37",
+            "layer": 2,
+            "position": "(3.0, 23.06, -163.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "7303878527571983469",
+              "speed": 1.45,
+              "state": "1173532550807142265",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "cat_teacher",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_39": {
+            "id": "JadeCitizen_39",
+            "layer": 2,
+            "position": "(60.0, 21.87049, -150.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "-2723267621800724243",
+              "speed": 1.45,
+              "state": "-9045205007367533708",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "panda",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_4": {
+            "id": "JadeCitizen_4",
+            "layer": 2,
+            "position": "(-157.0, 2.06, 104.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "1726180898561872725",
+              "speed": 1.45,
+              "state": "3328309840497067978",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_5": {
+            "id": "JadeCitizen_5",
+            "layer": 2,
+            "position": "(-98.0, 6.06, 24.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "-5712351333732486289",
+              "speed": 1.45,
+              "state": "4254526842311204397",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "cat_teacher",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_6": {
+            "id": "JadeCitizen_6",
+            "layer": 2,
+            "position": "(-107.0, 2.58592, 55.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "7702206752667281778",
+              "speed": 1.45,
+              "state": "5073563296179353998",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_7": {
+            "id": "JadeCitizen_7",
+            "layer": 2,
+            "position": "(6.0, 5.345, 52.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "7172913526165275131",
+              "speed": 1.45,
+              "state": "8890033415279855413",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "panda",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "JadeCitizen_9": {
+            "id": "JadeCitizen_9",
+            "layer": 2,
+            "position": "(-102.0, 6.06, -29.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "2362557752559588588",
+              "speed": 1.45,
+              "state": "3688788270863906986",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "cat_teacher",
+            "velocity": "(0.0, 0.0, 0.0)"
+          }
+        },
+        "rng_state_before_binding": "-7234985116154911131",
+        "saved_player_position": "(129.0, 8.255, -60.25)",
+        "seed_before_binding": "8298659475297205247",
+        "world_seconds_before_binding": 2137.5
+      },
+      "roster_size": 48,
+      "simulated_seconds": 204.750000000055,
+      "stationary_10s_witnesses": [
+        {
+          "state": {
+            "paused": false,
+            "player": {
+              "intent": "(0.0, 0.0)",
+              "position": "(129.0, 8.199999, -60.25)",
+              "seated": false,
+              "talking_to": "",
+              "velocity": "(0.0, 0.0, 0.0)"
+            },
+            "preparing": false,
+            "resident_clock": 109.616666666662,
+            "residents": {
+              "JadeCitizen_29": {
+                "actor": {
+                  "id": "JadeCitizen_29",
+                  "layer": 2,
+                  "position": "(128.6685, 7.729154, -58.6685)",
+                  "seated": false,
+                  "species": "cat_teacher",
+                  "velocity": "(0.0, 0.0, 0.0)"
+                },
+                "blocked_by_actual_motion_rule": "Player",
+                "bodies_within_5m": {
+                  "Player": {
+                    "id": "Player",
+                    "layer": 2,
+                    "position": "(129.0, 8.199999, -60.25)",
+                    "seated": false,
+                    "species": "bunny",
+                    "velocity": "(0.0, 0.0, 0.0)"
+                  }
+                },
+                "facility_id": "",
+                "head_and_torso_colliders_ahead": [],
+                "merge_peer": "",
+                "merge_wait": 1.56666666666667,
+                "next_floor_support": "(128.6936, 8.226, -58.69363)",
+                "next_passing_check": 109.466666666662,
+                "next_physics_step": "(128.6936, 7.731246, -58.69363)",
+                "next_waypoint": "(129.0, 7.75675, -59.0)",
+                "origin": "(165.0465, 12.41617, -88.95346)",
+                "passing_cursor": -1,
+                "passing_points": "[]",
+                "passing_resume": -1,
+                "phase": "return",
+                "stay_remaining": -0.00505282084158471,
+                "street_cursor": 10,
+                "street_length": 61,
+                "visited": [
+                  "spring",
+                  "service"
+                ]
+              },
+              "JadeCitizen_39": {
+                "actor": {
+                  "id": "JadeCitizen_39",
+                  "layer": 2,
+                  "position": "(119.57, 8.255, -75.9125)",
+                  "seated": true,
+                  "species": "panda",
+                  "velocity": "(0.0, 0.0, 0.0)"
+                },
+                "blocked_by_actual_motion_rule": null,
+                "bodies_within_5m": {},
+                "facility_id": "spring",
+                "head_and_torso_colliders_ahead": [],
+                "merge_peer": "",
+                "merge_wait": 1.08333333333333,
+                "next_floor_support": "(119.57, 8.226, -75.9125)",
+                "next_passing_check": 108.783333333328,
+                "next_physics_step": "(119.57, 8.255, -75.9125)",
+                "next_waypoint": null,
+                "origin": "(60.393, 21.82561, -150.0001)",
+                "passing_cursor": -1,
+                "passing_points": "[]",
+                "passing_resume": -1,
+                "phase": "use",
+                "stay_remaining": 8.88729031880691,
+                "street_cursor": 16,
+                "street_length": 16,
+                "visited": []
+              },
+              "JadeCitizen_9": {
+                "actor": {
+                  "id": "JadeCitizen_9",
+                  "layer": 2,
+                  "position": "(70.51194, 6.0, -34.0)",
+                  "seated": false,
+                  "species": "cat_teacher",
+                  "velocity": "(1.918487, 0.0, 0.0)"
+                },
+                "blocked_by_actual_motion_rule": null,
+                "bodies_within_5m": {},
+                "facility_id": "",
+                "head_and_torso_colliders_ahead": [],
+                "merge_peer": "",
+                "merge_wait": 0.0,
+                "next_floor_support": "(70.54391, 6.026, -34.0)",
+                "next_passing_check": 109.999999999995,
+                "next_physics_step": "(70.54391, 6.0, -34.0)",
+                "next_waypoint": "(71.0, 6.0, -34.0)",
+                "origin": "(-102.6466, 6.001, -28.95903)",
+                "passing_cursor": -1,
+                "passing_points": "[]",
+                "passing_resume": -1,
+                "phase": "approach",
+                "stay_remaining": 0.0,
+                "street_cursor": 178,
+                "street_length": 241,
+                "visited": []
+              }
+            },
+            "rng_seed": "8298659475297205247",
+            "rng_state": "-6890616876870371772",
+            "session_active": true,
+            "simulated_seconds": 109.616666666662,
+            "world_seconds": 2247.48333333473
+          },
+          "stationary_resident": "JadeCitizen_29"
+        },
+        {
+          "state": {
+            "paused": false,
+            "player": {
+              "intent": "(0.0, 0.0)",
+              "position": "(129.0, 8.199999, -60.25)",
+              "seated": false,
+              "talking_to": "",
+              "velocity": "(0.0, 0.0, 0.0)"
+            },
+            "preparing": false,
+            "resident_clock": 162.900000000022,
+            "residents": {
+              "JadeCitizen_29": {
+                "actor": {
+                  "id": "JadeCitizen_29",
+                  "layer": 2,
+                  "position": "(128.6685, 7.729154, -58.6685)",
+                  "seated": false,
+                  "species": "cat_teacher",
+                  "velocity": "(0.0, 0.0, 0.0)"
+                },
+                "blocked_by_actual_motion_rule": "Player",
+                "bodies_within_5m": {
+                  "JadeCitizen_9": {
+                    "id": "JadeCitizen_9",
+                    "layer": 2,
+                    "position": "(129.0, 7.77438, -57.22208)",
+                    "seated": false,
+                    "species": "cat_teacher",
+                    "velocity": "(0.0, 0.0, 0.0)"
+                  },
+                  "Player": {
+                    "id": "Player",
+                    "layer": 2,
+                    "position": "(129.0, 8.199999, -60.25)",
+                    "seated": false,
+                    "species": "bunny",
+                    "velocity": "(0.0, 0.0, 0.0)"
+                  }
+                },
+                "facility_id": "",
+                "head_and_torso_colliders_ahead": [],
+                "merge_peer": "",
+                "merge_wait": 1.56666666666667,
+                "next_floor_support": "(128.6936, 8.226, -58.69363)",
+                "next_passing_check": 163.183333333355,
+                "next_physics_step": "(128.6936, 7.731246, -58.69363)",
+                "next_waypoint": "(129.0, 7.75675, -59.0)",
+                "origin": "(165.0465, 12.41617, -88.95346)",
+                "passing_cursor": -1,
+                "passing_points": "[]",
+                "passing_resume": -1,
+                "phase": "return",
+                "stay_remaining": -0.00505282084158471,
+                "street_cursor": 10,
+                "street_length": 61,
+                "visited": [
+                  "spring",
+                  "service"
+                ]
+              },
+              "JadeCitizen_39": {
+                "actor": {
+                  "id": "JadeCitizen_39",
+                  "layer": 2,
+                  "position": "(107.0, 7.8268, -68.49406)",
+                  "seated": false,
+                  "species": "panda",
+                  "velocity": "(0.0, 0.0, -2.506256)"
+                },
+                "blocked_by_actual_motion_rule": null,
+                "bodies_within_5m": {},
+                "facility_id": "",
+                "head_and_torso_colliders_ahead": [],
+                "merge_peer": "",
+                "merge_wait": 0.55,
+                "next_floor_support": "(107.0, 7.8528, -68.53584)",
+                "next_passing_check": 162.933333333355,
+                "next_physics_step": "(107.0, 7.8268, -68.53584)",
+                "next_waypoint": "(107.0, 7.8268, -69.0)",
+                "origin": "(60.393, 21.82561, -150.0001)",
+                "passing_cursor": -1,
+                "passing_points": "[]",
+                "passing_resume": -1,
+                "phase": "return",
+                "stay_remaining": -0.015583578745504,
+                "street_cursor": 32,
+                "street_length": 117,
+                "visited": [
+                  "spring",
+                  "service"
+                ]
+              },
+              "JadeCitizen_9": {
+                "actor": {
+                  "id": "JadeCitizen_9",
+                  "layer": 2,
+                  "position": "(129.0, 7.77438, -57.22208)",
+                  "seated": false,
+                  "species": "cat_teacher",
+                  "velocity": "(0.0, 0.0, 0.0)"
+                },
+                "blocked_by_actual_motion_rule": "JadeCitizen_29",
+                "bodies_within_5m": {
+                  "JadeCitizen_29": {
+                    "id": "JadeCitizen_29",
+                    "layer": 2,
+                    "position": "(128.6685, 7.729154, -58.6685)",
+                    "seated": false,
+                    "species": "cat_teacher",
+                    "velocity": "(0.0, 0.0, 0.0)"
+                  },
+                  "Player": {
+                    "id": "Player",
+                    "layer": 2,
+                    "position": "(129.0, 8.199999, -60.25)",
+                    "seated": false,
+                    "species": "bunny",
+                    "velocity": "(0.0, 0.0, 0.0)"
+                  }
+                },
+                "facility_id": "",
+                "head_and_torso_colliders_ahead": [],
+                "merge_peer": "JadeCitizen_29",
+                "merge_wait": 2.94999999999999,
+                "next_floor_support": "(129.0, 7.81046, -57.25242)",
+                "next_passing_check": 162.083333333354,
+                "next_physics_step": "(129.0, 7.784483, -57.25242)",
+                "next_waypoint": "(129.0, 8.2, -58.5)",
+                "origin": "(-102.6466, 6.001, -28.95903)",
+                "passing_cursor": -1,
+                "passing_points": "[]",
+                "passing_resume": -1,
+                "phase": "approach",
+                "stay_remaining": 0.0,
+                "street_cursor": 238,
+                "street_length": 241,
+                "visited": []
+              }
+            },
+            "rng_seed": "8298659475297205247",
+            "rng_state": "-8611722313161612261",
+            "session_active": true,
+            "simulated_seconds": 162.900000000022,
+            "world_seconds": 2300.76666666875
+          },
+          "stationary_resident": "JadeCitizen_9"
+        }
+      ]
+    },
+    "valley": {
+      "completed_trips": [
+        {
+          "complete": true,
+          "distance_from_departure_after_return_m": 0.0,
+          "final_step_m": 0.0273590944707394,
+          "first_phase": "approach",
+          "first_step_m": 0.0319481901824474,
+          "id": "ValleyVisitor0",
+          "key": "ValleyVisitor0",
+          "largest_phase_boundary_step_m": 0.0344314575195312,
+          "last_phase": "return",
+          "longest_stationary_ticks": 132,
+          "max_street_step_m": 0.061670009046793,
+          "name": "叶芽",
+          "origin_distance_from_prior_m": 0.0,
+          "phases": [
+            "approach",
+            "walk",
+            "use",
+            "exit",
+            "return"
+          ],
+          "species": "bunny",
+          "stationary_ticks": 0,
+          "used": true,
+          "walk_back_m": 108.551807649434,
+          "walk_in_m": 107.207318242639,
+          "was_inside": true
+        }
+      ],
+      "natural_departures": [
+        {
+          "actor_position": "(-35.99993, 13.35144, 39.02755)",
+          "id": "ValleyVisitor0",
+          "origin": "(-35.99985, 13.37121, 39.05949)",
+          "resident_clock": 1.66666666666667,
+          "rng_state_after_departure": "-6356253780671894945",
+          "simulated_seconds": 1.66666666666667,
+          "world_seconds": 2139.21666666669
+        },
+        {
+          "actor_position": "(41.00002, 20.36955, -16.04867)",
+          "id": "ValleyVisitor1",
+          "origin": "(41.00002, 20.39695, -16.07923)",
+          "resident_clock": 13.0833333333336,
+          "rng_state_after_departure": "-814496998216997619",
+          "simulated_seconds": 13.0833333333336,
+          "world_seconds": 2150.6333333335
+        }
+      ],
+      "observed_distinct_residents": [
+        "ValleyVisitor0",
+        "ValleyVisitor1"
+      ],
+      "ordinary_roster": [
+        "ValleyVisitor0",
+        "ValleyVisitor1"
+      ],
+      "photos": [],
+      "protected_services": {
+        "Panda": "resident_cottage"
+      },
+      "replay": {
+        "player_on_entry": {
+          "intent": "(0.0, 0.0)",
+          "position": "(-112.25, 48.02, -8.0)",
+          "seated": false,
+          "talking_to": "",
+          "velocity": "(0.0, -0.9, 0.0)"
+        },
+        "residents_on_entry": {
+          "ValleyVisitor0": {
+            "id": "ValleyVisitor0",
+            "layer": 0,
+            "position": "(-36.0, 13.50089, 40.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "-7971016243660353411",
+              "speed": 1.45,
+              "state": "1350412107179364560",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          },
+          "ValleyVisitor1": {
+            "id": "ValleyVisitor1",
+            "layer": 0,
+            "position": "(44.0, 21.44363, -32.0)",
+            "routine": {
+              "cursor": 0,
+              "path": "[]",
+              "repaths": 0,
+              "seed": "-3082452255890326333",
+              "speed": 1.45,
+              "state": "-2866499407363304681",
+              "wait": 0.0
+            },
+            "seated": false,
+            "species": "bunny",
+            "velocity": "(0.0, 0.0, 0.0)"
+          }
+        },
+        "rng_state_before_binding": "-5205533082482138537",
+        "saved_player_position": "(-112.25, 48.055, -8.0)",
+        "seed_before_binding": "8993117997968699129",
+        "world_seconds_before_binding": 2137.5
+      },
+      "roster_size": 3,
+      "simulated_seconds": 151.250000000013,
+      "stationary_10s_witnesses": []
+    }
+  },
+  "icefield_street_crossing": [
+    {
+      "passed": false,
+      "route_metres": 11,
+      "destination_tick": 374,
+      "longest_player_stop_ticks": 78
+    },
+    {
+      "passed": true,
+      "route_metres": 11,
+      "destination_tick": 119,
+      "longest_player_stop_ticks": 4
+    }
+  ],
+  "staging_cloud_six_player": {
+    "duration_seconds_after_all_joined": 113,
+    "maps": 5,
+    "players": 6,
+    "world_auth_cpu_weights": [
+      160,
+      40
+    ],
+    "identity_or_position_mismatches": 0,
+    "unacknowledged_after_drain": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "windows": [
+      {
+        "phase": "includes_concurrent_entry",
+        "players": 6,
+        "queued_inputs": 0,
+        "average_ms": 18.0,
+        "max_ms": 182.3
+      },
+      {
+        "phase": "steady",
+        "players": 6,
+        "queued_inputs": 0,
+        "average_ms": 17.0,
+        "max_ms": 49.1
+      },
+      {
+        "phase": "steady",
+        "players": 6,
+        "queued_inputs": 0,
+        "average_ms": 17.0,
+        "max_ms": 61.1
+      },
+      {
+        "phase": "steady",
+        "players": 6,
+        "queued_inputs": 0,
+        "average_ms": 17.0,
+        "max_ms": 50.8
+      }
+    ],
+    "server_max_50_ms_passed": false,
+    "server_pck_sha256": "c3cb4f92f46ca5c3aebd738fd2b58d195c456d31025d00fa8d02129b49db5d47"
+  }
+}

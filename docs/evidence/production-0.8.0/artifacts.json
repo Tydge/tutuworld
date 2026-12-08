@@ -1,36 +1,31 @@
 {
   "version": "0.8.0",
-  "build": 30,
-  "launcher": 2,
+  "build": 31,
   "protocol": 5,
-  "release_directory": "0.8.0-build30",
   "artifacts": {
-    "TutuWorld-macOS.zip": {
-      "bytes": 345289072,
-      "sha256": "a15bb730dfea9c49744a243a5bf9bccd2b1e3ea50903f59fc9c85fed2caa14e5"
-    },
-    "TutuWorld-Windows.zip": {
-      "bytes": 333028938,
-      "sha256": "d2b05ddbd277cb9f65ae2bd27c25a5f07ae652b277d4c9ff78509ec0098519d6"
-    },
-    "windows/TutuWorld.pck": {
-      "bytes": 327629228,
-      "sha256": "335088c09c70b2be10fb05eefd84310f0c7414ce289f18e8ff5446b4193bbd35"
+    "server.pck": {
+      "bytes": 224284396,
+      "sha256": "c3cb4f92f46ca5c3aebd738fd2b58d195c456d31025d00fa8d02129b49db5d47"
     },
     "city.pck": {
-      "bytes": 260347996,
-      "sha256": "a0807fd624701f654fad0b79b9b03ffe5c5a704e49a30adeaa4ee38e4c6d3fe8"
-    },
-    "server.pck": {
-      "bytes": 224273376,
-      "sha256": "f045d4313da9fa31acf32952179b2583579deac21b8cfe44e83bb487f7657416"
+      "bytes": 260355644,
+      "sha256": "843e30a2350230ec0c7526c346a30a48a07c03be371cb0c06088577566185b2d"
     },
     "manifest.json": {
-      "bytes": 1934,
-      "sha256": "eba5492d82cfe58275ad78c8770ab75d7c9f702aee156a24545efa90a2ac43a3"
+      "bytes": 1231,
+      "sha256": "8ecc4cd49ac48587a4f83e4ebf73329560a91a353d37912a5f9bbe4b6d7d3a7a"
+    },
+    "TutuWorld-macOS.zip": {
+      "bytes": 345281928,
+      "sha256": "8d80e4e90fb5d157907b235ce8ae4ec1707121bd7acce090a08b532ed5f00538"
+    },
+    "TutuWorld-Windows.zip": {
+      "bytes": 333031353,
+      "sha256": "8b8870156500dd2c7954203bd4127574e86a951b1b98c5d0fa142c5848d20c29"
     }
   },
-  "runtime_commit": "e22a6505a9cc5b1fa2938436d937c66b15c770d3",
-  "runtime_files": 1323,
-  "macos_bundle_version": "30"
+  "launcher": 2,
+  "release_directory": "0.8.0-build31",
+  "runtime_commit": "a88dd33300330a5470e3a6f9ff38553ffa70e5f3",
+  "macos_bundle_version": "31"
 }
