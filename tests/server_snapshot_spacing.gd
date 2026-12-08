@@ -31,6 +31,7 @@ func _initialize() -> void:
 		if not verify(active): ok = false
 	if not verify_motion(["city"]): ok = false
 	if not verify_motion(["city", "valley", "icefield", "jade", "aegean"]): ok = false
+	if not verify_motion(["city", "valley", "icefield", "jade", "aegean"],6): ok = false
 	if not verify_join(): ok = false
 	print("SERVER_SNAPSHOT_SPACING_RESULT ", "PASS" if ok else "FAIL")
 	quit(0 if ok else 1)
@@ -79,15 +80,16 @@ func verify_join() -> bool:
 	server.free()
 	return ok
 
-func verify_motion(islands: Array[String]) -> bool:
+func verify_motion(islands: Array[String], slots:=3) -> bool:
 	var server := ObservedServer.new()
 	server.active_islands = islands
+	server.motion_slots = slots
 	var delivered := {}
 	var peak := 0
 	var ok := true
-	for frame in 180:
+	for frame in 60*slots:
 		server.frame_number = frame
-		server.send_due_motion(1.0 / 30.0)
+		server.send_due_motion(.1 / slots)
 		var count := 0
 		for island in islands:
 			var history: Array = server.motion_frames.get(island, [])
@@ -98,14 +100,15 @@ func verify_motion(islands: Array[String]) -> bool:
 		var history: Array = server.motion_frames.get(island, [])
 		if history.size() != 60: ok = false
 		for i in range(1, history.size()):
-			if history[i] - history[i-1] != 3: ok = false
+			if history[i] - history[i-1] != slots: ok = false
 		delivered[island] = history.size()
-	server.frame_number = 181
+	server.frame_number = 60*slots
 	server.send_due_motion(.26)
 	var after_stall := 0
 	for island in islands:
-		if server.motion_frames[island].back() == 181: after_stall += 1
-	ok = ok and peak <= 2 and after_stall <= 2
-	print("MOTION_SPACING islands=",islands.size()," packets_per_island=",delivered," peak=",peak," passed=",ok)
+		if server.motion_frames[island].back() == server.frame_number: after_stall += 1
+	var max_batch:=ceili(5./slots)
+	ok = ok and peak <= max_batch and after_stall <= max_batch
+	print("MOTION_SPACING slots=",slots," islands=",islands.size()," packets_per_island=",delivered," peak=",peak," passed=",ok)
 	server.free()
 	return ok

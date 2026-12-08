@@ -17,6 +17,9 @@ var nodes:Dictionary={}
 var models:Dictionary={}
 var pool_cells:Dictionary={}
 var pending_models:Array[String]=[]
+var decor_batches:Array[MultiMeshInstance3D]=[]
+var batched_decor:Array[MeshInstance3D]=[]
+var decor_rebuild:=false
 var active_models:Dictionary={}
 var guests:Dictionary={}
 var guest_rows:Array=[]
@@ -73,14 +76,20 @@ func install(owner_city:Node3D, server_side:=false) -> void:
 	refresh_layout()
 	set_process(true)
 
-func connection_changed(_connected:bool,_message:String="") -> void:
-	if editor.active and not city.session.is_online():
-		editor.close_editor()
+func connection_changed(connected:bool) -> void:
+	if connected and not city.session.spa_live(city.map_id).get("uses",{}).has(city.session.active_character_id):
+		end_personal_use({"position":city.session.state().player_position})
 
 func refresh_layout() -> void:
 	var site:Dictionary=city.session.spa_site(city.map_id)
 	if site.is_empty() or int(site.revision)==revision:return
 	revision=int(site.revision)
+	if not host_only:
+		for part:MeshInstance3D in batched_decor:part.show()
+		for batch:MultiMeshInstance3D in decor_batches:batch.free()
+		batched_decor.clear()
+		decor_batches.clear()
+		decor_rebuild=true
 	var next:Dictionary={}
 	pool_cells.clear()
 	for row:Dictionary in site.elements:
@@ -114,6 +123,33 @@ func next_model() -> void:
 	nodes[id].add_child(model);models[id]=model
 	if active_models.get(id,false):Models.set_active(model,true)
 
+## Repeated static ornaments share a draw call within each part of the garden.
+## Their original nodes still own their individual interaction and collision.
+func batch_decor() -> void:
+	decor_rebuild=false
+	var groups:Dictionary={}
+	for id:String in models:
+		var row:Dictionary=rows[id]
+		if Catalog.ITEMS[row.kind].group!="decor":continue
+		var key:=Vector3i(floori(row.x/10.),floori(row.z/10.),Catalog.ITEMS.keys().find(row.kind))
+		if not groups.has(key):groups[key]=[]
+		groups[key].append(id)
+	for ids:Array in groups.values():
+		if ids.size()<2:continue
+		var batch:=MultiMeshInstance3D.new()
+		var mesh:=MultiMesh.new()
+		mesh.transform_format=MultiMesh.TRANSFORM_3D
+		mesh.mesh=Models.body_mesh(rows[ids[0]].kind)
+		mesh.instance_count=ids.size()
+		for index in ids.size():
+			var part:MeshInstance3D=models[ids[index]].get_node("Craftwork")
+			mesh.set_instance_transform(index,nodes[ids[index]].transform*part.transform)
+			part.hide()
+			batched_decor.append(part)
+		batch.multimesh=mesh
+		decor_batches.append(batch)
+		objects.add_child(batch)
+
 func sync_closure(new_builder:String) -> void:
 	if new_builder==builder:return
 	builder=new_builder
@@ -137,7 +173,9 @@ func _process(delta:float) -> void:
 		sync_closure(city.session.spa_builder(city.map_id))
 	if host_only or not is_instance_valid(city.bunny):return
 	var near:bool=city.bunny.position.distance_squared_to(Sites.center(city.map_id))<125.*125.
-	if near:next_model()
+	if near:
+		next_model()
+		if decor_rebuild and pending_models.is_empty():batch_decor()
 	if timer==0.:
 		var site:Dictionary=city.session.spa_site(city.map_id)
 		var tips:=int(site.get("tips",0))
@@ -232,7 +270,11 @@ func show_prompt() -> bool:
 	var caption:=""
 	match key:
 		"leave":caption="E   起身"
-		"tips":caption="E   领取公共小费 · %d 贝"%maxi(last_tips,0)
+		"tips":
+			var amount:=int(city.session.spa_site(city.map_id).get("tips",0))
+			if builder!="":caption="施工期间暂停领取小费"
+			elif amount<=0:caption="小费箱暂时是空的"
+			else:caption="E   领取公共小费 · %d 贝"%amount
 		"entrance":caption="E   "+Sites.MAPS[city.map_id].name+(" · 正在施工" if builder!="" else " · 入园与公共建造")
 		_:
 			var row:Dictionary=rows[key]
@@ -248,7 +290,8 @@ func interact() -> bool:
 	if key=="":return false
 	match key:
 		"entrance":city.hud.open_panel("spa")
-		"tips":collect()
+		"tips":
+			if builder=="" and int(city.session.spa_site(city.map_id).get("tips",0))>0:collect()
 		"leave":leave()
 		_:use(key)
 	return true
@@ -268,7 +311,7 @@ func use(id:String) -> void:
 	pending_action=true;city.session.set_player_position(city.bunny.global_position)
 	var result:Dictionary=await city.session.spa_request("spa_use",{"id":id})
 	pending_action=false
-	if not is_inside_tree():return
+	if not is_inside_tree() or (city.session.is_online() and not city.session.online_joined):return
 	if not result.get("ok",false):
 		city.hud.notify(result.get("message","暂时无法使用。"));return
 	start_personal_use(result)
@@ -287,7 +330,7 @@ func leave() -> void:
 	pending_action=true
 	var result:Dictionary=await city.session.spa_request("spa_leave")
 	pending_action=false
-	if not is_inside_tree():return
+	if not is_inside_tree() or (city.session.is_online() and not city.session.online_joined):return
 	if not result.get("ok",false):
 		if builder=="":city.hud.notify(result.get("message","请稍后再试。"));return
 	end_personal_use(result)

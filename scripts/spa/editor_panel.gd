@@ -154,7 +154,8 @@ func refresh() -> void:
 	var wallet:=int(editor.city.session.state().coins)
 	balance.text="钱包 %d 贝   ·   本次新购 %d 贝   ·   结余 %d 贝"%[wallet,quote.cost,wallet-int(quote.cost)]
 	balance.modulate=Color("a24d42") if int(quote.cost)>wallet else Color.WHITE
-	finish_button.disabled=editor.pending or quote.cost>wallet
+	finish_button.disabled=editor.pending or quote.cost>wallet or not editor.access_issue.is_empty()
+	finish_button.tooltip_text=editor.access_issue
 	for id:String in cards:
 		var stock:=int(quote.stock.get(id,0))
 		cards[id].text=Catalog.ITEMS[id].name+"\n"+("库内 ×%d"%stock if stock>0 else "%d 贝"%Catalog.ITEMS[id].price)
@@ -174,7 +175,7 @@ func refresh() -> void:
 		var button:Button=temperature_buttons[key]
 		button.visible=water.visible
 		button.set_pressed_no_signal(key==editor.chosen_temperature())
-	message(editor.help_text())
+	message(editor.help_text() if editor.access_issue.is_empty() else editor.access_issue,not editor.access_issue.is_empty())
 
 func message(value:String, bad:=false) -> void:
 	status.text=value;status.tooltip_text=value

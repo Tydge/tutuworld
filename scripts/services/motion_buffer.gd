@@ -42,11 +42,11 @@ func sample(now: float) -> Dictionary:
 		if target<=float(b.at):
 			rendered_at=target
 			var ratio:=clampf((target-float(a.at))/maxf(.001,float(b.at)-float(a.at)),0,1)
-			var row: Dictionary=b.row.duplicate(true)
+			var row: Dictionary=b.row.duplicate()
 			var p:=point(a.row.position).lerp(point(b.row.position),ratio)
 			row.position=[p.x,p.y,p.z];row.yaw=lerp_angle(float(a.row.get("yaw",0)),float(b.row.get("yaw",0)),ratio)
 			return row
-	var row: Dictionary=samples[-1].row.duplicate(true)
+	var row: Dictionary=samples[-1].row.duplicate()
 	if not row.get("pose",{}).is_empty() or row.get("sleeping",false):rendered_at=float(samples[-1].at);return row
 	var age:=clampf(target-float(samples[-1].at),0,MAX_EXTRAPOLATION)
 	rendered_at=float(samples[-1].at)+age

@@ -1,7 +1,7 @@
 {
   "suites": {
     "spa_client": ["spa_warm_occupied_pool", "spa_street_meetings", "spa_two_resident_passage", "spa_two_resident_north_corner", "spa_resident_merges", "spa_street_group", "spa_parked_on_street", "spa_service_continuity", "spa_resident_lottery", "spa_resident_roster", "spa_street_clearance", "spa_bath_clearance", "spa_resident_journey", "spa_temperature", "spa_material_seams", "aegean_paving", "icefield_sky_seam", "spa_catalog_review", "spa_guestbook", "spa_tip_receipt_race", "spa_playthrough", "spa_cat_wardrobe", "spa_panda_wardrobe", "spa_camera_review", "spa_island_walk", "spa_occupied_performance", "spa_mature_garden", "spa_full_garden"],
-    "spa_server": ["spa_island_porch_passage", "spa_tip_box_passage", "spa_online_street_meetings", "spa_online_two_resident_passage", "spa_online_two_resident_north_corner", "spa_online_resident_merge", "spa_online_parked_on_street", "spa_authority_rules", "server_snapshot_spacing", "spa_multiplayer_acceptance", "multimap_movement_cadence"],
+    "spa_server": ["spa_island_porch_passage", "spa_tip_box_passage", "spa_online_street_meetings", "spa_online_two_resident_passage", "spa_online_two_resident_north_corner", "spa_online_resident_merge", "spa_online_parked_on_street", "spa_authority_rules", "world_checkpoint", "server_snapshot_spacing", "spa_multiplayer_acceptance", "multimap_movement_cadence"],
     "spa": ["spa_warm_occupied_pool", "spa_island_porch_passage", "spa_tip_box_passage", "spa_street_meetings", "spa_two_resident_passage", "spa_two_resident_north_corner", "spa_resident_merges", "spa_street_group", "spa_parked_on_street", "spa_online_street_meetings", "spa_online_two_resident_passage", "spa_online_two_resident_north_corner", "spa_online_resident_merge", "spa_online_parked_on_street", "spa_online_street_view", "spa_service_continuity", "spa_resident_lottery", "spa_resident_roster", "spa_street_clearance", "spa_bath_clearance", "spa_resident_journey", "spa_temperature", "spa_authority_rules", "server_snapshot_spacing", "spa_multiplayer_acceptance", "spa_online_view", "spa_material_seams", "aegean_paving", "icefield_sky_seam", "spa_catalog_review", "spa_guestbook", "spa_tip_receipt_race", "spa_playthrough", "spa_cat_wardrobe", "spa_panda_wardrobe", "spa_island_walk", "spa_camera_review", "spa_occupied_performance", "spa_mature_garden", "spa_full_garden", "multimap_movement_cadence"],
     "kart": ["kart_aegean_network", "kart_tour_rules", "kart_courses_review_handling", "kart_ai_difficulty", "kart_surface_stability", "kart_courses_review_rules", "kart_courses_review_network"],
     "aegean": ["aegean_paving", "ferry_menu_journey", "aegean_indoor_camera", "aegean_city_rules", "aegean_multiplayer_rules", "kart_tour_rules", "kart_aegean_network"],
@@ -338,6 +338,7 @@
   },
   "tests": {
     "spa_authority_rules": {"headless": true},
+    "world_checkpoint": {"headless": true},
     "server_snapshot_spacing": {"headless": true},
     "spa_release_walk": {"headless": true},
     "spa_release_ferries": {"headless": true},

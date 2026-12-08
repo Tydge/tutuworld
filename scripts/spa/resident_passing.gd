@@ -196,6 +196,93 @@ static func porch_passage(city:Node3D, g:Dictionary, players:Array, reach:float)
 		return {"points":path,"cursor":0,"resume":street.resume}
 	return {}
 
+## If the fixed shoulders are occupied, search the actual porch and ramp.
+## Only a few candidate edges are checked each tick, even with several stuck guests.
+const PORCH_CELL := .85
+const PORCH_EDGE := 1.8
+const PORCH_SEARCH_STEPS := 7
+
+static func porch_detour(city:Node3D,g:Dictionary) -> Dictionary:
+	if g.phase not in ["approach","return","exit"]:return {}
+	var center:=Sites.center(city.map_id)
+	var outward:=Sites.shore_direction(city.map_id)
+	var crossway:=outward.cross(Vector3.UP)
+	var start:Vector3=g.actor.position
+	var along:float=(start-center).dot(outward)
+	if along<17. or along>37. or absf((start-center).dot(crossway))>5.5:return {}
+	var goals:Array[Dictionary]=[]
+	for reach:float in [4.5,6.5,8.5,11.]:
+		var street:=sample_street(g,reach)
+		var point:Vector3=street.points[-1]
+		if flat(point-start).length()<3.0:continue
+		if goals.is_empty() or point.distance_squared_to(goals[-1].position)>.12:
+			goals.append({"position":point,"resume":street.resume})
+	if goals.is_empty():return {}
+	var cell:=Vector2i(roundi((start-center).dot(crossway)/PORCH_CELL),roundi(along/PORCH_CELL))
+	return {
+		"center":center,"outward":outward,"crossway":crossway,"start":start,"goals":goals,
+		"frontier":[cell],"positions":{cell:start},"costs":{cell:0.},"parents":{},
+		"closed":{},"neighbors":[],"low":maxi(19,cell.y-11),"high":mini(47,cell.y+15)
+	}
+
+static func detour_priority(at:Vector3,goals:Array[Dictionary]) -> float:
+	var distance:=INF
+	for goal:Dictionary in goals:distance=minf(distance,at.distance_to(goal.position))
+	return distance
+
+static func detour_path(search:Dictionary,cell:Vector2i,goal:Dictionary) -> Dictionary:
+	var path:=PackedVector3Array([goal.position])
+	while search.parents.has(cell):
+		path.append(search.positions[cell])
+		cell=search.parents[cell]
+	path.reverse()
+	return {"points":path,"cursor":0,"resume":goal.resume}
+
+static func step_porch_detour(city:Node3D,g:Dictionary,search:Dictionary,obstacles:Array) -> Dictionary:
+	var actor:CharacterBody3D=g.actor
+	var space:=city.get_world_3d().direct_space_state
+	for attempt in PORCH_SEARCH_STEPS:
+		if search.neighbors.is_empty():
+			if search.frontier.is_empty():return {"done":true}
+			var best:=0
+			var score:=INF
+			for i in search.frontier.size():
+				var cell:Vector2i=search.frontier[i]
+				var priority:float=search.costs[cell]+detour_priority(search.positions[cell],search.goals)
+				if priority<score:
+					best=i;score=priority
+			var current:Vector2i=search.frontier.pop_at(best)
+			search.current=current
+			search.closed[current]=true
+			var at:Vector3=search.positions[current]
+			for goal:Dictionary in search.goals:
+				var point:Vector3=goal.position
+				if flat(point-at).length()>PORCH_EDGE:continue
+				if clear_of_players(actor,at,point,obstacles) and supported_between(city,space,at,point) and clear_segment(actor,space,at,point):
+					var path:=detour_path(search,current,goal)
+					if clear_of_players(actor,actor.position,path.points[0],obstacles):
+						return {"done":true,"path":path}
+			for y in range(-1,2):
+				for x in range(-1,2):
+					var cell:=current+Vector2i(x,y)
+					if not search.closed.has(cell) and absi(cell.x)<=5 and cell.y>=search.low and cell.y<=search.high:
+						search.neighbors.append(cell)
+			continue
+		var next:Vector2i=search.neighbors.pop_back()
+		var previous:Vector3=search.positions[search.current]
+		var sample:Vector3=search.center+(search.crossway*next.x+search.outward*next.y)*PORCH_CELL
+		sample.y=Sites.floor_height(city.map_id,sample)
+		var ground:Variant=floor_at(city,sample,space)
+		if ground==null or flat(ground-previous).length()>PORCH_EDGE:continue
+		var traveled:float=search.costs[search.current]+ground.distance_to(previous)
+		if traveled>=float(search.costs.get(next,INF)):continue
+		if not clear_of_players(actor,previous,ground,obstacles) or not supported_between(city,space,previous,ground) or not clear_segment(actor,space,previous,ground):continue
+		search.positions[next]=ground
+		search.costs[next]=traveled
+		search.parents[next]=search.current
+		if next not in search.frontier:search.frontier.append(next)
+	return {}
+
 ## At a corner, a player can approach across the resident's short current leg.
 ## Follow the actual street around the player's line of travel, then rejoin at
 ## the surveyed cursor. The straight shoulder checks still cover every bend.

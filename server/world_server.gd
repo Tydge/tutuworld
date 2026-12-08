@@ -34,7 +34,9 @@ var serial:=0
 var ready_for_players:=false
 var movement_timer:=0.0
 var motion_slot := 0
+var motion_slots := 3
 var sent_join_snapshot := false
+var waiting_to_join: Array[int] = []
 var snapshot_timer:=0.0
 var snapshot_cursor:=0
 var save_timer:=0.0
@@ -51,8 +53,13 @@ var metrics_frames:=0
 var metrics_max_frame:=0.0
 var metrics_elapsed:=0.0
 var metrics_last_usec:=0
+var last_frame_phases:PackedInt64Array
+var slow_frame_logged_at:=0
+var checkpoint=preload("res://server/world_checkpoint.gd").new()
 func _exit_tree() -> void:
-	if ready_for_players:kart.save_heats()
+	if ready_for_players:
+		checkpoint.finish(save_path,true)
+		kart.save_heats()
 
 func state() -> Dictionary:return world.state
 func spa_site(map_id: String) -> Dictionary:return world.state.spa_sites[map_id]
@@ -85,6 +92,9 @@ func _ready() -> void:
 	world.tick(maxf(0,now-epoch-float(world.state.time)))
 	last_wall=now
 	if not save_world():push_error("World storage is not writable");get_tree().quit(2);return
+	# Complete the five navigation builds before the first players can enter.
+	while maps.values().any(func(host):return not host.navigation.ready_for_paths):
+		await get_tree().process_frame
 	var error:=listener.listen(int(env("TUTU_GAME_PORT","18891")),"127.0.0.1")
 	if error!=OK:push_error("Game socket failed");get_tree().quit(3);return
 	ready_for_players=true
@@ -153,12 +163,12 @@ func character_record(id: String) -> Dictionary:
 	for token in record.seen.keys():
 		if record.seen[token].has("lease"):record.seen.erase(token)
 	return record
-func save_world() -> bool:
+func checkpoint_data() -> Dictionary:
 	for id in actors:records[id]=character_record(id)
-	var data:={"schema":1,"epoch":epoch,"clock_alignment":clock_alignment,"world":{"spa_sites":world.state.spa_sites,"jade_court_dismissed_day":world.state.get("jade_court_dismissed_day",-1),"winter_outfits":world.state.get("winter_outfits",{}),"time":world.state.time,"plots":world.state.plots,"resources":world.state.resources,"build_layout":world.state.build_layout,"icefield_build_layout":world.state.icefield_build_layout,"aegean_build_layout":world.state.aegean_build_layout,"jade_build_layout":world.state.jade_build_layout,"land_parcels":world.state.land_parcels,"building_revision":world.state.get("building_revision",0)},"characters":records,"care_history":care_history,"doors":doors}
-	var old: Variant=JSON.parse_string(FileAccess.get_file_as_string(save_path)) if FileAccess.file_exists(save_path) else null
-	var backup_valid: bool=old is Dictionary and old.get("schema",0)==1 and old.get("world") is Dictionary
-	return preload("res://scripts/services/atomic_file.gd").write(save_path,JSON.stringify(data,"",false,true),backup_valid)
+	return {"schema":1,"epoch":epoch,"clock_alignment":clock_alignment,"world":{"spa_sites":world.state.spa_sites,"jade_court_dismissed_day":world.state.get("jade_court_dismissed_day",-1),"winter_outfits":world.state.get("winter_outfits",{}),"time":world.state.time,"plots":world.state.plots,"resources":world.state.resources,"build_layout":world.state.build_layout,"icefield_build_layout":world.state.icefield_build_layout,"aegean_build_layout":world.state.aegean_build_layout,"jade_build_layout":world.state.jade_build_layout,"land_parcels":world.state.land_parcels,"building_revision":world.state.get("building_revision",0)},"characters":records,"care_history":care_history,"doors":doors}
+
+func save_world() -> bool:
+	return checkpoint.write(save_path,checkpoint_data())
 
 func _process(delta: float) -> void:
 	if not ready_for_players:return
@@ -169,6 +179,11 @@ func _process(delta: float) -> void:
 		metrics_elapsed += wall_delta
 		metrics_frames += 1
 		metrics_max_frame = maxf(metrics_max_frame, wall_delta * 1000.0)
+		if wall_delta>.05 and not actors.is_empty() and now_usec-slow_frame_logged_at>1000000 and last_frame_phases.size()==5:
+			slow_frame_logged_at=now_usec
+			print("NET_SLOW_FRAME gap_us=",now_usec-metrics_last_usec," sockets_us=",last_frame_phases[0],
+				" activities_us=",last_frame_phases[1]," simulation_us=",last_frame_phases[2],
+				" replication_us=",last_frame_phases[3]," checkpoint_us=",last_frame_phases[4])
 	metrics_last_usec = now_usec
 	if metrics_timer>=30:
 		if not actors.is_empty():
@@ -198,37 +213,61 @@ func _process(delta: float) -> void:
 			var data:=Codec.decode(socket.get_packet())
 			if not data.is_empty():receive(peer_id,data)
 		if Time.get_ticks_msec()-int(peer.last)>45000:socket.close(1001,"Connection timed out")
+	admit_one_player()
+	var sockets_done:=Time.get_ticks_usec()
 	kart.update(self,delta)
 	spa.update(delta)
+	var activities_done:=Time.get_ticks_usec()
 	var now:=Time.get_unix_time_from_system()
 	var elapsed:=maxf(0,now-last_wall);last_wall=maxf(last_wall,now)
 	world.tick(elapsed)
 	for id in actors.keys():tick_actor(id,elapsed)
 	refresh_occupancy(delta)
 	building.expire()
+	var simulation_done:=Time.get_ticks_usec()
 	snapshot_timer+=delta;save_timer+=delta
 	send_due_motion(delta)
 	send_periodic_snapshots()
-	if save_timer>=10:save_timer=0;save_world()
+	var replication_done:=Time.get_ticks_usec()
+	checkpoint.finish(save_path)
+	if save_timer>=10:
+		save_timer=0
+		checkpoint.begin(save_path,checkpoint_data())
+	last_frame_phases=PackedInt64Array([sockets_done-now_usec,activities_done-sockets_done,
+		simulation_done-activities_done,replication_done-simulation_done,Time.get_ticks_usec()-replication_done])
 	admin_timer+=delta
 	if admin_timer>=1:
 		admin_timer=0
 		var request:=save_path.get_base_dir().path_join("align-hour.request")
 		if FileAccess.file_exists(request):
 			if not clock_alignment.is_empty() or align_clock_to_hours():DirAccess.remove_absolute(request)
+func admit_one_player() -> void:
+	while not waiting_to_join.is_empty():
+		var peer_id:int=waiting_to_join.pop_front()
+		if not peers.has(peer_id):continue
+		var peer:Dictionary=peers[peer_id]
+		var request:Dictionary=peer.get("join_request",{})
+		peer.erase("join_request")
+		if request.is_empty() or peer.socket.get_ready_state()!=WebSocketPeer.STATE_OPEN:continue
+		if request.account!=peer.account:
+			answer(peer_id,request,fail("登录已变化，请重新选择角色。"))
+		else:
+			answer(peer_id,request,join_world(peer_id,request.character))
+		# Spawn collision checks and a full first snapshot are kept apart.
+		return
+
 func send_due_motion(delta: float) -> void:
-	# Each of the three 30 Hz server frames carries its own islands. A slow
-	# frame sends their most recent poses once, without replaying a backlog.
-	const SLOT_SECONDS := 1.0 / 30.0
-	const SLOT_COUNT := 3
-	movement_timer = minf(movement_timer + delta, SLOT_SECONDS * 2.0)
-	if movement_timer < SLOT_SECONDS - .000001:return
-	movement_timer = maxf(0.0, movement_timer - SLOT_SECONDS)
-	var islands: Array[String] = []
-	for index in range(motion_slot, MapRoutes.IDS.size(), SLOT_COUNT):
+	# Each island keeps a 10 Hz broadcast. At 60 Hz, at most one island
+	# needs packing in any frame. A late frame carries current poses only.
+	var slot_seconds:=.1/float(motion_slots)
+	movement_timer=minf(movement_timer+delta,slot_seconds*2.0)
+	if movement_timer<slot_seconds-.000001:return
+	movement_timer=maxf(0.,movement_timer-slot_seconds)
+	var islands:Array[String]=[]
+	for index in range(motion_slot,MapRoutes.IDS.size(),motion_slots):
 		islands.append(MapRoutes.IDS[index])
-	motion_slot = (motion_slot + 1) % SLOT_COUNT
-	broadcast_motion(islands)
+	motion_slot=(motion_slot+1)%motion_slots
+	if not islands.is_empty():broadcast_motion(islands)
 
 func send_periodic_snapshots() -> void:
 	# Joining already sends a full, immediate snapshot. Keep the periodic
@@ -345,14 +384,24 @@ func receive(peer_id: int,data: Dictionary) -> void:
 		if not (value is int or value is float) or not is_finite(float(value)) or float(value)!=floor(float(value)) or absf(float(value))>99999:answer(peer_id,data,fail("数量不正确。"));return
 	if verb in ["register","login","resume"]:
 		if peer.authenticating:return
+		peer.erase("join_request")
 		peer.authenticating=true
 		authenticate(peer_id,data,verb,args);return
 	if peer.account=="":answer(peer_id,data,fail("先登录，再去岛上看看吧。"));return
 	if verb=="characters":answer(peer_id,data,{"ok":true,"characters":roster(peer.account)});return
-	if verb=="logout":logout_account(peer_id,data,args);return
+	if verb=="logout":
+		peer.erase("join_request")
+		logout_account(peer_id,data,args);return
 	if verb=="create_character":answer(peer_id,data,create_character(peer.account,args));return
-	if verb=="join":answer(peer_id,data,join_world(peer_id,str(args.get("character",""))));return
-	if verb=="leave":leave_world(peer_id);answer(peer_id,data,{"ok":true});return
+	if verb=="join":
+		if peer.has("join_request"):
+			answer(peer_id,data,fail("正在进入小岛，请稍等。"));return
+		peer.join_request={"id":data.get("id",""),"verb":verb,"account":peer.account,"character":str(args.get("character",""))}
+		waiting_to_join.append(peer_id)
+		return
+	if verb=="leave":
+		peer.erase("join_request")
+		leave_world(peer_id);answer(peer_id,data,{"ok":true});return
 	if peer.character=="":answer(peer_id,data,fail("请选择角色。"));return
 	if verb=="chat":chat(peer_id,data,str(args.get("text","")));return
 	if verb.begins_with("kart_"):

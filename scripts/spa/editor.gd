@@ -14,6 +14,7 @@ var pending:=false
 var lease:=""
 var base_site:Dictionary={}
 var draft:Array=[]
+var access_issue:=""
 var history:Array=[]
 var future:Array=[]
 var brush:=""
@@ -66,6 +67,7 @@ func begin() -> void:
 	base_site=city.session.spa_site(city.map_id).duplicate(true)
 	base_site.revision=int(result.revision)
 	draft=base_site.elements.duplicate(true);history.clear();future.clear()
+	access_issue=Rules.access_issue(city.map_id,draft)
 	brush="";selected="";moving="";rotation_step=0;water="clear";temperature=""
 	focus=Sites.center(city.map_id);heading=.36;pitch=.85;distance_=61.;top_down=false
 	display=Node3D.new();display.name="SpaDraft";add_child(display)
@@ -189,15 +191,15 @@ func change(next:Array) -> bool:
 		ui.message(checked.message,true);return false
 	history.append(draft);future.clear()
 	if history.size()>50:history.pop_front()
-	draft=checked.elements;redraw();return true
+	draft=checked.elements;access_issue=Rules.access_issue(city.map_id,draft);redraw();return true
 
 func undo() -> void:
 	if pending or history.is_empty():return
-	future.append(draft);draft=history.pop_back();select_tool()
+	future.append(draft);draft=history.pop_back();access_issue=Rules.access_issue(city.map_id,draft);select_tool()
 
 func redo() -> void:
 	if pending or future.is_empty():return
-	history.append(draft);draft=future.pop_back();select_tool()
+	history.append(draft);draft=future.pop_back();access_issue=Rules.access_issue(city.map_id,draft);select_tool()
 
 func point_at(mouse:Vector2) -> Vector2:
 	var c:=Sites.center(city.map_id)
@@ -244,8 +246,12 @@ func hover(point:Vector2) -> void:
 		if is_instance_valid(preview):preview.free()
 		preview=Models.make(brush,water,chosen_temperature());display.add_child(preview);stamp=next_stamp
 	preview.transform=Sites.from_row(city.map_id,obj);preview.show()
-	paint_footprint(obj,Color(.18,.82,.57,.42) if checked.ok else Color(.94,.23,.14,.66))
-	ui.message(help_text() if checked.ok else checked.message,not checked.ok)
+	var issue:String=Rules.access_issue(city.map_id,checked.elements) if checked.ok else checked.message
+	var highlight:=Color(.18,.82,.57,.42)
+	if not checked.ok:highlight=Color(.94,.23,.14,.66)
+	elif not issue.is_empty():highlight=Color(.94,.62,.14,.66)
+	paint_footprint(obj,highlight)
+	ui.message(help_text() if issue.is_empty() else issue,not issue.is_empty())
 
 func click_at(point:Vector2) -> void:
 	if pending or point==Vector2.INF:return

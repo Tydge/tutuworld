@@ -141,6 +141,8 @@ func close_gate() -> void:
 
 func head_home(g: Dictionary, last: int) -> void:
 	g.erase("passing")
+	g.erase("porch_detour")
+	g.erase("blocked_for")
 	g.next_passing_check=elapsed
 	var reverse: PackedVector3Array = g.street.slice(0,maxi(1,last+1))
 	reverse.reverse()
@@ -222,7 +224,7 @@ func advance(g: Dictionary, delta: float, city:Node3D, players:Array, obstacles:
 	var actor: CharacterBody3D = g.actor
 	var before: Vector3 = actor.position
 	var passage:Dictionary=g.get("passing",{})
-	if passage.is_empty() and elapsed>=float(g.get("next_passing_check",0.)):
+	if passage.is_empty() and not g.has("porch_detour") and elapsed>=float(g.get("next_passing_check",0.)):
 		g.next_passing_check=elapsed+Passing.RETRY
 		passage=Passing.plan(city,g,players,obstacles)
 		if not passage.is_empty():g.passing=passage
@@ -245,6 +247,17 @@ func advance(g: Dictionary, delta: float, city:Node3D, players:Array, obstacles:
 	if blocker!=null:
 		actor.velocity=Vector3.ZERO
 		actor.walking=false
+		if passage.is_empty():
+			g.blocked_for=float(g.get("blocked_for",0.))+delta
+			if g.blocked_for>=1.1 and not g.has("porch_detour") and elapsed>=float(g.get("next_porch_search",0.)):
+				var search:=Passing.porch_detour(city,g)
+				g.next_porch_search=elapsed+2.0
+				if not search.is_empty():g.porch_detour=search
+			if g.has("porch_detour"):
+				var detour:=Passing.step_porch_detour(city,g,g.porch_detour,obstacles)
+				if detour.get("done",false):g.erase("porch_detour")
+				if detour.has("path"):g.passing=detour.path
+				return false
 		if not passage.is_empty():
 			passage.blocked_for=float(passage.get("blocked_for",0.))+delta
 			if passage.blocked_for>=Passing.RETRY:
@@ -266,6 +279,8 @@ func advance(g: Dictionary, delta: float, city:Node3D, players:Array, obstacles:
 			g.erase("merge_peer")
 		return false
 	g.erase("merge_peer")
+	g.erase("blocked_for")
+	g.erase("porch_detour")
 	if not passage.is_empty():passage.erase("blocked_for")
 	if passage.is_empty():
 		g.cursor=cursor

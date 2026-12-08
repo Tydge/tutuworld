@@ -56,5 +56,7 @@ func apply() -> void:
 		mode=Viewport.SCALING_3D_MODE_METALFX_SPATIAL if RenderingServer.get_current_rendering_driver_name()=="metal" else Viewport.SCALING_3D_MODE_FSR
 	window.scaling_3d_mode=mode
 	window.scaling_3d_scale=scale_
+	# Keep balanced rendering within the bandwidth budget for translucent water and mist.
+	window.msaa_3d=Viewport.MSAA_4X if native else Viewport.MSAA_2X
 	window.fsr_sharpness=.35
 	print("RENDER_BUDGET output=",window.size," scale=",snappedf(scale_,.001)," mode=",mode," quality=","native" if native else "balanced")

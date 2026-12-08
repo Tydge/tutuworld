@@ -228,6 +228,7 @@ func rendered_bathers() -> void:
 	await wait_for(func():return is_instance_valid(visitor.actor) and first.distance_to(visitor.actor.position)>.48,"联网客户端可见公共访客从入口步行进园")
 	await walking_replica(scene,other)
 	await temperature_after_reconnect(scene)
+	await reconnect_while_bathing(scene)
 	await check_original_resident_pose(scene)
 
 func check_original_resident_pose(scene:Node3D) -> void:
@@ -322,6 +323,34 @@ func temperature_after_reconnect(scene:Node3D) -> void:
 	server.peers[server.serial].account="spa-acceptance-1";stream.transport_mode="remote_authority";stream.server_endpoint=endpoint
 	var joined:Dictionary=await stream.select_online_character(ids[1]);clients[1]=stream.remote
 	if check(joined.get("ok",false),"使用原角色重新进入同一地图"):await wait_for(thermal,"断线重进后原角色仍收到两池的相反温度")
+
+func reconnect_while_bathing(scene:Node3D) -> void:
+	var viewer:Node=players[0]
+	var row:Dictionary=scene.spa.rows.spring
+	stand(0,Sites.from_row(MAP,row).origin)
+	await scene.spa.use(row.id)
+	if not check(scene.bunny.seated and scene.bunny.has_node("BathRipples"),"本地玩家坐泡后同时拥有动作和水纹"):return
+	viewer.remote.close()
+	viewer.reconnecting=false
+	if not await wait_for(func():return not server.actors.has(ids[0]),"掉线后服务端释放原角色及席位"):return
+	if not check(await viewer.remote.ensure_connected(endpoint),"同一客户端重新建立连接"):return
+	server.peers[server.serial].account="spa-acceptance-0"
+	var joined:Dictionary=await viewer.select_online_character(ids[0])
+	if not check(joined.ok,"原客户端重连到同一角色"):return
+	check(scene.spa.local_use.is_empty() and not scene.bunny.seated and not scene.bunny.has_node("BathRipples"),
+		"重连后清除旧席位、水纹和起身操作")
+	var escape:=InputEventKey.new()
+	escape.keycode=KEY_ESCAPE
+	escape.physical_keycode=KEY_ESCAPE
+	escape.pressed=true
+	Input.parse_input_event(escape)
+	Input.flush_buffered_events()
+	await process_frame
+	check(scene.hud.overlay.visible and scene.hud.mode=="settings","重连后 Esc 可以打开设置")
+	escape.pressed=false
+	Input.parse_input_event(escape)
+	Input.flush_buffered_events()
+	scene.hud.close_panel()
 
 func walking_replica(scene:Node3D, other:CharacterBody3D) -> void:
 	var origin:=Sites.center(MAP)+Vector3(-7,0,8)

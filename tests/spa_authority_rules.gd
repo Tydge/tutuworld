@@ -105,6 +105,11 @@ func run() -> void:
 	actor.state.stamina=40.
 	sim.active_uses("city")[actor.state.player_id].seconds=5.
 	check(sim.command(sites,actor,front,"spa_leave",{}).ok and actor.state.stamina>=43. and sim.live("city").uses.is_empty(),"Leaving releases seat, pays rest benefit and returns a landing")
+	actor.state.stamina=actor.stamina_max()
+	check(sim.command(sites,actor,front,"spa_use",{"id":"service"}).ok,"Full stamina does not prevent using a facility")
+	sim.active_uses("city")[actor.state.player_id].seconds=5.
+	var full:=sim.command(sites,actor,front,"spa_leave",{})
+	check(full.ok and full.message.contains("耐力已满") and not full.message.contains("恢复") and actor.state.stamina==actor.stamina_max(),"Full-stamina receipt reports the actual limit")
 	var moves := 0; var bathing := false; var using := false; var tip_amount := 0
 	for i in 80:sim.step("city",start,.1)
 	check(sim.live("city").guests.is_empty(),"A venue without real residents never creates substitute visitors")

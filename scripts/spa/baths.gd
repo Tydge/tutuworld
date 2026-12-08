@@ -105,9 +105,16 @@ func command(sites: Dictionary, actor: RefCounted, at: Vector3, verb: String, ar
 		var use: Dictionary = map_uses[id]
 		var points := mini(8,floori(float(use.seconds)/5.))
 		if use.kind == "vending" and float(use.seconds) >= 2.:points = maxi(points,3)
-		actor.state.stamina = minf(actor.stamina_max(),float(actor.state.stamina)+points)
+		var before := float(actor.state.stamina)
+		actor.state.stamina = minf(actor.stamina_max(),before+points)
+		var restored := snappedf(float(actor.state.stamina)-before,.01)
+		var receipt := ""
+		if restored > 0.:
+			receipt = "休息好了，恢复 %s 点耐力。" % str(restored)
+		elif is_equal_approx(float(actor.state.stamina),actor.stamina_max()):
+			receipt = "休息好了，耐力已满。"
 		map_uses.erase(id)
-		return {"ok":true,"message":"休息好了，恢复 %d 点耐力。" % points if points > 0 else "", "position":use.exit}
+		return {"ok":true,"message":receipt, "position":use.exit}
 	if not builder(map_id).is_empty():return Rules.fail("温泉正在施工，开放后再来吧。")
 	if verb == "spa_collect":
 		if at.distance_to(Sites.entrance(map_id)) > 5.5:return Rules.fail("请来到入口的小费箱旁。")

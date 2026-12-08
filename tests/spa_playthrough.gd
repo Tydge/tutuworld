@@ -254,6 +254,15 @@ func exercise_editor() -> bool:
 	var editor:Node=game.spa.editor
 	var existing:int=editor.draft.size()
 	var balance:int=session.state().coins
+	await click_control(editor.ui.find_child("SpaTab_decor",true,false))
+	await click_control(editor.ui.find_child("SpaItem_stone_lantern",true,false))
+	var gate:=Rules.gate(map_id)
+	editor.hover(gate)
+	check(editor.tint.albedo_color.r>editor.tint.albedo_color.g and editor.ui.status.text.contains("留一条"),"堵住入口的陈设在预览时显示通路提示")
+	editor.click_at(gate)
+	check(editor.ui.finish_button.disabled and editor.ui.status.text.contains("留一条"),"草稿保留入口提示，恢复通路前无法发布")
+	editor.undo()
+	check(editor.draft.size()==existing and not editor.ui.finish_button.disabled,"撤销堵路摆放后可正常发布")
 	for group: String in ["facility","decor","pool"]:
 		await click_control(editor.ui.find_child("SpaTab_"+group,true,false))
 		check(editor.ui.cards.size()>=(8 if group=="pool" else 12),group+" 分类列出完整目录")

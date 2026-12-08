@@ -12,6 +12,8 @@ var bubbles: Dictionary={}
 var input_timer:=0.0
 var prediction=preload("res://scripts/services/movement_prediction.gd").new()
 var buffers: Dictionary={}
+var distant_motion: Dictionary={}
+var presentation_time:=-INF
 const Buffer=preload("res://scripts/services/motion_buffer.gd")
 var chat: WorldChat
 var chat_input: LineEdit
@@ -80,6 +82,8 @@ func connection_changed(connected: bool) -> void:
 			if npc.has_meta("shown_request"):npc.remove_meta("shown_request")
 		buffers.clear()
 		motion.clear()
+		distant_motion.clear()
+		presentation_time=-INF
 	if connected:
 		prediction=preload("res://scripts/services/movement_prediction.gd").new()
 		if city.tools.verb in ["eat","snack","tea"]:
@@ -101,6 +105,7 @@ func receive(data: Dictionary) -> void:
 		if data.get("movement") is Dictionary:
 			var row: Dictionary=data.movement;motion[str(row.id)]=row;prediction.receive(row)
 	elif data.get("type","")=="motion":
+		distant_motion.clear()
 		var seen: Dictionary={}
 		for row in data.get("actors",[]):
 			var id: String=row.id;motion[id]=row;seen[id]=true
@@ -144,10 +149,23 @@ func _process(delta: float) -> void:
 		if not packet.is_empty():session.remote.send(packet)
 	if not city.preparing:
 		var editing: bool = is_instance_valid(city.build_mode) and city.build_mode.active
+		var now:=float(Time.get_ticks_usec())/1000000.
+		# A late display frame catches up over several drawn frames so a neighbor
+		# does not lurch across the path when display or packet delivery resumes.
+		presentation_time=clampf(presentation_time+minf(delta*1.25,1./30.),now-.65,now) if is_finite(presentation_time) else now
+		var view_limit:float=pow(city.npc_view_distance+8.,2.)
+		var eye:Vector3=city.bunny.position
 		for id in motion:
 			var row: Dictionary=motion[id]
-			if editing and row.get("npc",false):continue
-			if buffers.has(id):row=buffers[id].sample(float(Time.get_ticks_msec())/1000)
+			if row.get("npc",false):
+				if editing or not city.targets.has(id):continue
+				var npc:CharacterBody3D=city.targets[id].node
+				if npc.position.distance_squared_to(eye)>view_limit and from_array(row.position).distance_squared_to(eye)>view_limit:
+					if not distant_motion.has(id):
+						apply_actor(npc,row,delta)
+						distant_motion[id]=true
+					continue
+			if buffers.has(id):row=buffers[id].sample(presentation_time)
 			if id==session.active_character_id:apply_local(row,delta)
 			elif row.get("npc",false):
 				if city.targets.has(id):apply_actor(city.targets[id].node,row,delta)

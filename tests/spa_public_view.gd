@@ -214,6 +214,8 @@ func bath_in_town() -> void:
 	if n>0:
 		frame_data["whole_steady"]={"frames":n,"p95_ms":steady_frame_times[ceili(.95*n)-1],"p99_ms":steady_frame_times[ceili(.99*n)-1],"max_ms":steady_frame_times.back(),"over_50_ms":long_render_frames.size(),"long_frames":long_render_frames}
 	check(frame_data.p95_ms<=25. and frame_data.max_ms<=50. and frame_data.hard_corrections==0 and frame_data.hard_during_steady==0,"公网双人游玩稳态渲染P95不超过25毫秒，未出现位置硬纠正")
+	if OS.get_cmdline_user_args().has("--strict-frame-budget"):
+		check(n>0 and long_render_frames.is_empty(),"整段双人游玩每个显示间隔均不超过50毫秒")
 	check(observed_residents.size()>=2 and invalid_residents.is_empty() and not seated_residents.is_empty(),"正式服至少两位原有居民赴汤，现场见到同一居民的入浴姿态和头巾")
 	check_duty_stations()
 	RenderingServer.frame_post_draw.disconnect(track_walking_guests)

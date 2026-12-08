@@ -114,16 +114,22 @@ static func validate(map_id: String, elements: Variant, check_paths := true) -> 
 		areas.append(area)
 		used[id] = true
 		rows.append(row)
-	if check_paths and not rows.is_empty():
-		var paths := Paths.new(rows)
-		var entry := gate(map_id)
-		if paths.grid.is_point_solid(Paths.to_cell(entry)):return fail("请在门厅与温泉之间留一条进出的路。")
-		for row: Dictionary in rows:
-			if not paths.doors.has(row.id):continue
-			var door: Vector2 = paths.doors[row.id]
-			if not SQUARE.has_point(door) or paths.path(entry, door).is_empty():
-				return fail("客人走不到「%s」的正面，请调整方向或留出通路。" % Catalog.ITEMS[row.kind].name)
+	if check_paths:
+		var issue := access_issue(map_id,rows)
+		if not issue.is_empty():return fail(issue)
 	return {"ok":true, "message":"", "elements":rows}
+
+static func access_issue(map_id: String, rows: Array) -> String:
+	if rows.is_empty():return ""
+	var paths := Paths.new(rows)
+	var entry := gate(map_id)
+	if paths.grid.is_point_solid(Paths.to_cell(entry)):return "请在门厅与温泉之间留一条进出的路。"
+	for row: Dictionary in rows:
+		if not paths.doors.has(row.id):continue
+		var door: Vector2 = paths.doors[row.id]
+		if not SQUARE.has_point(door) or paths.path(entry, door).is_empty():
+			return "客人走不到「%s」的正面，请调整方向或留出通路。" % Catalog.ITEMS[row.kind].name
+	return ""
 
 static func quote(site: Dictionary, elements: Array) -> Dictionary:
 	var stock: Dictionary = site.stock.duplicate()
