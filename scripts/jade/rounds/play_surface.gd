@@ -31,7 +31,7 @@ func region(i: int) -> Rect2:
 	match rule.house:
 		"herbal":return Rect2(7+i*73,143,68,36)
 		"audience":return Rect2(12+i*71,35,64,117)
-		"hostel":return Rect2(30+rule.data.x[i]*39-23,35+rule.data.y[i]*29-17,46,36)
+		"hostel":return Rect2(clampf(30+rule.data.x[i]*39-69,3,89),35+rule.data.y[i]*29-9,138,36)
 		"baihe":return Rect2(11+i*52,57,49,71)
 		"books":return Rect2(14+i*40,105,37,41)
 		"garden":
@@ -44,7 +44,7 @@ func region(i: int) -> Rect2:
 		"stage":return Rect2(5+i*55,43,54,116)
 		"dojo":return Rect2(19+i*99,49,91,104)
 		"banquet":
-			var at:=Vector2(110,102)+Vector2.from_angle(i*PI*.5)*57
+			var at:=banquet_seat(i)
 			return Rect2(at-Vector2(24,22),Vector2(48,44))
 		"incense":return Rect2(9+i*71,36,69,143)
 		"oil":return Rect2(5+i*44,138,42,47)

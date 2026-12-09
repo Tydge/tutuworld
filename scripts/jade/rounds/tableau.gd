@@ -45,6 +45,9 @@ func tile_text(rect: Rect2, value: String, px: int, color: Color=CREAM) -> void:
 		draw_string(font,Vector2(rect.position.x,y),line,HORIZONTAL_ALIGNMENT_CENTER,rect.size.x,point_size,color)
 		y += font.get_height(point_size)
 
+func banquet_seat(i: int) -> Vector2:
+	return Vector2(110,105)+Vector2.from_angle(i*PI*.5)*54
+
 func seg(x: float,y: float,xx: float,yy: float,c:=GOLD,width:=2.) -> void:
 	draw_line(Vector2(x,y),Vector2(xx,yy),c,width,true)
 func dot(x: float,y: float,r: float,c: Color) -> void:draw_circle(Vector2(x,y),r,c,true,-1,true)
@@ -95,8 +98,9 @@ func _draw() -> void:
 				draw_line(prev,Vector2(next.x,prev.y),GOLD,3,true);draw_line(Vector2(next.x,prev.y),next,GOLD,3,true);prev=next
 			for i in 3:
 				var x:float=30+d.x[i]*39;var y:float=35+d.y[i]*29
-				dot(x,y,6,RED);tile_text(Rect2(x-31,maxf(23,y-23),62,18),rule.LANDINGS[i],13)
-			txt(10,117,"西门",13);txt(179,117,"东门",13)
+				dot(x,y,6,RED)
+				tile_text(Rect2(clampf(x-69,3,89),y+8,138,19),rule.LANDINGS[i],13)
+			tile_text(Rect2(1,70,58,19),"西门",13);tile_text(Rect2(167,70,62,19),"东门",13)
 		"post":
 			tag("驿路信札");var card:Array=d.cards[mini(rule.step,4)]
 			panel(19,47,190,99,CREAM);seg(19,47,113,104,Color("a59575"));seg(113,104,209,47,Color("a59575"))
@@ -160,7 +164,7 @@ func _draw() -> void:
 
 			else:
 				for i in 4:
-					var pos:=Vector2(110,102)+Vector2.from_angle(i*PI*.5)*61
+					var pos:=banquet_seat(i)
 					dot(pos.x,pos.y,24,Color("bf9b6d"));dot(pos.x,pos.y,20,Color("684f40"));txt(pos.x-5,pos.y+7,str(v[i]),20)
 		"pickle","lacquer":
 			tag("量瓮 · 水位" if h=="pickle" else "漆片 · 试色")
@@ -304,14 +308,14 @@ func draw_performance() -> void:
 			for i in 2:
 				var at:=Vector2(65+i*99,100);draw_circle(at,24,Color("846447"));draw_arc(at,24,0,TAU,48,GOLD,2,true)
 				if i==rule.goal[mini(rule.step,rule.goal.size()-1)]:draw_arc(at,24+minf(pulse,1.-pulse)*62.,0,TAU,55,JADE,4,true)
-				txt(at.x-9,at.y+6,"左" if i==0 else "右",20)
+				tile_text(Rect2(at-Vector2(21,12),Vector2(42,24)),"左" if i==0 else "右",17)
 		"fiddler":
 			tag("试弦 · 音高")
 			var j:=mini(rule.step,1)
 			for i in 2:
 				var n:int=rule.goal[j] if i==0 else rule.v[j];var line:=PackedVector2Array()
-				for k in 179:line.append(Vector2(36+k,67+i*64+sin(k*.1*pow(1.1,n))*10))
-				draw_polyline(line,GOLD if i==0 else JADE,2,true);txt(8,70+i*64,"定" if i==0 else "弦",16)
+				for k in 152:line.append(Vector2(62+k,67+i*64+sin(k*.1*pow(1.1,n))*10))
+				draw_polyline(line,GOLD if i==0 else JADE,2,true);tile_text(Rect2(3,54+i*64,53,25),"定" if i==0 else "弦",14)
 		"duty","pipa","music":
 			tag({"duty":"钟楼 · 船令","pipa":"琴社 · 五弦","music":"听韶 · 青铜编磬"}[h])
 			if h=="duty":

@@ -15,7 +15,7 @@ func _init() -> void:
 	words = JSON.parse_string(FileAccess.get_file_as_string("res://data/english.json"))
 	cjk.compile("[\\x{3000}-\\x{303f}\\x{3400}-\\x{9fff}\\x{ff01}-\\x{ff60}]")
 	placeholder.compile("%(?:%|(?:[-+0-9.]*[sdf]))")
-	singular.compile("^ (shell|bud|token|weight|time|seed|item|turn|beat|move|step|bag|visit|piece|unit|letter|round|ticket|point|minute|second|guest|stamp|day|note|plot|coin|order|use|card|attempt|meter|branch|word|lap|room|cut|call|degree|load|light)s\\b")
+	singular.compile("^ (shell|bud|token|weight|time|seed|item|turn|beat|move|step|bag|visit|stone|piece|unit|letter|round|ticket|point|minute|second|guest|stamp|day|note|plot|coin|order|use|card|attempt|meter|branch|word|lap|room|cut|call|degree|load|light)s\\b")
 	word_separator.compile("(?<=[A-Za-z])·(?=[A-Za-z])")
 	for source: String in words:
 		var tokens := placeholder.search_all(source)
@@ -49,7 +49,7 @@ func register_pattern(source: String, tokens: Array[RegExMatch]) -> void:
 	if tail.length() > anchor.length(): anchor = tail
 	var regex := RegEx.new()
 	if regex.compile(expression + "\\Q" + tail + "\\E$") == OK:
-		patterns.append({"anchor":anchor, "regex":regex, "specificity":weight + tail.length(), "english":words[source], "raw_first":source in ["%s一次只能认真做一件事情。","%s耐力不够啦，歇一会儿再做吧。","%s耐力不够啦，歇一会儿再照料吧。","%s开始认真干活了。"]})
+		patterns.append({"anchor":anchor, "regex":regex, "specificity":weight + tail.length(), "english":words[source], "raw_first":source in ["%s一次只能认真做一件事情。","%s耐力不够啦，歇一会儿再做吧。","%s耐力不够啦，歇一会儿再照料吧。","%s开始认真干活了。","%s正在使用","%s正在使用，稍等一下吧。"]})
 
 func _get_message(message: StringName, _context: StringName) -> StringName:
 	var source := String(message)
@@ -105,7 +105,7 @@ func render(source: String, depth: int) -> String:
 			parts.append(piece)
 			at += key.length()
 	var joined := word_separator.sub("".join(parts), " · ", true)
-	return joined.replace("　"," ").replace("，",", ").replace("：",": ").replace("。",".").replace("；","; ").replace("「","“").replace("」","”").replace("、",", ").replace("｜"," · ").replace("（"," (").replace("）",")").replace("㎡"," m²")
+	return joined.replace("。",". ").strip_edges().replace("　"," ").replace("，",", ").replace("：",": ").replace("；","; ").replace("「","“").replace("」","”").replace("、",", ").replace("｜"," · ").replace("（"," (").replace("）",")").replace("㎡"," m²")
 
 func needs_space(left: String, right: String) -> bool:
 	if left.is_empty() or right.is_empty(): return false

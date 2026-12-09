@@ -423,6 +423,7 @@ func menu(hud:CanvasLayer) -> void:
 	note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;list.add_child(note)
 	tips_label=UI.label("",18,UI.GREEN);list.add_child(tips_label)
 	guest_book=UI.label("",16,UI.MUTED)
+	guest_book.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED
 	guest_book.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;list.add_child(guest_book)
 	var buttons:=UI.row(8);frame.add_child(buttons)
 	begin_button=UI.button("公共建造",editor.begin,true);begin_button.name="SpaBegin";buttons.add_child(begin_button)
@@ -444,16 +445,18 @@ func refresh_menu(site:Dictionary) -> void:
 	var notes:=PackedStringArray()
 	for visitor:Dictionary in guest_rows:
 		var destination:Dictionary=Catalog.ITEMS.get(visitor.get("kind",""),{})
+		var resident := tr(str(visitor.name))
 		var activity: String
 		match str(visitor.get("phase","")):
-			"use":activity="正在使用"+str(destination.get("name","温泉设施"))
-			"exit","return":activity="正在回镇上"
-			_:activity="正走向"+str(destination.get("name","温泉"))
+			"use": activity = tr("{0}正在使用{1}").format([resident, tr(str(destination.get("name","温泉设施")))])
+			"exit","return": activity = tr("{0}正在回镇上").format([resident])
+			_: activity = tr("{0}正走向{1}").format([resident, tr(str(destination.get("name","温泉")))])
 		var wish:Dictionary=Catalog.WATERS.get(visitor.get("favorite",""),{})
 		var facility:Dictionary=Catalog.ITEMS.get(visitor.get("service",""),{})
-		var preference:="" if wish.is_empty() or facility.is_empty() else "，喜欢%s和%s"%[wish.name,facility.name]
-		notes.append("%s%s%s"%[visitor.name,activity,preference])
-	guest_book.text="\n".join(notes) if not notes.is_empty() else "门前还很安静，岛上的普通居民会在空闲时来访。"
+		if not wish.is_empty() and not facility.is_empty():
+			activity += tr("，喜欢%s和%s") % [tr(str(wish.name)), tr(str(facility.name))]
+		notes.append(activity)
+	guest_book.text="\n".join(notes) if not notes.is_empty() else tr("门前还很安静，岛上的普通居民会在空闲时来访。")
 
 func _exit_tree() -> void:
 	if not host_only and is_instance_valid(city) and is_instance_valid(city.session) and not city.session.is_online():

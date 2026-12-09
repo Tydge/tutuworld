@@ -179,7 +179,7 @@ func order_text(r: RefCounted) -> String:
 		"weir":
 			var lines:Array=[]
 			for code in ["R","M","F"]:
-				lines.append({"R":"稻田","M":"桑田","F":"鱼塘"}[code]+"　"+("已通水" if r.data.map.find(code) in r.v else "待引水"))
+				lines.append({"R":"稻田","M":"桑田","F":"鱼塘"}[code]+" · "+("已通水" if r.data.map.find(code) in r.v else "待引水"))
 			return "\n".join(lines)
 		"carver":
 			var lines:Array=[]
@@ -201,7 +201,7 @@ func order_text(r: RefCounted) -> String:
 		"hostel":return "点图上的三处驿站，依次取信。"
 		"post":
 			var routes:Array=[]
-			for i in 3:routes.append(r.DISTRICTS[i]+"　"+"、".join(r.ADDRESSES[i]))
+			for i in 3:routes.append(r.DISTRICTS[i]+"："+"、".join(r.ADDRESSES[i]))
 			return "\n".join(routes)
 		"herbal":return "验过药样，点对应的药屉。"
 		"farmhouse":return "点要开闸的田畦。"

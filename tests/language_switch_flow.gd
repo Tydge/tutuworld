@@ -84,6 +84,13 @@ func run() -> void:
 	var original_title: String = title.start_button.atr(title.start_button.text)
 	await choose(corner, 1)
 	expect(session.settings.language == "en" and TranslationServer.get_locale() == "en", "The title switch enables English")
+	var stamp_rule = preload("res://scripts/jade/rounds/workshop.gd")
+	expect(tr("石青") == "Shiqing" and tr(stamp_rule.INKS[1]) == "Azurite", "The jade carver and the blue pigment have distinct names")
+	for nickname in ["Quill", "设置", "山路甲乙"]:
+		expect(tr(nickname + "正在使用") == nickname + " is using this.", "The occupied prompt preserves " + nickname)
+		expect(tr(nickname + "正在使用，稍等一下吧。") == nickname + " is using this. Please wait a moment.", "The server reply preserves " + nickname)
+	expect(tr("东郊苹果林") == "East Apple Orchard" and tr("西郊橘林") == "West Orange Grove", "Orchard names use English map word order")
+	expect(tr("正在烹饪杏仁酥，完成后才会使用材料。").begins_with("Cooking "), "Cooking notices keep the verb before the recipe name")
 	var english_title: String = title.start_button.atr(title.start_button.text)
 	expect(english_title != original_title and han.search(english_title) == null, "The already-visible Play button changes to English")
 	title.settings_card.show()

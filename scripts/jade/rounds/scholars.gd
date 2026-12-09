@@ -158,7 +158,7 @@ func act(i: int) -> void:
 			if i==3:
 				var news:Array=[]
 				for n in v:news.append(data.case[n+4])
-				win(numbers(news,"，")+"。")
+				win(numbers(news,"。")+"。")
 			else:toggle(v,i)
 		"chamber":
 			if i!=goal[v.size()]:wrong("这颗星在%s边，看看下一句方位。"%direction(v.back(),i));return
