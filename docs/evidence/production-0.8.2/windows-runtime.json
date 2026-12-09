@@ -1,0 +1,12 @@
+{
+  "version": "0.8.2.33",
+  "native_build": 33,
+  "system": "Windows 11 ARM through Parallels",
+  "english_preference": true,
+  "graphical_title_drawn": true,
+  "clean_exit": true,
+  "runtime_log_backend": "WARNING: Your video card drivers seem not to support Direct3D 12 or Vulkan, switching to OpenGL 3.",
+  "observed_english_title_and_saved_language": true,
+  "opened_language_menu_from_title": true,
+  "native_zip_sha256": "8952c85646120a741219592696add0f80af10a9621610f9952653d590b7c7bfb"
+}
