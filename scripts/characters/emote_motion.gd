@@ -4,6 +4,9 @@ const Score := preload("res://scripts/characters/dance_score.gd")
 const STAGE_KEYS := {KEY_F10: Score.BALLET, KEY_F11: Score.STREET, KEY_F12: Score.CLOUD}
 # F1 through F9, in the same order as the controls shown in Settings.
 const SOCIAL := ["wave", "cheer", "thanks", "love", "agree", "refuse", "snicker", "sweat", "shock"]
+const ENCORES := ["listen", "beckon", "hush", "lookout", "savor", "proud", "shrug", "yawn", "applaud", "bashful"]
+const ENCORE_NAMES := ["侧耳细听", "招爪过来", "悄悄保密", "踮脚张望", "闻闻香气", "得意挺胸", "摊爪无奈", "打个哈欠", "为你鼓掌", "害羞扭身"]
+const BALLROOM_KEYS := {KEY_J: Score.CHA, KEY_K: Score.SAMBA, KEY_L: Score.WALTZ}
 const SHORT_TIME := 2.0
 const KEY_ORDER := ["laugh", "angry", "sad", "think", "lie", "sit", "point", "dance_1", "dance_2", "dance_3"]
 const DANCES := {"dance_1": 12.0, "dance_2": 12.8, "dance_3": 14.4}
@@ -30,9 +33,17 @@ class Pose:
 	var grounded_pose := false
 
 static func from_key(event: InputEventKey) -> String:
-	if event.alt_pressed or event.ctrl_pressed or event.meta_pressed or event.shift_pressed:
+	if event.alt_pressed or event.ctrl_pressed or event.meta_pressed:
 		return ""
 	var key := event.physical_keycode if event.physical_keycode != 0 else event.keycode
+	if event.shift_pressed:
+		if key >= KEY_0 and key <= KEY_9:
+			return ENCORES[posmod(key - KEY_1, 10)]
+		if key >= KEY_KP_0 and key <= KEY_KP_9:
+			return ENCORES[posmod(key - KEY_KP_1, 10)]
+		return ""
+	if BALLROOM_KEYS.has(key):
+		return BALLROOM_KEYS[key]
 	if key >= KEY_F1 and key <= KEY_F9:
 		return SOCIAL[key-KEY_F1]
 	if key == KEY_G:
@@ -53,7 +64,7 @@ static func weight(id: String, age: float) -> float:
 	return in_
 
 static func is_known(id: String) -> bool:
-	return id in KEY_ORDER or id in SOCIAL or Score.DURATIONS.has(id)
+	return id in KEY_ORDER or id in SOCIAL or id in ENCORES or Score.DURATIONS.has(id)
 
 static func is_dance(id: String) -> bool:
 	return DANCES.has(id) or Score.DURATIONS.has(id)
@@ -62,7 +73,7 @@ static func is_short(id: String) -> bool:
 	return is_expression(id) or id == "point"
 
 static func is_expression(id: String) -> bool:
-	return id in EXPRESSIONS or id in SOCIAL
+	return id in EXPRESSIONS or id in SOCIAL or id in ENCORES
 
 static func sample(id: String, age: float) -> Pose:
 	var p := Pose.new()
@@ -75,6 +86,9 @@ static func sample(id: String, age: float) -> Pose:
 		return p
 
 	var t := minf(age, SHORT_TIME)
+	if id in ENCORES:
+		encore_pose(p,id,t)
+		return p
 	if id in SOCIAL:
 		social_pose(p,id,t)
 		return p
@@ -344,3 +358,92 @@ static func shuffle_and_punch(p: Pose, bar: float) -> void:
 	p.head_roll = -.20 * transfer * (1.-.65*big_jump)
 	p.ear_flick = .21 * shuffle + .19 * jump
 	p.stretch = .095*jump - .095*windup
+
+static func encore_pose(p: Pose, id: String, t: float) -> void:
+	var arrive := smoothstep(.16,.58,t)
+	var settle := smoothstep(1.14,1.58,t)
+	match id:
+		"listen":
+			p.right_arm = paw(Vector3(.84,.46,.39))
+			p.left_arm.z = -.27
+			p.head_roll = -.31*arrive
+			p.head_yaw = -.42*arrive+.12*settle
+			p.roll = .14*arrive
+			p.ear_flick = .30*accent(t,.16,.53,1.62)
+		"beckon":
+			var curl := accent(t,.36,.57,.86)+accent(t,.88,1.09,1.42)
+			p.right_arm = paw(Vector3(.40,-.02+.71*curl,.95-.60*curl))
+			p.left_arm = paw(Vector3(-.49,-.81,.22))
+			p.lean = .17-.25*curl
+			p.head_pitch = .13*curl
+			p.shift.y = .08*curl
+		"hush":
+			p.right_arm = paw(Vector3(-.18,.22,.96))
+			p.paw_to_cheek = .79*arrive
+			p.left_arm = paw(Vector3(-.75,-.48,.43))
+			p.lean = .23*arrive
+			p.head_yaw = .27-.57*settle
+			p.head_roll = -.13
+			p.ear_flick = -.20*arrive
+		"lookout":
+			p.right_arm = paw(Vector3(.36,.74,.57))
+			p.left_arm = paw(Vector3(-.52,-.60,-.37))
+			p.left_leg.x = .37
+			p.turn = -.41+.86*smoothstep(.46,1.44,t)
+			p.head_yaw = -.26+.53*smoothstep(.36,1.27,t)
+			p.lean = .19
+			p.lift = .07*arrive
+			p.ear_flick = .21*arrive
+		"savor":
+			var sniff := accent(t,.24,.47,.67)+.77*accent(t,.70,.92,1.15)
+			p.left_arm = paw(Vector3(.48,-.26,.85))
+			p.right_arm = paw(Vector3(-.44,-.13,.89))
+			p.lean = .29*sniff-.18*settle
+			p.head_pitch = .19*sniff-.24*settle
+			p.head_roll = .17*settle
+			p.ear_flick = .16*sniff
+		"proud":
+			p.left_arm = paw(Vector3(-.81,-.43,.22))
+			p.right_arm = paw(Vector3(-.65,-.08,.77))
+			p.turn = -.36*arrive
+			p.lean = -.25*arrive
+			p.head_pitch = -.32*arrive+.12*settle
+			p.roll = .14
+			p.right_leg.x = -.37
+			p.stretch = .047*arrive
+		"shrug":
+			var up := accent(t,.16,.57,1.69)
+			p.left_arm = paw(Vector3(-.95,-.40+.85*up,.34))
+			p.right_arm = paw(Vector3(.89,-.38+.70*up,.42))
+			p.head_roll = -.31*up
+			p.head_yaw = .23*up
+			p.ear_flick = -.24*up
+			p.lift = .066*up
+		"yawn":
+			var stretch_ := accent(t,.18,.88,1.67)
+			p.left_arm = paw(Vector3(-.63,-.27+1.10*stretch_,-.26))
+			p.right_arm = paw(Vector3(-.33,.12,.94))
+			p.paw_to_cheek = .68*stretch_
+			p.head_pitch = -.30*stretch_+.19*settle
+			p.lean = -.20*stretch_
+			p.ear_flick = -.33*stretch_
+			p.right_leg.x = .45*stretch_
+		"applaud":
+			var strike := accent(t,.22,.43,.63)+accent(t,.64,.84,1.05)+accent(t,1.06,1.26,1.55)
+			p.left_arm = paw(Vector3(-.92,-.16,.48))
+			p.right_arm = paw(Vector3(.92,-.16,.48))
+			p.clap = strike
+			p.clap_height = .72
+			p.lean = .19*strike
+			p.head_pitch = .16*strike
+			p.ear_flick = .23*strike
+		"bashful":
+			p.left_arm = paw(Vector3(.58,-.42,.68))
+			p.right_arm = paw(Vector3(-.67,-.32,.68))
+			p.turn = -.53*arrive
+			p.head_yaw = -.18*arrive+.61*settle
+			p.head_pitch = .26*arrive
+			p.head_roll = -.25
+			p.roll = .13
+			p.right_leg = Vector3(.44*arrive,0,.16)
+			p.ear_flick = -.22*arrive

@@ -1,0 +1,26 @@
+{
+  "macOS": {
+    "version": "0.8.1",
+    "build": 32,
+    "codesign_deep_strict": true,
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "previous_native_boot": {
+      "native_build": 31,
+      "loaded_build": 32,
+      "mounted_public_signed_pack": true,
+      "prior_active_manifest_preserved": true,
+      "headless": true
+    },
+    "headless_exit_comparison": {
+      "source_and_updated_test_runs": "Native 31 and native 31 with mounted build 32, headless, quit after 600 iterations",
+      "both_reported": "One dummy texture and one font handle during process shutdown"
+    }
+  },
+  "windows": {
+    "archive_crc": true,
+    "executable_pack_agility_runtime": true
+  }
+}

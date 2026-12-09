@@ -1,0 +1,69 @@
+{
+  "tutuworld-auth": {
+    "NRestarts": "0",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "tutuworld-world": {
+    "NRestarts": "0",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "service_error_lines": 0,
+  "health": {
+    "ok": true,
+    "version": "0.8.1",
+    "build": 32
+  },
+  "remaining_connections": 0,
+  "sampled_hkt": "2026-12-10T02:19:37+08:00",
+  "server_metrics_since_unix": 1796840229,
+  "public_sessions_per_run": 2,
+  "pack_sha256": "168ac3f595d5677bf9407f51a20b3066ca2c77e42112249ade38fc13a92e3495",
+  "first_run": {
+    "checks": 41,
+    "failures": [],
+    "peer_rendered": [
+      "listen",
+      "beckon",
+      "hush",
+      "lookout",
+      "savor",
+      "proud",
+      "shrug",
+      "yawn",
+      "applaud",
+      "bashful",
+      "dance_cha",
+      "dance_samba",
+      "dance_viennese"
+    ]
+  },
+  "final_run": {
+    "checks": 44,
+    "failures": [],
+    "peer_rendered": [
+      "listen",
+      "beckon",
+      "hush",
+      "lookout",
+      "savor",
+      "proud",
+      "shrug",
+      "yawn",
+      "applaud",
+      "bashful",
+      "dance_cha",
+      "dance_samba",
+      "dance_viennese"
+    ]
+  },
+  "final_coverage": [
+    "normal keyboard start",
+    "join while dancing and recover phase",
+    "repeat key to stop",
+    "peer-render all thirteen new items",
+    "short face and full dance rig restoration",
+    "walking cancels dancing for both peers"
+  ]
+}

@@ -409,7 +409,7 @@ func animate_pose(delta: float) -> void:
 	right_arm.position=arm_rest_right
 	clock += delta
 	advance_emote(delta)
-	if not emote.is_empty() and rig_profile.species_id == "bunny" and not EmoteMotion.Score.DURATIONS.has(emote):
+	if not emote.is_empty() and rig_profile.species_id == "bunny":
 		# The rabbit's eyes and brows keep their neutral appearance during gestures.
 		eyes.scale.y = 1.0
 		blink_time = -1.0
@@ -709,7 +709,7 @@ func update_emote_expression(strength: float) -> void:
 	var expressive := EmoteMotion.is_expression(emote) and strength > .10
 	var species: String = rig_profile.species_id
 	var model_mouth := EmoteFace.uses_model_mouth(species,emote)
-	if expressive and (not model_mouth or emote=="thanks"):
+	if expressive and (not model_mouth or emote in ["thanks","bashful"]):
 		if emote_face == null:
 			emote_face = EmoteFace.new()
 			emote_face.name = "EmoteFace"
@@ -722,7 +722,7 @@ func update_emote_expression(strength: float) -> void:
 		emote_face.hide()
 		eyes.show()
 		mouth.show()
-	if expressive and species=="cat_teacher" and emote in EmoteMotion.SOCIAL:
+	if expressive and species=="cat_teacher" and (emote in EmoteMotion.SOCIAL or emote in EmoteMotion.ENCORES):
 		if cat_eye_pose == null:
 			cat_eye_pose = CatEmoteEyes.new(eyes)
 		cat_eye_pose.pose(emote,strength)

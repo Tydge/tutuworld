@@ -28,7 +28,7 @@ func run() -> void:
  key(KEY_W);await create_timer(.3).timeout
  view.open_chat();await create_timer(.5).timeout
  var start: Vector3=actor.position;var running: bool=actor.run_enabled
- for code in [KEY_I,KEY_B,KEY_C,KEY_TAB,KEY_M,KEY_E,KEY_F,KEY_R,KEY_F2,KEY_F6,KEY_F9]:
+ for code in [KEY_I,KEY_B,KEY_C,KEY_TAB,KEY_M,KEY_E,KEY_F,KEY_R,KEY_F2,KEY_F6,KEY_F9,KEY_J,KEY_K,KEY_L]:
   var event:=key(code);game._unhandled_input(event);key(code,false)
  check(game.bunny.emote.is_empty() and not game.build_mode.active and not game.hud.overlay.visible and not game.hud.photo_mode,"Chat isolates panel, interaction and social hotkeys")
  check(view.chat_card.visible and game.is_text_entry_active(),"Text mode remains active after Tab/focus changes")

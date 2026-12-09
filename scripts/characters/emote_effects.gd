@@ -14,7 +14,7 @@ func show_effect(id: String) -> void:
 	if id == kind:
 		return
 	kind = id
-	social = id in Motion.SOCIAL
+	social = id in Motion.SOCIAL or id in Motion.ENCORES
 	if is_instance_valid(marks):
 		remove_child(marks)
 		marks.queue_free()

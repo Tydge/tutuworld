@@ -11,8 +11,8 @@ config_version=5
 [application]
 
 config/name="兔兔的世界"
-config/version="0.8.0"
-config/bundled_build=31
+config/version="0.8.1"
+config/bundled_build=32
 run/max_fps=60
 config/use_custom_user_dir=true
 config/custom_user_dir_name="TutuWorld"

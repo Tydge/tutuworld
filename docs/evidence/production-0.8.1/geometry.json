@@ -1,0 +1,88 @@
+{
+  "samples_per_second": 60,
+  "cycles_per_species": 2,
+  "units": "floor and slip in metres, foot spacing in paw diameters",
+  "rows": [
+    {
+      "id": "dance_cha",
+      "species": "bunny",
+      "floor": 3.83853912352961e-06,
+      "slip": 3.85942939828965e-06,
+      "min_foot_ratio": 1.25890865921974,
+      "restored_heading": 3.81469726917771e-08,
+      "skeleton_remnants": 0
+    },
+    {
+      "id": "dance_samba",
+      "species": "bunny",
+      "floor": 3.83853912352961e-06,
+      "slip": 3.90913419323624e-06,
+      "min_foot_ratio": 1.59689053893089,
+      "restored_heading": 3.81469726917771e-08,
+      "skeleton_remnants": 0
+    },
+    {
+      "id": "dance_viennese",
+      "species": "bunny",
+      "floor": 3.83853912352961e-06,
+      "slip": 3.82985945179826e-06,
+      "min_foot_ratio": 1.01637609302998,
+      "restored_heading": 3.81469726917771e-08,
+      "skeleton_remnants": 0
+    },
+    {
+      "id": "dance_cha",
+      "species": "cat_teacher",
+      "floor": 2.45928764341929e-06,
+      "slip": 2.48454512075114e-06,
+      "min_foot_ratio": 1.63725710340909,
+      "restored_heading": 3.81469726917771e-08,
+      "skeleton_remnants": 0
+    },
+    {
+      "id": "dance_samba",
+      "species": "cat_teacher",
+      "floor": 2.44438648222545e-06,
+      "slip": 2.47955495069618e-06,
+      "min_foot_ratio": 1.91320947238377,
+      "restored_heading": 3.81469726917771e-08,
+      "skeleton_remnants": 0
+    },
+    {
+      "id": "dance_viennese",
+      "species": "cat_teacher",
+      "floor": 2.45928764341929e-06,
+      "slip": 2.46532044911874e-06,
+      "min_foot_ratio": 1.46524001445089,
+      "restored_heading": 3.81469726917771e-08,
+      "skeleton_remnants": 0
+    },
+    {
+      "id": "dance_cha",
+      "species": "panda",
+      "floor": 2.96592712401011e-06,
+      "slip": 3.0328621960507e-06,
+      "min_foot_ratio": 1.51563425149236,
+      "restored_heading": 3.81469726917771e-08,
+      "skeleton_remnants": 0
+    },
+    {
+      "id": "dance_samba",
+      "species": "panda",
+      "floor": 2.95102596281627e-06,
+      "slip": 2.98328541248338e-06,
+      "min_foot_ratio": 1.75671726465225,
+      "restored_heading": 3.81469726917771e-08,
+      "skeleton_remnants": 0
+    },
+    {
+      "id": "dance_viennese",
+      "species": "panda",
+      "floor": 2.98082828520396e-06,
+      "slip": 2.97359383694129e-06,
+      "min_foot_ratio": 1.28671122448785,
+      "restored_heading": 3.81469726917771e-08,
+      "skeleton_remnants": 0
+    }
+  ]
+}

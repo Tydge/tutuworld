@@ -8,9 +8,11 @@ static var faces: Dictionary = {}
 var current := ""
 
 static func uses_model_eyes(species: String, expression: String) -> bool:
-	return species == "bunny" or (species == "cat_teacher" and expression in Motion.SOCIAL) or (species == "panda" and expression == "refuse")
+	return species == "bunny" or (species == "cat_teacher" and (expression in Motion.SOCIAL or expression in Motion.ENCORES)) or (species == "panda" and expression == "refuse")
 
 static func uses_model_mouth(species: String, expression: String) -> bool:
+	if expression in Motion.ENCORES:
+		return species == "bunny" and expression not in ["hush","savor","yawn","shrug"]
 	return species == "bunny" and (expression not in Motion.SOCIAL or expression in ["wave","thanks","love","agree"])
 
 func show_expression(species: String, expression: String) -> void:
@@ -39,7 +41,7 @@ class Painter:
 	func draw(expression: String, model_eyes: bool, model_mouth: bool) -> ArrayMesh:
 		if not model_eyes:
 			draw_eyes(expression)
-		if expression == "thanks" or (expression == "love" and not bunny):
+		if expression in ["thanks","bashful"] or (expression == "love" and not bunny):
 			var cheek_y := -.19 if bunny else (-.104 if panda else -.208)
 			for side in [-1.,1.]:
 				oval(pink,Vector2(side*(.43 if bunny else .45),cheek_y),Vector2(.068,.026))
@@ -99,25 +101,25 @@ class Painter:
 	func social_eye(id: String,eye: Vector2,stroke: SurfaceTool,side: float,brow: float) -> void:
 		var x := eye.x
 		match id:
-			"shock", "sweat", "wave":
+			"shock", "sweat", "wave", "listen", "beckon", "hush", "lookout":
 				var height := .112 if id=="shock" else .074
-				var glance := -.034 if id=="sweat" else .012
+				var glance := -.034 if id in ["sweat","listen","hush"] else (.039 if id=="lookout" else .012)
 				oval(light,eye,Vector2(.097,height))
 				oval(ink,eye+Vector2(glance,0),Vector2(.030,.047) if id=="shock" else Vector2(.044,.052),.003)
 				oval(light,eye+Vector2(glance-.01,.018),Vector2(.012,.012),.006)
 				var raise := .053 if id=="shock" else .015
 				curve(ink,Vector2(x-.09,brow+raise),Vector2(x,brow+raise+.069),Vector2(x+.09,brow+raise+.015),.014)
-			"snicker":
+			"snicker", "proud", "shrug":
 				curve(stroke,eye+Vector2(-.09,-side*.023),eye+Vector2(0,-.028),eye+Vector2(.09,side*.023),.019)
 				curve(ink,Vector2(x-.086,brow+.022),Vector2(x,brow+.075),Vector2(x+.082,brow-.015),.015)
 			_:
-				var arch := .13 if id in ["cheer","love"] else .071
+				var arch := .13 if id in ["cheer","love","applaud","savor","bashful"] else (.012 if id=="yawn" else .071)
 				curve(stroke,eye+Vector2(-.092,-.012),eye+Vector2(0,arch),eye+Vector2(.092,-.012),.018)
 
 	func social_mouth(id: String,y: float) -> void:
 		var center := Vector2(.012,y)
 		match id:
-			"wave", "thanks", "agree":
+			"wave", "thanks", "agree", "beckon", "applaud", "bashful":
 				var depth := .108 if id=="wave" else .074
 				curve(ink,center+Vector2(-.115,.029),center+Vector2(0,-depth),center+Vector2(.118,.035),.019)
 			"cheer":
@@ -128,12 +130,21 @@ class Painter:
 				curve(ink,center+Vector2(-.015,0),center+Vector2(.034,-.051),center+Vector2(-.073,-.045),.018)
 			"refuse":
 				curve(ink,center+Vector2(-.105,-.015),center+Vector2(-.012,.069),center+Vector2(.115,-.012),.020)
-			"snicker":
+			"proud", "snicker":
 				curve(ink,center+Vector2(-.095,-.015),center+Vector2(.062,-.071),center+Vector2(.146,.086),.020)
 				curve(ink,center+Vector2(.119,.070),center+Vector2(.148,.080),center+Vector2(.159,.047),.012)
 			"sweat":
 				curve(ink,center+Vector2(-.116,.027),center+Vector2(-.080,-.057),center+Vector2(-.016,-.008),.017)
 				curve(ink,center+Vector2(-.016,-.008),center+Vector2(.046,.041),center+Vector2(.107,-.029),.017)
+			"listen", "lookout":
+				oval(ink,center+Vector2(.018,0),Vector2(.046,.030))
+			"hush", "yawn":
+				var radius := Vector2(.034,.044) if id=="hush" else Vector2(.072,.095)
+				oval(ink,center,radius)
+				oval(pink,center+Vector2(0,-radius.y*.46),radius*Vector2(.52,.25),.003)
+			"savor", "shrug":
+				var bend := -.063 if id=="savor" else .044
+				curve(ink,center+Vector2(-.083,.012),center+Vector2(.014,bend),center+Vector2(.083,.018),.015)
 			"shock":
 				oval(ink,center,Vector2(.084,.120))
 				oval(pink,center+Vector2(.006,-.066),Vector2(.045,.026),.003)

@@ -72,16 +72,16 @@ func test_poses() -> void:
 		var neutral_ink: Mesh = brush.mesh if brush != null else null
 		tick(actor, 75)
 		var base := rig(actor)
-		for id in Emotes.KEY_ORDER + Emotes.SOCIAL:
+		for id in Emotes.KEY_ORDER + Emotes.SOCIAL + Emotes.ENCORES:
 			actor.trigger_emote(id)
 			tick(actor, 54)
 			check(actor.emote == id and not actor.seated and not actor.sleeping and actor.can_move,species+" performs "+id+" without gameplay locks")
 			check(rig(actor) != base,species+" changes body pose for "+id)
 			if species == "bunny":
 				check(actor.eyes.visible and actor.eyes.transform.is_equal_approx(eye_transform) and (brows == null or brows.transform == brow_transform), "Rabbit eye and eyebrow geometry stays neutral for "+id)
-				if id in ["wave","thanks","love","agree"]:
+				if id in ["wave","thanks","love","agree","listen","beckon","lookout","proud","applaud","bashful"]:
 					check(actor.mouth.visible and actor.mouth.transform==mouth_transform,"Rabbit keeps its resting mouth for "+id)
-					if id=="thanks":
+					if id in ["thanks","bashful"]:
 						var mesh: ArrayMesh = actor.emote_face.mesh
 						var left := false
 						var right := false
@@ -93,7 +93,7 @@ func test_poses() -> void:
 						check(actor.emote_face.visible and mesh.get_surface_count()==1 and left and right and only_cheeks,"Rabbit thanks adds just two blush marks below the eyes")
 					else:
 						check(actor.emote_face==null or not actor.emote_face.visible,"Rabbit shows the untouched resting face for "+id)
-				elif id in Emotes.SOCIAL:
+				elif id in Emotes.SOCIAL or id in Emotes.ENCORES:
 					var face: AABB = actor.emote_face.mesh.get_aabb()
 					check(actor.emote_face.visible and not actor.mouth.visible and face.end.y < -.20 and face.position.y > -.53,"Only the rabbit mouth receives expression geometry for "+id)
 				else:
@@ -101,11 +101,11 @@ func test_poses() -> void:
 			if Emotes.is_expression(id):
 				check(is_instance_valid(actor.emote_effects) and actor.emote_effects.visible,species+" shows comic effect for "+id)
 				if species != "bunny":
-					var native_eyes: bool = (species=="cat_teacher" and id in Emotes.SOCIAL) or (species=="panda" and id=="refuse")
+					var native_eyes: bool = (species=="cat_teacher" and (id in Emotes.SOCIAL or id in Emotes.ENCORES)) or (species=="panda" and id=="refuse")
 					check(actor.emote_face.visible and actor.emote_face.mesh.get_surface_count()>0 and actor.eyes.visible==native_eyes and not actor.mouth.visible,species+" shows its expression for "+id)
 					if native_eyes:
 						check(actor.emote_face.mesh.get_aabb().end.y<-.14,species+" keeps extra face paint below the eyes for "+id)
-					if species=="cat_teacher" and id in Emotes.SOCIAL:
+					if species=="cat_teacher" and (id in Emotes.SOCIAL or id in Emotes.ENCORES):
 						check(brush.mesh.get_blend_shape_count()==1 and brush.get_blend_shape_value(0)>.9 and brush.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]==neutral_ink.surface_get_arrays(0)[Mesh.ARRAY_VERTEX],"Cat uses the original eye strokes as the neutral shape for "+id)
 						if id=="shock":
 							check(pupil_clears_cheek(brush.mesh,actor.eyes.position),"Cat surprised pupils clear the curved cheek")
@@ -119,7 +119,7 @@ func test_poses() -> void:
 				check(actor.visual.position.y<-.12 and actor.left_leg.transform.basis.y.dot(Vector3.UP)<.35,species+" sits at floor height with paws forward")
 			if Emotes.is_short(id):
 				tick(actor, 75)
-				if brush!=null and id in Emotes.SOCIAL:
+				if brush!=null and (id in Emotes.SOCIAL or id in Emotes.ENCORES):
 					check(brush.mesh==neutral_ink,"Cat restores its exact resting eye mesh after "+id)
 				check(actor.emote.is_empty() and actor.eyes.visible and actor.mouth.visible and (actor.emote_effects==null or not actor.emote_effects.visible),species+" finishes and restores neutral face after two seconds for "+id)
 			else:
@@ -198,6 +198,8 @@ func test_stage_dances() -> void:
 			var floor_error := 0.
 			var worst_scale := 0.
 			var min_clearance := INF
+			var min_head_distance := INF
+			var min_foot_distance := INF
 			var opening: Array
 			var seam_error := 0.
 			var frames := roundi(period/STEP)
@@ -213,6 +215,11 @@ func test_stage_dances() -> void:
 							slip=maxf(slip,paw.distance_to(previous[side]))
 					planted[side]=contact[side]
 					previous[side]=paw
+				if Score.Ballroom.STEPS.has(id):
+					for arm in actor.dance_rig.arms:
+						var local_tip: Vector3 = actor.head.to_local(rendered_tip(arm))
+						min_head_distance = minf(min_head_distance,(local_tip/actor.rig_profile.head_radii).length())
+					min_foot_distance = minf(min_foot_distance,previous[0].distance_to(previous[1]))
 				var up := Vector3(actor.visual.basis.x.y,actor.visual.basis.y.y,actor.visual.basis.z.y)
 				var bottom: float=(actor.visual.transform*actor.rig_profile.body_center).y-(up*actor.rig_profile.body_radii).length()
 				min_clearance=minf(min_clearance,bottom)
@@ -225,6 +232,9 @@ func test_stage_dances() -> void:
 					for i in opening.size():
 						seam_error=maxf(seam_error,opening[i].origin.distance_to(closing[i].origin))
 						seam_error=maxf(seam_error,opening[i].basis.get_rotation_quaternion().angle_to(closing[i].basis.get_rotation_quaternion()))
+			if Score.Ballroom.STEPS.has(id):
+				check(min_head_distance>1.10,species+" keeps hands outside its face in "+id)
+				check(min_foot_distance>=2.*actor.rig_profile.leg_radius,species+" keeps turning feet separated in "+id)
 			var clothed = actor.dance_rig.arms[0] if id==Score.STREET else actor.dance_rig.legs[0]
 			check(not clothed.clothing.is_empty(),species+" bends the worn sleeve or trouser cuff")
 			check(is_instance_valid(actor.dance_rig.fan)==(id==Score.CLOUD),species+" equips the correct dance prop")
@@ -293,6 +303,20 @@ func run() -> void:
 	key(KEY_F9,false)
 	check(city.bunny.emote=="shock" and city.bunny.emote_age<.08,"Repeating a short gesture restarts it")
 	var initial_run: bool = city.bunny.run_enabled
+	for index in Emotes.ENCORES.size():
+		key(KEY_SHIFT,true,true)
+		await wait_frames(2)
+		key(KEYS[index],true,true)
+		await wait_frames(2)
+		key(KEYS[index],false,true)
+		key(KEY_SHIFT,false)
+		await wait_frames(2)
+		check(city.bunny.emote==Emotes.ENCORES[index] and city.bunny.run_enabled==initial_run,"Shift and digit play only "+Emotes.ENCORES[index])
+	for code in Emotes.BALLROOM_KEYS:
+		key(code)
+		await wait_frames(2)
+		key(code,false)
+		check(city.bunny.emote==Emotes.BALLROOM_KEYS[code],"Dance key plays "+Emotes.BALLROOM_KEYS[code])
 	for enabled in [true,false]:
 		key(KEY_SHIFT,true,true)
 		if enabled:

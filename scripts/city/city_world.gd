@@ -657,6 +657,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		var gesture := EmoteMotion.from_key(event)
 		if gesture != "" and not paused:
+			if event.shift_pressed: bunny.consume_shift_shortcut()
 			handle_emote(gesture)
 			get_viewport().set_input_as_handled()
 			return

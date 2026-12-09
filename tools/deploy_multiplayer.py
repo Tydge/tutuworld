@@ -113,7 +113,9 @@ if validation.returncode:
 subprocess.run(['systemctl','daemon-reload'],check=True)
 subprocess.run(['systemctl','enable','--now','tutuworld-auth.service','tutuworld-world.service','tutuworld-backup.timer'],check=True)
 ready=False
-for attempt in range(60):
+# Navigation for five islands, including the saved public buildings, is prepared before the listener opens.
+ready_deadline=time.monotonic()+180
+while time.monotonic()<ready_deadline:
  try:
   health=json.load(urllib.request.urlopen('http://127.0.0.1:18892/health',timeout=2))
   if health.get('ok') and health.get('version')==VERSION and int(health.get('build',0))==BUILD:ready=True;break

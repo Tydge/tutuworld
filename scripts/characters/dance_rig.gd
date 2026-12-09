@@ -186,17 +186,23 @@ func apply(id: String,age: float) -> void:
 	var step_scale := Vector3(.78,1.,.83)*strength
 	var steps := [pose.left_step*step_scale, pose.right_step*step_scale]
 	var share := .5+.5*pose.weight*strength
+	var ballroom := Score.Ballroom.STEPS.has(id)
 	var feet: Array[Vector3] = []
 	for i in 2:
 		var rest: Vector3 = legs[i].pivot.position + legs[i].end
+		if ballroom:
+			# Turn each footprint around stage origin before blending the step.
+			rest.x += signf(rest.x)*foot_radius*.40
+			rest = rest.rotated(Vector3.UP,pose.floor_angles[i])
 		rest.y = foot_radius + pose.flight*strength
 		feet.append(rest + steps[i]*length_)
 	var pivot := feet[0].lerp(feet[1],share)
 	var spin := Basis(Vector3.UP,pose.spin)
 	# Stage targets stay put under torso twists. During a complete turn only
 	# the airborne foot circles the supporting paw.
-	for i in 2:
-		feet[i] = pivot+spin*(feet[i]-pivot)
+	if not ballroom:
+		for i in 2:
+			feet[i] = pivot+spin*(feet[i]-pivot)
 	var midpoint := (feet[0]+feet[1])*.5
 	var center := midpoint.lerp(feet[0].lerp(feet[1],share),.60)
 	center.y = 0.

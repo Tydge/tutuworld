@@ -2,11 +2,15 @@ extends RefCounted
 ## Beats are local to a score. Paw offsets are in leg lengths in stage space.
 ## Each upper-body key gives the two arm shapes (upper elevation, elbow curl,
 ## sweep towards the audience), torso (pitch, roll, yaw) and gaze in degrees.
+const Ballroom := preload("res://scripts/characters/ballroom_score.gd")
+const CHA := Ballroom.CHA
+const SAMBA := Ballroom.SAMBA
+const WALTZ := Ballroom.WALTZ
 const BALLET := "dance_ballet"
 const STREET := "dance_street"
 const CLOUD := "dance_cloud"
-const DURATIONS := {BALLET: 12.0, STREET: 40.0 / 3.0, CLOUD: 14.4}
-const BEATS := {BALLET: 24.0, STREET: 32.0, CLOUD: 24.0}
+const DURATIONS := {BALLET: 12.0, STREET: 40.0 / 3.0, CLOUD: 14.4, CHA: 12., SAMBA: 14.4, WALTZ: 12.6}
+const BEATS := {BALLET: 24.0, STREET: 32.0, CLOUD: 24.0, CHA: 24., SAMBA: 24., WALTZ: 36.}
 const O := Vector3.ZERO
 const LOW := Vector3(-65, 28, 24)
 const OPEN := Vector3(-5, 16, 5)
@@ -153,7 +157,7 @@ const CLOUD_FEET := [
 	[20.5,O,Vector3(.20,0,.12),.54,.92], [22.2,Vector3(.26,0,-.35),Vector3(.20,0,.12),.72,.70],
 	[23,Vector3(.26,0,-.35),Vector3(.20,0,.12),.72,.67], [23.5,O,Vector3(.20,0,.12),-.48,.80], [24,O,O,0,.96],
 ]
-const UPPER := {BALLET:BALLET_ARMS, STREET:STREET_ARMS, CLOUD:CLOUD_ARMS}
+const UPPER := {BALLET:BALLET_ARMS, STREET:STREET_ARMS, CLOUD:CLOUD_ARMS, CHA:Ballroom.CHA_ARMS, SAMBA:Ballroom.SAMBA_ARMS, WALTZ:Ballroom.WALTZ_ARMS}
 const FEET := {BALLET:BALLET_FEET, STREET:STREET_FEET, CLOUD:CLOUD_FEET}
 
 class Frame:
@@ -168,6 +172,7 @@ class Frame:
 	var spin: float
 	var flight: float
 	var ear: float
+	var floor_angles := Vector2.ZERO
 
 static func interval(track: Array, beat: float) -> int:
 	for i in range(1,track.size()):
@@ -194,7 +199,6 @@ static func sample(id: String, age: float) -> Frame:
 	var beats: float = BEATS[id]
 	var beat := fposmod(age / float(DURATIONS[id])*beats,beats)
 	var upper: Array = UPPER[id]
-	var feet: Array = FEET[id]
 	var i := interval(upper,beat)
 	var a: Array = upper[i]
 	var b: Array = upper[i+1]
@@ -207,6 +211,11 @@ static func sample(id: String, age: float) -> Frame:
 	p.right_arm = a[2].lerp(b[2],smoothstep(0.,1.,t-lead*sin(PI*t)))
 	p.torso = a[3].lerp(b[3],eased)
 	p.gaze = a[4].lerp(b[4],smoothstep(0.,1.,t-.10*sin(PI*t)))
+	if Ballroom.STEPS.has(id):
+		Ballroom.feet(p,id,beat,interval(Ballroom.STEPS[id],beat))
+		p.ear = deg_to_rad(.42*p.gaze.x - 17.*(1.-p.extension))
+		return p
+	var feet: Array = FEET[id]
 	i = interval(feet,beat)
 	a = feet[i]
 	b = feet[i+1]

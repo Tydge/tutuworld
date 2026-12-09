@@ -32,6 +32,16 @@ func reset() -> void:
 # Opening relative to the resting lid, lift at its center, and outer-corner tilt.
 static func lids(expression: String, left: bool) -> Vector3:
 	match expression:
+		"listen": return Vector3(.84 if left else 1.10,.009,-.014)
+		"beckon": return Vector3(.76,.023,.011)
+		"hush": return Vector3(.72 if left else .88,-.006,.018)
+		"lookout": return Vector3(.60 if left else .83,.008,.018)
+		"savor": return Vector3(.40,.039,.006)
+		"proud": return Vector3(.62,.019,.030)
+		"shrug": return Vector3(.89 if left else .62,.006,-.017)
+		"yawn": return Vector3(.27,.022,-.009)
+		"applaud": return Vector3(.55,.047,.014)
+		"bashful": return Vector3(.57 if left else .66,.018,-.018)
 		"wave": return Vector3(.91,.014,0.)
 		"cheer": return Vector3(.47,.045,.008)
 		"thanks": return Vector3(.67,.026,0.)
