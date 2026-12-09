@@ -215,7 +215,7 @@ func test_stage_dances() -> void:
 							slip=maxf(slip,paw.distance_to(previous[side]))
 					planted[side]=contact[side]
 					previous[side]=paw
-				if Score.Ballroom.STEPS.has(id):
+				if Score.Ballroom.STEPS.has(id) or Score.Yujing.ARMS.has(id):
 					for arm in actor.dance_rig.arms:
 						var local_tip: Vector3 = actor.head.to_local(rendered_tip(arm))
 						min_head_distance = minf(min_head_distance,(local_tip/actor.rig_profile.head_radii).length())
@@ -232,7 +232,7 @@ func test_stage_dances() -> void:
 					for i in opening.size():
 						seam_error=maxf(seam_error,opening[i].origin.distance_to(closing[i].origin))
 						seam_error=maxf(seam_error,opening[i].basis.get_rotation_quaternion().angle_to(closing[i].basis.get_rotation_quaternion()))
-			if Score.Ballroom.STEPS.has(id):
+			if Score.Ballroom.STEPS.has(id) or Score.Yujing.ARMS.has(id):
 				check(min_head_distance>1.10,species+" keeps hands outside its face in "+id)
 				check(min_foot_distance>=2.*actor.rig_profile.leg_radius,species+" keeps turning feet separated in "+id)
 			var clothed = actor.dance_rig.arms[0] if id==Score.STREET else actor.dance_rig.legs[0]

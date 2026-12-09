@@ -1,0 +1,90 @@
+{
+  "version": "0.8.3",
+  "build": 35,
+  "platform": "macOS / Godot 4.6.3.stable.official.7d41c59c4",
+  "pack_hashes_sha256": {
+    "city.pck": "3cedb2ffb01d273e6d60b85c6c2c68b7dbf322c66673513ba782fcdaa41a77c1",
+    "server.pck": "f46ec4c0cf8ed396f09ed7e05c956806635faf60df1eb37d258fd2d4f1068429"
+  },
+  "pack_unpacked_game_files": 0,
+  "test_counts": {
+    "yujing_dance_lessons": 263,
+    "yujing_dance_pair": 63,
+    "emote_flow": 1151,
+    "jade_city_flow": 198,
+    "language_switch_flow": 34
+  },
+  "checks_passed": 1709,
+  "checks_failed": 0,
+  "viewports": [
+    [
+      1280,
+      800
+    ],
+    [
+      640,
+      480
+    ],
+    [
+      480,
+      320
+    ]
+  ],
+  "locales": [
+    "zh_CN",
+    "en"
+  ],
+  "network": {
+    "islands": 5,
+    "accounts": 2,
+    "mode": "local WebSocket transports, isolated Python account service, server PCK and client character replica"
+  },
+  "choreography_review": {
+    "animal_profiles": [
+      "bunny",
+      "cat_teacher",
+      "panda"
+    ],
+    "dances": 6,
+    "complete_cycles_per_species_per_dance": 2,
+    "samples_per_second": 60,
+    "normalized_paw_to_head_boundary_minimum_required": 1.1,
+    "minimum_observed_per_species": {
+      "bunny": 1.124409,
+      "cat_teacher": 1.249364,
+      "panda": 1.251505
+    }
+  },
+  "videos": {
+    "01_流云水袖.mp4": {
+      "frames": 504,
+      "sha256": "078896399f53fd708fcba69d379d764722c89c22fc89cd420747d3d0d99dd9f9",
+      "audio_peak_dbfs": -1.6
+    },
+    "02_安塞腰鼓.mp4": {
+      "frames": 348,
+      "sha256": "939b5256c80e89ded0e54ec1e8a08f3ebd983b07cbeb6cb44a1780f1a0c915f8",
+      "audio_peak_dbfs": -1.2
+    },
+    "03_敦煌反弹琵琶.mp4": {
+      "frames": 492,
+      "sha256": "e1b9f310e7ad06e1f8aa4712acf896b181be5ba1a756fe9118bac908a8eb6d67",
+      "audio_peak_dbfs": -1.4
+    },
+    "04_东北双花秧歌.mp4": {
+      "frames": 312,
+      "sha256": "aff33d714ac9ac546415e984ee0d4a75a3cddbe4762bb0512d6c149d9c755b61",
+      "audio_peak_dbfs": -1.3
+    },
+    "05_傣家孔雀舞.mp4": {
+      "frames": 468,
+      "sha256": "09212e544243a1e2bc7a030f939724df49d293c1554261e7b7222dea482a519e",
+      "audio_peak_dbfs": -1.4
+    },
+    "06_江南鱼灯舞.mp4": {
+      "frames": 372,
+      "sha256": "7db33e0a2013ba1cab5ef6526474addcdc35d05a9c771460da0b46c5e4e68773",
+      "audio_peak_dbfs": -1.3
+    }
+  }
+}

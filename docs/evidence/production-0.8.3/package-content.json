@@ -1,0 +1,15 @@
+{
+  "build": 35,
+  "verified": [
+    "macOS",
+    "Windows",
+    "update"
+  ],
+  "checks": [
+    "version",
+    "translated compact teacher heading",
+    "six distinct translated titles",
+    "six music durations match animation",
+    "final pipa turn"
+  ]
+}

@@ -405,6 +405,8 @@
     "kart_courses_review_rules": {"headless": true, "engine_args": ["--fixed-fps", "60"]},
     "kart_courses_review_network": {"headless": true, "engine_args": ["--max-fps", "90"]},
     "jade_building_rules": { "headless": true },
+    "yujing_dance_lessons": {"resolution": "1280x800"},
+    "yujing_dance_pair": {"headless": true},
     "emote_flow": {
       "headless": true
     },

@@ -35,9 +35,11 @@ func check_lanterns(city: Node3D) -> void:
 	for lamp: OmniLight3D in city.lantern_pools:
 		sources[lamp.global_position.snapped(Vector3.ONE*.01)]=true
 	var posts:=0
+	var woodland_lantern:=false
 	for node in city.scenery.get_children():
 		if node.get_meta("furniture_kind","")=="jade_lamp" and sources.has(node.to_global(art.POST_LANTERN).snapped(Vector3.ONE*.01)):
 			posts+=1
+			if node.position.distance_to(J.point(134.2,-49.2))<.1:woodland_lantern=true
 	var facades:=0
 	for house: Array in J.HOUSES:
 		var room: Node3D=city.scenery.get_node(("Shop_" if J.shops().has(house[0]) else "Hall_")+house[0])
@@ -45,13 +47,13 @@ func check_lanterns(city: Node3D) -> void:
 		for side: float in [-1.,1.]:
 			var wick:=room.to_global(art.facade_lantern(size.x,size.y,size.z,side))
 			if sources.has(wick.snapped(Vector3.ONE*.01)):facades+=1
-	check(posts==13 and facades==7 and sources.size()==24,"Lights aligned to street wicks and shop fronts (street=%d facades=%d total=%d)"%[posts,facades,sources.size()])
+	check(posts==14 and woodland_lantern and facades==7 and sources.size()==25,"Lights aligned to street wicks and shop fronts (street=%d facades=%d total=%d)"%[posts,facades,sources.size()])
 	for hour: float in [4.9,5.2,12.2,19.1]:
 		city.update_lighting(hour/24.)
 		var sky_colour: Color=city.atmosphere.sky.sky_material.get_shader_parameter("horizon_color")
 		check(not city.atmosphere.fog_enabled and city.horizon.get_shader_parameter("air_horizon")==sky_colour and city.foothills.get_shader_parameter("air_horizon")==sky_colour,"Only the mountain materials follow the horizon colour at "+str(hour))
 	city.update_lighting(.91)
-	check(city.lantern_pools.all(func(lamp):return lamp.visible and lamp.light_energy>0 and not lamp.shadow_enabled),"The twenty-four night lights illuminate the city without additional shadow passes")
+	check(city.lantern_pools.all(func(lamp):return lamp.visible and lamp.light_energy>0 and not lamp.shadow_enabled),"The twenty-five night lights illuminate the city without additional shadow passes")
 	check(city.sun.directional_shadow_max_distance>=180. and city.lantern_pools.all(func(lamp):return lamp.distance_fade_begin>=100. and lamp.distance_fade_begin+lamp.distance_fade_length>=160.),"Sun shadows and every street pool reach beyond the next block at night")
 	city.update_lighting(.5)
 	check(not city.atmosphere.fog_enabled and not city.atmosphere.glow_enabled and city.sun.directional_shadow_max_distance>=180.,"The midday city has clear air and long shadows")
@@ -392,7 +394,7 @@ func run() -> void:
 	check_lanterns(city)
 	await check_distant_light(city,90.)
 	await check_distant_light(city,150.)
-	check(city.npcs.size()==41+J.shops().size() and city.interiors.size()==J.HOUSES.size(),"Forty residents, the emperor, all shopkeepers and all interiors")
+	check(city.npcs.size()==42+J.shops().size() and city.targets.has("JadeDanceTeacher") and city.interiors.size()==J.HOUSES.size(),"Forty residents, the emperor, the dance teacher, all shopkeepers and all interiors")
 	var street: Node=city.get_node("StreetLife")
 	session.state().time=8.*150.
 	street.update_market()

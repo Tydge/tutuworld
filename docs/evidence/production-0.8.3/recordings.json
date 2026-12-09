@@ -1,0 +1,45 @@
+{
+  "resolution": "1280x720",
+  "fps": 30,
+  "scene": "Hall_stage in jade_map.scn",
+  "audio": "Six game accompaniment tracks",
+  "clips": {
+    "jade_sleeves": {
+      "file": "01_流云水袖.mp4",
+      "frames": 504,
+      "seconds": 16.8,
+      "sha256": "078896399f53fd708fcba69d379d764722c89c22fc89cd420747d3d0d99dd9f9"
+    },
+    "jade_waist_drum": {
+      "file": "02_安塞腰鼓.mp4",
+      "frames": 348,
+      "seconds": 11.6,
+      "sha256": "939b5256c80e89ded0e54ec1e8a08f3ebd983b07cbeb6cb44a1780f1a0c915f8"
+    },
+    "jade_pipa": {
+      "file": "03_敦煌反弹琵琶.mp4",
+      "frames": 492,
+      "seconds": 16.4,
+      "sha256": "e1b9f310e7ad06e1f8aa4712acf896b181be5ba1a756fe9118bac908a8eb6d67"
+    },
+    "jade_yangge": {
+      "file": "04_东北双花秧歌.mp4",
+      "frames": 312,
+      "seconds": 10.4,
+      "sha256": "aff33d714ac9ac546415e984ee0d4a75a3cddbe4762bb0512d6c149d9c755b61"
+    },
+    "jade_peacock": {
+      "file": "05_傣家孔雀舞.mp4",
+      "frames": 468,
+      "seconds": 15.6,
+      "sha256": "09212e544243a1e2bc7a030f939724df49d293c1554261e7b7222dea482a519e"
+    },
+    "jade_fish_lantern": {
+      "file": "06_江南鱼灯舞.mp4",
+      "frames": 372,
+      "seconds": 12.4,
+      "sha256": "7db33e0a2013ba1cab5ef6526474addcdc35d05a9c771460da0b46c5e4e68773"
+    }
+  },
+  "compilation_frames": 2496
+}

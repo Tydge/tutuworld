@@ -41,6 +41,7 @@ func record() -> void:
 	screen.msaa_3d=Viewport.MSAA_2X
 	screen.render_target_update_mode=SubViewport.UPDATE_ALWAYS
 	root.add_child(screen)
+	stage.physics_interpolation_mode=Node.PHYSICS_INTERPOLATION_MODE_OFF
 	screen.add_child(stage)
 	var island: Node3D=load("res://scenes/jade_map.scn").instantiate()
 	var theatre: Node3D=island.get_node("Hall_stage")
@@ -90,7 +91,6 @@ func record() -> void:
 		actor.position=Vector3(1.85,.08,3.4)
 		Outfit.apply(actor,{"head":Cast[index][1],"body":Cast[index][2]})
 		var height := 1.74 if Cast[index][0]=="bunny" else 1.25
-		camera.size=4.55 if Cast[index][0]=="bunny" else 3.84
 		var lens := CameraAttributesPractical.new()
 		lens.dof_blur_far_enabled=true
 		lens.dof_blur_far_distance=8.9
@@ -99,6 +99,12 @@ func record() -> void:
 		camera.attributes=lens
 		camera.position=actor.position+Vector3(1.55 if id==Score.L.PIPA else -1.65,height+.82,7.7)
 		camera.look_at(actor.position+Vector3(0,height-.10,0))
+		camera.set_orthogonal(4.55 if Cast[index][0]=="bunny" else 3.84,.05,100.)
+		camera.reset_physics_interpolation()
+		actor.reset_physics_interpolation()
+		for warmup in 3:
+			await process_frame
+			RenderingServer.force_draw()
 		title.text=Score.L.COURSES[id][0]
 		actor.trigger_emote(id)
 		var frames := roundi(30.*float(Score.DURATIONS[id]))
