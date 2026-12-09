@@ -90,6 +90,20 @@ func panel_layout(label: String) -> void:
 	area.scroll_vertical=0
 	await settle(2)
 
+func capture_revised_lessons(locale: String) -> void:
+	for index in [4,5]:
+		var button:=await button_at(index)
+		var row: Control=button.get_parent()
+		var course: Array=Lessons.COURSES[Lessons.COURSES.keys()[index]]
+		var title: Label=row.find_children("*","Label",true,false)[0]
+		var description: Label=row.find_children("*","Label",true,false)[1]
+		scroll().scroll_vertical+=roundi(title.global_position.y-scroll().global_position.y)-10
+		await settle(2)
+		check(title.atr(title.text)==session.atr(course[0]) and description.atr(description.text)==session.atr(course[2]),locale+" displays the replacement lesson title and choreography")
+		await capture(locale+"-"+str(index)+"-480")
+	scroll().scroll_vertical=0
+	await settle(2)
+
 func finish() -> void:
 	var report:=FileAccess.open(output.path_join("dance-lessons.json"),FileAccess.WRITE)
 	report.store_string(JSON.stringify({"checks":checks,"failures":failures,"engine":Engine.get_version_info().string}, "  "))
@@ -113,6 +127,24 @@ func walk_to(post: Vector3) -> void:
 		await physics_frame
 	actor.network_direction=Vector3.ZERO;actor.network_controlled=false
 	await settle(8)
+
+func test_previous_repertoire(character: String) -> void:
+	# Write a genuine schema-3 character record using the two build-35 IDs.
+	var old: Dictionary=JSON.parse_string(FileAccess.get_file_as_string(session.save_path))
+	var record: Dictionary=old.characters[character]
+	var wallet: int=record.coins
+	var path:=output.path_join("previous-dance-save.json")
+	for pair in [["jade_peacock",Lessons.PARASOL],["jade_fish_lantern",Lessons.LION]]:
+		record.learned_dances=[Lessons.SLEEVE,pair[0]]
+		var file:=FileAccess.open(path,FileAccess.WRITE)
+		file.store_string(JSON.stringify(old));file.close()
+		var migrated:=Session.new();migrated.save_path=path;migrated.load_save()
+		check(migrated.state().learned_dances==[Lessons.SLEEVE,pair[1]],"Build 35 character inherits exactly its purchased replacement: "+pair[0])
+		check(migrated.state().coins==wallet,"Reading a legacy lesson preserves the wallet")
+		check(migrated.save_game(),"Save migrated character")
+		var reopened:=Session.new();reopened.save_path=path;reopened.load_save()
+		check(reopened.state().learned_dances==[Lessons.SLEEVE,pair[1]] and reopened.state().coins==wallet,"Migrated lesson survives another save and reload")
+		reopened.free();migrated.free()
 
 func run() -> void:
 	if not OS.get_cmdline_user_args().has("--test"):quit(2);return
@@ -165,6 +197,7 @@ func run() -> void:
 	root.size=Vector2i(480,320);await settle(6)
 	await panel_layout("Chinese lessons 480x320")
 	await capture("zh-lessons-480")
+	await capture_revised_lessons("zh")
 	await key(KEY_ESCAPE)
 	root.size=Vector2i(640,480)
 	session.settings.language="en";session.apply_language()
@@ -185,6 +218,7 @@ func run() -> void:
 	await key(KEY_E)
 	await panel_layout("English 480x320")
 	await capture("en-lessons-480")
+	await capture_revised_lessons("en")
 	var balance: int=session.state().coins
 	session.state().coins=2
 	game.hud.rebuild();await settle()
@@ -234,6 +268,7 @@ func run() -> void:
 	var disk := Session.new();disk.save_path=session.save_path;disk.load_save()
 	check(disk.active_character_id==who.id and disk.state().learned_dances.size()==6 and disk.state().coins==balance,"Fresh session restores learned dances and exact balance from disk")
 	disk.free()
+	test_previous_repertoire(who.id)
 	var other: Dictionary=session.create_character("小松新生","panda","bow_rose")
 	check(other.ok and not Lessons.may_perform(session.state(),Lessons.DRUM),"Second character starts without lessons")
 	check(session.select_character(who.id).ok and session.state().learned_dances.size()==6 and session.state().coins==balance,"Switching back restores first character's paid repertoire")

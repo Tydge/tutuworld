@@ -1,0 +1,30 @@
+{
+  "build": 36,
+  "rolled_back_to_build_if_needed": 35,
+  "isolated_server_test_state_removed": true,
+  "local_paths_retired": [
+    "~/兔兔的世界-0.8.3/.qa-artifacts/b36/release",
+    "~/兔兔的世界-0.8.3/.qa-artifacts/b36/corrected",
+    "~/兔兔的世界-0.8.3/.qa-artifacts/b36/rejected-wording",
+    "~/兔兔的世界-0.8.3/.qa-artifacts/b36/superseded",
+    "~/兔兔的世界-0.8.3/.qa-artifacts/b36/stills",
+    "~/兔兔的世界-0.8.3/.qa-artifacts/b36/frames",
+    "~/兔兔的世界-0.8.3/.qa-artifacts/b36/final",
+    "~/兔兔的世界-0.8.3/.qa-artifacts/b36/public-city.pck",
+    "~/兔兔的世界-0.8.3/.qa-artifacts/b36/contact.jpg",
+    "~/兔兔的世界-0.8.3/.qa-artifacts/b36/contact-final.jpg",
+    "~/兔兔的世界-0.8.3/releases/0.8.3-build36/windows",
+    "~/Downloads/Tutu083Build36QA",
+    "~/兔兔的世界-0.8.3/tests/fixtures/spa_arrival_watch.gd.uid",
+    "~/兔兔的世界-0.8.3/tests/fixtures/spa_journey_trace.gd.uid",
+    "~/兔兔的世界-0.8.3/tests/spa_aegean_arrival.gd.uid",
+    "~/兔兔的世界-0.8.3/.godot/imported/jade_peacock.ogg-c4b1ff00e3f00693a9de7719b8f92de9.oggvorbisstr",
+    "~/兔兔的世界-0.8.3/.godot/imported/jade_peacock.ogg-c4b1ff00e3f00693a9de7719b8f92de9.md5",
+    "~/兔兔的世界-0.8.3/.godot/imported/jade_fish_lantern.ogg-e22a82879da955affea23f1e447d5c7e.oggvorbisstr",
+    "~/兔兔的世界-0.8.3/.godot/imported/jade_fish_lantern.ogg-e22a82879da955affea23f1e447d5c7e.md5",
+    "~/兔兔的世界/.godot/imported/jade_peacock.ogg-c4b1ff00e3f00693a9de7719b8f92de9.oggvorbisstr",
+    "~/兔兔的世界/.godot/imported/jade_peacock.ogg-c4b1ff00e3f00693a9de7719b8f92de9.md5",
+    "~/兔兔的世界/.godot/imported/jade_fish_lantern.ogg-e22a82879da955affea23f1e447d5c7e.oggvorbisstr",
+    "~/兔兔的世界/.godot/imported/jade_fish_lantern.ogg-e22a82879da955affea23f1e447d5c7e.md5"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "build": 36,
+  "verified": [
+    "macOS",
+    "Windows",
+    "update"
+  ],
+  "checks": [
+    "version",
+    "translated compact teacher heading",
+    "six distinct translated titles",
+    "six music durations match animation",
+    "three species silk resources",
+    "old lesson mapping",
+    "parasol and lion titles",
+    "final pipa turn"
+  ]
+}

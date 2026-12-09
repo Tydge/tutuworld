@@ -1,0 +1,76 @@
+{
+  "version": "0.8.3",
+  "build": 36,
+  "source": "93aca35",
+  "manifest_signature_verified": true,
+  "pack_sha256": {
+    "city.pck": "fe6059c282df9490456f36266f6315f24b7bd08704cd47815e8b40564fdee5b9",
+    "server.pck": "aedf260f287cd3bca7feaf2e4b6a2c279700f10403d6ad4f5bd24e4c7e6344ab"
+  },
+  "test_counts": {
+    "yujing_dance_pair": 84,
+    "yujing_dance_lessons": 275,
+    "language_switch_flow": 34,
+    "emote_flow": 1196,
+    "jade_city_flow": 198
+  },
+  "checks_passed": 1787,
+  "failures": 0,
+  "video_decode": {
+    "01_流云水袖.mp4": {
+      "frames": 504,
+      "mean_audio_dBFS": -11.5,
+      "sha256": "b5eea031f3564ec13187cb8c8e70aaab05792e82e7b1c82c79b1405ea39cc460"
+    },
+    "02_烟雨纸伞.mp4": {
+      "frames": 480,
+      "mean_audio_dBFS": -18.2,
+      "sha256": "5d82b2d3b79e085ad024c2f5bc2d253b68e4195218b5f0d43b09ef5a0ee0dc76"
+    },
+    "03_岭南醒狮.mp4": {
+      "frames": 360,
+      "mean_audio_dBFS": -20.6,
+      "sha256": "8fe1f0c6efb3c17c430e6edcfdd454b8382a2df58950ee54bf1071d78857a88c"
+    },
+    "玉京舞课_三舞重排.mp4": {
+      "frames": 1344,
+      "mean_audio_dBFS": -14.7,
+      "sha256": "689b44e583078e41d49f208f52922d6247ffd213ab225bd4a114f1923e976543"
+    }
+  },
+  "geometry": {
+    "bunny": {
+      "silk_frames": 504,
+      "edge_head_ratio_min": 1.071613,
+      "edge_floor_m_min": 0.053,
+      "consecutive_width_dot_min": 0.711582,
+      "last_to_first_max_m": 0.036234,
+      "canopy_frames": 480,
+      "canopy_head_ratio_min": 1.284928,
+      "canopy_intersecting_frames": 0,
+      "parasol_floor_m_min": 0.331623
+    },
+    "cat_teacher": {
+      "silk_frames": 504,
+      "edge_head_ratio_min": 1.203995,
+      "edge_floor_m_min": 0.053,
+      "consecutive_width_dot_min": 0.787775,
+      "last_to_first_max_m": 0.034355,
+      "canopy_frames": 480,
+      "canopy_head_ratio_min": 1.87949,
+      "canopy_intersecting_frames": 0,
+      "parasol_floor_m_min": 0.323238
+    },
+    "panda": {
+      "silk_frames": 504,
+      "edge_head_ratio_min": 1.144785,
+      "edge_floor_m_min": 0.053,
+      "consecutive_width_dot_min": 0.833997,
+      "last_to_first_max_m": 0.034365,
+      "canopy_frames": 480,
+      "canopy_head_ratio_min": 1.658165,
+      "canopy_intersecting_frames": 0,
+      "parasol_floor_m_min": 0.378298
+    }
+  }
+}

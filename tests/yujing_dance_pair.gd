@@ -74,6 +74,32 @@ func observe(message: Dictionary) -> void:
 			observer_actor.sync_emote(row)
 			observer_actor.animate_pose(1./60.)
 
+func test_previous_server_repertoire(post: Vector3) -> void:
+	var old := ["jade_peacock","jade_fish_lantern"]
+	var replacement := [Lessons.PARASOL,Lessons.LION]
+	for i in 2:
+		if not check((await request(i,"leave")).ok,"Leave before opening a build-35 checkpoint"):return
+		var record: Dictionary=server.records[ids[i]]
+		record.learned_dances=[old[i]]
+		record.coins=171+i
+		record.map_id="jade"
+		record.player_position=[post.x,post.y+.15,post.z+1.]
+	check(server.save_world(),"Write isolated server checkpoint with both legacy character records")
+	server.load_world()
+	for i in 2:
+		if not check((await request(i,"join",{"character":ids[i]})).ok,"Join with legacy-only server repertoire"):return
+		place(i,post+Vector3(.65 if i==0 else -.7,.09,.98))
+		if not check(await until(func():return server.pawns[ids[i]].can_emote()),"Migrated dancer is ready at the teacher"):return
+		var state: Dictionary=server.actors[ids[i]].state
+		var coins: int=state.coins
+		check((await request(i,"emote",{"id":replacement[i]})).ok,"Legacy owner may perform "+replacement[i])
+		check((await request(i,"emote",{"id":replacement[i]})).ok,"Legacy owner may stop "+replacement[i])
+		check(not (await request(i,"emote",{"id":replacement[1-i]})).ok,"The other legacy lesson stays locked")
+		check(not (await request(i,"learn_dance",{"dance":replacement[i]})).ok and state.coins==coins,"Legacy owner cannot be charged for the same course")
+		check(not (await request(i,"emote",{"id":old[i]})).ok,"Retired dance ID cannot be broadcast")
+		check((await request(i,"learn_dance",{"dance":Lessons.YANGGE})).ok and state.coins==coins-58,"Purchasing another course charges only that course")
+		check(replacement[i] in state.learned_dances and old[i] not in state.learned_dances,"New write preserves the inherited entitlement")
+
 func run() -> void:
 	if not OS.get_cmdline_user_args().has("--test"):quit(2);return
 	var auth_path:=OS.get_environment("TUTU_QA_AUTH_SCRIPT")
@@ -153,12 +179,13 @@ func run() -> void:
 		check((await request(i,"travel",{"destination":"city"})).ok,"Free ferry home")
 	place(0,Vector3(0,.14,9));place(1,Vector3(1.5,.14,10));reset_observer_scene()
 	if not check(await until(func():return server.pawns[ids[0]].can_emote()),"Dancer has landed after ferry travel"):await finish();return
-	var city_dance:=await request(0,"emote",{"id":Lessons.FISH})
+	var city_dance:=await request(0,"emote",{"id":Lessons.LION})
 	if not check(city_dance.ok,"A Yujing lesson starts on Island City"):await finish();return
-	check(await until(func():return observer_actor.emote==Lessons.FISH and observer_actor.dance_rig!=null),"Second client sees the Chinese dance on Island City")
+	check(await until(func():return observer_actor.emote==Lessons.LION and observer_actor.dance_rig!=null),"Second client sees the Chinese dance on Island City")
 	var steps: Array=[]
 	for k in range(1,5):
 		steps.append({"seq":int(own_motion.ack)+k,"direction":[1.,0.,0.],"running":false,"jump":false})
 	clients[0].send({"type":"motion","generation":own_motion.generation,"inputs":steps})
 	check(await until(func():return observer_actor.emote.is_empty() and observer_actor.dance_rig==null),"Motion input stops the dancer on the observing client")
+	await test_previous_server_repertoire(post)
 	await finish()

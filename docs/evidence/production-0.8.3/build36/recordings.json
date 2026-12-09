@@ -1,0 +1,27 @@
+{
+  "resolution": "1280x720",
+  "fps": 30,
+  "scene": "Hall_stage in jade_map.scn",
+  "audio": "Three in-game accompaniment tracks",
+  "clips": {
+    "jade_sleeves": {
+      "file": "01_流云水袖.mp4",
+      "frames": 504,
+      "seconds": 16.8,
+      "sha256": "b5eea031f3564ec13187cb8c8e70aaab05792e82e7b1c82c79b1405ea39cc460"
+    },
+    "jade_parasol": {
+      "file": "02_烟雨纸伞.mp4",
+      "frames": 480,
+      "seconds": 16.0,
+      "sha256": "5d82b2d3b79e085ad024c2f5bc2d253b68e4195218b5f0d43b09ef5a0ee0dc76"
+    },
+    "jade_lion": {
+      "file": "03_岭南醒狮.mp4",
+      "frames": 360,
+      "seconds": 12.0,
+      "sha256": "8fe1f0c6efb3c17c430e6edcfdd454b8382a2df58950ee54bf1071d78857a88c"
+    }
+  },
+  "compilation_frames": 1344
+}

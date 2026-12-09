@@ -1,0 +1,28 @@
+{
+  "version": "0.8.3",
+  "build": 36,
+  "pack_sha256": "fe6059c282df9490456f36266f6315f24b7bd08704cd47815e8b40564fdee5b9",
+  "endpoint": "wss://47.119.37.251/tutuworld/ws",
+  "clients": {
+    "zh": {
+      "dance_book_language": true,
+      "joined_existing_world": true,
+      "locale": true,
+      "peer_visible": true,
+      "returning_login": true,
+      "settings_picker": true,
+      "six_locked_dances": true,
+      "translated_ui": true
+    },
+    "en": {
+      "dance_book_language": true,
+      "joined_existing_world": true,
+      "locale": true,
+      "peer_visible": true,
+      "returning_login": true,
+      "settings_picker": true,
+      "six_locked_dances": true,
+      "translated_ui": true
+    }
+  }
+}

@@ -172,6 +172,72 @@ func rendered_tip(limb) -> Vector3:
 	var distal: Transform3D = skin.skeleton.get_bone_global_pose(1)*mesh.skin.get_bind_pose(1)
 	return mesh.to_global(distal*rest_tip)
 
+# Probe the two failures a wrist-only clearance check misses: a moving cuff
+# can brush the cheek with its hem, and a rotating umbrella can clip the floor.
+func prop_clearance(actor, id: String, age: float) -> Vector3:
+	const Score := Emotes.Score
+	var props=actor.dance_rig.stage_props
+	var head_space: Transform3D=actor.head.global_transform.affine_inverse()
+	var radii: Vector3=actor.rig_profile.head_radii
+	var result:=Vector3(INF,INF,1.)
+	if id==Score.L.SLEEVE:
+		var cloth=props.sleeves
+		if cloth.clip==null:return Vector3.ZERO
+		var frame:=posmod(roundi(age*30.),cloth.clip.FRAMES)
+		var rows: int=cloth.clip.ROWS
+		for side in 2:
+			for row in range(0,rows,2):
+				var index: int=(2*frame+side)*rows+row
+				var next: int=(2*((frame+1)%cloth.clip.FRAMES)+side)*rows+row
+				var width: Vector3=cloth.clip.widths[index]
+				result.z=minf(result.z,width.normalized().dot(cloth.clip.widths[next].normalized()))
+				for edge in [-1.,0.,1.]:
+					var point: Vector3=cloth.strips[side].to_global(cloth.clip.centers[index]+width*edge)
+					result.x=minf(result.x,((head_space*point)/radii).length())
+					result.y=minf(result.y,point.y)
+	if id==Score.L.PARASOL:
+		var parasol=props.parasol
+		for rib in 20:
+			for row in 5:
+				var point: Vector3=parasol.canopy.to_global(parasol.point(TAU*rib/20.,row/4.))
+				result.x=minf(result.x,((head_space*point)/radii).length())
+				result.y=minf(result.y,point.y)
+	return result
+
+func test_revised_props(actor, id: String, species: String) -> void:
+	const Score := Emotes.Score
+	var props=actor.dance_rig.stage_props
+	match id:
+		Score.L.SLEEVE:
+			var cloth=props.sleeves
+			if not is_instance_valid(cloth) or cloth.clip==null:
+				check(false,species+" loads its own silk animation from the release pack")
+				return
+			var rows: int=cloth.clip.ROWS
+			var total: int=cloth.clip.FRAMES
+			check(cloth.strips.size()==2 and cloth.clip.centers.size()==2*rows*total and cloth.clip.widths.size()==2*rows*total,species+" loads both silk sleeves and a complete baked cycle")
+			var error:=0.
+			var motion:=0.
+			for i in 2:
+				var start:=i*rows
+				var end:=((total-1)*2+i)*rows
+				for j in rows:
+					error=maxf(error,cloth.clip.centers[start+j].distance_to(cloth.clip.centers[end+j]))
+				motion=maxf(motion,cloth.clip.centers[start+rows-1].distance_to(cloth.clip.centers[(total+i)*rows+rows-1]))
+			check(error<.14 and motion>.22,species+" silk has a continuous wrap and moving hems")
+		Score.L.PARASOL:
+			var parasol=props.parasol
+			actor.dance_rig.apply(id,float(Score.DURATIONS[id])*1.001)
+			var folded: float=parasol.canopy.scale.x
+			actor.dance_rig.apply(id,float(Score.DURATIONS[id])*1.25)
+			check(parasol.canopy.scale.x>2.*folded and parasol.canopy.find_child("PlumBlossomPaper",true,false)!=null,species+" opens the painted folding parasol")
+		Score.L.LION:
+			check(not actor.head.visible and is_instance_valid(props.lion),species+" equips the lion mask")
+			actor.dance_rig.apply(id,float(Score.DURATIONS[id])*(1.+18.8/24.))
+			check(props.lion.greens.is_visible_in_tree(),species+" grips the greens during the final lion phrase")
+			actor.dance_rig.apply(id,float(Score.DURATIONS[id])*(1.+23.7/24.))
+			check(not props.lion.greens.visible,species+" releases the greens before the loop ends")
+
 func test_stage_dances() -> void:
 	const Score := Emotes.Score
 	const Outfit := preload("res://scripts/city/outfit.gd")
@@ -202,9 +268,12 @@ func test_stage_dances() -> void:
 			var min_foot_distance := INF
 			var opening: Array
 			var seam_error := 0.
+			var prop_margin:=Vector3(INF,INF,1.)
 			var frames := roundi(period/STEP)
 			for frame in range(frames*2+1):
 				actor.animate_pose(STEP)
+				if id in [Score.L.SLEEVE,Score.L.PARASOL] and frame>30 and frame<frames and (frame+1)%6==0:
+					prop_margin=prop_margin.min(prop_clearance(actor,id,actor.emote_age))
 				var p := Score.sample(id,actor.emote_age)
 				var contact := [p.left_step.y<.00001 and p.flight<.00001,p.right_step.y<.00001 and p.flight<.00001]
 				for side in 2:
@@ -241,7 +310,14 @@ func test_stage_dances() -> void:
 			check(period>=10. and seam_error<.002,species+" wraps a complete "+id+" score")
 			check(slip<.001 and floor_error<.001,species+" plants the rendered paws in "+id+" slip="+str(slip)+" floor="+str(floor_error))
 			check(worst_scale<.0001 and min_clearance>0.,species+" preserves limb size and clears the floor in "+id)
+			if id in [Score.L.SLEEVE,Score.L.PARASOL]:
+				check(prop_margin.x>=1. and prop_margin.y>=0.,species+" keeps "+id+" dance prop clear of the head and floor")
+			if id==Score.L.SLEEVE:check(prop_margin.z>0.,species+" avoids an inverted silk edge between frames")
+			var equipped: Node = actor.dance_rig.stage_props
+			if equipped!=null: test_revised_props(actor,id,species)
 			actor.trigger_emote(id)
+			if Score.Yujing.ARMS.has(id):
+				check(not is_instance_valid(equipped) and actor.head.visible,species+" removes dance props and restores the head after "+id)
 			check(actor.dance_rig==null and not actor.visual.has_node("SilkFan") and absf(angle_difference(actor.visual_heading(),.82))<.001,species+" exits "+id+" facing the original heading")
 			for part in original:
 				check([part.mesh,part.skin,part.skeleton]==original[part] and not part.has_node("DanceJoints"),species+" restores original skin and outline")
