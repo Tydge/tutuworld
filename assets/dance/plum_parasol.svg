@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+ <radialGradient id="paper"><stop stop-color="#fae4bc"/><stop offset=".76" stop-color="#f3d5b1"/><stop offset="1" stop-color="#d99489"/></radialGradient>
+ <g id="flower"><g fill="#b74f60"><ellipse cy="-5" rx="4.2" ry="5.3"/><ellipse cy="-5" rx="4.5" ry="5.6" transform="rotate(72)"/><ellipse cy="-5" rx="4" ry="5" transform="rotate(144)"/><ellipse cy="-5" rx="4.6" ry="5.2" transform="rotate(216)"/><ellipse cy="-5" rx="4" ry="5.3" transform="rotate(288)"/></g><circle r="2.6" fill="#f4cb82"/></g>
+ <g id="spray"><path d="M-8 16 Q29 -2 52 -33 M12 7 Q26 -15 23 -33 M36 -17 Q57 -17 72 -34" fill="none" stroke="#765651" stroke-width="2.6" stroke-linecap="round"/><use href="#flower" x="11" y="8"/><use href="#flower" x="24" y="-20"/><use href="#flower" x="46" y="-26"/><use href="#flower" x="62" y="-25"/><circle cx="24" cy="-34" r="3.4" fill="#a34954"/><circle cx="72" cy="-35" r="3.6" fill="#c26173"/></g>
+</defs>
+<rect width="512" height="512" fill="url(#paper)"/>
+<g fill="none"><circle cx="256" cy="256" r="246" stroke="#a34e59" stroke-width="6"/><circle cx="256" cy="256" r="239" stroke="#efd198" stroke-width="2"/><circle cx="256" cy="256" r="53" stroke="#c69272" stroke-width="2"/></g>
+<path d="M32 402 Q77 375 91 335 Q109 294 149 275 Q181 259 197 236 M92 338 Q121 351 152 321 M114 295 Q107 267 124 233 M154 273 Q167 248 165 221" fill="none" stroke="#72534f" stroke-width="5.8" stroke-linecap="round"/>
+<use href="#spray" transform="translate(123 332) rotate(12)"/><use href="#spray" transform="translate(118 255) rotate(-42) scale(.82)"/><use href="#spray" transform="translate(154 270) rotate(-18)"/><use href="#spray" transform="translate(79 355) rotate(-72) scale(.85)"/><use href="#spray" transform="translate(181 250) scale(.7)"/><use href="#spray" transform="translate(431 126) rotate(162) scale(.85)"/><use href="#spray" transform="translate(408 142) rotate(139) scale(.55)"/>
+</svg>

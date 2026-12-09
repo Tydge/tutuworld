@@ -11,8 +11,8 @@ const WALTZ := Ballroom.WALTZ
 const BALLET := "dance_ballet"
 const STREET := "dance_street"
 const CLOUD := "dance_cloud"
-const DURATIONS := {BALLET: 12.0, STREET: 40.0 / 3.0, CLOUD: 14.4, CHA: 12., SAMBA: 14.4, WALTZ: 12.6, L.SLEEVE:16.8, L.DRUM:11.6, L.PIPA:16.4, L.YANGGE:10.4, L.PEACOCK:15.6, L.FISH:12.4}
-const BEATS := {BALLET: 24.0, STREET: 32.0, CLOUD: 24.0, CHA: 24., SAMBA: 24., WALTZ: 36., L.SLEEVE:24., L.DRUM:24., L.PIPA:24., L.YANGGE:16., L.PEACOCK:20., L.FISH:20.}
+const DURATIONS := {BALLET: 12.0, STREET: 40.0 / 3.0, CLOUD: 14.4, CHA: 12., SAMBA: 14.4, WALTZ: 12.6, L.SLEEVE:16.8, L.DRUM:11.6, L.PIPA:16.4, L.YANGGE:10.4, L.PARASOL:16., L.LION:12.}
+const BEATS := {BALLET: 24.0, STREET: 32.0, CLOUD: 24.0, CHA: 24., SAMBA: 24., WALTZ: 36., L.SLEEVE:24., L.DRUM:24., L.PIPA:24., L.YANGGE:16., L.PARASOL:24., L.LION:24.}
 const O := Vector3.ZERO
 const LOW := Vector3(-65, 28, 24)
 const OPEN := Vector3(-5, 16, 5)
@@ -213,10 +213,9 @@ static func sample(id: String, age: float) -> Frame:
 	p.right_arm = a[2].lerp(b[2],smoothstep(0.,1.,t-lead*sin(PI*t)))
 	p.torso = a[3].lerp(b[3],eased)
 	p.gaze = a[4].lerp(b[4],smoothstep(0.,1.,t-.10*sin(PI*t)))
-	if Ballroom.STEPS.has(id) or id == L.FISH:
-		var steps: Array = Yujing.FISH_CONTACTS if id == L.FISH else Ballroom.STEPS[id]
+	if Ballroom.STEPS.has(id):
+		var steps: Array = Ballroom.STEPS[id]
 		Ballroom.feet(p,id,beat,interval(steps,beat),steps)
-		if id == L.FISH: Yujing.detail(p,id,beat)
 		p.ear = deg_to_rad(.42*p.gaze.x - 17.*(1.-p.extension))
 		return p
 	var feet: Array = Yujing.FEET[id] if Yujing.FEET.has(id) else FEET[id]

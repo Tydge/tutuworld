@@ -82,6 +82,9 @@ func record() -> void:
 	for i in 5:await process_frame
 	var index := 0
 	for id: String in Score.Yujing.ARMS:
+		if "--revised" in args and id not in [Score.L.SLEEVE,Score.L.PARASOL,Score.L.LION]:
+			index+=1
+			continue
 		var folder := output.path_join(id)
 		DirAccess.make_dir_recursive_absolute(folder)
 		var actor := Animals.create(Cast[index][0])
@@ -99,7 +102,8 @@ func record() -> void:
 		camera.attributes=lens
 		camera.position=actor.position+Vector3(1.55 if id==Score.L.PIPA else -1.65,height+.82,7.7)
 		camera.look_at(actor.position+Vector3(0,height-.10,0))
-		camera.set_orthogonal(4.55 if Cast[index][0]=="bunny" else 3.84,.05,100.)
+		var span := 4.8 if id in [Score.L.LION,Score.L.SLEEVE] else (4.32 if id==Score.L.PARASOL else (4.55 if Cast[index][0]=="bunny" else 3.84))
+		camera.set_orthogonal(span,.05,100.)
 		camera.reset_physics_interpolation()
 		actor.reset_physics_interpolation()
 		for warmup in 3:

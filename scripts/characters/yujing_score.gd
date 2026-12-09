@@ -105,47 +105,87 @@ const YANGGE_FEET := [
 	[12,Vector3(-.73,0,.74),Z,.73,.61],[13,Vector3(-.55,.47,.15),Z,.95,.92],[14,Vector3(-.29,0,.13),Vector3(.53,.49,.26),-.95,.92],
 	[15,Vector3(-.29,0,.13),Z,.72,.69],[16,Z,Z,-.68,.73]
 ]
-const NECK := Vector3(15,32,30)
-const FOLDED := Vector3(-49,61,-31)
-const PEACOCK := [
-	[0,FOLDED,NECK,Vector3(3,14,-16),Vector3(-9,-16,21)],[2,FOLDED,OFFER,Vector3(16,19,-29),Vector3(16,-18,-24)],
-	[3.2,TRAIL,Vector3(-31,19,58),Vector3(25,20,-33),Vector3(22,-21,-27)],
-	[4,TRAIL,OFFER,Vector3(19,18,-29),Vector3(-4,-16,21)],[5.5,WING,NECK,Vector3(-8,17,-26),Vector3(-18,-19,30)],
-	[7,ARCH,WING,Vector3(-12,-18,24),Vector3(-12,20,-27)],[8.5,FOLDED,FOLDED,Vector3(12,-10,18),Vector3(5,15,25)],
-	[10,NECK,FOLDED,Vector3(4,-19,29),Vector3(-16,21,-27)],[11.3,OFFER,TRAIL,Vector3(23,-17,29),Vector3(19,16,26)],
-	[12,NECK,TRAIL,Vector3(10,-18,23),Vector3(-13,17,-28)],[14,ARCH,ARCH,Vector3(-11,4,4),Vector3(-16,-4,15)],
-	[16,WING,WING,Vector3(-7,-10,7),Vector3(-10,12,-20)],[17.5,TRAIL,NECK,Vector3(11,15,-24),Vector3(-11,-17,24)],
-	[19,FOLDED,OFFER,Vector3(14,18,-21),Vector3(13,-15,-17)],[20,FOLDED,NECK,Vector3(3,14,-16),Vector3(-9,-16,21)]
+# The parasol is tilted across the shoulder, swept down to skim the street,
+# then carried outward while the free heel draws up behind the standing knee.
+const SHELTER := Vector3(12,5,3)
+const DIP := Vector3(-21,12,8)
+const TURN := Vector3(-7,22,3)
+const PARASOL := [
+	[0,TRAIL,DIP,Vector3(10,12,-23),Vector3(5,-11,-24)],
+	[2.4,OFFER,SHELTER,Vector3(-9,18,-31),Vector3(-12,-12,28)],
+	[4.1,WING,SHELTER,Vector3(-13,20,-37),Vector3(-18,-14,34)],
+	[5.4,GATHER,DIP,Vector3(22,-13,30),Vector3(18,12,-28)],
+	[6.3,ARCH,TRAIL,Vector3(10,-17,36),Vector3(2,12,-29)],
+	[8.2,OFFER,TURN,Vector3(-12,14,-28),Vector3(-9,-11,30)],
+	[9.1,TRAIL,SHELTER,Vector3(-6,17,-30),Vector3(-13,-12,30)],
+	[11.4,ARCH,TURN,Vector3(-7,13,-22),Vector3(-16,-10,-28)],
+	[12.5,LOW,DIP,Vector3(21,-11,32),Vector3(11,10,26)],
+	[14.1,GATHER,DIP,Vector3(17,-18,36),Vector3(7,13,-34)],
+	[15.4,OFFER,TURN,Vector3(-5,14,-28),Vector3(-12,-11,26)],
+	[17.3,WING,SHELTER,Vector3(-11,16,-30),Vector3(-12,-11,35)],
+	[19.0,CREST,TURN,Vector3(-9,12,-20),Vector3(-15,-8,-26)],
+	[20.1,TRAIL,OFFER,Vector3(13,-12,34),Vector3(8,10,31)],
+	[21.1,LOW,DIP,Vector3(23,-18,38),Vector3(15,12,36)],
+	[22.5,OFFER,TURN,Vector3(-7,18,-28),Vector3(-10,-12,25)],
+	[24,TRAIL,DIP,Vector3(10,12,-23),Vector3(5,-11,-24)]
 ]
-const PEACOCK_FEET := [
-	[0,Z,Z,-.55,.72],[2,Z,Vector3(.26,0,.52),-.7,.62],[3.2,Z,Vector3(.26,0,.52),.62,.52],
-	[4,Z,Vector3(.26,0,.52),.8,.65],[5.5,Vector3(-.39,.66,-.5),Vector3(.26,0,.52),1,.89],
-	[7,Vector3(-.60,.71,-.32),Vector3(.26,0,.52),1,.93],[8.5,Vector3(-.45,0,.14),Vector3(.26,0,.52),-.7,.61],
-	[10,Vector3(-.45,0,.14),Vector3(.29,.47,-.43),-.9,.82],[11.3,Vector3(-.45,0,.14),Z,-.7,.52],
-	[12,Vector3(-.45,0,.14),Z,-.9,.67],[14,Vector3(-.45,0,.14),Vector3(.53,.78,-.5),-1,.96],
-	[16,Vector3(-.45,0,.14),Vector3(.57,.72,-.41),-1,.91],[17.5,Vector3(-.45,0,.14),Z,.68,.64],
-	[19,Z,Z,.65,.57],[20,Z,Z,-.55,.72]
+const PARASOL_FEET := [
+	[0,Z,Z,-.5,.74],[1.2,Z,Vector3(.55,0,.52),.76,.67],
+	[2.4,Vector3(-.32,.55,-.54),Vector3(.55,0,.52),1,.96],
+	[4.1,Vector3(-.32,.55,-.54),Vector3(.55,0,.52),1,.94],
+	[5.4,Vector3(-.55,0,.33),Vector3(.55,0,.52),-.8,.54],
+	[6.3,Vector3(-.55,0,.33),Z,-.84,.72],[7.3,Vector3(-.55,0,.33),Vector3(.51,0,-.22),.75,.65],
+	[8.2,Vector3(-.34,.60,-.48),Vector3(.51,0,-.22),1,.96],
+	[11.4,Vector3(-.34,.60,-.48),Vector3(.51,0,-.22),1,.96],
+	[12.5,Vector3(-.40,0,.45),Vector3(.51,0,-.22),-.86,.52],
+	[14.1,Vector3(-.40,0,.45),Vector3(.34,0,.57),.77,.70],
+	[15.4,Z,Vector3(.34,0,.57),-.7,.84],
+	[16.2,Z,Vector3(.30,.57,-.43),-.98,.93],[19,Z,Vector3(.30,.57,-.43),-.98,.94],
+	[20.1,Z,Vector3(.51,0,.35),.77,.74],[21.1,Vector3(-.31,0,.49),Vector3(.51,0,.35),-.74,.59],
+	[22.5,Vector3(-.31,0,.49),Z,.76,.82],[24,Z,Z,-.5,.74]
 ]
-const FISH := [
-	[0,TRAIL,OFFER,Vector3(8,8,-21),Vector3(2,-7,-24)],[2,GATHER,LOW,Vector3(23,16,-32),Vector3(17,-13,-29)],
-	[3.5,WING,ARCH,Vector3(-12,-12,17),Vector3(-18,9,12)],[5,OFFER,WING,Vector3(7,-15,30),Vector3(-4,11,28)],
-	[6.5,GATHER,OFFER,Vector3(17,16,-25),Vector3(10,-11,-28)],[8,TRAIL,CREST,Vector3(-9,12,-17),Vector3(-16,-8,-23)],
-	[10,WING,WING,Vector3(-8,-13,21),Vector3(-12,10,25)],[12,GATHER,LOW,Vector3(19,14,-31),Vector3(15,-11,-27)],
-	[13.5,TRAIL,ARCH,Vector3(-12,16,-24),Vector3(-18,-12,-28)],[15,OFFER,WING,Vector3(4,-11,32),Vector3(-5,9,31)],
-	[17,LOW,OFFER,Vector3(13,14,-26),Vector3(6,-10,-29)],[18.5,ARCH,CREST,Vector3(-10,-7,11),Vector3(-15,5,17)],
-	[20,TRAIL,OFFER,Vector3(8,8,-21),Vector3(2,-7,-24)]
+# A solo lion's three tests of the greens: sniff, retreat, pounce. Gestures
+# switch from short asymmetrical head checks to a held airborne extension.
+const PAWS := Vector3(-19,65,54)
+const PROWL := Vector3(-48,47,48)
+const LION := [
+	[0,PROWL,PROWL,Vector3(19,2,0),Vector3(12,0,0)],
+	[1,PAWS,PROWL,Vector3(-8,12,-25),Vector3(-12,-6,-34)],
+	[2.4,PROWL,PAWS,Vector3(-6,-13,28),Vector3(-9,7,36)],
+	[3.2,PAWS,PAWS,Vector3(7,0,0),Vector3(-12,0,0)],
+	[4.1,PROWL,PROWL,Vector3(24,8,-15),Vector3(19,-5,-18)],
+	[5.5,TRAIL,PAWS,Vector3(22,17,-31),Vector3(17,-8,-24)],
+	[7,PAWS,PROWL,Vector3(10,-15,33),Vector3(-5,8,38)],
+	[8.3,PROWL,PROWL,Vector3(27,0,0),Vector3(19,0,0)],
+	[9.1,WING,ARCH,Vector3(-14,-12,24),Vector3(-18,8,26)],
+	[10.5,PAWS,PAWS,Vector3(22,2,0),Vector3(15,0,0)],
+	[12,PROWL,PAWS,Vector3(-12,-15,34),Vector3(-16,10,34)],
+	[13,PAWS,PROWL,Vector3(-6,16,-32),Vector3(-13,-10,-37)],
+	[14.2,PROWL,PROWL,Vector3(28,0,0),Vector3(22,0,0)],
+	[15.4,ARCH,WING,Vector3(-17,10,-18),Vector3(-20,-6,-20)],
+	[17.1,PAWS,PAWS,Vector3(24,-6,9),Vector3(15,4,12)],
+	[18.4,PROWL,PROWL,Vector3(30,0,0),Vector3(22,0,0)],
+	[19.2,PAWS,PAWS,Vector3(-18,0,0),Vector3(-18,0,0)],
+	[20.2,ARCH,TRAIL,Vector3(-8,16,-28),Vector3(-14,-9,-32)],
+	[21.1,TRAIL,ARCH,Vector3(-8,-16,28),Vector3(-14,9,32)],
+	[22.7,PAWS,PAWS,Vector3(-13,0,0),Vector3(-18,0,0)],
+	[24,PROWL,PROWL,Vector3(19,2,0),Vector3(12,0,0)]
 ]
-# Alternating contacts trace a figure eight, with a pause where the lantern
-# dives, short pursuit steps in the middle and a longer glide into the catch.
-const FISH_CONTACTS := [
-	[0,0,0,0],[1,-.37,.24,-17],[2,-.68,.64,-26],[3.5,-.88,.9,6],[4,-.58,1.13,34],[4.5,-.24,1.10,62],
-	[5,.08,.92,86],[5.5,.35,.66,125],[6,.54,.35,165],[6.5,.66,.03,190],[7.5,.94,-.27,210],
-	[8,1.13,-.49,235],[8.5,1.22,-.75,258],[9,1.05,-.98,279],[9.5,.73,-1.07,302],[10,.45,-.85,333],
-	[11,.18,-.54,358],[12,-.12,-.16,383],[13.5,-.49,.16,402],[14,-.70,.36,379],[14.5,-.95,.25,354],
-	[15,-1.06,-.06,326],[15.5,-.89,-.39,309],[16,-.59,-.56,302],[17,-.29,-.47,318],[18.5,-.14,-.23,341],[20,0,0,360]
+const LION_FEET := [
+	[0,Z,Z,0,.57],[1,Z,Vector3(.34,.75,.46),-.95,.92],[2,Z,Vector3(.34,0,.46),.75,.59],
+	[2.4,Vector3(-.25,.67,.42),Vector3(.34,0,.46),.98,.90],[3.2,Vector3(-.47,0,.49),Vector3(.34,0,.46),-.68,.63],
+	[4.1,Vector3(-.47,0,.49),Vector3(.47,0,-.19),.70,.54],[5.5,Vector3(-.33,.36,-.49),Vector3(.47,0,-.19),.96,.73],
+	[6.4,Z,Vector3(.47,0,-.19),-.72,.59],[7,Z,Vector3(.3,.65,.5),-.97,.87],[8.3,Z,Vector3(.37,0,.41),.45,.52],
+	[9.1,Vector3(-.47,.27,-.38),Vector3(.48,.43,.46),0,.91],
+	[10.5,Vector3(-.53,0,.41),Vector3(.46,0,.49),-.6,.52],[12,Vector3(-.53,0,.41),Vector3(.4,.72,-.19),-.98,.92],
+	[13,Vector3(-.53,0,.41),Vector3(.43,0,-.26),.72,.66],[14.2,Vector3(-.36,0,-.31),Vector3(.43,0,-.26),0,.52],
+	[15.4,Vector3(-.50,.36,.47),Vector3(.53,.30,-.47),0,.95],[17.1,Vector3(-.52,0,.46),Vector3(.48,0,.37),.63,.53],
+	[18.4,Z,Vector3(.48,0,.37),-.76,.50],[19.2,Z,Vector3(.30,.71,.55),-.97,.94],
+	[20.2,Z,Vector3(.41,0,.24),.78,.65],[21.1,Vector3(-.38,.61,-.41),Vector3(.41,0,.24),.96,.89],
+	[22.0,Vector3(-.37,0,.25),Vector3(.41,0,.24),-.75,.69],[22.7,Vector3(-.37,0,.25),Z,.72,.91],[24,Z,Z,0,.57]
 ]
-const ARMS := {L.SLEEVE:SLEEVE,L.DRUM:DRUM,L.PIPA:PIPA,L.YANGGE:YANGGE,L.PEACOCK:PEACOCK,L.FISH:FISH}
-const FEET := {L.SLEEVE:SLEEVE_FEET,L.DRUM:DRUM_FEET,L.PIPA:PIPA_FEET,L.YANGGE:YANGGE_FEET,L.PEACOCK:PEACOCK_FEET}
+const ARMS := {L.SLEEVE:SLEEVE,L.DRUM:DRUM,L.PIPA:PIPA,L.YANGGE:YANGGE,L.PARASOL:PARASOL,L.LION:LION}
+const FEET := {L.SLEEVE:SLEEVE_FEET,L.DRUM:DRUM_FEET,L.PIPA:PIPA_FEET,L.YANGGE:YANGGE_FEET,L.PARASOL:PARASOL_FEET,L.LION:LION_FEET}
 const DRUM_LEFT := [1.,3.,4.5,6.,7.5,9.,10.5,13.,14.,16.,17.,18.5,19.5,20.5,21.5,23.]
 const DRUM_RIGHT := [.5,2.,4.,5.5,7.,8.,10.,12.75,13.5,15.75,16.5,18.,19.,20.,21.,21.75,23.]
 
@@ -160,6 +200,13 @@ static func detail(p, id: String, beat: float) -> void:
 	match id:
 		L.SLEEVE:
 			p.spin = -TAU*smoothstep(10.,12.55,beat)
+			# Dip the elbow before the throw; the upper arm opens before the wrist unfolds.
+			var l := sleeve_flick(beat,0.)
+			var r := sleeve_flick(beat,1.)
+			p.left_arm.x += 15.*minf(l,0.)
+			p.left_arm.y -= 4.*l
+			p.right_arm.x += 15.*minf(r,0.)
+			p.right_arm.y -= 4.*r
 			p.left_arm.z += 8.*sin(beat*PI/3.)
 			p.right_arm.y -= 9.*sin(beat*PI/3.)
 		L.DRUM:
@@ -175,19 +222,27 @@ static func detail(p, id: String, beat: float) -> void:
 			p.torso.y += 5.*sin(beat*PI)
 			p.extension -= .07*pow(sin(beat*PI),2.)
 			p.torso.z = p.torso.z*.75+8.*sin(beat*PI/4.)
-		L.PEACOCK:
-			p.gaze.z += 7.*sin(beat*PI)
-			p.left_arm.y += 5.*sin(beat*PI*.8)
-			p.right_arm.y -= 5.*sin(beat*PI*.8)
-			p.torso.z += 16.*(smoothstep(3.5,6.,beat)-smoothstep(8.,10.,beat))-14.*(smoothstep(11.,14.,beat)-smoothstep(17.,20.,beat))
-		L.FISH:
-			p.left_step *= Vector3(.82,1.,.82)
-			p.right_step *= Vector3(.82,1.,.82)
-			p.torso *= Vector3(.78,.78,.57)
-			p.extension = .84+.11*pow(sin(beat*PI),2.)
-			p.right_arm.z += 10.*sin(beat*PI/2.)
+		L.PARASOL:
+			p.spin = TAU*(smoothstep(8.35,11.25,beat)-smoothstep(16.35,18.85,beat))
+			p.gaze.z -= 19.*sin(p.spin)
+		L.LION:
+			p.left_step *= Vector3(.80,.88,.80)
+			p.right_step *= Vector3(.80,.88,.80)
+			p.extension = maxf(.63,p.extension)
+			p.torso *= Vector3(.81,.84,.87)
+			p.flight = jump(beat,8.55,9.95,.53)+jump(beat,14.55,16.5,.84)
+			p.gaze.y += 8.*sin(beat*TAU)*(smoothstep(4.,5.,beat)-smoothstep(6.5,7.5,beat))
 
 static func jump(beat: float, start: float, end: float, height: float) -> float:
 	var t := clampf((beat-start)/(end-start),0.,1.)
 	return 4.*t*(1.-t)*height
 
+
+const SLEEVE_CASTS := [[1.9,0],[3.45,1],[5.1,0],[6.85,0],[7.15,1],[9.9,0],[10.65,1],[11.6,0],[13.3,1],[14.6,0],[15.9,1],[16.65,0],[18.1,1],[20.7,0],[22.1,1]]
+static func sleeve_flick(beat: float, side: float) -> float:
+	var amount := 0.
+	for key in SLEEVE_CASTS:
+		if key[1] != side: continue
+		var t := fposmod(beat-float(key[0])+12.,24.)-12.
+		amount += exp(-pow((t-.02)/.30,2.))-.57*exp(-pow((t+.38)/.23,2.))
+	return amount

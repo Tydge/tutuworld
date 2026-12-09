@@ -127,6 +127,8 @@ var legs: Array[Limb] = []
 var hip: Vector3
 const YujingProps := preload("res://scripts/characters/yujing_props.gd")
 var stage_props: YujingProps
+var masked_head: Node3D
+var head_was_visible := true
 var fan: Node3D
 var foot_radius: float
 var entry: Array[Quaternion] = []
@@ -139,6 +141,10 @@ func _init(animal: CharacterBody3D) -> void:
 		stage_props = preload("res://scripts/characters/yujing_props.gd").new()
 		actor.visual.add_child(stage_props)
 		stage_props.setup(actor.emote,actor.rig_profile)
+		if actor.emote == Score.L.LION:
+			masked_head = actor.head
+			head_was_visible = masked_head.visible
+			masked_head.hide()
 	var grip: Vector3 = actor.rig_profile.grip_offset
 	arms.append(Limb.new(actor.left_arm,Vector3(-grip.x,grip.y,grip.z)))
 	arms.append(Limb.new(actor.right_arm,grip))
@@ -156,6 +162,7 @@ func refit() -> void:
 
 func release() -> void:
 	if is_instance_valid(stage_props):stage_props.free()
+	if is_instance_valid(masked_head): masked_head.visible = head_was_visible
 	if is_instance_valid(fan):
 		fan.free()
 	actor.wardrobe_changed.disconnect(refit)
@@ -193,7 +200,7 @@ func apply(id: String,age: float) -> void:
 	var step_scale := Vector3(.78,1.,.83)*strength
 	var steps := [pose.left_step*step_scale, pose.right_step*step_scale]
 	var share := .5+.5*pose.weight*strength
-	var ballroom := Score.Ballroom.STEPS.has(id) or id == Score.L.FISH
+	var ballroom := Score.Ballroom.STEPS.has(id)
 	var feet: Array[Vector3] = []
 	for i in 2:
 		var rest: Vector3 = legs[i].pivot.position + legs[i].end
@@ -204,7 +211,7 @@ func apply(id: String,age: float) -> void:
 		rest.y = foot_radius + pose.flight*strength
 		feet.append(rest + steps[i]*length_)
 	var pivot := feet[0].lerp(feet[1],share)
-	if id in [Score.L.PIPA,Score.L.SLEEVE] and not is_zero_approx(pose.spin):
+	if id in [Score.L.PIPA,Score.L.SLEEVE,Score.L.PARASOL] and not is_zero_approx(pose.spin):
 		pivot = feet[1] if pose.left_step.y > pose.right_step.y else feet[0]
 	var spin := Basis(Vector3.UP,pose.spin)
 	# Stage targets stay put under torso twists. During a complete turn only

@@ -4,15 +4,16 @@ const SLEEVE := "jade_sleeves"
 const DRUM := "jade_waist_drum"
 const PIPA := "jade_pipa"
 const YANGGE := "jade_yangge"
-const PEACOCK := "jade_peacock"
-const FISH := "jade_fish_lantern"
+const PARASOL := "jade_parasol"
+const LION := "jade_lion"
+const PREVIOUS := {"jade_peacock": PARASOL, "jade_fish_lantern": LION}
 const COURSES := {
 	SLEEVE: ["流云水袖", 68, "拂袖贴水，转腰抛出双弧，再把长袖拢回怀中。"],
 	DRUM: ["安塞腰鼓", 88, "左右槌轮击，蹬地腾跃，落脚后以一串密鼓收势。"],
 	PIPA: ["敦煌反弹琵琶", 96, "抱琴引步，拧身背琴，屈膝勾足亮出壁画中的剪影。"],
 	YANGGE: ["东北双花秧歌", 58, "踩着十字步扭身逗花，两方彩巾一高一低翻腕对转。"],
-	PEACOCK: ["傣家孔雀舞", 78, "沉膝折腰，探颈饮水，提起一足缓缓展翅。"],
-	FISH: ["江南鱼灯舞", 76, "引灯探水，催鱼摆尾，踏着碎步绕出一个回环。"],
+	PARASOL: ["烟雨纸伞", 78, "伞沿拂过肩头，侧步探雨，独脚旋身后回眸收伞。"],
+	LION: ["岭南醒狮", 76, "闻鼓醒狮，低伏试青，纵身一跃，抖鬃吐青。"],
 }
 const TEACHER := "JadeDanceTeacher"
 const POSITION_IN_THEATRE := Vector3(-2.55, .12, 1.75)
@@ -23,12 +24,15 @@ const COME_CLOSER := "请到枕河戏楼里，站到舞师绫音面前。"
 static func valid_repertoire(raw: Variant) -> Array:
 	var learned := []
 	if raw is Array:
+		var owned := {}
+		for entry in raw:
+			if entry is String: owned[PREVIOUS.get(entry,entry)] = true
 		for id in COURSES:
-			if id in raw: learned.append(id)
+			if owned.has(id): learned.append(id)
 	return learned
 
 static func may_perform(state: Dictionary, id: String) -> bool:
-	return not COURSES.has(id) or id in state.get("learned_dances", [])
+	return not COURSES.has(id) or id in valid_repertoire(state.get("learned_dances", []))
 
 static func at_teacher(city, actor: CharacterBody3D) -> bool:
 	if city.map_id != "jade" or not city.targets.has(TEACHER): return false

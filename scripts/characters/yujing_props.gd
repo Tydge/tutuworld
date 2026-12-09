@@ -1,5 +1,5 @@
 extends Node3D
-## Lightweight stage pieces attached to the solved paw tips. Cloth and fish
+## Lightweight stage pieces attached to the solved paw tips. Cloth and prop
 ## articulation run from the same emote age as the feet on spectator clients.
 const G := preload("res://scripts/geometry.gd")
 const L := preload("res://scripts/jade/dance_lessons.gd")
@@ -7,9 +7,11 @@ const Music := preload("res://scripts/characters/yujing_score.gd")
 var dance: String
 var hands: Array[Node3D] = []
 var drum: Node3D
-var tail: Node3D
-var silk: Array[MeshInstance3D] = []
+var parasol: Node3D
+var lion: Node3D
+var sleeves: Node3D
 var drum_length := .38
+var head_center: Vector3
 var body_depth: float
 var hip_y: float
 static var fabric: StandardMaterial3D
@@ -32,16 +34,16 @@ static func textile() -> StandardMaterial3D:
 
 func setup(id: String, profile) -> void:
 	dance = id
+	head_center = profile.head_center
 	body_depth = profile.body_radii.z
 	hip_y = profile.body_center.y-.13
 	for i in 2:
 		hands.append(joint(self))
 	match dance:
 		L.SLEEVE:
-			for i in 2:
-				var strip := G.mesh(hands[i],ImmediateMesh.new(),Vector3.ZERO,textile(),"WaterSleeve")
-				strip.custom_aabb = AABB(Vector3(-2,-2,-2),Vector3(4,4,4))
-				silk.append(strip)
+			sleeves = preload("res://scripts/characters/water_silk.gd").new()
+			add_child(sleeves)
+			sleeves.setup(profile.species_id)
 		L.DRUM:
 			make_drum()
 			for baton in hands:
@@ -52,9 +54,14 @@ func setup(id: String, profile) -> void:
 		L.YANGGE:
 			for hand in hands:
 				G.mesh(hand,kerchief(),Vector3.ZERO,textile(),"SilkFlower")
-		L.PEACOCK:
-			for i in 2: make_plumes(hands[i],-1. if i==0 else 1.)
-		L.FISH: make_fish(hands[1])
+		L.PARASOL:
+			parasol = preload("res://scripts/characters/paper_parasol.gd").new()
+			hands[1].add_child(parasol)
+			parasol.setup()
+		L.LION:
+			lion = preload("res://scripts/characters/lion_costume.gd").new()
+			add_child(lion)
+			lion.setup(profile)
 
 func make_drum() -> void:
 	drum = joint(self,Vector3(0,hip_y,body_depth+.19))
@@ -114,80 +121,12 @@ static func kerchief() -> ArrayMesh:
 	kerchief_mesh = st.commit()
 	return kerchief_mesh
 
-func make_plumes(hand: Node3D, side: float) -> void:
-	for i in 3:
-		var plume := joint(hand)
-		plume.rotation.z = -side*deg_to_rad(27.+i*22.)
-		var len_ := .16+i*.025
-		G.capsule(plume,Vector3.ZERO,Vector3.UP*len_,.008,G.mat("b69948"))
-		var at := Vector3.UP*len_
-		G.ball(plume,at,Vector3(.043,.093,.014),G.mat("287c70"))
-		G.ball(plume,at+Vector3(0,.015,.012),Vector3(.030,.045,.009),G.mat("cfab50"))
-		G.ball(plume,at+Vector3(0,.018,.020),Vector3(.021,.030,.007),G.mat("204d70"))
-
-func make_fish(grip: Node3D) -> void:
-	var red := G.mat("e75a38",.75,.23)
-	var gold := G.mat("ffbf65",.8,.3)
-	G.capsule(grip,Vector3(0,-.10,0),Vector3(0,.39,0),.018,G.mat("977046"))
-	var fish := joint(grip,Vector3(.03,.51,0))
-	G.ball(fish,Vector3.ZERO,Vector3(.36,.19,.15),gold)
-	for i in [-1,0,1]:
-		var rib := TorusMesh.new()
-		rib.inner_radius=.167;rib.outer_radius=.18;rib.rings=28;rib.ring_segments=5
-		var m := G.mesh(fish,rib,Vector3(i*.13,0,0),red)
-		m.rotation.z=PI*.5
-		m.scale=Vector3(1.09 if i==0 else 1.,1,.88 if i==0 else .82)
-	for side in [-1.,1.]:
-		G.ball(fish,Vector3(.23,.05,side*.108),Vector3(.065,.065,.035),G.mat("fff2b9"))
-		G.ball(fish,Vector3(.242,.052,side*.136),Vector3(.036,.04,.017),G.mat("382d31"))
-		var fin := G.ball(fish,Vector3(-.02,-.04,side*.164),Vector3(.11,.037,.07),red)
-		fin.rotation.z=.37
-	tail = joint(fish,Vector3(-.27,0,0))
-	for side in [-1.,1.]:
-		var lobe := G.ball(tail,Vector3(-.12,side*.066,0),Vector3(.16,.07,.04),red)
-		lobe.rotation.z=-side*.46
-	G.ball(fish,Vector3(-.025,.163,0),Vector3(.16,.064,.032),red)
-	G.capsule(fish,Vector3(.19,-.14,0),Vector3(.19,-.31,0),.012,red)
-	G.ball(fish,Vector3(.19,-.32,0),Vector3(.022,.052,.022),red)
-
-# In a cast the fabric billows out of the lead wrist; on a low wrist it
-# pools into a narrower arc. A travelling fold delays the tip on reversals.
-func sleeve(index: int, beat: float, paw: Vector3) -> void:
-	var mesh := silk[index].mesh as ImmediateMesh
-	mesh.clear_surfaces()
-	var side := -1. if index==0 else 1.
-	var phase := beat*PI/3.+index*2.3
-	var lift := smoothstep(.40,1.08,paw.y)
-	# Two panels meet along a soft longitudinal fold: rose selvedge, ivory
-	# silk crest and pale jade lining. Both long edges follow the same cast.
-	for band in 2:
-		mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
-		for k in 25:
-			var t := k/24.
-			var wave := phase-4.6*t
-			var billow := sin(PI*t)
-			var x := side*(.94*t+(.22+.16*lift)*sin(wave)*billow+.32*t*lift)
-			var y := -.47*t+(.38+.35*lift)*sin(wave+.85)*billow+.44*lift*t*cos(phase-3.8*t)
-			y = maxf(y,.16-paw.y)
-			var z := .14*t+.36*billow*cos(wave)+.14*t*sin(phase*.75-t*4.)
-			var width := lerpf(.075,.145,t)+.032*billow
-			var twist := .72*sin(wave)+.48*sin(phase+t*5.)
-			for lane in [band,band+1]:
-				var edge: float = lane-1.
-				var fold := (1.-absf(edge))*.055*sin(wave+.4)
-				var color: Color = [Color("e2a7a9"),Color("fffaee"),Color("a4d3cb")][lane]
-				mesh.surface_set_color(color.lerp(Color("ffeddb"),(1.-t)*.58))
-				mesh.surface_set_normal(Vector3(0,.45+.2*edge,.88).normalized())
-				mesh.surface_add_vertex(Vector3(x,y+edge*width*cos(twist),z+edge*width*sin(twist)+fold))
-		mesh.surface_end()
-
 func pose(beat: float, left: Vector3, right: Vector3) -> void:
 	hands[0].position=left
 	hands[1].position=right
 	match dance:
 		L.SLEEVE:
-			sleeve(0,beat,left)
-			sleeve(1,beat,right)
+			sleeves.pose(beat,left,right)
 		L.DRUM:
 			for i in 2:
 				var side := -1. if i==0 else 1.
@@ -208,10 +147,5 @@ func pose(beat: float, left: Vector3, right: Vector3) -> void:
 			for i in 2:
 				var side := -1. if i==0 else 1.
 				hands[i].rotation = Vector3(.74+.40*sin(beat*PI+i*1.6),side*beat*PI*2.,side*(.24+.36*cos(beat*PI*.5)))
-		L.PEACOCK:
-			hands[0].rotation.z=.42*sin(beat*PI/2.)
-			hands[1].rotation.z=-.52*cos(beat*PI/2.)
-		L.FISH:
-			hands[1].rotation = Vector3(.22*sin(beat*PI*.5),.39*sin(beat*PI*.5),.35*sin(beat*PI/2.+.4))
-			tail.rotation.y=.72*sin(beat*PI*1.6)
-
+		L.PARASOL: parasol.pose(beat,to_global(head_center))
+		L.LION: lion.pose(beat)
