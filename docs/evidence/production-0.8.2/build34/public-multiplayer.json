@@ -1,0 +1,24 @@
+{
+  "version": "0.8.2",
+  "build": 34,
+  "pack_sha256": "255b2c9f50a0d55058c10f217e1d7386ab74d905d1844b26fca4d91dbedbebc4",
+  "endpoint": "wss://47.119.37.251/tutuworld/ws",
+  "clients": {
+    "zh": {
+      "joined_existing_world": true,
+      "locale": true,
+      "peer_visible": true,
+      "returning_login": true,
+      "settings_picker": true,
+      "translated_ui": true
+    },
+    "en": {
+      "joined_existing_world": true,
+      "locale": true,
+      "peer_visible": true,
+      "returning_login": true,
+      "settings_picker": true,
+      "translated_ui": true
+    }
+  }
+}

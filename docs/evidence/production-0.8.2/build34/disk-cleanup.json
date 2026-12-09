@@ -1,0 +1,57 @@
+{
+  "completed_before_build": 34,
+  "mac": {
+    "recovered_bytes": 33893294080,
+    "superseded_build_directories": [
+      "0.7.2",
+      "0.8.0-build22",
+      "0.8.0-build24",
+      "0.8.0-build25",
+      "0.8.0-build26",
+      "0.8.0-build27",
+      "0.8.0-build28",
+      "0.8.0-build29",
+      "0.8.0-build30",
+      "0.8.0-build31"
+    ],
+    "categories": {
+      "superseded_release": 57,
+      "test_harness": 573,
+      "old_qa_build": 29,
+      "old_engine_cache": 2890,
+      "windows_test_copy": 61,
+      "old_test_profile_pack": 24
+    },
+    "obsolete_native_test_apps": 5,
+    "unfinished_update_test_packs": 4,
+    "superseded_november_test_screenshots": 1459,
+    "november_runs": 143,
+    "byte_identical_captures": 1,
+    "original_modified_or_untracked_paths_verified": 24,
+    "retained_at_time_of_cleanup": [
+      32,
+      33
+    ],
+    "final_pack_cleanup": {
+      "locations": 32,
+      "recovered_bytes": 2562707456,
+      "retired_build": 32,
+      "retained_builds": [
+        33,
+        34
+      ]
+    },
+    "available_bytes_after_publishing": 42866503680
+  },
+  "production": {
+    "recovered_bytes": 5274087424,
+    "available_bytes_before_new_release": 5489168384,
+    "unpublished_candidate_or_test_dirs": 8,
+    "obsolete_server_test_packs": 8,
+    "running_build_after_cleanup": 33,
+    "previous_build_after_cleanup": 32,
+    "production_process_ids_unchanged": true,
+    "published_historical_downloads_retained": true,
+    "available_bytes_after_publishing": 4324061184
+  }
+}

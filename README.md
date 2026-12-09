@@ -1,6 +1,6 @@
 # 兔兔的世界
 
-**0.8.2 / build 33 · 中英文切换**　在主菜单右上角选择 **中文** 或 **English**。进入岛上后，也可以在设置中随时切换。下次开游戏会记住上次选择。Select English in the upper-right corner of the main menu or under Settings while playing. [版本记录与实机画面](docs/0.8.2_中英文切换.md)
+**0.8.2 / build 34 · 中英文切换**　在主菜单右上角选择 **中文** 或 **English**。进入岛上后，也可以在设置中随时切换。下次开游戏会记住上次选择。Select English in the upper-right corner of the main menu or under Settings while playing. [版本记录与实机画面](docs/0.8.2_中英文切换.md)
 
 **0.8.1 / build 32 · 舞步与表情**　按 J、K、L 跳国标恰恰、桑巴或维也纳华尔兹，Shift 加数字键可做十个新表情。五岛居民也会在合适的台词里使用新手势。[操作与演示视频](docs/0.8.1_舞步与表情.md)
 

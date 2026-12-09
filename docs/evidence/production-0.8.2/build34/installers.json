@@ -1,0 +1,29 @@
+{
+  "windows": {
+    "archive_crc": true,
+    "executable_pack_agility_runtime": true,
+    "bilingual_readme": true
+  },
+  "macos_native_34": {
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "codesign_deep_strict": true,
+    "booted_build": 34,
+    "english_preference": true,
+    "via_public_signed_resource_update": false,
+    "headless": true
+  },
+  "macos_native_33": {
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "codesign_deep_strict": true,
+    "booted_build": 34,
+    "english_preference": true,
+    "via_public_signed_resource_update": true,
+    "headless": true
+  }
+}

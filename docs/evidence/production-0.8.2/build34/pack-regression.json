@@ -1,0 +1,22 @@
+{
+  "build": 34,
+  "source_commit": "251cc07",
+  "shipped_translation_entries": 3832,
+  "platform_packs_checked": [
+    "Windows installer",
+    "macOS installer",
+    "signed update"
+  ],
+  "language_switch_assertions": 34,
+  "jade_replay": {
+    "places": 41,
+    "deals": 492
+  },
+  "passed": [
+    "language_switch_flow",
+    "jade_replay_rules",
+    "jade_workshop_flow",
+    "ferry_menu_journey",
+    "building_ui_scroll_flow"
+  ]
+}
