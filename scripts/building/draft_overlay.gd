@@ -10,6 +10,7 @@ var bubble:=preload("res://scripts/ui/ui_kit.gd").box(Color("fff9e9"),7,0)
 func _ready() -> void:
 	mouse_filter=Control.MOUSE_FILTER_IGNORE;set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 func label_at(text_: String,p: Vector2) -> void:
+	text_=tr(text_)
 	var extent:=FONT.get_string_size(text_,HORIZONTAL_ALIGNMENT_LEFT,-1,14);var rect:=Rect2(p-extent*.5-Vector2(8,8),extent+Vector2(16,16))
 	rect.position.x=clampf(rect.position.x,6.,size.x-rect.size.x-6.);rect.position.y=clampf(rect.position.y,6.,maxf(6.,size.y-340.-rect.size.y))
 	draw_style_box(bubble,rect)

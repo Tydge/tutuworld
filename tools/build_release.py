@@ -65,7 +65,7 @@ def main():
                     (runtime/license_name).write_bytes(sdk.read(license_name))
         else:
             raise SystemExit('Windows release requires --d3d12-sdk from Microsoft official NuGet 1.618.5')
-        (windows / '使用说明.txt').write_text('兔兔的世界 ' + version + '\n\n请解压整个文件夹，再打开 TutuWorld.exe。\n默认全屏、60 FPS上限、均衡画质；显卡默认优先独立显卡。\n多人游戏需连接网络并更新到最新版本。\n', encoding='utf-8-sig')
+        (windows / 'README - 使用说明.txt').write_text('兔兔的世界 ' + version + '\n\n请解压整个文件夹，再打开 TutuWorld.exe。\n默认全屏、60 FPS上限、均衡画质；显卡默认优先独立显卡。\n多人游戏需连接网络并更新到最新版本。\n\nTutu World ' + version + '\nExtract the entire folder, then open TutuWorld.exe. Choose English in the top-right corner of the main menu.\nDefaults: fullscreen, 60 FPS, balanced graphics. Multiplayer requires an internet connection and the latest game version.\n', encoding='utf-8-sig')
         with zipfile.ZipFile(output / 'TutuWorld-Windows.zip', 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
             for file in sorted(windows.rglob('*')):
                 if file.is_file():

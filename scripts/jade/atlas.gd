@@ -56,7 +56,7 @@ static func build(hud: CanvasLayer) -> void:
 		var offset:=Vector2(-42,-5) if id=="market" else Vector2(8,-4)
 		var at: Vector2=ORIGIN+places[id][2]*SCALE+offset
 		var font:=map.get_theme_default_font()
-		var label_size:=font.get_string_size(LABELS[id],HORIZONTAL_ALIGNMENT_LEFT,-1,14)
+		var label_size:=font.get_string_size(map.tr(LABELS[id]),HORIZONTAL_ALIGNMENT_LEFT,-1,14)
 		captions[id]=Rect2(at-Vector2(0,font.get_ascent(14)),label_size)
 	for id in places:
 		picker.add_item(places[id][0]);picker.set_item_metadata(picker.item_count-1,id)
@@ -120,8 +120,8 @@ static func build(hud: CanvasLayer) -> void:
 		var font:=map.get_theme_default_font()
 		for id in captions:
 			var baseline: Vector2=captions[id].position+Vector2(0,font.get_ascent(14))
-			map.draw_string_outline(font,baseline,LABELS[id],HORIZONTAL_ALIGNMENT_LEFT,-1,14,4,Color("f6ebcf"))
-			map.draw_string(font,baseline,LABELS[id],HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color("3d5146"))
+			map.draw_string_outline(font,baseline,map.tr(LABELS[id]),HORIZONTAL_ALIGNMENT_LEFT,-1,14,4,Color("f6ebcf"))
+			map.draw_string(font,baseline,map.tr(LABELS[id]),HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color("3d5146"))
 		var pos: Vector3=hud.city.bunny.position
 		var at:=ORIGIN+Vector2(pos.x,pos.z)*SCALE
 		var heading: float=hud.city.bunny.visual_heading()

@@ -9,7 +9,11 @@ func _ready() -> void:
 	splash.add_child(background)
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var text:=Label.new()
-	text.text="兔兔的世界\n海风正在把小岛吹醒…"
+	var english := false
+	if FileAccess.file_exists("user://preferences.json") and not OS.get_cmdline_user_args().has("--test"):
+		var preferences = JSON.parse_string(FileAccess.get_file_as_string("user://preferences.json"))
+		english = preferences is Dictionary and preferences.get("language", "zh") == "en"
+	text.text="Tutu World\nThe sea breeze stirs the island awake…" if english else "兔兔的世界\n海风正在把小岛吹醒…"
 	text.add_theme_color_override("font_color",Color("557c65"))
 	text.add_theme_font_size_override("font_size",26)
 	text.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER

@@ -11,10 +11,16 @@ func _ready() -> void:
 	name="IndoorCameraControl";custom_minimum_size.x=274;add_theme_constant_override("separation",8)
 	button=MenuButton.new();button.name="IndoorCameraButton";button.flat=false;button.custom_minimum_size=Vector2(274,40);button.theme=UI.theme();button.focus_mode=Control.FOCUS_NONE;button.tooltip_text="切换室内视角 · V"
 	button.add_theme_stylebox_override("normal",UI.box(UI.CREAM,12,9));button.add_theme_stylebox_override("hover",UI.box(Color("e4ecd7"),12,9));button.add_theme_color_override("font_color",UI.INK)
-	for state in ["font_hover_color","font_pressed_color","font_focus_color"]:button.add_theme_color_override(state,UI.INK)
+	for state in ["pressed","hover_pressed"]:
+		button.add_theme_stylebox_override(state,UI.box(Color("d3e3d2"),12,9))
+	for state in ["font_hover_color","font_pressed_color","font_hover_pressed_color","font_focus_color"]:button.add_theme_color_override(state,UI.INK)
+	button.alignment=HORIZONTAL_ALIGNMENT_LEFT
+	for state in ["normal","hover","pressed","hover_pressed"]:
+		button.get_theme_stylebox(state).content_margin_left=42
 	add_child(button)
 	for label_ in View.NAMES:button.get_popup().add_radio_check_item(label_)
 	button.get_popup().add_theme_stylebox_override("panel",UI.box(UI.CREAM,12,10));button.get_popup().add_theme_stylebox_override("hover",UI.box(Color("d9e8ce"),8,8));button.get_popup().add_theme_color_override("font_color",UI.INK)
+	button.get_popup().add_theme_color_override("font_hover_color",UI.INK)
 	var icon:=Control.new();icon.mouse_filter=Control.MOUSE_FILTER_IGNORE;icon.position=Vector2(13,10);icon.size=Vector2(24,20);button.add_child(icon)
 	icon.draw.connect(func():
 		icon.draw_style_box(UI.box(Color("426e5c"),3,0),Rect2(1,4,22,15));icon.draw_rect(Rect2(5,1,9,5),Color("426e5c"));icon.draw_circle(Vector2(12,11.5),5.,UI.CREAM);icon.draw_circle(Vector2(12,11.5),3.2,Color("426e5c")))
@@ -25,7 +31,7 @@ func _ready() -> void:
 	session.settings_changed.connect(func(key):if key=="interior_view_mode":refresh())
 	refresh();hide()
 func refresh() -> void:
-	var mode: int=int(session.settings.interior_view_mode);button.text="    相机 · "+View.NAMES[mode]+"  ▾"
+	var mode: int=int(session.settings.interior_view_mode);button.text="相机 · "+View.NAMES[mode]+"  ▾"
 	for i in range(3):button.get_popup().set_item_checked(i,i==mode)
 func select_mode(index: int) -> void:
 	session.set_setting("interior_view_mode",index);finish_hint();refresh()

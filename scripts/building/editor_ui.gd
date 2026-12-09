@@ -129,6 +129,7 @@ func _ready() -> void:
 	for state in ["normal","hover","pressed"]:style.add_theme_stylebox_override(state,UI.box(Color("ebefdb"),8,6))
 	for state in ["font_color","font_hover_color","font_pressed_color","icon_normal_color"]:style.add_theme_color_override(state,UI.INK)
 	style.get_popup().add_theme_stylebox_override("panel",UI.box(UI.CREAM,12,10));style.get_popup().add_theme_stylebox_override("hover",UI.box(Color("d9e8ce"),8,8));style.get_popup().add_theme_color_override("font_color",UI.INK)
+	style.get_popup().add_theme_color_override("font_hover_color",UI.INK)
 	paint_row.add_child(style)
 	wall_face=OptionButton.new();wall_face.name="WallFace";wall_face.add_theme_font_size_override("font_size",13)
 	for name_ in ["内侧","外侧","双面"]:wall_face.add_item(name_)
@@ -158,10 +159,10 @@ func preview_surface() -> void:
 	editor.brush_painted=true;editor.preview_surface(color.color,STYLES[style.selected])
 func resize_grid() -> void:item_grid.columns=maxi(3,int(catalog_area.size.x/104.))
 func add_card(id: String,label_: String,group: String) -> void:
-	var button:=compact("",func():choose_card(id),"Tool_"+id.replace(":","_"));button.toggle_mode=true;button.custom_minimum_size=Vector2(96,100);button.tooltip_text=label_;button.set_meta("category",group);item_grid.add_child(button);tools[id]=button;cards[id]=button
+	var button:=compact("",func():choose_card(id),"Tool_"+id.replace(":","_"));button.toggle_mode=true;button.custom_minimum_size=Vector2(96,112);button.tooltip_text=label_;button.set_meta("category",group);item_grid.add_child(button);tools[id]=button;cards[id]=button
 	var col:=VBoxContainer.new();col.mouse_filter=Control.MOUSE_FILTER_IGNORE;button.add_child(col);col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);col.offset_left=4;col.offset_right=-4;col.offset_top=3;col.offset_bottom=-4
-	var preview:=TextureRect.new();preview.mouse_filter=Control.MOUSE_FILTER_IGNORE;preview.custom_minimum_size.y=72;preview.size_flags_vertical=Control.SIZE_EXPAND_FILL;preview.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;preview.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;col.add_child(preview);card_images[id]=preview
-	var caption:=UI.label(label_,13);caption.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;caption.mouse_filter=Control.MOUSE_FILTER_IGNORE;col.add_child(caption)
+	var preview:=TextureRect.new();preview.mouse_filter=Control.MOUSE_FILTER_IGNORE;preview.custom_minimum_size.y=58;preview.size_flags_vertical=Control.SIZE_EXPAND_FILL;preview.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;preview.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;col.add_child(preview);card_images[id]=preview
+	var caption:=UI.label(label_,13);caption.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;caption.add_theme_constant_override("line_spacing",0);caption.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;caption.mouse_filter=Control.MOUSE_FILTER_IGNORE;col.add_child(caption)
 func choose_card(id: String) -> void:
 	if id.begins_with("make:"):
 		if making:return

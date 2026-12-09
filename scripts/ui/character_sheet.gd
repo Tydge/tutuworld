@@ -102,7 +102,8 @@ func restore_portrait() -> void:
 	portrait.reparent(self)
 	move_child(portrait,0)
 func refresh() -> void:
-	character_name.text=session.authority.actor_name()
+	character_name.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED
+	character_name.text=session.player_display_name(session.state())
 	experience.text="经验  %d"%int(session.state().experience)
 	for key in values:
 		var percent:=roundi(session.authority.bonus(key)*100)

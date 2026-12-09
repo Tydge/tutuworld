@@ -91,7 +91,7 @@ func paint_banner() -> void:
 		var seal:=Rect2(Vector2(w-30,h-28)-Vector2.ONE*side*.5,Vector2.ONE*side)
 		surface.draw_rect(seal,Color("a84436"))
 		surface.draw_rect(seal.grow(-3),Color("f7d7ad"),false,1.5)
-		surface.draw_string(get_theme_default_font(),seal.position+Vector2(0,side*.70),"成",HORIZONTAL_ALIGNMENT_CENTER,side,24,Color("ffebc9"))
+		surface.draw_string(get_theme_default_font(),seal.position+Vector2(0,side*.70),tr("成"),HORIZONTAL_ALIGNMENT_CENTER,side,24,Color("ffebc9"))
 func begin() -> void:
 	cues.clear();cue.clear();listening=false;received=false;submitting=false;pending_message="";album_pos=-1
 	phase=.45;drum_cycle=0;last_beat=-2;illustration.rule=board.rule;illustration.flash=-1;illustration.album=[]
@@ -150,7 +150,7 @@ func refresh() -> void:
 		for i in main_count:keys(controls,i,on_object)
 	for i in range(on_object,opts.size()):
 		var b:Button=controls.get_child(i-on_object)
-		b.text=str(opts[i])
+		b.text=r.display_label(i)
 		b.disabled=r.done or listening or submitting or not r.enabled(i)
 		var skin=styles.on if r.active(i) else styles.plain
 		b.add_theme_stylebox_override("normal",skin);b.add_theme_stylebox_override("disabled",styles.dark if not r.enabled(i) else skin)

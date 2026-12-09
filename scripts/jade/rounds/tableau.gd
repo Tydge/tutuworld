@@ -23,7 +23,28 @@ func _ready() -> void:
 	mouse_filter=MOUSE_FILTER_IGNORE
 	custom_minimum_size=Vector2(310,238)
 func txt(x: float,y: float,s: String,px:=16,c:=CREAM) -> void:
+	s = tr(s)
+	var width_ := get_theme_default_font().get_string_size(s,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x
+	if width_ > 228-x: px = maxi(9,int(px*(228-x)/width_))
 	draw_string(get_theme_default_font(),Vector2(x,y),s,HORIZONTAL_ALIGNMENT_LEFT,-1,px,c)
+# Draw in the same local coordinate system as the illustrated hit targets.
+func tile_text(rect: Rect2, value: String, px: int, color: Color=CREAM) -> void:
+	var font := get_theme_default_font()
+	var copy := tr(value)
+	var rows := PackedStringArray([copy])
+	if TranslationServer.get_locale() == "en" and copy.contains(" ") and rect.size.y >= 26:
+		var pivot := copy.find(" ", maxi(0, copy.length()/2-3))
+		if pivot > 0 and font.get_string_size(copy,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x > rect.size.x:
+			rows = PackedStringArray([copy.left(pivot),copy.substr(pivot+1)])
+	var widest := 1.0
+	for line in rows: widest=maxf(widest,font.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x)
+	var factor := minf(1.0,minf(rect.size.x/widest,rect.size.y/(rows.size()*font.get_height(px))))
+	var point_size := maxi(1,floori(px*factor))
+	var y := rect.get_center().y - rows.size()*font.get_height(point_size)*.5 + font.get_ascent(point_size)
+	for line in rows:
+		draw_string(font,Vector2(rect.position.x,y),line,HORIZONTAL_ALIGNMENT_CENTER,rect.size.x,point_size,color)
+		y += font.get_height(point_size)
+
 func seg(x: float,y: float,xx: float,yy: float,c:=GOLD,width:=2.) -> void:
 	draw_line(Vector2(x,y),Vector2(xx,yy),c,width,true)
 func dot(x: float,y: float,r: float,c: Color) -> void:draw_circle(Vector2(x,y),r,c,true,-1,true)
@@ -74,20 +95,22 @@ func _draw() -> void:
 				draw_line(prev,Vector2(next.x,prev.y),GOLD,3,true);draw_line(Vector2(next.x,prev.y),next,GOLD,3,true);prev=next
 			for i in 3:
 				var x:float=30+d.x[i]*39;var y:float=35+d.y[i]*29
-				dot(x,y,6,RED);txt(x-17,y-7,rule.LANDINGS[i],13)
+				dot(x,y,6,RED);tile_text(Rect2(x-31,maxf(23,y-23),62,18),rule.LANDINGS[i],13)
 			txt(10,117,"西门",13);txt(179,117,"东门",13)
 		"post":
 			tag("驿路信札");var card:Array=d.cards[mini(rule.step,4)]
 			panel(19,47,190,99,CREAM);seg(19,47,113,104,Color("a59575"));seg(113,104,209,47,Color("a59575"))
-			txt(33,128,card[1]+"　收",19,DARK)
-			if card[3]:panel(102,55,103,28,Color("984e3e"));txt(108,75,"转 "+card[4],14)
+			tile_text(Rect2(27,105,174,35),card[1]+"　收",19,DARK)
+			if card[3]:
+				panel(102,55,103,28,Color("984e3e"))
+				tile_text(Rect2(106,56,95,26),"转 "+card[4],14)
 		"guild","ferry":
 			tag("两岸 · 船舱" if h=="guild" else "候潮泊位 · 三船")
 			for j in (1 if h=="guild" else 3):
 				var x:=32.+j*63.;var y:=90.+sin(j+1)*9
 				if h=="guild":x=32+105*int(v[3])
 				piece(5,Vector2(x+9,y-11),Vector2(59,57))
-				if h=="ferry":txt(x-9,y+48,rule.BOATS[j],14);txt(x-3,y+69,"候" if v[j]<0 else rule.TIDE_NAMES[v[j]],14,GOLD)
+				if h=="ferry":tile_text(Rect2(x-21,y+29,62,27),rule.BOATS[j],14);tile_text(Rect2(x-21,y+55,62,18),"候" if v[j]<0 else rule.TIDE_NAMES[v[j]],14,GOLD)
 			waves(11,114,205)
 			if h=="guild":txt(12,155,"西岸",15);txt(174,155,"东岸",15)
 		"oil":
@@ -122,9 +145,9 @@ func _draw() -> void:
 					var t:float=k/12.
 					for side in [-1,1]:draw_line(base+axis*t,base+axis*(t+.10)+normal*side*width_*.6*sin(t*PI),Color("bec59c"),1,true)
 			for k in 3:
-				txt(150,64+k*25,herb[k+1] if k in v else "待"+["摸","看","闻"][k],15,DARK)
+				tile_text(Rect2(138,46+k*25,74,24),herb[k+1] if k in v else "待"+["摸","看","闻"][k],15,DARK)
 				panel(7+k*73,145,68,32,Color("899e83") if k in v else Color("d1b68d"))
-				txt(15+k*73,166,rule.labels[k],15,DARK)
+				tile_text(Rect2(8+k*73,145,66,32),rule.labels[k],15,DARK)
 		"noodle","banquet":
 			tag("砧板 · 下刀刻度" if h=="noodle" else "御宴 · 顺时针传盘")
 			if h=="noodle":
@@ -186,7 +209,7 @@ func _draw() -> void:
 				var x:=44+i*70;seg(x,51,x,147,GOLD,3)
 				for j in v[i].size():
 					var width_:int=5+v[i][j]*6;seg(x-width_,140-j*12,x+width_,140-j*12,RED if i==rule.picked else JADE,9)
-				txt(x-16,171,rule.labels[i],15)
+				tile_text(Rect2(x-30,151,60,31),rule.labels[i],15)
 		"academy":
 			tag("书院 · 石棋")
 			for i in v[0]:dot(32+i%6*33,57+i/6*31,10,JADE if i%2 else GOLD)
@@ -200,7 +223,7 @@ func _draw() -> void:
 			for i in 3:
 				var x:=14.+i*71
 				panel(x,39,61,105,CREAM);panel(x-2,37,65,5,GOLD);panel(x-2,143,65,4,GOLD)
-				txt(x+4,65,d.case[i+1],12,DARK);txt(x+10,92,"%d 签"%d.cost[i],16,DARK)
+				tile_text(Rect2(x+2,47,57,32),d.case[i+1],12,DARK);tile_text(Rect2(x+2,82,57,22),"%d 签"%d.cost[i],16,DARK)
 				if i in v:dot(44+i*71,121,13,Color("ac543e"));txt(36+i*71,127,"准",16)
 		"baihe","books","poetry","ledger":
 			panel(14,24,202,139,CREAM)
@@ -210,12 +233,12 @@ func _draw() -> void:
 					for j in 4:
 						var x:=12.+j*52
 						panel(x,58,47,68,Color("d8aa70") if j==rule.picked else Color("d9c39c"))
-						seg(x+3,63,x+44,63,Color("99734b"));txt(x+5,99,v[j],18,DARK)
+						seg(x+3,63,x+44,63,Color("99734b"));tile_text(Rect2(x+2,68,43,49),v[j],18,DARK)
 				"books":
-					txt(24,60,"墨本",13,DARK);txt(64,62,d.lines[mini(rule.step,2)][0],19,DARK)
+					tile_text(Rect2(20,25,190,15),"墨本",13,DARK);tile_text(Rect2(20,43,190,29),d.lines[mini(rule.step,2)][0],19,DARK)
 					txt(24,94,"点抄本里的错字",14,DARK)
 					for j in 5:
-						panel(14+j*40,106,37,39,Color("dec7a0"));txt(23+j*40,134,rule.labels[j],21,DARK)
+						panel(14+j*40,106,37,39,Color("dec7a0"));tile_text(Rect2(15+j*40,106,35,39),rule.display_label(j),21,DARK)
 				"poetry":
 					if rule.deal%6==0:piece(5,Vector2(161,94),Vector2(71,60))
 					elif rule.deal%6==1:dot(168,65,15,GOLD);waves(125,118,74)
@@ -224,7 +247,7 @@ func _draw() -> void:
 					else:
 						seg(137,124,171,59,DARK,2.)
 						for j in 3:flower(Vector2(149+7*j,98-j*12),7,0,RED)
-					txt(27,104,"".join(v)+"□".repeat(3-v.size()),27,DARK)
+					tile_text(Rect2(19,72,108,57),"".join(v)+"□".repeat(3-v.size()),27,DARK)
 				"ledger":txt(31,67,"米行流水",21,DARK);txt(31,102,"%d 担　每担 %d 钱"%[d.bags,d.price],16,DARK);txt(31,138,"预付　%d 钱"%d.paid,18,DARK)
 
 func flower(p: Vector2,r: float,motif: int,col: Color) -> void:
@@ -254,7 +277,7 @@ func draw_handwork() -> void:
 			for i in 5:
 				if i in v:continue
 				var hue:Color=[RED,Color("89a4d4"),GOLD,JADE,CREAM][i]
-				var y:=42+i*25;seg(52,y,202,y,hue,5);txt(10,y+5,rule.THREADS[i],14)
+				var y:=42+i*25;seg(52,y,202,y,hue,5);tile_text(Rect2(4,y-10,46,19),rule.THREADS[i],14)
 				for top in d.above[i]:
 					if top in v:continue
 					var x:float=71+top*25;seg(x,y-8,x,y+8,DARK,9);seg(x,y-8,x,y+8,[RED,Color("89a4d4"),GOLD,JADE,CREAM][top],5)
@@ -274,7 +297,7 @@ func draw_performance() -> void:
 			for i in 4:
 				var x:=31.+i*54
 				if stage_pair.size()==2 and i in stage_pair:x+=54.*(int(stage_pair[1-stage_pair.find(i)])-i)*travel
-				panel(x-18,62,39,71,Color("8b493f"));seg(x-18,65,x+21,65,GOLD,3);txt(x-9,108,stage_cast[i] if show_faces and stage_cast.size()==4 else "幕",19)
+				panel(x-18,62,39,71,Color("8b493f"));seg(x-18,65,x+21,65,GOLD,3);tile_text(Rect2(x-17,70,37,53),stage_cast[i] if show_faces and stage_cast.size()==4 else "幕",19)
 			seg(9,139,222,139,GOLD,4)
 		"dojo":
 			tag("梅花桩 · 等金环收拢")
@@ -300,4 +323,4 @@ func draw_performance() -> void:
 				seg(x+12,43,x+12,62,MUTED)
 				if h=="pipa":seg(x+12,45,x+12,143,RED if flash==i else GOLD,4 if flash==i else 2)
 				else:draw_colored_polygon(PackedVector2Array([Vector2(x+9,59),Vector2(x+25,67),Vector2(x+19,68+ht),Vector2(x-3,64+ht)]),RED if flash==i else GOLD)
-				txt(x+4,162,["宫","商","角","徵","羽"][i],15)
+				tile_text(Rect2(x-5,146,42,20),["宫","商","角","徵","羽"][i],15)

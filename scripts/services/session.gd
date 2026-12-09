@@ -29,7 +29,9 @@ var sequence:=0
 var save_timer:=0.0
 var building_generation:=""
 var ui_timer:=0.0
-var settings:={"sound":true,"volume":.55,"music_enabled":true,"music_volume":.50,"fullscreen":true,"camera_speed":1.0,"reduce_motion":false,"player_species":"bunny","render_quality":"balanced","fps_limit_enabled":true,"fps_limit":60,"background_throttle":true,"auto_update":true,"interior_view_mode":2,"interior_view_hint_seen":false,"show_other_storey_objects":true}
+const WorldSigns = preload("res://scripts/ui/world_signs.gd")
+var english: Translation
+var settings:={"language":"zh","sound":true,"volume":.55,"music_enabled":true,"music_volume":.50,"fullscreen":true,"camera_speed":1.0,"reduce_motion":false,"player_species":"bunny","render_quality":"balanced","fps_limit_enabled":true,"fps_limit":60,"background_throttle":true,"auto_update":true,"interior_view_mode":2,"interior_view_hint_seen":false,"show_other_storey_objects":true}
 var characters: Dictionary={}
 var active_character_id:=""
 var world: Dictionary={}
@@ -75,6 +77,9 @@ func _ready() -> void:
 	if test_mode and not OS.get_cmdline_user_args().has("--benchmark"): Engine.max_fps=45
 	if not test_mode: load_save()
 	if not test_mode:load_preferences()
+	if not get_tree().node_added.is_connected(WorldSigns.observe):
+		get_tree().node_added.connect(WorldSigns.observe)
+	apply_language()
 	normalize_view_settings()
 	apply_audio_settings()
 	if not test_mode:DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if settings.fullscreen else DisplayServer.WINDOW_MODE_WINDOWED)
@@ -540,11 +545,36 @@ func follow_background_music(scene: Node, race_course := "") -> void:
 	background_music.scene=scene
 	background_music.race_course=race_course
 
+# The starter character predates nicknames. Translate its original default
+# by identity so a player who deliberately reuses a game word keeps it.
+static func player_display_name(record: Dictionary) -> String:
+	var value := str(record.get("character_name", ""))
+	if value.is_empty() or (record.get("player_id", record.get("id", "")) == "local_bunny" and value == "兔兔"):
+		return TranslationServer.translate(Animals.display_name(str(record.get("species", "bunny"))))
+	return value
+
+func apply_language() -> void:
+	if settings.language not in ["zh", "en"]: settings.language = "zh"
+	if settings.language == "en" and english == null:
+		english = preload("res://scripts/services/english_translation.gd").new()
+		TranslationServer.add_translation(english)
+	elif settings.language == "zh" and english != null:
+		TranslationServer.remove_translation(english)
+		english = null
+	TranslationServer.set_locale(settings.language)
+	WorldSigns.refresh(get_tree())
+	if DisplayServer.get_name() != "headless": get_window().title = "Tutu World" if settings.language == "en" else "兔兔的世界"
+
+func _exit_tree() -> void:
+	if english != null: TranslationServer.remove_translation(english)
+
 func set_setting(key: String,value: Variant) -> void:
 	if not settings.has(key): return
 	if key=="interior_view_mode" and (not value is int or value<0 or value>2):return
 	if key=="fps_limit" and int(value) not in [60,90,120]: return
+	if key=="language" and value not in ["zh","en"]:return
 	settings[key]=value
+	if key=="language": apply_language()
 	if key in ["volume","sound","music_enabled","music_volume"]: apply_audio_settings()
 	settings_changed.emit(key)
 	if key=="fullscreen": DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if value else DisplayServer.WINDOW_MODE_WINDOWED)

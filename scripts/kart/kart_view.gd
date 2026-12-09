@@ -99,6 +99,7 @@ func build(c:Dictionary, player:bool, equipment:Dictionary={}, designs:Dictionar
 		headlamp.shadow_enabled=false
 	if not owned:
 		var plate:=G.text3d(self,c.name,Vector3(0,2.25,0),26,Color("fff4dd"))
+		if not c.bot: plate.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED
 		plate.billboard=BaseMaterial3D.BILLBOARD_ENABLED
 		plate.outline_size=6
 		plate.visibility_range_end=26.

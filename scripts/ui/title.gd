@@ -57,6 +57,14 @@ func _ready() -> void:
 	root.theme=UI.theme()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	canvas.add_child(root)
+	var language := preload("res://scripts/ui/language_picker.gd").new()
+	language.setup(session)
+	root.add_child(language)
+	language.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	language.offset_left = -174
+	language.offset_right = -30
+	language.offset_top = 24
+	language.offset_bottom = 66
 	var left:=UI.panel(Color("fff9e9",.95),36,34)
 	left.position=Vector2(56,60)
 	left.custom_minimum_size=Vector2(472,730)
@@ -227,6 +235,7 @@ func build_settings(parent: Control) -> Control:
 	var col:=UI.column(14)
 	col.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	scroll.add_child(col)
+	preload("res://scripts/ui/language_picker.gd").add_row(col,session)
 	preload("res://scripts/ui/audio_controls.gd").add_to(col,session)
 	var fullscreen:=CheckButton.new()
 	fullscreen.text="全屏显示"

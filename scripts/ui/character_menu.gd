@@ -111,7 +111,8 @@ func show_roster() -> void:
 	for entry in roster:
 		var id: String=entry.id
 		var species_name: String=Animals.display_name(entry.species)
-		var b:=UI.button("%s   ·   %s   ·   经验 %d"%[entry.character_name,species_name,entry.experience],func(): selected_id=id; show_roster(),id==selected_id)
+		var b:=UI.button(tr("%s   ·   %s   ·   经验 %d")%[session.player_display_name(entry),tr(species_name),entry.experience],func(): selected_id=id; show_roster(),id==selected_id)
+		b.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED
 		b.set_meta("character_id",id)
 		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
 		b.custom_minimum_size.y=76
@@ -123,7 +124,8 @@ func show_roster() -> void:
 	primary.custom_minimum_size.y=60
 	right.add_child(primary)
 	var selected: Dictionary=session.characters[selected_id]
-	portrait_name.text=selected.character_name
+	portrait_name.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED
+	portrait_name.text=session.player_display_name(selected)
 	portrait_subtitle.text="%s  ·  经验 %d"%[Animals.display_name(selected.species),selected.experience]
 	preview.update_character(selected.species,selected.equipment,selected.get("clothing_designs",{}))
 func begin_create() -> void:
@@ -204,7 +206,8 @@ func build_create() -> void:
 	right.add_child(primary)
 	refresh_draft()
 func refresh_draft() -> void:
-	portrait_name.text=draft_name.strip_edges() if draft_name.strip_edges()!="" else "新的小岛邻居"
+	portrait_name.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED
+	portrait_name.text=draft_name.strip_edges() if draft_name.strip_edges()!="" else tr("新的小岛邻居")
 	portrait_subtitle.text=Animals.display_name(draft_species)
 	preview.update_character(draft_species,{DB.item(draft_item).slot:draft_item})
 	primary.disabled=session.valid_name(draft_name)!="" or busy

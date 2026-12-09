@@ -71,6 +71,7 @@ func resize_chat() -> void:
 func add_line(entry: Dictionary) -> void:
 	if expires.size()>=session.CHAT_LIMIT:remove_oldest()
 	var label := RichTextLabel.new()
+	label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	label.fit_content = true
 	label.scroll_active = false
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

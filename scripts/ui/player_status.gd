@@ -31,8 +31,8 @@ func _ready() -> void:
 	stamina_label=UI.label("100 / 100",12,Color("647963"));detail.add_child(stamina_label)
 	meter=preload("res://scripts/ui/stamina_meter.gd").new();col.add_child(meter)
 func refresh(state: Dictionary,maximum: float) -> void:
-	name_label.text=str(state.get("character_name","")).strip_edges()
-	if name_label.text=="": name_label.text=Animals.display_name(str(state.get("species","bunny")))
+	name_label.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED
+	name_label.text=preload("res://scripts/services/session.gd").player_display_name(state)
 	experience_label.text="经验  %d"%int(state.get("experience",0))
 	stamina_label.text="%d / %d"%[int(state.stamina),int(maximum)]
 	meter.set_fraction(float(state.stamina)/maximum)

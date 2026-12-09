@@ -67,8 +67,8 @@ func update_objects(locked: bool) -> void:
 			b.pressed.connect(func():pressed_object.emit(i))
 			add_child(b);objects.append(b)
 	for i in objects.size():
-		var label_:String=str(rule.labels[i]);var b:=objects[i]
-		b.disabled=locked or not rule.enabled(i);b.accessibility_name=label_
+		var label_:String=rule.display_label(i);var b:=objects[i]
+		b.disabled=locked or not rule.enabled(i);b.accessibility_name=tr(label_)
 		b.tooltip_text=("%d 行 %d 列 · "%[i/rule.grid_width+1,i%rule.grid_width+1] if rule.grid_count else "")+label_
 	position_objects();queue_redraw()
 func position_objects() -> void:
@@ -145,7 +145,7 @@ func draw_board() -> void:
 					match ground:
 						"R","M","F","S":
 							piece({"R":1,"M":2,"F":3,"S":0}[ground],p-Vector2(0,4),Vector2(24,24))
-							txt(x-10,y+16,{"R":"稻田","M":"桑田","F":"鱼塘","S":"泉眼"}[ground],10,DARK)
+							tile_text(Rect2(tile.position.x,y+6,tile.size.x,14),{"R":"稻田","M":"桑田","F":"鱼塘","S":"泉眼"}[ground],10,DARK)
 						_:
 							if not rule.done and rule.enabled(i):draw_arc(p,6,0,TAU,16,Color("76623d"),1.5);txt(x-3,y+3,"+",10,DARK)
 				elif h=="archive":
@@ -167,7 +167,7 @@ func draw_board() -> void:
 				if i in v:draw_rect(tile.grow(-2),Color("b55343"))
 			"caligraphy":
 				if rule.v[i]!=5:
-					draw_rect(tile.grow(-1.6),CREAM);txt(x-9,y+7,rule.labels[i],22,DARK)
+					draw_rect(tile.grow(-1.6),CREAM);tile_text(tile.grow(-2),rule.display_label(i),22,DARK)
 				else:draw_rect(tile.grow(-2),Color("9c9279"))
 			"stitch":pass
 			"pastry":

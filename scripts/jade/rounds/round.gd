@@ -66,3 +66,6 @@ func swap(items: Array,a: int,b: int) -> void:
 	var temp=items[a]
 	items[a]=items[b]
 	items[b]=temp
+
+func display_label(i: int) -> String:
+	return str(labels[i])

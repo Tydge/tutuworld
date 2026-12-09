@@ -164,3 +164,24 @@ func act(i: int) -> void:
 			if i!=goal[v.size()]:wrong("这颗星在%s边，看看下一句方位。"%direction(v.back(),i));return
 			v.append(i)
 			if v.size()==goal.size():win("末星入图，一幅新星宿照亮梧桐窗。")
+
+func display_label(i: int) -> String:
+	if TranslationServer.get_locale() != "en": return super(i)
+	match house:
+		"caligraphy":
+			var tile: int = v[i]
+			return "Empty" if tile == 5 else tr(data.text).split(" ")[tile]
+		"books":
+			var page := mini(step,2)
+			var entry: Array = data.lines[page]
+			if i != goal[page]: return tr(entry[0]).split(" ")[i]
+			var error_index: int = entry[1].find(data.copies[page][i])
+			return tr(entry[1]).split(" ")[error_index] if error_index >= 0 else "ink"
+		"poetry":
+			var poem: Array = VERSES[deal % VERSES.size()]
+			var token: String = labels[i]
+			var at: int = poem[0].find(token)
+			if at >= 0: return tr(poem[0]).split(" ")[at]
+			at = poem[2].find(token)
+			return tr(poem[2]).split(" ")[at] if at >= 0 else tr(token)
+	return super(i)

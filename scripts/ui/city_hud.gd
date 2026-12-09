@@ -360,6 +360,9 @@ func rebuild() -> void:
 	content.add_child(head)
 	var titles:={"bag":session.authority.actor_name()+"的随身口袋","wardrobe":"今天穿什么？","shop":{"farm":"春芽种子商店","tools":"木木工具铺","clothes":"云朵服装店"}.get(shop,"商店"),"settings":"歇一小会儿","map":"眠风山谷" if city.map_id=="valley" else "慢慢来海岛城","dialogue":"路上遇见的邻居","plot":"照料这块小菜地","kitchen":"海风小厨房 · 今日菜谱","workshop":"铜叶工坊 · 制造道具","dining":"坐下来，好好吃一餐","profile":"我的小岛生活","land":"海风花庭 · 地皮认购"}
 	var title:=UI.label(titles.get(mode,""),28)
+	if mode=="bag":
+		title.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED
+		title.text=session.player_display_name(session.state())+str(tr("的随身口袋"))
 	if mode=="jade_game":
 		var building_id:=activity_target.get_slice(":",1)
 		for h in preload("res://scripts/jade/layout.gd").HOUSES:
@@ -472,6 +475,7 @@ func refresh_shop_preview() -> void:
 	if fitting_resident!="":
 		var resident: Dictionary=city.targets[fitting_resident]
 		species=resident.node.rig_profile.species_id
+		character_sheet.character_name.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_INHERIT
 		character_sheet.character_name.text=resident.name
 	# Reuse the wardrobe preview; a fitting never changes the player's equipment.
 	character_sheet.experience.visible=fitting_resident==""
@@ -501,6 +505,7 @@ func build_filters(context: String,choices: Array,parent: Control=null) -> Strin
 func scroll_grid(columns: int=3,parent: Control=null,width_: float=900) -> GridContainer:
 	var scroll:=ScrollContainer.new()
 	scroll.custom_minimum_size=Vector2(width_,486)
+	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	(parent if parent!=null else content).add_child(scroll)
 	var grid:=GridContainer.new()
@@ -525,8 +530,14 @@ func item_card(id: String,grid: GridContainer,display_name: String="") -> VBoxCo
 	icon.definition=DB.item(id)
 	row.add_child(icon)
 	var text:=UI.column(4)
+	text.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	row.add_child(text)
-	text.add_child(UI.label(DB.item(id).name if display_name.is_empty() else display_name,16))
+	var caption:=UI.label(DB.item(id).name if display_name.is_empty() else display_name,16)
+	caption.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	text.add_child(caption)
+	c.child_entered_tree.connect(func(child):
+		if child is Label: child.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		elif child is Button: child.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART)
 	return c
 func build_inventory(clothes_only: bool) -> void:
 	var s: Dictionary=session.state()
@@ -778,8 +789,8 @@ func show_plot_history(id: String) -> void:
 		var action: String={"plant":"播种","water":"浇水","weed":"除草","harvest":"收获"}.get(str(entry.verb),str(entry.verb))
 		if entry.get("quality",false):action+=" · 品质+1"
 		if int(entry.get("amount",0))>0:action+=" · %s×%d"%[DB.item(entry.crop).name,int(entry.amount)]
-		var label:=UI.label("%s\n%s · %s"%[preload("res://scripts/services/island_calendar.gd").text(float(entry.time)),str(entry.name),action],17)
-		label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;label.custom_minimum_size.x=780;rows.add_child(label)
+		var label:=UI.label("%s\n%s · %s"%[tr(preload("res://scripts/services/island_calendar.gd").text(float(entry.time))),str(entry.name),tr(action)],17)
+		label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;label.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED;label.custom_minimum_size.x=780;rows.add_child(label)
 func online_target_busy(id: String) -> bool:
 	if not session.is_online():return false
 	var lock: Dictionary=session.online_locks.get(city.map_id+":"+id,{})
@@ -863,6 +874,7 @@ func build_settings() -> void:
 	content.add_child(scroll)
 	var options:=UI.column(14);options.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	scroll.add_child(options)
+	preload("res://scripts/ui/language_picker.gd").add_row(options,session)
 	options.add_child(UI.label("海岛的时间继续缓缓流动。",16,UI.MUTED))
 	if session.is_online():
 		options.add_child(UI.button("脱离卡住",func():

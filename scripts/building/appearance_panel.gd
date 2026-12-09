@@ -64,3 +64,4 @@ func style_option(option: OptionButton) -> void:
 	for state in ["normal","hover","pressed"]:option.add_theme_stylebox_override(state,UI.box(Color("ebefdb"),9,8))
 	for state in ["font_color","font_hover_color","font_pressed_color","icon_normal_color"]:option.add_theme_color_override(state,UI.INK)
 	option.get_popup().add_theme_stylebox_override("panel",UI.box(UI.CREAM,12,10));option.get_popup().add_theme_stylebox_override("hover",UI.box(Color("d9e8ce"),8,8));option.get_popup().add_theme_color_override("font_color",UI.INK)
+	option.get_popup().add_theme_color_override("font_hover_color",UI.INK)

@@ -124,6 +124,7 @@ func make_replica(row: Dictionary) -> void:
 	actor.position=from_array(row.position);Outfit.apply(actor,row.equipment,row.get("clothing_designs",{}))
 	var props:=Props.new();props.bunny=actor;city.add_child(props)
 	var label:=preload("res://scripts/geometry.gd").text3d(actor,row.name,Vector3(0,actor.rig_profile.name_height,0),22,UI.CREAM)
+	label.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED
 	label.billboard=BaseMaterial3D.BILLBOARD_ENABLED;label.outline_size=6;label.outline_modulate=UI.INK
 	replicas[row.id]={"actor":actor,"props":props,"equipment":row.equipment.duplicate(),"clothing_designs":row.get("clothing_designs",{}),"action":""}
 func record_input(direction: Vector3,jump: bool,running: bool) -> void:
@@ -273,6 +274,7 @@ func actor_for(id: String):
 func show_chat(data: Dictionary) -> void:
 	if bubbles.has(data.id):bubbles[data.id].panel.queue_free();bubbles.erase(data.id)
 	var panel:=UI.panel(UI.CREAM,18,13);panel.custom_minimum_size=Vector2(180,0);panel.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	panel.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED
 	var col:=UI.column(4);panel.add_child(col);col.add_child(UI.label(str(data.name),12,UI.MUTED))
 	var label:=UI.label(str(data.text),18);label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;label.custom_minimum_size=Vector2(280,0)
 	label.add_theme_font_override("font",chat.font)

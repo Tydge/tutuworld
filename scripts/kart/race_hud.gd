@@ -249,7 +249,9 @@ func refresh(dt:float) -> void:
 	match screen:
 		"lobby":
 			label(contents,"发车区",34,INK)
-			for id in h.cars:label(contents,"●   "+str(h.cars[id].name),20,INK)
+			for id in h.cars:
+				var driver:=label(contents,"●   "+str(h.cars[id].name),20,INK)
+				if not h.cars[id].bot: driver.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED
 			label(contents,"%d / %d 位车手就绪，空位由当地车手补齐。"%[race.ready_count,h.cars.size()],16,Color("56706c"))
 			var start:=UI.button("发车",race.start_online,true)
 			contents.add_child(start)
@@ -313,6 +315,7 @@ func show_finish(order_:Array,c:Dictionary) -> void:
 		line.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		label(line,"%02d"%(i+1),18,GOLD if i==0 else MINT)
 		var driver_name:=label(line,driver.name,18,FOAM)
+		if not driver.bot: driver_name.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED
 		driver_name.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 		driver_name.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		label(line,stamp(driver.finished) if driver.finished>=0. else ("未完赛" if driver.out else "比赛中"),16,MINT)
