@@ -24,6 +24,10 @@ const LOAD_AHEAD_SECONDS := 8.0
 const LOAD_GRACE_SECONDS := 0.5
 const MIX_DB := -8.0
 
+const Lessons := preload("res://scripts/jade/dance_lessons.gd")
+var dance_voice := AudioStreamPlayer.new()
+var dance_id := ""
+var dance_revision := -1
 var scene: Node
 var race_course := ""
 var voices: Array[AudioStreamPlayer] = []
@@ -48,6 +52,10 @@ static func playlist(map_id: String, world_time: float, building: bool) -> Array
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	dance_voice.name = "DanceMusic"
+	dance_voice.bus = "Music"
+	dance_voice.volume_db = MIX_DB
+	add_child(dance_voice)
 	for index in 2:
 		var player := AudioStreamPlayer.new()
 		player.name = "MusicVoice%d" % (index + 1)
@@ -55,7 +63,28 @@ func _ready() -> void:
 		add_child(player)
 		voices.append(player)
 
+func accompany_dancer() -> bool:
+	var actor = scene.get("bunny") if is_instance_valid(scene) and scene.is_inside_tree() and race_course.is_empty() else null
+	var id: String = actor.emote if is_instance_valid(actor) else ""
+	if not Lessons.COURSES.has(id):
+		if dance_id != "":
+			dance_voice.stop()
+			dance_voice.stream = null
+			dance_id = ""
+			for voice in voices: voice.stream_paused = false
+		return false
+	if id != dance_id or actor.emote_revision != dance_revision:
+		dance_id = id
+		dance_revision = actor.emote_revision
+		dance_voice.stream = load(ROOT+id+".ogg")
+		for voice in voices: voice.stream_paused = true
+		dance_voice.play(fposmod(actor.emote_age,dance_voice.stream.get_length()))
+	elif not dance_voice.playing:
+		dance_voice.play(fposmod(actor.emote_age,dance_voice.stream.get_length()))
+	return true
+
 func _process(delta: float) -> void:
+	if accompany_dancer(): return
 	if fade_elapsed < FADE_SECONDS:
 		update_fade(delta)
 		return

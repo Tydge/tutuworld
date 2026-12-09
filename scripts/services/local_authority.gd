@@ -28,6 +28,7 @@ func _init() -> void:
 	state["spa_sites"] = preload("res://scripts/spa/rules.gd").defaults()
 	state["winter_outfits"]={}
 	state["clothing_designs"]={}
+	state["learned_dances"]=[]
 	state["jade_visits"]=preload("res://scripts/jade/play_board.gd").normalize({})
 	state["snow_trail"]=preload("res://scripts/icefield/snow_trail.gd").normalize({})
 	state["hearth_ready_at"]=0.
@@ -195,6 +196,7 @@ func _apply(c: Dictionary) -> Dictionary:
 	var verb: String = c.get("verb","")
 	var item: String = c.get("item","")
 	var map_id: String=state.get("map_id","city")
+	if verb=="learn_dance":return preload("res://scripts/jade/dance_lessons.gd").learn(self,c.get("dance"))
 	if verb=="jade_visit":return preload("res://scripts/jade/play_board.gd").finish(self,c)
 	if verb=="make_furniture":return preload("res://scripts/building/warehouse.gd").make(self,c)
 	if verb=="buy_land":

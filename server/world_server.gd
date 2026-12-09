@@ -417,6 +417,8 @@ func perform_emote(id: String, args: Dictionary) -> Dictionary:
 	if not gesture is String or not EmoteMotion.is_known(gesture):
 		return fail("这个动作暂时不能使用。")
 	var actor = actors[id]
+	var lessons := preload("res://scripts/jade/dance_lessons.gd")
+	if not lessons.may_perform(actor.state,gesture):return fail(lessons.LOCKED)
 	var pawn = pawns[id]
 	if not pawn.can_emote() or not actor.job.is_empty() or not actor.state.get("net_pose", {}).is_empty():
 		return fail("站稳并结束当前互动后再做动作。")
@@ -689,6 +691,10 @@ func apply_player(peer_id: int,request: Dictionary,verb: String,args: Dictionary
 		if site_id=="" or site_id!=args.get("parcel_id","") or building.leases[site_id].get("publishing",false):return fail("请先进入自己的地皮施工。")
 		return a.execute(command_for(id,request,verb,args))
 	if building.owned_site(id)!="":return fail("请先确认完成或放弃本次施工。")
+	if verb=="learn_dance":
+		var lessons := preload("res://scripts/jade/dance_lessons.gd")
+		if not lessons.at_teacher(host,pawn):return fail(lessons.COME_CLOSER)
+		return a.execute(command_for(id,request,verb,args))
 	if verb=="buy_land":
 		if not a.state.get("net_pose",{}).is_empty():return fail("请先结束当前互动。")
 		return a.execute(command_for(id,request,verb,args))

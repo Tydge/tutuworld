@@ -258,6 +258,10 @@ func attire(seed_: int,royal: bool) -> Dictionary:
 		if not pool.is_empty():worn[slot]=pool[rng.randi_range(0,pool.size()-1)]
 	return worn
 func spawn_npcs() -> void:
+	var lessons := preload("res://scripts/jade/dance_lessons.gd")
+	var post: Vector3 = scenery.get_node("Hall_stage").to_global(lessons.POSITION_IN_THEATRE)
+	var teacher := spawn_npc(lessons.TEACHER,"舞师绫音",post,{"head":"peony_qitou","body":"cloud_dao_robe"},"cat_teacher")
+	targets[lessons.TEACHER] = {"kind":"dance_teacher","node":teacher,"position":post,"radius":lessons.REACH}
 	for shop in J.shops():
 		var p: Vector2=J.shops()[shop];var id: String="JadeVendor_"+shop;var label_: String=Residents.SHOPS[shop][0]
 		var worn := {"head":"peony_qitou","body":"cloud_dao_robe","neck":"ruyi_lock"} if shop=="silk" else attire(id.hash(),false)

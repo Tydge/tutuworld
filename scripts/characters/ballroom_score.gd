@@ -99,8 +99,7 @@ const WALTZ_ARMS := [
 static func offset(row: Array) -> Vector3:
 	return Vector3(row[1],0,row[2])
 
-static func feet(p, id: String, beat: float, i: int) -> void:
-	var track: Array = STEPS[id]
+static func feet(p, id: String, beat: float, i: int, track: Array) -> void:
 	var before: Array = track[posmod(i-1,track.size()-1)]
 	var support: Array = track[i]
 	var landing: Array = track[i+1]
@@ -117,6 +116,7 @@ static func feet(p, id: String, beat: float, i: int) -> void:
 	p.spin = lerp_angle(lerp_angle(previous_angle,support_angle,.5),lerp_angle(support_angle,next_angle,.5),t)
 	p.weight = weight*.85*arch
 	p.floor_angles = Vector2(support_angle,swing_angle) if left_support else Vector2(swing_angle,support_angle)
+	swing.y = .22*arch
 	match id:
 		CHA:
 			swing.y = .24*arch

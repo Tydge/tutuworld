@@ -47,6 +47,7 @@ var shop_rows: Dictionary={}
 var shop_empty: Label
 var jade_map_target: String=""
 var map_draw: Control
+var lesson_pending := false
 var panel_signature := ""
 var activity_target:=""
 var tailoring: RefCounted
@@ -269,10 +270,17 @@ func _process(delta: float) -> void:
 		overlay.position=Vector2.ZERO
 		overlay.size=get_viewport().get_visible_rect().size
 		if mode=="travel": _fit_ferry_panel()
+		elif mode in ["dance_school","dance_book"]: _fit_dance_panel()
 		modal.set_anchors_preset(Control.PRESET_TOP_LEFT)
 		modal.position=(overlay.size-modal.size)*.5
 		if mode=="jade_game" and overlay.size.x>=1120:modal.position.x=overlay.size.x-modal.size.x-28.
 	if mode=="map" and is_instance_valid(map_draw): map_draw.queue_redraw()
+func _fit_dance_panel() -> void:
+	var available := get_viewport().get_visible_rect().size-Vector2(24,24)
+	var fit := available.min(Vector2(760,650))
+	if modal.custom_minimum_size != fit: modal.custom_minimum_size = fit
+	if modal.size != fit: modal.size = fit
+
 func _fit_ferry_panel() -> void:
 	var ticket_size:=FerryMenu.panel_size(get_viewport().get_visible_rect().size)
 	if modal.custom_minimum_size!=ticket_size: modal.custom_minimum_size=ticket_size
@@ -348,8 +356,9 @@ func rebuild() -> void:
 		var viewport_size:=get_viewport().get_visible_rect().size
 		width_=minf(720.,viewport_size.x-24.)
 		height=mini(374,int(viewport_size.y)-24)
-	if mode=="travel":
-		_fit_ferry_panel()
+	if mode in ["travel","dance_school","dance_book"]:
+		if mode=="travel": _fit_ferry_panel()
+		else: _fit_dance_panel()
 		modal.set_anchors_preset(Control.PRESET_TOP_LEFT)
 		modal.position=(overlay.size-modal.size)*.5
 	else:
@@ -370,6 +379,9 @@ func rebuild() -> void:
 				head.add_child(UI.label(str(h[1]),18,Color("844931")))
 				break
 		title.text=preload("res://scripts/jade/house_games.gd").entry(building_id).title
+	if mode in ["dance_school","dance_book"]:title.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	if mode=="dance_school":title.text="绫音的舞课"
+	if mode=="dance_book":title.text="我的舞谱"
 	if mode=="tailor":title.text="裁缝的试衣镜"
 	if mode=="spa":title.text=preload("res://scripts/spa/sites.gd").MAPS[city.map_id].name
 	if mode=="atlas":title.text="踏雪图册"
@@ -394,6 +406,7 @@ func rebuild() -> void:
 	head.add_child(title)
 	head.add_child(UI.button("返回",close_panel))
 	match mode:
+		"dance_school","dance_book": preload("res://scripts/ui/dance_book.gd").build(self,mode=="dance_school")
 		"profile": build_profile()
 		"bag": build_inventory(false)
 		"wardrobe": build_inventory(true)
@@ -913,7 +926,7 @@ func build_settings() -> void:
 		var clock_control:=preload("res://scripts/ui/time_controls.gd").new()
 		clock_control.session=session;options.add_child(clock_control)
 
-	options.add_child(UI.label("C 角色 · I 背包 · Tab 换装 · M 地图\nE 互动  ·  F 快捷互动  ·  Esc 返回 / 取消动作  ·  Shift+F2 取景  ·  Shift+F12 拍照\nShift+F6 建造\nF1 打招呼  ·  F2 欢呼  ·  F3 感谢  ·  F4 爱你  ·  F5 同意\nF6 不要  ·  F7 偷偷坏笑  ·  F8 流一大滴汗  ·  F9 震惊\nF10 芭蕾  ·  F11 / G 街舞  ·  F12 云手团扇舞\nShift+1～5  侧耳细听 · 招爪过来 · 悄悄保密 · 踮脚张望 · 闻闻香气\nShift+6～0  得意挺胸 · 摊爪无奈 · 打个哈欠 · 为你鼓掌 · 害羞扭身\nJ 国标恰恰  ·  K 桑巴  ·  L 维也纳华尔兹",15,UI.MUTED))
+	options.add_child(UI.label("C 角色 · I 背包 · Tab 换装 · M 地图\nE 互动  ·  F 快捷互动  ·  Esc 返回 / 取消动作  ·  Shift+F2 取景  ·  Shift+F12 拍照\nShift+F6 建造\nF1 打招呼  ·  F2 欢呼  ·  F3 感谢  ·  F4 爱你  ·  F5 同意\nF6 不要  ·  F7 偷偷坏笑  ·  F8 流一大滴汗  ·  F9 震惊\nF10 芭蕾  ·  F11 / G 街舞  ·  F12 云手团扇舞\nShift+1～5  侧耳细听 · 招爪过来 · 悄悄保密 · 踮脚张望 · 闻闻香气\nShift+6～0  得意挺胸 · 摊爪无奈 · 打个哈欠 · 为你鼓掌 · 害羞扭身\nJ 国标恰恰  ·  K 桑巴  ·  L 维也纳华尔兹  ·  Y 舞谱",15,UI.MUTED))
 	options.add_child(UI.button("保存并回到标题界面",func(): session.save_game(); city.return_to_title()))
 	options.add_child(UI.button("保存并退出游戏",func(): session.save_game(); get_tree().quit()))
 func build_land() -> void:

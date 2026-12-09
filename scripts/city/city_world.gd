@@ -4,6 +4,7 @@ var civic_dial: ShaderMaterial
 const G=preload("res://scripts/geometry.gd")
 const DB=preload("res://scripts/services/game_data.gd")
 const Animals=preload("res://scripts/characters/animal_factory.gd")
+const DanceLessons := preload("res://scripts/jade/dance_lessons.gd")
 const EmoteMotion=preload("res://scripts/characters/emote_motion.gd")
 const Outfit=preload("res://scripts/city/outfit.gd")
 const WanderNavigation=preload("res://scripts/city/wander_navigation.gd")
@@ -544,6 +545,7 @@ func select_interaction_target() -> void:
 		if t.has("node") and t.kind=="npc": t.position=t.node.position
 		var distance: float=Vector2(bunny.position.x-t.position.x,bunny.position.z-t.position.z).length()
 		if t.kind not in ["bed","bench","npc","shop"] and absf(bunny.position.y-t.position.y)>1.7:continue
+		if t.kind=="dance_teacher" and (distance >= t.radius or not DanceLessons.at_teacher(self,bunny)):continue
 		if t.kind=="boat":distance=preload("res://scripts/services/map_routes.gd").boarding_distance(map_id,bunny.position)
 		if t.kind=="dining" and t.has("node"):
 			distance=preload("res://scripts/city/dining_service.gd").proximity(self,id)
@@ -587,6 +589,7 @@ func select_interaction_target() -> void:
 			"resource":
 				var locked: String=session.authority.resource_lock_reason(t.item)
 				text="E   %s · %s"%[DB.item(t.item).name,locked] if locked!="" else "E   %s %s · %s 秒 · %d 耐力"%["采摘" if DB.is_tree_fruit(t.item) else "采集",DB.item(t.item).name,str(snappedf(session.authority.action_duration("gather",t.item),.1)),preload("res://scripts/services/character_stats.gd").work_tier(t.item)]
+			"dance_teacher": text="E   向绫音学舞"
 			"shop": text="E   和%s聊聊"%t.name
 			"npc": text=("E   轻声看看%s · 熟睡中" if t.node.sleeping else "E   和%s聊聊天")%t.name
 			"bench": text="E   "+t.get("label","坐下来发会儿呆")
@@ -667,6 +670,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			open_build_mode()
 			get_viewport().set_input_as_handled()
 			return
+		if event.keycode==KEY_Y and not event.is_command_or_control_pressed() and not event.alt_pressed and not event.shift_pressed:
+			if not paused or hud.mode=="dance_book":toggle_panel("dance_book")
+			return
 		if event.keycode==KEY_C: toggle_panel("profile"); return
 		if event.keycode in [KEY_I,KEY_B]: toggle_panel("bag"); return
 		if event.keycode==KEY_TAB: toggle_panel("wardrobe"); return
@@ -690,6 +696,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") and (bunny.action=="" or bunny.action.begins_with("spa_") or sleep_active or nap_active): interact()
 	if event.is_action_pressed("daydream") and bunny.action=="": bunny.play_action("confused",2.5,"?")
 func handle_emote(id: String) -> void:
+	if not DanceLessons.may_perform(session.state(),id):
+		hud.notify(DanceLessons.LOCKED)
+		return
 	if talking_npc != "" or network_interaction_pending or network_action_pending or not session.job().is_empty() or not bunny.can_emote():
 		if EmoteMotion.is_dance(id):
 			hud.notify("先站稳并结束当前互动，再跳舞。")
@@ -741,6 +750,8 @@ func interact() -> void:
 			var result: Dictionary=t.get("node",home).toggle_door(bunny)
 			if result.message!="": hud.notify(result.message)
 			update_target()
+		"dance_teacher":
+			if DanceLessons.at_teacher(self,bunny):hud.open_panel("dance_school")
 		"land":
 			if not preload("res://scripts/building/parcels.gd").at_sign(bunny.global_position,t.parcel_id):update_target();return
 			hud.land_parcel_id=t.parcel_id;hud.open_panel("land")

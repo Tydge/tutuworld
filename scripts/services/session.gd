@@ -20,7 +20,7 @@ const DB=preload("res://scripts/services/game_data.gd")
 const BackgroundMusic=preload("res://scripts/services/background_music.gd")
 const SAVE="user://island_city_v2.json"
 const WORLD_KEYS=["spa_sites","jade_court_dismissed_day","winter_outfits","world_id","time","plots","resources","build_layout","icefield_build_layout","jade_build_layout","aegean_build_layout","land_parcels"]
-const CHARACTER_KEYS=["player_id","character_name","species","map_id","coins","inventory","equipment","clothing_designs","jade_visits","snow_trail","hearth_ready_at","experience","stamina","stamina_run_elapsed","stamina_recovery_elapsed","rest_mode","rest_bed","attributes","skills","skill_experience","skill_rules_version","food_effect","player_position","watering_water","valley_landscape_revision"]
+const CHARACTER_KEYS=["player_id","character_name","species","map_id","coins","inventory","equipment","clothing_designs","learned_dances","jade_visits","snow_trail","hearth_ready_at","experience","stamina","stamina_run_elapsed","stamina_recovery_elapsed","rest_mode","rest_bed","attributes","skills","skill_experience","skill_rules_version","food_effect","player_position","watering_water","valley_landscape_revision"]
 var authority=Authority.new()
 var active:=false
 var test_mode:=false
@@ -486,6 +486,7 @@ func restore_state(raw: Dictionary):
 	if bed_id.begins_with("build:") and s.map_id in ["city","icefield","jade","aegean"]:
 		var bed:=preload("res://scripts/building/layout.gd").find(preload("res://scripts/building/parcels.gd").layout_for(s,s.map_id),bed_id.trim_prefix("build:"))
 		bed_valid=bed.get("type","")=="object" and preload("res://scripts/building/catalog.gd").OBJECTS[bed.kind].get("bed",false)
+	s.learned_dances=preload("res://scripts/jade/dance_lessons.gd").valid_repertoire(raw.get("learned_dances",[]))
 	s.jade_visits=preload("res://scripts/jade/play_board.gd").normalize(raw.get("jade_visits",{}))
 	s.snow_trail=preload("res://scripts/icefield/snow_trail.gd").normalize(raw.get("snow_trail",{}))
 	s.hearth_ready_at=clampf(float(raw.get("hearth_ready_at",0.)),0.,float(s.time)+180.)

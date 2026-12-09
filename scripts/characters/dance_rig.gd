@@ -125,6 +125,8 @@ var actor: CharacterBody3D
 var arms: Array[Limb] = []
 var legs: Array[Limb] = []
 var hip: Vector3
+const YujingProps := preload("res://scripts/characters/yujing_props.gd")
+var stage_props: YujingProps
 var fan: Node3D
 var foot_radius: float
 var entry: Array[Quaternion] = []
@@ -133,6 +135,10 @@ func _init(animal: CharacterBody3D) -> void:
 	actor = animal
 	if actor.emote==Score.CLOUD:
 		fan = preload("res://scripts/characters/dance_fan.gd").make(actor.visual)
+	if Score.Yujing.ARMS.has(actor.emote):
+		stage_props = preload("res://scripts/characters/yujing_props.gd").new()
+		actor.visual.add_child(stage_props)
+		stage_props.setup(actor.emote,actor.rig_profile)
 	var grip: Vector3 = actor.rig_profile.grip_offset
 	arms.append(Limb.new(actor.left_arm,Vector3(-grip.x,grip.y,grip.z)))
 	arms.append(Limb.new(actor.right_arm,grip))
@@ -149,6 +155,7 @@ func refit() -> void:
 		limb.fit_clothing()
 
 func release() -> void:
+	if is_instance_valid(stage_props):stage_props.free()
 	if is_instance_valid(fan):
 		fan.free()
 	actor.wardrobe_changed.disconnect(refit)
@@ -186,7 +193,7 @@ func apply(id: String,age: float) -> void:
 	var step_scale := Vector3(.78,1.,.83)*strength
 	var steps := [pose.left_step*step_scale, pose.right_step*step_scale]
 	var share := .5+.5*pose.weight*strength
-	var ballroom := Score.Ballroom.STEPS.has(id)
+	var ballroom := Score.Ballroom.STEPS.has(id) or id == Score.L.FISH
 	var feet: Array[Vector3] = []
 	for i in 2:
 		var rest: Vector3 = legs[i].pivot.position + legs[i].end
@@ -197,6 +204,8 @@ func apply(id: String,age: float) -> void:
 		rest.y = foot_radius + pose.flight*strength
 		feet.append(rest + steps[i]*length_)
 	var pivot := feet[0].lerp(feet[1],share)
+	if id in [Score.L.PIPA,Score.L.SLEEVE] and not is_zero_approx(pose.spin):
+		pivot = feet[1] if pose.left_step.y > pose.right_step.y else feet[0]
 	var spin := Basis(Vector3.UP,pose.spin)
 	# Stage targets stay put under torso twists. During a complete turn only
 	# the airborne foot circles the supporting paw.
@@ -243,8 +252,23 @@ func apply(id: String,age: float) -> void:
 	actor.emote_turn = wrapf(actor.visual.rotation.y-heading,-PI,PI)
 	for i in 2:
 		legs[i].reach(torso.transposed()*(feet[i]-origin),-1. if i==0 else 1.)
+	# The rabbit's cheek extends past its shoulder. Lower the upper arc as
+	# the wrist rises, so the cuff clears the cheek through the whole cast.
+	if stage_props != null and actor.rig_profile.species_id=="bunny":
+		pose.left_arm.x -= 12.*smoothstep(-20.,24.,pose.left_arm.x+pose.left_arm.y*.5)
+		pose.right_arm.x -= 12.*smoothstep(-20.,24.,pose.right_arm.x+pose.right_arm.y*.5)
 	place_arm(0,pose.left_arm,strength)
 	place_arm(1,pose.right_arm,strength)
+	if is_instance_valid(stage_props):
+		var beat: float = fposmod(age / Score.DURATIONS[id],1.)*float(Score.BEATS[id])
+		stage_props.pose(beat,arms[0].tip,arms[1].tip)
+		if id == Score.L.PIPA:
+			# The right paw follows the strings as the left carries the neck.
+			var stroke := smoothstep(6.9,8.4,beat)*(1.-smoothstep(16.,17.7,beat))
+			if stroke > 0.:
+				var strings := Vector3(.095+.035*sin(beat*TAU*1.5),-.63,.12)
+				var target: Vector3 = stage_props.hands[0].transform * strings
+				arms[1].reach(arms[1].tip.lerp(target,stroke),1.)
 	if is_instance_valid(fan):
 		fan.position = arms[1].tip
 		# Open the face on the sweeping diagonal, then turn it through the
