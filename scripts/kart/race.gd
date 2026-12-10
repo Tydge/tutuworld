@@ -38,6 +38,7 @@ var camera_ready:=false
 var camera_heading:=0.
 var finish_watch_age:=-1.
 var finish_watch_from:=Transform3D.IDENTITY
+var prediction:=preload("res://scripts/kart/input_prediction.gd").new()
 var previous_bits:=-1
 var heartbeat:=0.
 var sample_age:=0.
@@ -188,9 +189,10 @@ func _physics_process(dt:float) -> void:
 	var bits:=read_input()
 	if online:
 		if connection_issue!="":return
+		prediction.record(bits)
 		heartbeat+=dt
-		if bits!=previous_bits or heartbeat>=.22:
-			session.remote.send({"type":"kart_input","heat_id":heat_id,"bits":bits})
+		if bits!=previous_bits or heartbeat>=.10:
+			session.remote.send({"type":"kart_input","heat_id":heat_id,"bits":bits,"seq":prediction.sequence})
 			previous_bits=bits
 			heartbeat=0.
 		sample_age+=dt
@@ -245,21 +247,18 @@ func receive(packet:Dictionary) -> void:
 				preload("res://scripts/city/outfit.gd").apply(views[id].rider,incoming[id].equipment,incoming[id].designs)
 		looks=incoming
 	if packet.has("world_time") and is_finite(float(packet.world_time)):session.state().time=float(packet.world_time)
+	var previous:Dictionary=model.cars.get(self_id,{})
 	model.unpack_state(packet.state)
-	if resync and model.phase=="racing":
-		for id in model.cars:
-			if views.has(id):views[id].reconcile(model.cars[id])
-		hud.flash("已同步比赛",.9)
+	if model.phase=="racing" and model.cars.has(self_id):
+		prediction.replay(model,self_id,packet)
+		if views.has(self_id) and not previous.is_empty():
+			views[self_id].correct_prediction(previous,model.cars[self_id])
+		if resync:
+			for id in model.cars:
+				if id!=self_id and views.has(id):views[id].reconcile(model.cars[id])
+			hud.flash("已同步比赛",.9)
 	ready_count=packet.get("ready",0)
 	sample_age=0.
-	# Predict through the measured half-trip; rendered karts ease small server corrections.
-	if model.phase=="racing" and model.cars.has(self_id):
-		var c:Dictionary=model.cars[self_id]
-		var lead:=clampf(float(session.remote.round_trip_ms)*.0005,0.,.10)
-		while lead>.001 and c.finished<0 and not c.out:
-			var step:=minf(lead,1./60.)
-			model.drive(c,read_input(),step,false)
-			lead-=step
 
 func _process(dt:float) -> void:
 	if not initialized:return
@@ -452,6 +451,7 @@ func connection_changed(connected:bool) -> void:
 			session.remove_meta("kart_ticket")
 			connection_issue=""
 			previous_bits=-1
+			prediction=preload("res://scripts/kart/input_prediction.gd").new()
 			sample_age=1.
 			receive({"type":"kart_state","heat_id":heat_id,"state":ticket.snapshot,"looks":ticket.looks})
 			if initialized:hud.refresh(0.)

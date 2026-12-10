@@ -9,6 +9,7 @@ var serial := 0
 var course_draws := {}
 var accumulator := 0.
 var broadcast_elapsed := 0.
+const BROADCAST_INTERVAL:=1./15.
 const LOAD_GRACE_MS:=20000
 const MAX_LOAD_MS:=90000
 const RECONNECT_SECONDS:=600.
@@ -17,7 +18,7 @@ var journal_elapsed:=0.
 var journal_task:=-1
 
 func new_heat(course:String,origin:String,layout:=0) -> Dictionary:
-	return {"origin_map":origin,"model":Heat.new(course,layout),"inputs":{},"ready":{},"input_at":{},"pulses":{},"looks":{},"send_looks":true,"loading":{},"detached":{}}
+	return {"origin_map":origin,"model":Heat.new(course,layout),"inputs":{},"ready":{},"input_at":{},"receipts":{},"pulses":{},"looks":{},"send_looks":true,"loading":{},"detached":{}}
 
 func save_heats(immediate:bool=true) -> void:
 	if journal_path.is_empty():return
@@ -101,6 +102,8 @@ func disconnect_driver(host:Node,id:String) -> void:
 	h.detached[id]=Time.get_unix_time_from_system()+RECONNECT_SECONDS
 	h.model.cars[id].away=true
 	h.inputs.erase(id)
+	h.receipts.erase(id)
+	h.input_at.erase(id)
 	h.pulses.erase(id)
 	save_heats()
 
@@ -185,11 +188,40 @@ func input(id: String, packet: Dictionary) -> void:
 	if not (value is int or value is float) or not is_finite(float(value)) or float(value)!=floorf(value) or value<0 or value>127:return
 	var heat: Dictionary=heats[key]
 	var bits:=int(value)
+	if packet.has("seq"):
+		var seq:Variant=packet.seq
+		if not (seq is int or seq is float) or not is_finite(seq) or seq!=floorf(seq) or seq<1 or seq>2147483647:return
+		if not heat.receipts.has(id):
+			heat.receipts[id]={"last":0,"ack":0,"held":0,"cursor":int(seq)-1,"queue":[]}
+		var receipt:Dictionary=heat.receipts[id]
+		if seq<=receipt.last:return
+		receipt.last=int(seq)
+		# Absorb up to three ticks of arrival jitter. A late packet takes
+		# effect on the very next step. Never build up a long steering queue.
+		receipt.cursor=clampi(receipt.cursor,int(seq)-4,int(seq)-1)
+		receipt.queue.append(Vector2i(int(seq),bits))
+		heat.input_at[id]=Time.get_ticks_msec()
+		return
+	if heat.receipts.has(id):return
+	heat.input_at[id]=Time.get_ticks_msec()
+	apply_input(heat,id,bits)
+
+func apply_input(heat:Dictionary,id:String,bits:int) -> void:
 	# Preserve short taps that begin and end between two authority steps.
 	var before:=int(heat.inputs.get(id,0))
 	heat.pulses[id]=int(heat.pulses.get(id,0))|(bits & ~before)
 	heat.inputs[id]=bits
-	heat.input_at[id]=Time.get_ticks_msec()
+
+func advance_inputs(heat:Dictionary) -> void:
+	for id in heat.receipts:
+		var receipt:Dictionary=heat.receipts[id]
+		receipt.cursor+=1
+		if receipt.ack>0:receipt.held+=1
+		while not receipt.queue.is_empty() and receipt.queue.front().x<=receipt.cursor:
+			var sample:Vector2i=receipt.queue.pop_front()
+			apply_input(heat,id,sample.y)
+			receipt.ack=sample.x
+			receipt.held=0
 
 func update(host: Node, delta: float) -> void:
 	if heats.is_empty():
@@ -219,6 +251,7 @@ func update(host: Node, delta: float) -> void:
 	while accumulator>=1./60.:
 		accumulator-=1./60.
 		for heat in heats.values():
+			advance_inputs(heat)
 			if heat.ready.is_empty() or heat.detached.size()==heat.ready.size():continue
 			var controls: Dictionary=heat.inputs.duplicate()
 			for id in controls:
@@ -229,8 +262,8 @@ func update(host: Node, delta: float) -> void:
 			if was_racing and heat.model.phase=="results":record_results=true
 			heat.pulses.clear()
 	if record_results or running and journal_elapsed>=2.:save_heats(record_results)
-	if broadcast_elapsed<.067:return
-	broadcast_elapsed=0.
+	if broadcast_elapsed<BROADCAST_INTERVAL:return
+	broadcast_elapsed=fmod(broadcast_elapsed,BROADCAST_INTERVAL)
 	for key in heats:
 		var heat: Dictionary=heats[key]
 		var message:={"type":"kart_state","heat_id":key,"state":heat.model.pack_state(),"ready":heat.ready.size(),"world_time":host.state().time}
@@ -238,14 +271,19 @@ func update(host: Node, delta: float) -> void:
 			message.looks=heat.looks
 			heat.send_looks=false
 		for id in heat.model.cars:
-			if membership.get(id,"")==key and host.pawns.has(id) and not heat.detached.has(id):host.send(host.pawns[id].get_meta("peer_id"),message)
+			if membership.get(id,"")!=key or not host.pawns.has(id) or heat.detached.has(id):continue
+			var outgoing:=message.duplicate()
+			if heat.receipts.has(id):
+				outgoing.input_ack=heat.receipts[id].ack
+				outgoing.input_held=heat.receipts[id].held
+			host.send(host.pawns[id].get_meta("peer_id"),outgoing)
 
 func leave(host: Node, id: String) -> void:
 	if not membership.has(id):return
 	var key: String=membership[id]
 	membership.erase(id)
 	var heat: Dictionary=heats[key]
-	for table in [heat.ready,heat.inputs,heat.pulses,heat.input_at,heat.loading,heat.detached]:table.erase(id)
+	for table in [heat.ready,heat.inputs,heat.pulses,heat.input_at,heat.receipts,heat.loading,heat.detached]:table.erase(id)
 	var h=heat.model
 	if h.phase=="lobby":
 		heat.looks.erase(id)

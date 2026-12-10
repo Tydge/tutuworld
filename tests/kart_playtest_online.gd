@@ -91,8 +91,10 @@ func launch_server() -> bool:
 	const FIXTURE := "res://tests/kart_playtest_server.gd"
 	var child_args := PackedStringArray(["--headless", "--log-file", fixture_dir.path_join("world.log")])
 	var fixture_arg := ""
+	var companion := ""
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--qa-fixtures="): fixture_arg = arg
+		if arg.begins_with("--qa-server-pack="): companion = arg
 	if fixture_arg.is_empty():
 		child_args.append_array(["--path", ProjectSettings.globalize_path("res://"), "--script", FIXTURE, "--", "--test"])
 	else:
@@ -101,6 +103,7 @@ func launch_server() -> bool:
 		var harness := fixture_arg.trim_prefix("--qa-fixtures=").get_base_dir()
 		child_args.append_array(["--path", harness, "--main-pack", harness.path_join("under-test.pck"),
 			"--script", harness.path_join("test_pack.gd"), "--", "--test", fixture_arg, "--qa-script=" + FIXTURE])
+		if not companion.is_empty(): child_args.append(companion)
 	server_pid = OS.create_process(OS.get_executable_path(), child_args)
 	var deadline := Time.get_ticks_msec() + 90000
 	while server_pid > 0 and OS.is_process_running(server_pid) and Time.get_ticks_msec() < deadline:

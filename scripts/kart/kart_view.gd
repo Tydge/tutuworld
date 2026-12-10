@@ -134,6 +134,23 @@ var correction_time:=0.
 var correction_from:=0.
 var correction_side:=Vector2.ZERO
 
+# Keep the simulation authoritative. Ease only the residual visual error
+# after input replay, without delaying the driver's next steering change.
+var prediction_offset:=Vector2.ZERO
+var prediction_yaw:=0.
+
+func correct_prediction(before:Dictionary, car:Dictionary) -> void:
+	if car.finished>=0. or car.out or car.get("away",false):
+		prediction_offset=Vector2.ZERO
+		prediction_yaw=0.
+		return
+	prediction_offset+=Vector2(before.p)-Vector2(car.p)
+	prediction_yaw=wrapf(prediction_yaw+angle_difference(car.heading,before.heading),-PI,PI)
+	if prediction_offset.length()>4.:
+		prediction_offset=Vector2.ZERO
+		prediction_yaw=0.
+		reconcile(car)
+
 func reconcile(car:Dictionary) -> void:
 	var point:=Vector2(position.x,position.z)
 	if point.distance_to(car.p)<1.5:return
@@ -145,6 +162,12 @@ func reconcile(car:Dictionary) -> void:
 func present(c:Dictionary,dt:float,snap:bool=false,race_time:float=-1.) -> void:
 	var point:Vector2=c.p
 	var heading:float=c.heading
+	if owned and not snap and c.finished<0.:
+		var decay:=exp(-dt*8.)
+		prediction_offset*=decay
+		prediction_yaw*=decay
+		point+=prediction_offset
+		heading+=prediction_yaw
 	if c.finished>=0. and race_time>=c.finished:
 		# Timing stops on the line. The visible kart rolls clear and parks in
 		# its own spot so following finishers remain visible to the spectator.

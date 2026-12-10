@@ -40,6 +40,8 @@ def doctor(binary):
                 continue
             text = path.read_text(encoding="utf-8")
             for resource in re.findall(r'"res://([^"\n]*)"(?!\s*\+)' , text):
+                if '%s' in resource and any(ROOT.glob(resource.replace('%s', '*'))):
+                    continue  # A formatted path such as sleeves_%s.res names a resource family.
                 if '*' not in resource and not resource.startswith('.qa-artifacts/') and not (ROOT / resource).exists():
                     missing.append(f'{path.relative_to(ROOT)}: res://{resource}')
     if missing:
@@ -66,6 +68,9 @@ def guarded(binary, name, arguments, output, timeout, project=ROOT, pack_evidenc
     log = folder / 'run.log'
     env = os.environ.copy()
     env['TUTU_QA_OUTPUT'] = str(folder / 'screenshots')
+    if name == 'kart_delayed_online':
+        env['TUTU_LATENCY_PROXY'] = str(ROOT / 'tools/latency_proxy.py')
+        env['TUTU_QA_PYTHON'] = sys.executable
     env['TUTU_QA_DISPLAY'] = 'headless' if '--headless' in arguments else ('embedded' if '--embedded' in arguments else 'native_window')
     start = time.monotonic()
     reason = ''

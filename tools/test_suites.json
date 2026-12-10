@@ -3,7 +3,7 @@
     "spa_client": ["spa_warm_occupied_pool", "spa_street_meetings", "spa_two_resident_passage", "spa_two_resident_north_corner", "spa_resident_merges", "spa_street_group", "spa_parked_on_street", "spa_service_continuity", "spa_resident_lottery", "spa_resident_roster", "spa_street_clearance", "spa_bath_clearance", "spa_resident_journey", "spa_temperature", "spa_material_seams", "aegean_paving", "icefield_sky_seam", "spa_catalog_review", "spa_guestbook", "spa_tip_receipt_race", "spa_playthrough", "spa_cat_wardrobe", "spa_panda_wardrobe", "spa_camera_review", "spa_island_walk", "spa_occupied_performance", "spa_mature_garden", "spa_full_garden"],
     "spa_server": ["spa_island_porch_passage", "spa_tip_box_passage", "spa_online_street_meetings", "spa_online_two_resident_passage", "spa_online_two_resident_north_corner", "spa_online_resident_merge", "spa_online_parked_on_street", "spa_authority_rules", "world_checkpoint", "server_snapshot_spacing", "spa_multiplayer_acceptance", "multimap_movement_cadence"],
     "spa": ["spa_warm_occupied_pool", "spa_island_porch_passage", "spa_tip_box_passage", "spa_street_meetings", "spa_two_resident_passage", "spa_two_resident_north_corner", "spa_resident_merges", "spa_street_group", "spa_parked_on_street", "spa_online_street_meetings", "spa_online_two_resident_passage", "spa_online_two_resident_north_corner", "spa_online_resident_merge", "spa_online_parked_on_street", "spa_online_street_view", "spa_service_continuity", "spa_resident_lottery", "spa_resident_roster", "spa_street_clearance", "spa_bath_clearance", "spa_resident_journey", "spa_temperature", "spa_authority_rules", "server_snapshot_spacing", "spa_multiplayer_acceptance", "spa_online_view", "spa_material_seams", "aegean_paving", "icefield_sky_seam", "spa_catalog_review", "spa_guestbook", "spa_tip_receipt_race", "spa_playthrough", "spa_cat_wardrobe", "spa_panda_wardrobe", "spa_island_walk", "spa_camera_review", "spa_occupied_performance", "spa_mature_garden", "spa_full_garden", "multimap_movement_cadence"],
-    "kart": ["kart_aegean_network", "kart_tour_rules", "kart_courses_review_handling", "kart_ai_difficulty", "kart_surface_stability", "kart_courses_review_rules", "kart_courses_review_network"],
+    "kart": ["kart_latency", "kart_aegean_network", "kart_tour_rules", "kart_courses_review_handling", "kart_ai_difficulty", "kart_surface_stability", "kart_courses_review_rules", "kart_courses_review_network"],
     "aegean": ["aegean_paving", "ferry_menu_journey", "aegean_indoor_camera", "aegean_city_rules", "aegean_multiplayer_rules", "kart_tour_rules", "kart_aegean_network"],
     "building": [
       "project_integrity",
@@ -395,6 +395,8 @@
     "spa_island_walk": {"resolution":"1280x800"},
     "spa_ice_street_walk": {"script":"spa_island_walk","headless":true,"engine_args":["--fixed-fps","60"],"args":["--route-only","--map-only","--map=icefield","--headless-resident-traffic"]},
     "spa_camera_review": {"resolution":"2304x1440"},
+    "kart_latency": {"headless": true},
+    "kart_delayed_online": {"resolution":"1280x800","args":["--benchmark"]},
     "kart_ai_difficulty": {"headless": true},
     "kart_courses_review_render": {"resolution": "1280x800"},
     "kart_entry_pacing": {"resolution": "1280x800", "args": ["--benchmark"]},
@@ -494,6 +496,7 @@
     "chat_seat_rules": {
       "headless": true
     },
+    "audio_defaults": {"headless": true},
     "background_music_flow": {
       "headless": true
     },

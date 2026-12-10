@@ -31,7 +31,8 @@ var building_generation:=""
 var ui_timer:=0.0
 const WorldSigns = preload("res://scripts/ui/world_signs.gd")
 var english: Translation
-var settings:={"language":"zh","sound":true,"volume":.55,"music_enabled":true,"music_volume":.50,"fullscreen":true,"camera_speed":1.0,"reduce_motion":false,"player_species":"bunny","render_quality":"balanced","fps_limit_enabled":true,"fps_limit":60,"background_throttle":true,"auto_update":true,"interior_view_mode":2,"interior_view_hint_seen":false,"show_other_storey_objects":true}
+const AUDIO_DEFAULTS:={"sound":true,"volume":.55,"music_enabled":true,"music_volume":.50}
+var settings:={"language":"zh","fullscreen":true,"camera_speed":1.0,"reduce_motion":false,"player_species":"bunny","render_quality":"balanced","fps_limit_enabled":true,"fps_limit":60,"background_throttle":true,"auto_update":true,"interior_view_mode":2,"interior_view_hint_seen":false,"show_other_storey_objects":true}
 var characters: Dictionary={}
 var active_character_id:=""
 var world: Dictionary={}
@@ -69,6 +70,9 @@ var public_spa_live := {}
 var spa_lease := ""
 var spa_ping_after := 0.0
 var background_music: Node
+func _init() -> void:
+	settings.merge(AUDIO_DEFAULTS)
+
 func _ready() -> void:
 	preload("res://scripts/services/client_runtime_settings.gd").apply()
 	# In this project a scripted SceneTree is a standalone test or developer preview.
@@ -86,6 +90,9 @@ func _ready() -> void:
 	get_tree().auto_accept_quit=false
 	get_tree().root.close_requested.connect(func(): save_game(); get_tree().quit())
 func load_preferences(path: String="user://preferences.json") -> void:
+	# Audio is a device preference. A copied world or a stale backup must
+	# not mute a new installation when preferences are missing or partial.
+	settings.merge(AUDIO_DEFAULTS,true)
 	if FileAccess.file_exists(path):
 		var preferences=JSON.parse_string(FileAccess.get_file_as_string(path))
 		if preferences is Dictionary:
@@ -390,7 +397,7 @@ func load_save() -> void:
 	building_generation=str(data.get("building_generation",""))
 	preload("res://scripts/building/layout_store.gd").replay(save_path,data,building_generation)
 	for key in settings:
-		if data.get("settings",{}) is Dictionary and data.get("settings",{}).has(key): settings[key]=data.settings[key]
+		if key not in AUDIO_DEFAULTS and data.get("settings") is Dictionary and data.settings.has(key): settings[key]=data.settings[key]
 	normalize_view_settings()
 	if not Animals.supports(settings.player_species): settings.player_species="bunny"
 	if settings.render_quality not in ["balanced","native"]: settings.render_quality="balanced"
@@ -523,10 +530,13 @@ func normalize_view_settings() -> void:
 	settings.interior_view_hint_seen=bool(settings.get("interior_view_hint_seen",false))
 	settings.show_other_storey_objects=bool(settings.get("show_other_storey_objects",true))
 func apply_audio_settings() -> void:
-	settings.music_enabled=bool(settings.music_enabled)
-	var volume: Variant=settings.music_volume
-	settings.music_volume=clampf(float(volume),0.0,1.0) if volume is float or volume is int else .50
-	update_audio_bus("Environment",bool(settings.sound),float(settings.volume))
+	for key in ["sound","music_enabled"]:
+		if not settings[key] is bool:settings[key]=AUDIO_DEFAULTS[key]
+	for key in ["volume","music_volume"]:
+		var value:Variant=settings[key]
+		if not (value is int or value is float) or not is_finite(value) or value<0. or value>1.:
+			settings[key]=AUDIO_DEFAULTS[key]
+	update_audio_bus("Environment",settings.sound,settings.volume)
 	update_audio_bus("Music",settings.music_enabled,settings.music_volume)
 
 func update_audio_bus(bus_name: String, enabled: bool, volume: float) -> void:
