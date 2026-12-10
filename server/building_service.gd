@@ -8,6 +8,9 @@ const TTL_MS:=60000
 var manager: Node
 var leases: Dictionary={}
 var notices: Dictionary={}
+# Generated floor chunks, joints and staging nodes share the scene's identity
+# space with submitted rows. An object must not replace a neighbor's collider.
+var reserved_id:=RegEx.create_from_string("^(?:(?:s[0-9]+_)?(?:floor|joint)_-?[0-9]+_-?[0-9]+$|__(?:pending|retired)_)")
 func public_sites() -> Dictionary:
 	var result: Dictionary={}
 	for id in leases:result[id]={"owner_id":leases[id].owner,"name":leases[id].name}
@@ -52,6 +55,7 @@ func apply(id: String,verb: String,args: Dictionary) -> Dictionary:
 		return {"ok":true,"message":"施工区域已关闭，确认完成后才会向大家展示修改。","lease":leases[parcel].token,"parcel_revision":leases[parcel].revision}
 	var lease: Dictionary=leases.get(parcel,{})
 	if lease.is_empty() or lease.owner!=id or args.get("lease","")!=lease.token:return fail("施工状态已经结束，请重新进入建造。")
+	if Time.get_ticks_msec()>lease.expires:return fail("施工状态已过期，请重新进入建造。")
 	if lease.get("publishing",false) and verb!="build_ping":return fail("正在更新已确认的建筑，请稍等。")
 	if verb=="build_ping":lease.expires=Time.get_ticks_msec()+TTL_MS;return {"ok":true,"message":""}
 	if verb=="build_cancel":release(id);return {"ok":true,"message":"已放弃本次修改，地皮重新开放。"}
@@ -106,7 +110,14 @@ func apply(id: String,verb: String,args: Dictionary) -> Dictionary:
 	return {"ok":true,"message":"建造已完成，地图已更新，地皮重新开放。"}
 func valid_row(value: Variant) -> bool:
 	if not value is Dictionary or not value.get("id") is String or value.id.is_empty() or value.id.length()>64 or not value.get("type") is String:return false
+	if value.id!=value.id.validate_node_name() or reserved_id.search(value.id)!=null:return false
 	if value.type=="object" and not preload("res://scripts/building/catalog.gd").OBJECTS.has(value.get("kind","")):return false
+	for field in ["painted","default_open","reverse","snow"]:
+		if value.has(field) and not value[field] is bool:return false
+	if value.has("faces"):
+		if not value.faces is Dictionary or value.faces.size()>2:return false
+		for face in value.faces.values():
+			if not face is Dictionary or not face.get("painted",true) is bool:return false
 	for field in ["kind","color","style","form","wall","support"]:
 		if value.has(field) and not value[field] is String:return false
 	for field in ["yaw","storey","axis","offset","support_level","mount_height"]:

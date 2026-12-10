@@ -9,6 +9,7 @@ const MapRoutes=preload("res://scripts/services/map_routes.gd")
 const FurnitureAccess=preload("res://scripts/city/furniture_access.gd")
 const Storeys=preload("res://scripts/building/storeys.gd")
 const EmoteMotion=preload("res://scripts/characters/emote_motion.gd")
+const LEAVE_SAVE_FAILED := "进度暂未保存成功，你仍在岛上。请稍后再试。"
 var kart=preload("res://server/kart_service.gd").new()
 var spa = preload("res://server/spa_service.gd").new()
 var building=preload("res://server/building_service.gd").new()
@@ -55,10 +56,13 @@ var metrics_elapsed:=0.0
 var metrics_last_usec:=0
 var last_frame_phases:PackedInt64Array
 var slow_frame_logged_at:=0
-var checkpoint=preload("res://server/world_checkpoint.gd").new()
+const Checkpoint = preload("res://server/world_checkpoint.gd")
+var checkpoint=Checkpoint.new()
 func _exit_tree() -> void:
 	if ready_for_players:
 		checkpoint.finish(save_path,true)
+		if (not actors.is_empty() or save_timer>=10.) and not save_world():
+			push_error("Unable to save world on shutdown")
 		kart.save_heats()
 
 func state() -> Dictionary:return world.state
@@ -74,7 +78,10 @@ func _ready() -> void:
 	auth_url="http://127.0.0.1:"+env("TUTU_AUTH_PORT","18892")+"/"
 	building.manager=self
 	spa.manager=self
-	load_world()
+	if not load_world():
+		push_error("Existing world and backup failed validation. Refusing to overwrite saved progress.")
+		get_tree().quit(2)
+		return
 	kart.restore(directory.path_join("kart-heats.json"),records)
 	world.state.building_sites={}
 	for id in preload("res://scripts/services/map_routes.gd").IDS:
@@ -102,13 +109,18 @@ func _ready() -> void:
 func env(key: String,fallback: String) -> String:
 	var value:=OS.get_environment(key)
 	return fallback if value=="" else value
-func load_world() -> void:
+func load_world() -> bool:
+	var found := false
 	var data: Dictionary={}
 	for path in [save_path,save_path+".bak"]:
 		if not FileAccess.file_exists(path):continue
+		found = true
 		var raw=JSON.parse_string(FileAccess.get_file_as_string(path))
-		if raw is Dictionary and raw.get("schema",0)==1 and raw.get("world") is Dictionary:data=raw;break
-	if data.is_empty():return
+		if Checkpoint.valid_save(raw):
+			data=raw
+			if path!=save_path:push_warning("Recovering world from the previous verified backup.")
+			break
+	if data.is_empty():return not found
 	epoch=float(data.epoch);records=data.get("characters",{});care_history=data.get("care_history",{});doors=data.get("doors",{})
 	clock_alignment=data.get("clock_alignment",{})
 	var resources: Dictionary=world.state.resources
@@ -129,6 +141,7 @@ func load_world() -> void:
 			if record.seen[token].has("lease"):record.seen.erase(token)
 		record.rest_mode="";record.rest_bed="";record.net_pose={}
 		migrate_valley_record(record)
+	return true
 func migrate_valley_record(record: Dictionary) -> void:
 	var valley=preload("res://scripts/valley/valley_layout.gd")
 	if int(record.get("valley_landscape_revision",1))>=valley.REVISION:return
@@ -191,7 +204,9 @@ func _process(delta: float) -> void:
 			for pawn in pawns.values():queued+=pawn.network_queue.size()
 			print("NET_SERVER players=",actors.size()," queued_inputs=",queued," frame_ms_avg=",snappedf(metrics_elapsed*1000/maxi(1,metrics_frames),.1)," frame_ms_max=",snappedf(metrics_max_frame,.1))
 		metrics_timer=0;metrics_elapsed=0;metrics_frames=0;metrics_max_frame=0
-	while listener.is_connection_available():
+	# A reconnect storm must leave time for the simulation and existing players.
+	for attempt in 8:
+		if not listener.is_connection_available():break
 		var tcp:=listener.take_connection()
 		if peers.size()>=32:tcp.disconnect_from_host();continue
 		var socket:=WebSocketPeer.new();socket.inbound_buffer_size=Codec.MAX_BYTES;socket.outbound_buffer_size=Codec.MAX_BYTES
@@ -205,14 +220,24 @@ func _process(delta: float) -> void:
 		socket.poll()
 		if socket.get_ready_state()==WebSocketPeer.STATE_CLOSED:disconnect_peer(peer_id);continue
 		var consumed:=0
-		while socket.get_available_packet_count()>0 and consumed<64:
+		var requests:=0
+		while socket.get_available_packet_count()>0 and consumed<64 and requests<2:
 			consumed+=1;peer.last=Time.get_ticks_msec()
 			if peer.last-int(peer.burst_at)>2000:peer.burst_at=peer.last;peer.burst=0
 			peer.burst+=1
 			if peer.burst>(150 if kart.membership.has(peer.character) else 100):socket.close(1008,"Too many requests");break
 			var data:=Codec.decode(socket.get_packet())
+			if data.get("type")=="request":requests+=1
 			if not data.is_empty():receive(peer_id,data)
-		if Time.get_ticks_msec()-int(peer.last)>45000:socket.close(1001,"Connection timed out")
+			if socket.get_ready_state()!=WebSocketPeer.STATE_OPEN:break
+		# A peer which never completes the close handshake must still free its slot.
+		var now_ms:=Time.get_ticks_msec()
+		if socket.get_ready_state()==WebSocketPeer.STATE_CLOSING:
+			if not peer.has("closing_at"):peer.closing_at=now_ms
+			if now_ms-int(peer.closing_at)>2000:disconnect_peer(peer_id)
+		elif now_ms-int(peer.last)>(45000 if peer.hello else 15000):
+			socket.close(1001,"Connection timed out")
+			disconnect_peer(peer_id)
 	admit_one_player()
 	var sockets_done:=Time.get_ticks_usec()
 	kart.update(self,delta)
@@ -230,7 +255,7 @@ func _process(delta: float) -> void:
 	send_periodic_snapshots()
 	var replication_done:=Time.get_ticks_usec()
 	checkpoint.finish(save_path)
-	if save_timer>=10:
+	if save_timer>=10 and checkpoint.is_idle():
 		save_timer=0
 		checkpoint.begin(save_path,checkpoint_data())
 	last_frame_phases=PackedInt64Array([sockets_done-now_usec,activities_done-sockets_done,
@@ -335,7 +360,11 @@ func align_clock_to_hours() -> bool:
 	return true
 func send(peer_id: int,data: Dictionary) -> void:
 	if peers.has(peer_id) and peers[peer_id].socket.get_ready_state()==WebSocketPeer.STATE_OPEN:
-		peers[peer_id].socket.put_packet(Codec.encode(data))
+		var socket: WebSocketPeer=peers[peer_id].socket
+		if socket.put_packet(Codec.encode(data))!=OK:
+			# Never silently lose a snapshot that advanced the layout cursor or a
+			# transaction result. Rejoining requests a complete authoritative state.
+			socket.close(1011,"Resync required")
 func answer(peer_id: int,request: Dictionary,result: Dictionary) -> void:
 	if peers.has(peer_id) and peers[peer_id].character!="" and (request.get("verb","") not in ["build_ping","spa_ping"] or not result.get("ok",false)):
 		send_snapshot(peer_id)
@@ -346,7 +375,7 @@ func receive(peer_id: int,data: Dictionary) -> void:
 	var kind: String=str(data.get("type",""))
 	if kind=="hello":
 		var required:=required_release()
-		if int(data.get("build",0))!=Release.BUILD or int(data.get("protocol",0))!=Release.PROTOCOL or int(data.get("build",0))!=int(required.build):
+		if data.get("build")!=Release.BUILD or data.get("protocol")!=Release.PROTOCOL or data.get("build")!=int(required.build):
 			send(peer_id,{"type":"update_required","build":required.build,"version":required.version});return
 		peer.hello=true;send(peer_id,{"type":"welcome","build":Release.BUILD,"version":Release.VERSION});return
 	if not peer.hello:return
@@ -358,32 +387,25 @@ func receive(peer_id: int,data: Dictionary) -> void:
 	if kind=="motion":
 		if kart.membership.has(peer.character):return
 		if peer.character=="" or not pawns.has(peer.character):return
-		var pawn=pawns[peer.character]
-		var inputs=data.get("inputs",[])
-		if int(data.get("generation",0))!=pawn.network_generation or not inputs is Array or inputs.size()>12:return
-		for input in inputs:
-			if not input is Dictionary:return
-			var direction=input.get("direction",[])
-			if not direction is Array or direction.size()!=3:return
-			for n in direction:
-				if not (n is float or n is int) or not is_finite(float(n)):return
-			var seq:=int(input.get("seq",0))
-			if seq<=pawn.network_received:continue
-			if seq!=pawn.network_received+1 or pawn.network_queue.size()>=120:
-				pawn.reset_network_motion();send_snapshot(peer_id);return
-			var limited:=Vector3(float(direction[0]),0,float(direction[2])).limit_length(1)
-			pawn.network_queue.append({"seq":seq,"direction":[limited.x,0,limited.z],"running":bool(input.get("running",false)),"jump":bool(input.get("jump",false))})
-			pawn.network_received=seq
-		peer.motion_at=Time.get_ticks_msec()
+		receive_motion(peer_id,data)
 		return
-	if kind!="request" or str(data.get("id","")).length()>128:return
-	var verb: String=str(data.get("verb",""));var args=data.get("args",{})
+	var request_id:Variant=data.get("id")
+	if kind!="request" or not request_id is String or request_id.length()>128 or request_id.strip_edges().is_empty():return
+	if not data.get("verb") is String or data.verb.length()>64:return
+	var verb:String=data.verb
+	var args:Variant=data.get("args",{})
 	if not args is Dictionary:return
+	if peer.get("authenticating",false):
+		answer(peer_id,data,fail("正在切换账号，请稍后再试。"));return
+	for key in ["item","recipe","target","shop","parcel_id","lease","character","destination","username","password","token","species","starter","name","text"]:
+		if args.has(key) and not args[key] is String:
+			answer(peer_id,data,fail("请求格式不正确。"));return
+	if verb=="equip" and not args.get("slot","") is String:
+		answer(peer_id,data,fail("请求格式不正确。"));return
 	if args.has("quantity"):
 		var value=args.quantity
 		if not (value is int or value is float) or not is_finite(float(value)) or float(value)!=floor(float(value)) or absf(float(value))>99999:answer(peer_id,data,fail("数量不正确。"));return
 	if verb in ["register","login","resume"]:
-		if peer.authenticating:return
 		peer.erase("join_request")
 		peer.authenticating=true
 		authenticate(peer_id,data,verb,args);return
@@ -391,6 +413,7 @@ func receive(peer_id: int,data: Dictionary) -> void:
 	if verb=="characters":answer(peer_id,data,{"ok":true,"characters":roster(peer.account)});return
 	if verb=="logout":
 		peer.erase("join_request")
+		peer.authenticating=true
 		logout_account(peer_id,data,args);return
 	if verb=="create_character":answer(peer_id,data,create_character(peer.account,args));return
 	if verb=="join":
@@ -401,7 +424,8 @@ func receive(peer_id: int,data: Dictionary) -> void:
 		return
 	if verb=="leave":
 		peer.erase("join_request")
-		leave_world(peer_id);answer(peer_id,data,{"ok":true});return
+		var saved := leave_world(peer_id)
+		answer(peer_id,data,{"ok":true} if saved else fail(LEAVE_SAVE_FAILED));return
 	if peer.character=="":answer(peer_id,data,fail("请选择角色。"));return
 	if verb=="chat":chat(peer_id,data,str(args.get("text","")));return
 	if verb.begins_with("kart_"):
@@ -412,6 +436,35 @@ func receive(peer_id: int,data: Dictionary) -> void:
 	if verb=="emote":answer(peer_id,data,perform_emote(peer.character,args));return
 	if verb=="build_finish":finish_building_request(peer_id,data,args);return
 	answer(peer_id,data,execute_player(peer_id,data,verb,args))
+func receive_motion(peer_id:int,data:Dictionary) -> void:
+	var peer:Dictionary=peers[peer_id]
+	var pawn=pawns[peer.character]
+	var inputs:Variant=data.get("inputs")
+	var generation:Variant=data.get("generation")
+	if not (generation is float or generation is int) or generation!=pawn.network_generation or not inputs is Array or inputs.is_empty() or inputs.size()>12:return
+	# Validate the complete batch before advancing a sequence or mutating the queue.
+	# Godot JSON numbers are doubles, but Vector3 components are single precision.
+	var batch: Array=[]
+	var last:int=pawn.network_received
+	for input in inputs:
+		if not input is Dictionary:return
+		var direction:Variant=input.get("direction")
+		if not direction is Array or direction.size()!=3:return
+		for n in direction:
+			if not (n is float or n is int) or not is_finite(n) or absf(n)>1e6:return
+		var seq:Variant=input.get("seq")
+		if not (seq is float or seq is int) or not is_finite(seq) or seq<1 or seq>2147483647 or seq!=floorf(seq):return
+		if not input.get("running",false) is bool or not input.get("jump",false) is bool:return
+		if seq<=last:continue
+		if seq!=last+1 or pawn.network_queue.size()+batch.size()>=120:
+			pawn.reset_network_motion();send_snapshot(peer_id);return
+		var limited:=Vector3(direction[0],0,direction[2]).limit_length(1)
+		last=int(seq)
+		batch.append({"seq":last,"direction":[limited.x,0,limited.z],"running":input.get("running",false),"jump":input.get("jump",false)})
+	pawn.network_queue.append_array(batch)
+	pawn.network_received=last
+	if not batch.is_empty():peer.motion_at=Time.get_ticks_msec()
+
 func perform_emote(id: String, args: Dictionary) -> Dictionary:
 	var gesture: Variant = args.get("id", "")
 	if not gesture is String or not EmoteMotion.is_known(gesture):
@@ -429,6 +482,7 @@ func authenticate(peer_id: int,request: Dictionary,action: String,args: Dictiona
 	var http:=HTTPRequest.new();http.timeout=12;http.use_threads=true;add_child(http)
 	var error:=http.request(auth_url+action,PackedStringArray(["Content-Type: application/json"]),HTTPClient.METHOD_POST,JSON.stringify(args))
 	var result: Dictionary=fail("暂时联系不到登录服务，请稍后再试。")
+	result.retryable=true
 	if error==OK:
 		var response: Array=await http.request_completed
 		if int(response[0])==HTTPRequest.RESULT_SUCCESS and int(response[1])==200:
@@ -438,8 +492,10 @@ func authenticate(peer_id: int,request: Dictionary,action: String,args: Dictiona
 	if not peers.has(peer_id):return
 	peers[peer_id].authenticating=false
 	if result.get("ok",false):
-		if peers[peer_id].character!="":leave_world(peer_id)
+		if not leave_world(peer_id):
+			answer(peer_id,request,fail(LEAVE_SAVE_FAILED));return
 		peers[peer_id].account=str(result.account_id);result.erase("account_id")
+		peers[peer_id].session_digest=str(result.token).sha256_text()
 		result.characters=roster(peers[peer_id].account)
 	answer(peer_id,request,result)
 func roster(account: String) -> Array:
@@ -450,11 +506,29 @@ func roster(account: String) -> Array:
 			out.append({"id":id,"character_name":record.character_name,"species":record.species,"equipment":record.equipment,"clothing_designs":preload("res://scripts/appearance/clothing_designs.gd").worn(record.equipment,record.get("clothing_designs",{})),"experience":record.experience})
 	return out
 func logout_account(peer_id: int,request: Dictionary,args: Dictionary) -> void:
-	var http:=HTTPRequest.new();http.timeout=10;add_child(http)
-	if http.request(auth_url+"logout",PackedStringArray(["Content-Type: application/json"]),HTTPClient.METHOD_POST,JSON.stringify({"token":str(args.get("token",""))}))==OK:await http.request_completed
+	var peer: Dictionary=peers[peer_id]
+	var token:=str(args.get("token",""))
+	if token.is_empty() or token.sha256_text()!=peer.get("session_digest",""):
+		peer.authenticating=false
+		answer(peer_id,request,fail("登录已过期，请重新登录。"));return
+	if not leave_world(peer_id):
+		peer.authenticating=false
+		answer(peer_id,request,fail(LEAVE_SAVE_FAILED));return
+	var http:=HTTPRequest.new();http.timeout=10;http.use_threads=true;add_child(http)
+	var revoked:=false
+	if http.request(auth_url+"logout",PackedStringArray(["Content-Type: application/json"]),HTTPClient.METHOD_POST,JSON.stringify({"token":token}))==OK:
+		var response:Array=await http.request_completed
+		if response[0]==HTTPRequest.RESULT_SUCCESS and response[1]==200:
+			var result:Variant=JSON.parse_string(response[3].get_string_from_utf8())
+			revoked=result is Dictionary and result.get("ok")==true
 	http.queue_free()
 	if not peers.has(peer_id):return
-	leave_world(peer_id);peers[peer_id].account="";answer(peer_id,request,{"ok":true})
+	peer.authenticating=false
+	if not revoked:
+		answer(peer_id,request,fail("暂时无法退出账号，请稍后再试。"));return
+	peer.account=""
+	peer.erase("session_digest")
+	answer(peer_id,request,{"ok":true})
 func create_character(account: String,args: Dictionary) -> Dictionary:
 	var display_name: String=str(args.get("name","")).strip_edges()
 	if display_name.length()<1 or display_name.length()>12:return fail("名字要有1～12个字哦。")
@@ -483,6 +557,7 @@ func join_world(peer_id: int,id: String) -> Dictionary:
 	a.state.build_layout=world.state.build_layout;a.state.icefield_build_layout=world.state.icefield_build_layout;a.state.aegean_build_layout=world.state.aegean_build_layout;a.state.jade_build_layout=world.state.jade_build_layout;a.state.land_parcels=world.state.land_parcels;a.state.building_sites=world.state.building_sites
 	peers[peer_id].building_revision_sent=-1
 	peers[peer_id].spa_revision=-1
+	a.revision=int(a.state.get("revision",0))
 	a.seen_commands=record.get("seen",{}).duplicate(true)
 	a.tick_stamina(maxf(0,Time.get_unix_time_from_system()-float(record.get("saved_at",Time.get_unix_time_from_system()))))
 	var map_id: String=str(a.state.get("map_id","city"))
@@ -522,19 +597,56 @@ func standing_exit(id: String) -> Array:
 	var a=actors[id];var pawn=pawns[id];var pose: Dictionary=a.state.get("net_pose",{})
 	if pose.has("exit"):return pose.exit
 	return vector_array(pawn.position)
+# Keep only a digest of the command. Drafts and private lease tokens must not
+# become part of the persisted receipt, and JSON field order is immaterial.
+func command_digest(verb: String,args: Dictionary) -> String:
+	return JSON.stringify([verb,args],"",true,true).sha256_text()
+
+func remember_player_result(id: String,token: String,verb: String,args: Dictionary,result: Dictionary) -> void:
+	if token.is_empty():return
+	var seen: Dictionary=actors[id].seen_commands
+	var receipt:=result.duplicate(true)
+	receipt._request_hash=command_digest(verb,args)
+	seen[token]=receipt
+	if seen.size()>512:seen.erase(seen.keys()[0])
+
+func replay_player_result(id: String,token: String,verb: String,args: Dictionary) -> Dictionary:
+	var receipt: Dictionary=actors[id].seen_commands[token].duplicate(true)
+	# Pre-upgrade receipts have no identity proof. Never run that mutation again.
+	if receipt.get("_request_hash","")!=command_digest(verb,args):
+		return fail("请求编号已经使用，请核对当前进度。")
+	receipt.erase("_request_hash")
+	if receipt.has("lease"):
+		var lease: Dictionary=building.leases.get(args.get("parcel_id",""),{}) if verb=="build_begin" else spa.leases.get(actors[id].state.map_id,{})
+		if lease.get("owner","")!=id or lease.token!=receipt.lease or lease.get("publishing",false) or Time.get_ticks_msec()>lease.expires:
+			return fail("这次施工已经结束，请重新进入建造。")
+	return receipt
+
 func execute_player(peer_id: int,request: Dictionary,verb: String,args: Dictionary,defer_building: bool=false) -> Dictionary:
 	var id: String=peers[peer_id].character
+	var token:=str(request.get("id",""))
+	# A replay must bypass the entire transaction, including saves, dialogue,
+	# geometry publication and lease release.
+	if not token.is_empty() and actors[id].seen_commands.has(token):
+		return replay_player_result(id,token,verb,args)
 	if verb.begins_with("spa_"):return spa.apply(peer_id,request,verb,args)
 	var spa_map_id: String = actors[id].state.map_id
 	if spa.builder(spa_map_id) == id or actors[id].state.get("net_pose",{}).get("kind","") == "spa":return fail("请先结束温泉施工或设施互动。")
 	# Renewals only extend a private, in-memory deadline.
 	if verb=="build_ping":return building.apply(id,verb,args)
-	var backup:=runtime_checkpoint(id);var old_leases: Dictionary=building.leases.duplicate(true);var others: Dictionary={}
+	# These commands only read data or change a temporary pose or lock.
+	# They do not need a copy of every island, player and house or a disk commit.
+	var durable:=verb not in ["history","greet","talk","end_talk"]
+	var backup:=runtime_checkpoint(id) if durable else {}
+	var old_leases: Dictionary=building.leases.duplicate(true) if durable else {}
+	var others: Dictionary={}
 	if verb=="build_begin":
 		for other in actors:
 			if other!=id:others[other]=runtime_checkpoint(other)
-	var result:=apply_player(peer_id,request,verb,args)
-	if result.get("ok",false) and verb not in ["history","build_ping","greet"] and not save_world():
+	var result:=apply_player(peer_id,verb,args)
+	if result.get("ok",false) and verb not in ["history","greet","talk"]:
+		remember_player_result(id,token,verb,args,result)
+	if result.get("ok",false) and durable and not save_world():
 		building.leases=old_leases;building.notices.clear()
 		restore_runtime(id,backup)
 		for other in others:restore_runtime(other,others[other])
@@ -559,7 +671,9 @@ func execute_player(peer_id: int,request: Dictionary,verb: String,args: Dictiona
 				resident.set_meta("greeting_line",result.line)
 		memory[target]=result.line
 		pawn.set_meta("dialogues",memory)
-		if verb=="talk":actors[id].state.net_pose.line=result.line
+		if verb=="talk":
+			actors[id].state.net_pose.line=result.line
+			remember_player_result(id,token,verb,args,result)
 	if result.get("ok",false) and verb=="dress_resident":
 		maps.icefield.apply_resident_outfits(world.state.get("winter_outfits",{}))
 	if result.get("ok",false) and verb in ["buy_land","build_begin","build_finish","build_cancel"]:
@@ -606,12 +720,13 @@ func finish_building_request(peer_id: int,request: Dictionary,args: Dictionary) 
 			print("BUILDING_SERVER_UPDATE ",JSON.stringify(room.last_sync))
 			BuildingSync.register(maps[map_id],layout,room,false)
 			refresh_building_navigation(map_id,room)
+		var published:=not publishing_views.is_empty()
 		publishing_views.clear()
 		for item in completed:
 			var lease: Dictionary=building.leases.get(item.args.get("parcel_id",""),{})
 			if lease.get("publishing",false) and lease.owner==item.owner and lease.token==item.args.get("lease",""):
 				building.release(item.owner,true)
-		if not completed.is_empty():building.refresh()
+		if published:building.refresh()
 		for item in completed:
 			if peers.has(item.peer) and peers[item.peer].character==item.owner:
 				send(item.peer,{"type":"result","id":item.request.id,"result":item.result})
@@ -671,33 +786,27 @@ func restore_runtime(id: String,backup: Dictionary) -> void:
 		pawn.play_action("eat" if pose.kind=="eat" else rest,INF)
 	elif not a.job.is_empty():begin_job_pose(id)
 	pawn.position=backup.position;pawn.reset_network_motion()
-func apply_player(peer_id: int,request: Dictionary,verb: String,args: Dictionary) -> Dictionary:
+func apply_player(peer_id: int,verb: String,args: Dictionary) -> Dictionary:
 	var id: String=peers[peer_id].character;var a=actors[id];var pawn=pawns[id]
-	var command_id:=str(request.get("id",""))
-	if command_id!="" and a.seen_commands.has(command_id):return a.seen_commands[command_id].duplicate(true)
 	var map_id: String=a.state.map_id;var host=maps[map_id]
 	preload("res://scripts/city/production_facilities.gd").refresh(host,a)
 	a.state.player_position=vector_array(pawn.position);a.state.time=world.state.time
 	var target: String=str(args.get("target",""))
 	building.sync_state()
 	if verb in ["build_begin","build_ping","build_finish","build_cancel"]:
-		var result: Dictionary=building.apply(id,verb,args)
-		if result.ok and verb!="build_ping" and command_id!="":
-			a.seen_commands[command_id]=result.duplicate(true)
-			if a.seen_commands.size()>512:a.seen_commands.erase(a.seen_commands.keys()[0])
-		return result
+		return building.apply(id,verb,args)
 	if verb=="make_furniture":
 		var site_id: String=building.owned_site(id)
 		if site_id=="" or site_id!=args.get("parcel_id","") or building.leases[site_id].get("publishing",false):return fail("请先进入自己的地皮施工。")
-		return a.execute(command_for(id,request,verb,args))
+		return a.execute(command_for(id,verb,args))
 	if building.owned_site(id)!="":return fail("请先确认完成或放弃本次施工。")
 	if verb=="learn_dance":
 		var lessons := preload("res://scripts/jade/dance_lessons.gd")
 		if not lessons.at_teacher(host,pawn):return fail(lessons.COME_CLOSER)
-		return a.execute(command_for(id,request,verb,args))
+		return a.execute(command_for(id,verb,args))
 	if verb=="buy_land":
 		if not a.state.get("net_pose",{}).is_empty():return fail("请先结束当前互动。")
-		return a.execute(command_for(id,request,verb,args))
+		return a.execute(command_for(id,verb,args))
 	if target.begins_with("build:") and host.targets.has(target) and preload("res://scripts/building/construction_sites.gd").at(world.state.building_sites,host.targets[target].position,.55,map_id)!="":return fail(preload("res://scripts/building/construction_sites.gd").MESSAGE)
 	if verb=="history":return {"ok":true,"history":care_history.get(target,{})}
 	if verb=="unstuck":return relocate(id,vector_from(standing_exit(id)),true)
@@ -748,7 +857,7 @@ func apply_player(peer_id: int,request: Dictionary,verb: String,args: Dictionary
 			occupy(map_id,seating.lock_target(target,slot),id,"sit");pawn.reset_network_motion()
 		return {"ok":true,"message":""}
 	if verb=="cancel":
-		var result: Dictionary=a.execute(command_for(id,request,verb,args))
+		var result: Dictionary=a.execute(command_for(id,verb,args))
 		release_all(id);finish_pose(id);return result
 	if verb=="travel":
 		if not a.job.is_empty() or not a.state.get("net_pose",{}).is_empty():return fail("先结束当前动作吧。")
@@ -757,18 +866,18 @@ func apply_player(peer_id: int,request: Dictionary,verb: String,args: Dictionary
 		var arrival: Array=preload("res://scripts/services/map_routes.gd").arrival(destination)
 		var point:=safe_position(destination,vector_from(arrival),id,pawn)
 		if point.is_empty():return fail("码头有点挤，稍等一下再出发吧。")
-		var result: Dictionary=a.execute(command_for(id,request,verb,args))
+		var result: Dictionary=a.execute(command_for(id,verb,args))
 		if result.ok:
 			release_all(id);pawn.reparent(maps[destination],false);pawn.world=maps[destination];pawn.position=point.position;pawn.velocity=Vector3.ZERO
 			a.state.player_position=vector_array(pawn.position);pawn.reset_network_motion();pawn.stop_emote()
 		return result
 	if verb in ["tailor","stamp","claim_trail","jade_visit"]:
 		if not a.state.get("net_pose",{}).is_empty():return fail("先结束当前互动吧。")
-		return a.execute(command_for(id,request,verb,args))
+		return a.execute(command_for(id,verb,args))
 	if verb=="dress_resident":
 		if map_id!="icefield" or not preload("res://scripts/city/conversation_access.gd").can_trade(host,pawn,"clothes"):return fail("请到绒雪裁缝店找绒绒搭配。")
 		a.state.winter_outfits=world.state.get("winter_outfits",{}).duplicate(true)
-		var result: Dictionary=a.execute(command_for(id,request,verb,args))
+		var result: Dictionary=a.execute(command_for(id,verb,args))
 		if result.ok:world.state.winter_outfits=a.state.winter_outfits
 		a.state.erase("winter_outfits")
 		return result
@@ -805,7 +914,7 @@ func apply_player(peer_id: int,request: Dictionary,verb: String,args: Dictionary
 		if verb=="rest":
 			rest_exit=sleep_landing(id,host.targets[target].node,pawn.position)
 			if rest_exit.is_empty():return fail("暂时找不到安全的起身位置，请稍后再试。")
-	var result: Dictionary=a.execute(command_for(id,request,verb,args))
+	var result: Dictionary=a.execute(command_for(id,verb,args))
 	if result.ok:
 		if needs_lock:occupy(map_id,target,id,"sleep" if verb=="rest" else "job")
 		if verb=="rest":
@@ -816,9 +925,13 @@ func apply_player(peer_id: int,request: Dictionary,verb: String,args: Dictionary
 			a.state.net_pose={"kind":"sleep","target":target,"exit":exit_};pawn.reset_network_motion()
 		elif not a.job.is_empty():begin_job_pose(id)
 	return result
-func command_for(id: String,request: Dictionary,verb: String,args: Dictionary) -> Dictionary:
+func command_for(id: String,verb: String,args: Dictionary) -> Dictionary:
 	var out:=args.duplicate(true)
-	out.merge({"id":str(request.get("id","")),"player_id":id,"protocol":1,"verb":verb},true)
+	# The server owns the receipt for the whole transaction. Only planting
+	# selects an item. Other crop work must never inherit a mining XP tier.
+	out.erase("id")
+	if verb in ["water","weed","harvest"]:out.erase("item")
+	out.merge({"player_id":id,"protocol":1,"verb":verb},true)
 	return out
 func begin_job_pose(id: String) -> void:
 	var a=actors[id];var pawn=pawns[id];var host=maps[a.state.map_id];var j: Dictionary=a.job
@@ -1021,6 +1134,8 @@ func broadcast_motion(islands: Array[String] = []) -> void:
 		if not actors.has(id) or kart.membership.has(id) or socket.get_ready_state()!=WebSocketPeer.STATE_OPEN:continue
 		var map_id: String = actors[id].state.map_id
 		if not batches.has(map_id):continue
+		# Old movement is replaceable. Reserve queue space for reliable state.
+		if socket.get_current_outbound_buffered_amount()>Codec.MAX_BYTES/8:continue
 		var editing: bool = building.owned_site(id)!=""
 		var packets := player_packets if editing else street_packets
 		if not packets.has(map_id):
@@ -1077,21 +1192,34 @@ func chat(peer_id: int,request: Dictionary,text: String) -> void:
 		var other: String=peers[receiver].character
 		if actors.has(other):send(receiver,{"type":"chat","id":id,"name":actors[id].actor_name(),"map":map_id,"text":text})
 	answer(peer_id,request,{"ok":true})
-func leave_world(peer_id: int,disconnected:bool=false) -> void:
-	if not peers.has(peer_id):return
+func leave_world(peer_id: int,disconnected:bool=false) -> bool:
+	if not peers.has(peer_id):return true
 	var id: String=peers[peer_id].character
-	if actors.has(id):
-		var map_id: String = actors[id].state.map_id
-		var was_spa_builder: bool = spa.builder(map_id) == id
-		spa.release(id)
-		if was_spa_builder:spa.sync_grounds(map_id)
-		if disconnected:kart.disconnect_driver(self,id)
-		else:kart.leave(self,id)
-		building.release(id)
-		actors[id].execute({"verb":"cancel"});release_all(id)
+	if not actors.has(id):return true
+	# The checkpoint already records the standing exit and refunds reserved work
+	# stamina. Commit it before removing a player who is still connected.
+	if not disconnected and not save_world():return false
+	var actor=actors[id]
+	var map_id: String=actor.state.map_id
+	var was_spa_builder: bool=spa.builder(map_id)==id
+	var shared_activity: bool=was_spa_builder or not actor.state.get("net_pose",{}).is_empty() or not actor.job.is_empty()
+	var construction: String=building.owned_site(id)
+	spa.release(id)
+	if was_spa_builder:spa.sync_grounds(map_id)
+	if disconnected:kart.disconnect_driver(self,id)
+	else:kart.leave(self,id)
+	if not construction.is_empty():building.release(id)
+	actor.execute({"verb":"cancel"});release_all(id)
+	if disconnected:
+		# The socket cannot receive a confirmation. Retain the latest record for
+		# immediate rejoin and write it in the next available background checkpoint.
 		records[id]=character_record(id)
-		if pawns[id].sleeping:clear_home_bed(actors[id].state.map_id,pawns[id])
-		pawns[id].collision_layer=0;pawns[id].queue_free();pawns.erase(id);actors.erase(id);peers[peer_id].character="";save_world();building.refresh()
+		save_timer=10.
+	if pawns[id].sleeping:clear_home_bed(map_id,pawns[id])
+	pawns[id].collision_layer=0;pawns[id].queue_free();pawns.erase(id);actors.erase(id);peers[peer_id].character=""
+	if not construction.is_empty() and not building.leases.has(construction):building.refresh()
+	elif shared_activity:spa.refresh(map_id)
+	return true
 func disconnect_peer(peer_id: int) -> void:leave_world(peer_id,true);peers.erase(peer_id)
 func fail(message: String) -> Dictionary:return {"ok":false,"message":message}
 func required_release() -> Dictionary:

@@ -19,6 +19,7 @@ const Stats=preload("res://scripts/services/character_stats.gd")
 const DB=preload("res://scripts/services/game_data.gd")
 const BackgroundMusic=preload("res://scripts/services/background_music.gd")
 const SAVE="user://island_city_v2.json"
+const EXIT_SAVE_ERROR := "进度未能保存。请检查存储空间后重试。"
 const WORLD_KEYS=["spa_sites","jade_court_dismissed_day","winter_outfits","world_id","time","plots","resources","build_layout","icefield_build_layout","jade_build_layout","aegean_build_layout","land_parcels"]
 const CHARACTER_KEYS=["player_id","character_name","species","map_id","coins","inventory","equipment","clothing_designs","learned_dances","jade_visits","snow_trail","hearth_ready_at","experience","stamina","stamina_run_elapsed","stamina_recovery_elapsed","rest_mode","rest_bed","attributes","skills","skill_experience","skill_rules_version","food_effect","player_position","watering_water","valley_landscape_revision"]
 var authority=Authority.new()
@@ -88,7 +89,7 @@ func _ready() -> void:
 	apply_audio_settings()
 	if not test_mode:DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if settings.fullscreen else DisplayServer.WINDOW_MODE_WINDOWED)
 	get_tree().auto_accept_quit=false
-	get_tree().root.close_requested.connect(func(): save_game(); get_tree().quit())
+	get_tree().root.close_requested.connect(request_quit)
 func load_preferences(path: String="user://preferences.json") -> void:
 	# Audio is a device preference. A copied world or a stale backup must
 	# not mute a new installation when preferences are missing or partial.
@@ -329,6 +330,16 @@ func save_game() -> bool:
 	if saved:
 		legacy_source="";building_generation=next_generation;preload("res://scripts/building/layout_store.gd").consolidate(save_path)
 	return saved
+func request_quit() -> void:
+	if leaving_online: return
+	if is_online():
+		if await leave_online():get_tree().quit()
+		return
+	if not save_game():
+		OS.alert(EXIT_SAVE_ERROR, "保存失败")
+		return
+	get_tree().quit()
+
 func buy_land(parcel_id: String) -> Dictionary:
 	if is_online():return {"ok":false,"message":"地皮购买目前只在单人模式开放。"}
 	return dispatch("buy_land",{"parcel_id":parcel_id})
@@ -642,7 +653,10 @@ func login_online(action: String,args: Dictionary,endpoint: String=preload("res:
 	var result: Dictionary=await remote.request(action,args)
 	if not result.get("ok",false):return result
 	if not is_online():
-		save_game();offline_backup=checkpoint()
+		if not save_game():
+			remote.close()
+			return {"ok":false, "message":EXIT_SAVE_ERROR}
+		offline_backup=checkpoint()
 		authority=Authority.new();characters={};world={};active_character_id="";player_started=false;online_building_available=false
 		transport_mode="remote_authority";server_endpoint=endpoint
 	if args.has("username"):online_username=str(args.username)
@@ -653,12 +667,29 @@ func set_online_roster(roster: Array) -> void:
 	characters.clear()
 	for record in roster:characters[str(record.id)]=record
 	characters_changed.emit()
+func resume_character_menu_connection() -> Dictionary:
+	if remote.connected:
+		return {"ok":true}
+	if online_token.is_empty():
+		return {"ok":false, "message":"连接已断开，请返回登录后重试。"}
+	var result:=await login_online("resume", {"token":online_token}, server_endpoint)
+	if not result.get("ok",false):remote.close()
+	return result
+
 func create_online_character(display_name: String,species: String,starter: String) -> Dictionary:
+	var connection := await resume_character_menu_connection()
+	if not connection.get("ok", false): return connection
 	var result: Dictionary=await remote.request("create_character",{"name":display_name,"species":species,"starter":starter})
 	if not result.get("ok",false):return result
 	set_online_roster(result.characters)
-	return await select_online_character(str(result.character))
+	var id := str(result.character)
+	var entered := await select_online_character(id)
+	if not entered.get("ok", false):
+		entered["created_character"] = id
+	return entered
 func select_online_character(id: String) -> Dictionary:
+	var connection := await resume_character_menu_connection()
+	if not connection.get("ok", false): return connection
 	if id!=active_character_id:recent_chat.clear()
 	active_character_id=id
 	var result: Dictionary=await remote.request("join",{"character":id})
@@ -666,6 +697,10 @@ func select_online_character(id: String) -> Dictionary:
 		online_joined=true;player_started=true;settings.player_species=state().species
 		remember_race_ticket(result)
 		result.id=id;online_connection_changed.emit(true)
+	elif result.get("timed_out", false):
+		# The server may already have accepted this join. Close before allowing a
+		# retry so the next login can resume that character on a fresh connection.
+		remote.close()
 	return result
 func remember_race_ticket(result:Dictionary) -> void:
 	if has_meta("kart_ticket"):remove_meta("kart_ticket")
@@ -723,10 +758,17 @@ func save_online_login() -> bool:
 	file.store_string(JSON.stringify({"token":online_token,"username":online_username}));file.close()
 	if OS.get_name()!="Windows":FileAccess.set_unix_permissions("user://online_login.json.tmp",384)
 	return DirAccess.rename_absolute("user://online_login.json.tmp","user://online_login.json")==OK
-func leave_online() -> void:
-	if not is_online():return
+func leave_online() -> bool:
+	if leaving_online: return false
+	if not is_online(): return true
 	leaving_online=true;reconnecting=false
-	if is_instance_valid(remote) and remote.connected and online_joined:await remote.request("leave")
+	if is_instance_valid(remote) and remote.connected and online_joined:
+		var result: Dictionary = await remote.request("leave")
+		if not result.get("ok", false) and remote.connected:
+			leaving_online = false
+			if result.get("timed_out",false):remote.close()
+			event_received.emit({"type":"notice", "ok":false, "message":result.get("message", "暂时无法离开小岛，请重试。")})
+			return false
 	if is_instance_valid(remote):remote.close()
 	recent_chat.clear()
 	online_joined=false;transport_mode="local_authority";server_endpoint=""
@@ -737,17 +779,22 @@ func leave_online() -> void:
 	if not offline_backup.is_empty():restore_checkpoint(offline_backup)
 	settings=preferences;settings.player_species=state().species;offline_backup={};leaving_online=false;active=false
 	save_game()
+	return true
 func on_connection_lost() -> void:
-	if not is_online() or leaving_online or reconnecting:return
+	if not online_joined or not is_online() or leaving_online or reconnecting:return
 	spa_lease="";public_spa_live.clear()
 	online_joined=false;online_connection_changed.emit(false)
 	reconnect_online()
-func logout_online() -> void:
+func logout_online() -> Dictionary:
 	if is_online() and is_instance_valid(remote) and remote.connected:
-		await remote.request("logout",{"token":online_token})
-		online_joined=false
-	await leave_online()
-	online_token="";save_online_login()
+		var result: Dictionary = await remote.request("logout", {"token":online_token})
+		if not result.get("ok", false) and remote.connected: return result
+		online_joined = false
+	if not await leave_online():
+		return {"ok":false, "message":"暂时无法退出账号，请稍后再试。"}
+	online_token = ""
+	save_online_login()
+	return {"ok":true}
 func reconnect_online() -> void:
 	reconnecting=true
 	var id:=active_character_id
@@ -757,8 +804,15 @@ func reconnect_online() -> void:
 		if not await remote.ensure_connected(server_endpoint):
 			if remote.required_version!="":break
 			continue
+		if not reconnecting or leaving_online or not is_online():break
 		var result: Dictionary=await remote.request("resume",{"token":online_token})
-		if not result.get("ok",false):online_update_required.emit("");break
+		if not reconnecting or leaving_online or not is_online():break
+		if not result.get("ok",false):
+			if not remote.connected or result.get("retryable",false) or result.get("timed_out",false):
+				remote.close()
+				continue
+			online_update_required.emit("")
+			break
 		result=await remote.request("join",{"character":id})
 		if not reconnecting or leaving_online or not is_online():break
 		if result.get("ok",false):
@@ -767,6 +821,7 @@ func reconnect_online() -> void:
 			reconnecting=false
 			online_connection_changed.emit(true)
 			return
+		if result.get("timed_out",false):remote.close()
 	reconnecting=false
 
 func bind_spa_residents(city: Node3D) -> void:

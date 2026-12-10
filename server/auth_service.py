@@ -51,7 +51,6 @@ def installer_directory(payload):
 def handle(action, data):
     now = time.time()
     with database() as db:
-        db.execute('DELETE FROM sessions WHERE expires < ?', (now,))
         if action == 'resume':
             token = str(data.get('token', ''))
             row = db.execute('SELECT account FROM sessions WHERE digest=? AND expires>?', (hashlib.sha256(token.encode()).hexdigest(), now)).fetchone()
@@ -59,6 +58,8 @@ def handle(action, data):
         if action == 'logout':
             db.execute('DELETE FROM sessions WHERE digest=?', (hashlib.sha256(str(data.get('token', '')).encode()).hexdigest(),))
             return {'ok': True}
+        if not isinstance(data.get('username'), str) or not isinstance(data.get('password'), str):
+            return {'ok': False, 'message': '请求格式不正确。'}
         username = unicodedata.normalize('NFKC', str(data.get('username', ''))).strip().casefold()
         password = str(data.get('password', ''))
         if not 3 <= len(username) <= 32 or not all(c.isalnum() or c in '._-' for c in username):
@@ -81,6 +82,13 @@ def handle(action, data):
                 return {'ok': False, 'message': '尝试有些频繁，稍等一分钟再来吧。'}
             salt = row[1] if row else bytes(16)
             digest = password_hash(password, salt)
+            # scrypt is CPU-heavy. Scope the SQLite writer lock to the short
+            # counter/session update, then recheck attempts under that lock.
+            db.execute('BEGIN IMMEDIATE')
+            now = time.time()
+            failure = db.execute('SELECT attempts,since FROM failures WHERE username=?', (username,)).fetchone()
+            if failure and failure[0] >= 8 and now - failure[1] < 60:
+                return {'ok': False, 'message': '尝试有些频繁，稍等一分钟再来吧。'}
             if not row or not hmac.compare_digest(digest, row[2]):
                 attempts = failure[0] + 1 if failure and now - failure[1] < 60 else 1
                 since = failure[1] if failure and now - failure[1] < 60 else now
@@ -90,6 +98,8 @@ def handle(action, data):
             account = row[0]
         else:
             return {'ok': False, 'message': '请求无效。'}
+        db.execute('DELETE FROM sessions WHERE expires <= ?', (now,))
+        db.execute('DELETE FROM failures WHERE since <= ?', (now - 60,))
         token = secrets.token_urlsafe(32)
         db.execute('INSERT INTO sessions VALUES (?,?,?)', (hashlib.sha256(token.encode()).hexdigest(), account, now + 7 * 86400))
         return {'ok': True, 'account_id': account, 'token': token}

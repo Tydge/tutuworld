@@ -12,8 +12,9 @@ func apply(peer_id: int, request: Dictionary, verb: String, args: Dictionary) ->
 	var map_id: String = a.state.map_id
 	var pawn: CharacterBody3D = manager.pawns[id]
 	var token := str(request.get("id",""))
+	if verb in ["spa_ping","spa_finish","spa_cancel"] and leases.has(map_id) and Time.get_ticks_msec() > leases[map_id].expires:
+		return Rules.fail("这次施工已过期，请重新进入温泉建造。")
 	if verb == "spa_ping":return leased(map_id,manager.spa_site(map_id),a,verb,args)
-	if not token.is_empty() and a.seen_commands.has(token):return a.seen_commands[token].duplicate(true)
 	if not manager.building.owned_site(id).is_empty() or manager.kart.membership.has(id):return Rules.fail("请先结束其他施工或比赛。")
 	if verb in ["spa_begin","spa_use"] and (not a.job.is_empty() or not a.state.get("net_pose",{}).is_empty()):return Rules.fail("请先结束当前互动。")
 	var old_coins := int(a.state.coins)
@@ -43,7 +44,8 @@ func apply(peer_id: int, request: Dictionary, verb: String, args: Dictionary) ->
 			return evacuations
 		if evacuations.players.has(id):result.position = arr(evacuations.players[id])
 	if verb == "spa_leave":result.position = arr(landing.position)
-	if not token.is_empty():a.seen_commands[token] = result.duplicate(true)
+	var old_seen: Dictionary = a.seen_commands.duplicate()
+	manager.remember_player_result(id,token,verb,args,result)
 	if verb in ["spa_finish","spa_collect"] or a.state.coins != old_coins or a.state.stamina != old_stamina:
 		var records_before: Dictionary = manager.records.duplicate()
 		if not manager.save_world():
@@ -51,9 +53,8 @@ func apply(peer_id: int, request: Dictionary, verb: String, args: Dictionary) ->
 			manager.state().spa_sites[map_id] = old_site
 			a.state.coins = old_coins; a.state.stamina = old_stamina
 			leases = old_leases; uses[map_id] = old_uses
-			a.seen_commands.erase(token)
+			a.seen_commands = old_seen
 			return Rules.fail("温泉进度未能保存，本次操作没有生效。")
-	if a.seen_commands.size() > 512:a.seen_commands.erase(a.seen_commands.keys()[0])
 	match verb:
 		"spa_begin":
 			close_grounds(map_id)

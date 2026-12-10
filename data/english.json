@@ -3860,5 +3860,20 @@
  "绫音的舞课": "Lessons with Lingyin",
  "我的舞谱": "My Dance Book",
  "枕河戏楼重排流云水袖，新增烟雨纸伞与岭南醒狮。原已学的两门舞课自动承接。": "New at the Riverside Theater: reworked water sleeves, Misty Parasol Dance and Lingnan Lion Dance. Previously purchased lessons carry over.",
- "改善多人赛车在网络延迟下的转向、漂移和加速响应。音乐与音效默认开启。": "Smoother steering, drifting and boosts in online races with network delays. Music and sound effects are on by default."
+ "改善多人赛车在网络延迟下的转向、漂移和加速响应。音乐与音效默认开启。": "Smoother steering, drifting and boosts in online races with network delays. Music and sound effects are on by default.",
+ "进度未能保存。请检查存储空间后重试。": "Could not save. Check available storage and try again.",
+ "保存失败": "Save failed",
+ "连接已断开，请返回登录后重试。": "Disconnected. Return to sign-in and try again.",
+ "暂时无法离开小岛，请重试。": "Couldn't leave the island. Please try again.",
+ "暂时无法退出账号，请稍后再试。": "Couldn't sign out. Please try again shortly.",
+ "正在创建角色…": "Creating character…",
+ "角色已创建，暂时无法进岛。%s": "Character created, but joining the island failed. %s",
+ "正在进入小岛…": "Joining the island…",
+ "施工状态已过期，请重新进入建造。": "Your building session expired. Reopen the editor.",
+ "这次施工已过期，请重新进入温泉建造。": "Your session expired. Reopen the spring editor.",
+ "进度暂未保存成功，你仍在岛上。请稍后再试。": "Couldn't save your progress. You're still on the island. Please try again shortly.",
+ "正在切换账号，请稍后再试。": "Switching accounts. Try again shortly.",
+ "请求编号已经使用，请核对当前进度。": "This request ID was already used. Please check your progress.",
+ "这次施工已经结束，请重新进入建造。": "This building session has ended. Reopen the editor.",
+ "改善多人重连与进岛响应，修复重复结算、施工冲突和保存失败时的退出提示。": "Smoother multiplayer sign-in and reconnection. Fixes repeated transactions, building conflicts and exit messages after a failed save."
 }

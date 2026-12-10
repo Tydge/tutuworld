@@ -1038,9 +1038,19 @@ func take_photo() -> void:
 	screenshot_busy=false
 	hud.notify("照片已保存："+ProjectSettings.globalize_path(path))
 func return_to_title() -> void:
-	if session.is_online():await session.leave_online()
+	if session.is_online():
+		if not await session.leave_online(): return
+	elif not session.save_game():
+		hud.notify(session.EXIT_SAVE_ERROR)
+		return
 	session.active=false
 	get_tree().change_scene_to_file("res://scenes/title.tscn")
+func quit_game() -> void:
+	if not session.is_online():
+		session.request_quit()
+	elif await session.leave_online():
+		get_tree().quit()
+
 func _exit_tree() -> void:
 	if is_instance_valid(camera) and camera.current:RenderingServer.global_shader_parameter_set("canopy_focus",Vector4.ZERO)
 	if is_instance_valid(session): session.authority.running=false

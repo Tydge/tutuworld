@@ -26,6 +26,7 @@ var draft_item:="bow_rose"
 var clothing_category:="head"
 var busy:=false
 var account_button: Button
+var back_button: Button
 func _ready() -> void:
 	theme=UI.theme()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -44,10 +45,19 @@ func _ready() -> void:
 	heading=UI.label("今天，谁来岛上散步？",28)
 	heading.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	header.add_child(heading)
-	header.add_child(UI.button("返回",go_back))
+	back_button=UI.button("返回",go_back)
+	header.add_child(back_button)
 	account_button=UI.button("切换账号",func():
 		if busy:return
-		busy=true;await session.logout_online();busy=false;hide();account_switch_requested.emit())
+		set_busy(true)
+		var result: Dictionary = await session.logout_online()
+		set_busy(false)
+		if mode == "create": refresh_draft()
+		if not result.get("ok", false):
+			error_label.text = result.get("message", "暂时无法退出账号，请稍后再试。")
+			return
+		hide()
+		account_switch_requested.emit())
 	header.add_child(account_button);account_button.hide()
 	var body:=UI.row(28)
 	layout.add_child(body)
@@ -76,7 +86,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	card.position=(get_viewport_rect().size-card.size)*.5
 func open() -> void:
-	busy=false
+	set_busy(false)
 	account_button.visible=session.is_online()
 	show()
 	var roster: Array=session.character_list()
@@ -91,6 +101,7 @@ func go_back() -> void:
 	else: hide(); closed.emit()
 func show_roster() -> void:
 	mode="choose"
+	name_input=null
 	heading.text="今天，谁来岛上散步？"
 	UI.clear(right)
 	var roster: Array=session.character_list()
@@ -211,30 +222,46 @@ func refresh_draft() -> void:
 	portrait_subtitle.text=Animals.display_name(draft_species)
 	preview.update_character(draft_species,{DB.item(draft_item).slot:draft_item})
 	primary.disabled=session.valid_name(draft_name)!="" or busy
+func set_busy(value: bool) -> void:
+	busy = value
+	back_button.disabled = value
+	account_button.disabled = value
+	for button: Button in right.find_children("*", "Button", true, false):
+		button.disabled = value
+	if is_instance_valid(name_input):
+		name_input.editable = not value
+
 func create_new() -> void:
 	if busy or primary.disabled: return
-	busy=true
-	primary.disabled=true
+	set_busy(true)
+	primary.text = "正在创建角色…"
 	var result: Dictionary
 	if session.is_online():result=await session.create_online_character(draft_name,draft_species,draft_item)
 	else:result=session.create_character(draft_name,draft_species,draft_item)
 	if not result.ok:
-		busy=false
-		error_label.text=result.message
-		refresh_draft()
+		set_busy(false)
+		var created := str(result.get("created_character", ""))
+		if session.characters.has(created):
+			selected_id = created
+			show_roster()
+			error_label.text = "角色已创建，暂时无法进岛。%s" % result.message
+		else:
+			primary.text = "创建并出发"
+			error_label.text = result.message
+			refresh_draft()
 		return
 	primary.text="海风正在等你…"
 	play_requested.emit(result.id)
 func choose_existing() -> void:
 	if busy: return
-	busy=true
-	primary.disabled=true
+	set_busy(true)
+	primary.text = "正在进入小岛…"
 	var result: Dictionary
 	if session.is_online():result=await session.select_online_character(selected_id)
 	else:result=session.select_character(selected_id)
 	if not result.ok:
-		busy=false
-		primary.disabled=false
+		set_busy(false)
+		primary.text = "出发，去岛上走走"
 		error_label.text=result.message
 		return
 	primary.text="海风正在等你…"

@@ -97,8 +97,11 @@ func run() -> void:
 	result=await request(winner,"refill",{"target":"garden_well"});check(result.ok,"Moved well remains usable through current anchors")
 	await finish_jobs();well_node.position.z-=5;Facilities.refresh(host)
 	place(winner,Vector3(34,.2,-20.0));await create_timer(.1).timeout
+	var workshop: Node3D=host.scenery.get_node("Workshop")
+	var workshop_was_open: bool=workshop.door_open
+	var home_was_open: bool=host.home.door_open
 	result=await request(winner,"door",{"target":"workshop_door"})
-	check(result.ok and host.scenery.get_node("Workshop").door_open and not host.home.door_open,"Workshop door is independent from home door")
+	check(result.ok and workshop.door_open!=workshop_was_open and host.home.door_open==home_was_open,"Workshop door is independent from home door")
 	result=await request(winner,"door",{"target":"home_door"});check(not result.ok,"Cannot toggle distant home by standing at workshop")
 	server.clock_alignment={"version":1};var epoch: float=server.epoch
 	check(server.save_world(),"New character fields and workshop door persist")

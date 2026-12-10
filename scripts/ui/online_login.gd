@@ -9,6 +9,7 @@ var confirmation: LineEdit
 var feedback: Label
 var primary: Button
 var switch_button: Button
+var back_button: Button
 var card: PanelContainer
 var registering:=false
 var busy:=false
@@ -20,7 +21,8 @@ func _ready() -> void:
 	var col:=UI.column(15);card.add_child(col)
 	var header:=UI.row();col.add_child(header)
 	var heading:=UI.label("一起去岛上",28);heading.size_flags_horizontal=Control.SIZE_EXPAND_FILL;header.add_child(heading)
-	header.add_child(UI.button("返回",go_back))
+	back_button=UI.button("返回",go_back)
+	header.add_child(back_button)
 	username=field("账号",false);col.add_child(username)
 	password=field("密码（至少8位）",true);col.add_child(password)
 	confirmation=field("再输入一次密码",true);col.add_child(confirmation);confirmation.hide()
@@ -49,7 +51,13 @@ func toggle_mode() -> void:
 	switch_button.text="已有账号？登录" if registering else "还没有账号？注册"
 	feedback.text=""
 func set_busy(value: bool) -> void:
-	busy=value;primary.disabled=value;switch_button.disabled=value
+	busy = value
+	primary.disabled = value
+	switch_button.disabled = value
+	back_button.disabled = value
+	username.editable = not value
+	password.editable = not value
+	confirmation.editable = not value
 func submit() -> void:
 	if busy:return
 	if registering and password.text!=confirmation.text:feedback.text="两次输入的密码不一样。";return
@@ -67,3 +75,8 @@ func resume() -> void:
 func go_back() -> void:
 	if busy:return
 	password.text="";confirmation.text="";hide();closed.emit()
+
+func _input(event: InputEvent) -> void:
+	if is_visible_in_tree() and event.is_action_pressed("pause"):
+		go_back()
+		get_viewport().set_input_as_handled()
