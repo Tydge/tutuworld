@@ -1,0 +1,13 @@
+{
+  "systemd_result": "success",
+  "timer": "active",
+  "members": [
+    "world.json",
+    "accounts.sqlite3",
+    "kart-heats.json"
+  ],
+  "created_epoch": 1796920100,
+  "server_release": "0.8.5-build38",
+  "service_runs_current_backup": true,
+  "backup_script_sha256": "03c6dc0efa120b2c61b7b8951270ddba2f923c852f259592aa7b3d005d4527f9"
+}

@@ -1,0 +1,28 @@
+{
+  "version": "0.8.5",
+  "build": 38,
+  "client": "release city.pck",
+  "server": "staged Linux server.pck",
+  "clients": {
+    "zh": {
+      "created_local_character": true,
+      "language_still_local": true,
+      "local_login": true,
+      "localized_auth_error": true,
+      "other_human_present": true,
+      "peer_bubble_is_verbatim": true,
+      "peer_nameplate_is_verbatim": true,
+      "world_chat_is_verbatim": true
+    },
+    "en": {
+      "created_local_character": true,
+      "language_still_local": true,
+      "local_login": true,
+      "localized_auth_error": true,
+      "other_human_present": true,
+      "peer_bubble_is_verbatim": true,
+      "peer_nameplate_is_verbatim": true,
+      "world_chat_is_verbatim": true
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "published_epoch": 1796919931,
+  "checked_epoch": 1796920414,
+  "available_disk_bytes": 1435684864,
+  "health": {
+    "ok": true,
+    "version": "0.8.5",
+    "build": 38
+  },
+  "services": {
+    "tutuworld-auth": {
+      "NRestarts": "0",
+      "ActiveState": "active",
+      "SubState": "running"
+    },
+    "tutuworld-world": {
+      "NRestarts": "0",
+      "ActiveState": "active",
+      "SubState": "running"
+    }
+  },
+  "error_lines": 0
+}
