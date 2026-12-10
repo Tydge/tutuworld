@@ -1,0 +1,326 @@
+{
+  "build36": [
+    {
+      "boost_restored_frames": 20,
+      "jitter": false,
+      "layout": 0,
+      "max_pull_m": 0.6274374127388,
+      "pulls": 5,
+      "rtt_frames": 20,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 2
+    },
+    {
+      "boost_restored_frames": 50,
+      "jitter": false,
+      "layout": 0,
+      "max_pull_m": 1.41833424568176,
+      "pulls": 8,
+      "rtt_frames": 50,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 60,
+      "jitter": false,
+      "layout": 0,
+      "max_pull_m": 2.30000114440918,
+      "pulls": 9,
+      "rtt_frames": 66,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 20,
+      "jitter": true,
+      "layout": 0,
+      "max_pull_m": 5.93845558166504,
+      "pulls": 12,
+      "rtt_frames": 20,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 20,
+      "jitter": false,
+      "layout": 1,
+      "max_pull_m": 0.454537510871887,
+      "pulls": 4,
+      "rtt_frames": 20,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 2
+    },
+    {
+      "boost_restored_frames": 50,
+      "jitter": false,
+      "layout": 1,
+      "max_pull_m": 1.41833460330963,
+      "pulls": 7,
+      "rtt_frames": 50,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 60,
+      "jitter": false,
+      "layout": 1,
+      "max_pull_m": 2.29999923706055,
+      "pulls": 9,
+      "rtt_frames": 66,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 20,
+      "jitter": true,
+      "layout": 1,
+      "max_pull_m": 6.02516746520996,
+      "pulls": 11,
+      "rtt_frames": 20,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 20,
+      "jitter": false,
+      "layout": 2,
+      "max_pull_m": 0.624809205532074,
+      "pulls": 5,
+      "rtt_frames": 20,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 2
+    },
+    {
+      "boost_restored_frames": 50,
+      "jitter": false,
+      "layout": 2,
+      "max_pull_m": 1.41833281517029,
+      "pulls": 8,
+      "rtt_frames": 50,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 60,
+      "jitter": false,
+      "layout": 2,
+      "max_pull_m": 2.29999971389771,
+      "pulls": 9,
+      "rtt_frames": 66,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 20,
+      "jitter": true,
+      "layout": 2,
+      "max_pull_m": 6.02797269821167,
+      "pulls": 12,
+      "rtt_frames": 20,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 20,
+      "jitter": false,
+      "layout": 3,
+      "max_pull_m": 0.544822752475739,
+      "pulls": 4,
+      "rtt_frames": 20,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 2
+    },
+    {
+      "boost_restored_frames": 50,
+      "jitter": false,
+      "layout": 3,
+      "max_pull_m": 1.41833412647247,
+      "pulls": 7,
+      "rtt_frames": 50,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 60,
+      "jitter": false,
+      "layout": 3,
+      "max_pull_m": 2.30000233650208,
+      "pulls": 9,
+      "rtt_frames": 66,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 20,
+      "jitter": true,
+      "layout": 3,
+      "max_pull_m": 5.94201850891113,
+      "pulls": 12,
+      "rtt_frames": 20,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    }
+  ],
+  "build37": [
+    {
+      "boost_restored_frames": 0,
+      "jitter": false,
+      "layout": 0,
+      "max_pull_m": 0.0,
+      "pulls": 0,
+      "rtt_frames": 20,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 0,
+      "jitter": false,
+      "layout": 0,
+      "max_pull_m": 0.0,
+      "pulls": 0,
+      "rtt_frames": 50,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 0,
+      "jitter": false,
+      "layout": 0,
+      "max_pull_m": 0.0,
+      "pulls": 0,
+      "rtt_frames": 66,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 0,
+      "jitter": true,
+      "layout": 0,
+      "max_pull_m": 0.0,
+      "pulls": 0,
+      "rtt_frames": 20,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 0,
+      "jitter": false,
+      "layout": 1,
+      "max_pull_m": 0.0,
+      "pulls": 0,
+      "rtt_frames": 20,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 0,
+      "jitter": false,
+      "layout": 1,
+      "max_pull_m": 0.0,
+      "pulls": 0,
+      "rtt_frames": 50,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 0,
+      "jitter": false,
+      "layout": 1,
+      "max_pull_m": 0.0,
+      "pulls": 0,
+      "rtt_frames": 66,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 0,
+      "jitter": true,
+      "layout": 1,
+      "max_pull_m": 0.0,
+      "pulls": 0,
+      "rtt_frames": 20,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 0,
+      "jitter": false,
+      "layout": 2,
+      "max_pull_m": 0.0,
+      "pulls": 0,
+      "rtt_frames": 20,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 0,
+      "jitter": false,
+      "layout": 2,
+      "max_pull_m": 0.0,
+      "pulls": 0,
+      "rtt_frames": 50,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 0,
+      "jitter": false,
+      "layout": 2,
+      "max_pull_m": 0.0,
+      "pulls": 0,
+      "rtt_frames": 66,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 0,
+      "jitter": true,
+      "layout": 2,
+      "max_pull_m": 0.0,
+      "pulls": 0,
+      "rtt_frames": 20,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 0,
+      "jitter": false,
+      "layout": 3,
+      "max_pull_m": 0.0,
+      "pulls": 0,
+      "rtt_frames": 20,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 0,
+      "jitter": false,
+      "layout": 3,
+      "max_pull_m": 0.0,
+      "pulls": 0,
+      "rtt_frames": 50,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 0,
+      "jitter": false,
+      "layout": 3,
+      "max_pull_m": 0.0,
+      "pulls": 0,
+      "rtt_frames": 66,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    },
+    {
+      "boost_restored_frames": 0,
+      "jitter": true,
+      "layout": 3,
+      "max_pull_m": 0.0,
+      "pulls": 0,
+      "rtt_frames": 20,
+      "stopped_error_m": 0.0,
+      "wrong_steer_frames": 0
+    }
+  ]
+}

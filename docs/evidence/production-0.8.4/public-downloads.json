@@ -1,0 +1,27 @@
+{
+  "health": {
+    "ok": true,
+    "version": "0.8.4",
+    "build": 37
+  },
+  "manifest_sha256": "92e0ea0299f173683a55333f542a52cb337bb1d0c3589b444a478f5dd084eeb4",
+  "payload_signature_verified": true,
+  "city": {
+    "download": "https://47.119.37.251/tutuworld/releases/0.8.4-build37/city.pck",
+    "sha256": "30aad81efb9f8c2d0dc2f7be68d2c22b0d231ea26906b11333b695d596479f57",
+    "bytes": 262933272
+  },
+  "installers": {
+    "windows": {
+      "url": "https://47.119.37.251/tutuworld/releases/0.8.4-build37/TutuWorld-Windows.zip",
+      "bytes": 335408792,
+      "sha256": "4378b13b85658871bb78c0913e0a97991994267c0764cbc46cd308dd2ec57963"
+    },
+    "macos": {
+      "url": "https://47.119.37.251/tutuworld/releases/0.8.4-build37/TutuWorld-macOS.zip",
+      "bytes": 347672187,
+      "sha256": "0d8e5cf6be8df4135f34e43293db93b32d1d15f530906822e840d0149e8d68a7"
+    }
+  },
+  "completed_utc": "2026-12-10T15:54:25+00:00"
+}

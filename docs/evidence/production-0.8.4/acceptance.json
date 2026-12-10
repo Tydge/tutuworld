@@ -1,0 +1,75 @@
+{
+  "release": "0.8.4-build37",
+  "source": "758dd19",
+  "physics_hz": 60,
+  "threshold_m": 0.1,
+  "simulated_input_and_snapshots": {
+    "build36": {
+      "scenarios": 16,
+      "ticks_per_scenario": 390,
+      "pulls": 131,
+      "wrong_steer_frames": 8,
+      "boost_restored_frames": 600,
+      "max_pull_m": 6.02797269821167
+    },
+    "build37": {
+      "scenarios": 16,
+      "ticks_per_scenario": 390,
+      "pulls": 0,
+      "wrong_steer_frames": 0,
+      "boost_restored_frames": 0,
+      "max_pull_m": 0.0
+    }
+  },
+  "three_client_websocket": [
+    {
+      "delayed_drivers": 1,
+      "delay_each_way_ms": 167,
+      "jitter_ms": 25,
+      "stall_after_seconds": 37,
+      "stall_ms": 480,
+      "laps": 3,
+      "finishers": 2,
+      "withdrawals": 1,
+      "ack_packets": 1484,
+      "backwards_over_10cm": 0,
+      "course": "jade",
+      "frame_max_ms": 32.643,
+      "frame_p95_ms": 22.478,
+      "frames": 5697,
+      "layout": 0,
+      "peak_ping_ms": 397.0
+    },
+    {
+      "delayed_drivers": 1,
+      "delay_each_way_ms": 530,
+      "jitter_ms": 25,
+      "stall_after_seconds": 37,
+      "stall_ms": 480,
+      "laps": 3,
+      "finishers": 2,
+      "withdrawals": 1,
+      "ack_packets": 1519,
+      "backwards_over_10cm": 0,
+      "course": "jade",
+      "frame_max_ms": 140.697,
+      "frame_p95_ms": 21.95,
+      "frames": 5763,
+      "layout": 0,
+      "peak_ping_ms": 1113.0
+    }
+  ],
+  "kart_suite_passed": [
+    "kart_latency",
+    "kart_aegean_network",
+    "kart_tour_rules",
+    "kart_courses_review_handling",
+    "kart_ai_difficulty",
+    "kart_surface_stability",
+    "kart_courses_review_rules",
+    "kart_courses_review_network"
+  ],
+  "audio_defaults_passed": 14,
+  "background_music_checks_passed": 45,
+  "update_integrity_passed": true
+}
